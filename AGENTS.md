@@ -1,0 +1,86 @@
+# Repository instructions — drawing-extraction-vlm
+
+## Source of truth
+
+- Read `docs/roadmap.md` before planning or implementing work. It defines the
+  problem, the gates `P1.0`–`P1.4` and `P2.1`–`P2.2`, and their acceptance
+  criteria.
+- Create or update a focused specification in `docs/specs/` before
+  implementing a new subsystem or gate. Record only architecture-changing
+  decisions (model family, engine, quantization method, schema) in
+  `docs/adr/`.
+- Do not silently change accepted gates, metrics, schemas, datasets or
+  thresholds. A change to any of them is a spec change first.
+
+## Current scope
+
+Skeleton only. The next gate is `P1.0` (deterministic evaluation benchmark).
+Do not start fine-tuning, engine work or kernels before `P1.0` and `P1.1` have
+accepted specs.
+
+## Specification-driven workflow
+
+For each non-trivial slice:
+
+1. State the problem, inputs, outputs, units, constraints, failure behavior and
+   acceptance tests in a small spec.
+2. Add reference cases and tests before or together with the implementation.
+3. Implement the smallest complete slice.
+4. Run the relevant checks.
+5. Report what evidence supports the result and what remains unverified.
+6. Keep changes small enough to understand from one diff.
+
+Generated files in `artifacts/` are evidence, not hand-authored configuration.
+Regenerate them with the owning script and commit the code/input change
+together with the artifact. Every artifact records: git commit, platform flag,
+GPU/driver/CUDA/library versions, model and adapter identifiers, dataset
+version, and the exact command.
+
+## Hard measurement rules
+
+1. **GPU timing.** Every GPU latency or throughput benchmark runs at least 20
+   warmup iterations, uses `torch.cuda.Event(enable_timing=True)` or
+   `torch.cuda.synchronize()` at measurement boundaries, separates warmup from
+   steady state, and reports `p50`, `p95`, `p99` from at least 200 runs (or
+   requests, for serving benchmarks). Wall-clock timing of asynchronous GPU
+   work without synchronization is invalid.
+2. **Numerical parity.** Every custom Triton kernel, compiled engine or
+   quantized model has a test comparing its output with the PyTorch BF16/FP16
+   reference, reporting maximum absolute error and the change of the final task
+   metric over the complete benchmark in `benchmarks/`.
+3. **Quantization quality.** An INT8/INT4 (AWQ, GPTQ, Marlin, …) result without
+   a task-metric measurement on the validation set has status `unverified` and
+   cannot satisfy a gate.
+4. **Hardware truth.** Runs on the x86_64 RTX 3090 workstation are marked
+   `"platform": "rtx3090_server"`. Ampere SM 8.6 has no native FP8; never claim
+   FP8 acceleration from this machine.
+5. **Comparisons are like-for-like.** Engines are compared on the same model,
+   prompt, image resolution, decoding parameters, output schema and request
+   set. State concurrency, batch size and max tokens with every number.
+
+## Data rules
+
+- Every benchmark and training sample has recorded provenance and license
+  (`synthetic`, or source URL + license). Samples without a compatible license
+  are not committed and not used in published weights.
+- No client data, no NDA-protected drawings, no private or employer data.
+- Synthetic sheets carry ground truth by construction; the generator and its
+  seed are the label source of truth.
+- Before using a commercial model as a teacher, record in an ADR that its terms
+  permit using outputs to train and publish the student model.
+- Benchmark splits are frozen and versioned. Never tune on the test split.
+
+## Validation instead of line-by-line review
+
+Correctness is demonstrated through evidence: frozen reference cases with known
+answers, schema validation, exact-match and false-positive metrics, parity
+tests, ablations, and profiler traces. Do not claim improvement from a single
+run, a cherry-picked example, or a metric computed by the same code path that
+produced the labels. State explicitly when an independent oracle is missing.
+
+## Quality gates
+
+The Python toolchain is defined when the first code slice lands (Python 3.12,
+`uv`, `ruff`, `mypy`, `pytest`). Until then there is nothing to run. Once
+defined, run the checks relevant to every changed surface before declaring a
+slice complete, and record them here.

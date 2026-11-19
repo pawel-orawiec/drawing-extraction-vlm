@@ -1,0 +1,29 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+.idea/
+.vscode/
+.DS_Store
+.claude/settings.local.json
+
+# Large binaries are never committed directly; publish weights to Hugging Face
+# and keep traces/recordings out of git unless a spec says otherwise.
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.onnx
+*.engine
+*.plan
+*.nsys-rep
+*.ncu-rep
+*.sqlite
