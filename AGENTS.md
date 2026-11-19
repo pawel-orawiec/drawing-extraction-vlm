@@ -14,7 +14,9 @@
 
 ## Current scope
 
-Skeleton only. The next gate is `P1.0` (deterministic evaluation benchmark).
+Gate `P1.0` is in progress: the output schema, normalization rules and
+evaluator are implemented; the synthetic generator (after an `ezdxf` rendering
+spike recorded in an ADR) and the human-drafted slice are next.
 Do not start fine-tuning, engine work or kernels before `P1.0` and `P1.1` have
 accepted specs.
 
@@ -80,7 +82,18 @@ produced the labels. State explicitly when an independent oracle is missing.
 
 ## Quality gates
 
-The Python toolchain is defined when the first code slice lands (Python 3.12,
-`uv`, `ruff`, `mypy`, `pytest`). Until then there is nothing to run. Once
-defined, run the checks relevant to every changed surface before declaring a
-slice complete, and record them here.
+Python 3.12 with `uv`. Run before declaring a slice complete:
+
+```bash
+uv sync --dev
+uv run ruff format --check .
+uv run ruff check .
+uv run mypy
+uv run pytest
+```
+
+The schema in `src/drawing_extraction/schemas/` is the single source of the
+output contract. Changing it, the normalization rules or any metric definition
+is a spec change first and bumps `EVALUATOR_VERSION` (metrics) or the schema
+version (records). Do not weaken an evaluator self-test to make a model look
+better.

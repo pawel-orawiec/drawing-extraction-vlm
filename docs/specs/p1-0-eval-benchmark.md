@@ -42,7 +42,8 @@ dimensions[]:
                    | { type: "deviation", upper, lower }
                    | { type: "limits", max, min }
                    | { type: "fit", designation (e.g. "H7", "g6", "H7/g6") },
-  thread_designation (e.g. "M8x1.25") | null
+  thread_designation (e.g. "M8x1.25") | null   — set exactly when kind = "thread",
+  angle (decimal string, degrees) | null       — set exactly when kind = "chamfer" ("1x45°")
 gdt[]:
   characteristic (ISO 1101 name, e.g. "position", "flatness"),
   tolerance (decimal string), diameter_zone (bool),
@@ -115,16 +116,31 @@ effect of degradation can be separated from the effect of content.
 
 ## Evaluator
 
-Input: a directory of predicted JSON objects (one per sheet; a missing or
-unparsable file counts as an invalid prediction). Output: a versioned metrics
-JSON in `artifacts/` plus a per-sheet error table.
+Input: a benchmark root (`benchmark.json`, `manifest.jsonl`,
+`records/<sheet_id>.json`; layout in `benchmarks/README.md`) and a directory of
+predicted `<sheet_id>.json`. Output: a versioned metrics JSON in `artifacts/`
+plus a per-sheet JSONL table.
+
+- The evaluator refuses to run if any ground-truth record is schema-invalid or
+  not canonical.
+- A prediction that is missing, not JSON or schema-invalid counts as invalid
+  and is **scored as an empty record**: it loses recall but never adds false
+  positives. Schema validity is reported as its own metric.
+- Undefined ratios (0/0, e.g. precision of an empty prediction) are reported as
+  `null`, never as 0 or 1.
+- Prediction schema accepts printed decimal spellings (`0,02`, `.02`, `+0.02`,
+  U+2212 minus); ground truth must already be canonical.
 
 ### Normalization (exact, documented, unit-tested)
 
 - Whitespace collapsed; decimal comma → point; leading `+` removed; `.02` →
   `0.02`; trailing zeros are significant (`0.020` ≠ `0.02`, decision 3).
 - Fit designations case-sensitive (`H7` ≠ `h7` — they are different fits).
-- `±0.02` ≡ `{symmetric, "0.02"}`.
+- `±0.02` ≡ `{symmetric, "0.02"}`; a deviation `+x / -x` is the same
+  tolerance zone and is canonicalized to `symmetric`.
+- Typographic minus (U+2212) and dashes → `-`; `-0` → `0`; redundant leading
+  zeros removed. Text: Unicode NFC and whitespace collapse only; `×` → `x` in
+  thread designations.
 - No fuzzy matching, no edit-distance credit.
 
 ### Metrics

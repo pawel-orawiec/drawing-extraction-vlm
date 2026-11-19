@@ -1,0 +1,289 @@
+"""Evaluator self-tests: hand-written predictions with known scores (spec P1.0)."""
+
+from __future__ import annotations
+
+import copy
+import json
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import pytest
+from hypothesis import given, settings
+from hypothesis import strategies as st
+
+from drawing_extraction.evaluate import (
+    COUNT_KEYS,
+    Benchmark,
+    BenchmarkError,
+    Sheet,
+    build_report,
+    load_benchmark,
+    load_prediction,
+    sheet_counts,
+    summarize,
+)
+from drawing_extraction.schema import LIST_FIELDS, TITLE_BLOCK_FIELDS, empty_record
+
+Record = dict[str, Any]
+EXAMPLE_PATH = (
+    Path(__file__).resolve().parent.parent / "benchmarks" / "examples" / "example-record.json"
+)
+
+
+def metrics(*pairs: tuple[Record, Record]) -> dict[str, float | None]:
+    matrix = np.array(
+        [[sheet_counts(gt, pred, valid=True)[k] for k in COUNT_KEYS] for gt, pred in pairs],
+        dtype=np.float64,
+    )
+    result: dict[str, float | None] = summarize(matrix, resamples=0, seed=0)["metrics"]
+    return result
+
+
+# --------------------------------------------------------------------------
+# Extremes
+# --------------------------------------------------------------------------
+
+
+def test_perfect_prediction(example: Record) -> None:
+    m = metrics((example, copy.deepcopy(example)))
+    for prefix in ("critical", "tolerance_fit", "dimensions", "gdt", "datums", "surface_finish"):
+        assert m[f"{prefix}.f1"] == 1.0, prefix
+    assert m["bom.f1"] is None  # nothing to find, nothing predicted: undefined, not 1.0
+    assert m["absent_field_fpr"] == 0.0
+    for name in TITLE_BLOCK_FIELDS:
+        assert m[f"title_block.{name}.exact_match"] == 1.0
+
+
+def test_empty_prediction(example: Record) -> None:
+    m = metrics((example, empty_record()))
+    assert m["dimensions.recall"] == 0.0
+    assert m["dimensions.precision"] is None
+    assert m["critical.recall"] == 0.0
+    assert m["absent_field_fpr"] == 0.0
+    assert m["title_block.material.exact_match"] == 0.0
+
+
+def test_one_hallucinated_field_gives_exact_fpr(example: Record) -> None:
+    blank_gt = empty_record()  # 9 scalar + 5 list absent pairs
+    pred = empty_record()
+    pred["title_block"]["material"] = "S235JR"
+    m = metrics((example, copy.deepcopy(example)), (blank_gt, pred))
+    # example has exactly one absent pair (bom == []), blank sheet has 14.
+    assert m["absent_field_fpr"] == pytest.approx(1 / 15)
+
+
+def test_hallucinated_list_counts_once_as_absent_pair(example: Record) -> None:
+    pred = copy.deepcopy(example)
+    pred["bom"] = [
+        {"item": "1", "part_number": None, "description": "Shaft", "quantity": 1, "material": None},
+        {"item": "2", "part_number": None, "description": "Key", "quantity": 1, "material": None},
+    ]
+    m = metrics((example, pred))
+    assert m["absent_field_fpr"] == 1.0
+    assert m["bom.precision"] == 0.0
+
+
+# --------------------------------------------------------------------------
+# Exactness rules
+# --------------------------------------------------------------------------
+
+
+def _fit_index(record: Record) -> int:
+    return next(
+        i for i, d in enumerate(record["dimensions"]) if (d["tolerance"] or {}).get("type") == "fit"
+    )
+
+
+def test_fit_case_is_significant(example: Record) -> None:
+    pred = copy.deepcopy(example)
+    pred["dimensions"][_fit_index(pred)]["tolerance"]["designation"] = "H6"
+    counts = sheet_counts(example, pred, valid=True)
+    assert (counts["tolerance_fit.tp"], counts["tolerance_fit.fp"], counts["tolerance_fit.fn"]) == (
+        3,
+        1,
+        1,
+    )
+
+
+def test_decimal_comma_matches(example: Record) -> None:
+    pred = copy.deepcopy(example)
+    pred["dimensions"][1]["tolerance"]["value"] = "0,1"
+    assert metrics((example, pred))["tolerance_fit.f1"] == 1.0
+
+
+def test_trailing_zero_mismatch(example: Record) -> None:
+    pred = copy.deepcopy(example)
+    pred["dimensions"][1]["tolerance"]["value"] = "0.10"
+    assert metrics((example, pred))["tolerance_fit.f1"] == pytest.approx(0.75)
+
+
+def test_plus_minus_deviation_equals_symmetric(example: Record) -> None:
+    pred = copy.deepcopy(example)
+    pred["dimensions"][1]["tolerance"] = {"type": "deviation", "upper": "+0.1", "lower": "-0.1"}
+    assert metrics((example, pred))["tolerance_fit.f1"] == 1.0
+
+
+def test_asymmetric_deviation_is_not_symmetric(example: Record) -> None:
+    pred = copy.deepcopy(example)
+    pred["dimensions"][1]["tolerance"] = {"type": "deviation", "upper": "0.1", "lower": "-0.2"}
+    assert metrics((example, pred))["tolerance_fit.f1"] == pytest.approx(0.75)
+
+
+def test_whole_item_must_match(example: Record) -> None:
+    pred = copy.deepcopy(example)
+    pred["dimensions"][4]["count"] = 1  # "4x" dropped
+    counts = sheet_counts(example, pred, valid=True)
+    assert (counts["dimensions.tp"], counts["dimensions.fp"], counts["dimensions.fn"]) == (7, 1, 1)
+
+
+def test_gdt_datum_order_is_significant(example: Record) -> None:
+    pred = copy.deepcopy(example)
+    pred["gdt"][1]["datums"] = ["B", "A"]
+    counts = sheet_counts(example, pred, valid=True)
+    assert counts["gdt.tp"] == 1
+
+
+def test_duplicates_count_by_multiplicity() -> None:
+    dim = {"kind": "linear", "nominal": "10", "count": 1, "tolerance": None,
+           "thread_designation": None, "angle": None}  # fmt: skip
+    gt, pred = empty_record(), empty_record()
+    gt["dimensions"] = [dim, dim]
+    pred["dimensions"] = [dim, dim, dim]
+    counts = sheet_counts(gt, pred, valid=True)
+    assert (counts["dimensions.tp"], counts["dimensions.fp"], counts["dimensions.fn"]) == (2, 1, 0)
+
+
+def test_wrong_material_is_miss_and_false_positive(example: Record) -> None:
+    pred = copy.deepcopy(example)
+    pred["title_block"]["material"] = "C45"
+    counts = sheet_counts(example, pred, valid=True)
+    assert counts["critical.fp"] == 1
+    assert counts["critical.fn"] == 1
+    assert counts["absent.fp"] == 0  # material is present in ground truth
+
+
+@settings(max_examples=50, deadline=None)
+@given(st.randoms(use_true_random=False))
+def test_list_order_does_not_matter(rnd: Any) -> None:
+    gt = json.loads(EXAMPLE_PATH.read_text())
+    pred = copy.deepcopy(gt)
+    for name in LIST_FIELDS:
+        rnd.shuffle(pred[name])
+    assert sheet_counts(gt, pred, valid=True) == sheet_counts(gt, gt, valid=True)
+
+
+# --------------------------------------------------------------------------
+# Invalid predictions
+# --------------------------------------------------------------------------
+
+
+def test_missing_and_invalid_predictions_score_as_empty(tmp_path: Path, example: Record) -> None:
+    record, errors = load_prediction(tmp_path / "nope.json")
+    assert errors == ["missing prediction file"]
+    assert record == empty_record()
+
+    (tmp_path / "bad.json").write_text("{not json")
+    assert load_prediction(tmp_path / "bad.json")[1]
+
+    wrong = copy.deepcopy(example)
+    wrong["dimensions"][0]["kind"] = "length"
+    (tmp_path / "wrong.json").write_text(json.dumps(wrong))
+    record, errors = load_prediction(tmp_path / "wrong.json")
+    assert errors
+    assert record == empty_record()
+
+
+# --------------------------------------------------------------------------
+# Bootstrap and report
+# --------------------------------------------------------------------------
+
+
+def _benchmark(example: Record, n: int = 6) -> Benchmark:
+    sheets = []
+    for i in range(n):
+        record = copy.deepcopy(example) if i % 2 == 0 else empty_record()
+        meta = {"split": "test", "source": "synthetic" if i < 4 else "human"}
+        sheets.append(Sheet(f"s{i}", meta, record))
+    return Benchmark("test-0", sheets)
+
+
+def test_bootstrap_is_deterministic_and_brackets_point(example: Record, tmp_path: Path) -> None:
+    from drawing_extraction.evaluate import evaluate_sheets
+
+    bench = _benchmark(example)
+    for sheet in bench.sheets:
+        pred = copy.deepcopy(sheet.record)
+        if sheet.sheet_id == "s0":
+            pred["dimensions"] = pred["dimensions"][:4]
+        (tmp_path / f"{sheet.sheet_id}.json").write_text(json.dumps(pred))
+    results = evaluate_sheets(bench, tmp_path)
+    a = build_report(bench, results, predictions=tmp_path, resamples=200, seed=7)
+    b = build_report(bench, results, predictions=tmp_path, resamples=200, seed=7)
+    assert a == b
+    point = a["overall"]["metrics"]["critical.f1"]
+    ci = a["overall"]["ci95"]["critical.f1"]
+    assert ci["low"] <= point <= ci["high"]
+    assert set(a["breakdowns"]) == {"source", "split"}
+    assert a["breakdowns"]["source"]["human"]["n_sheets"] == 2
+
+
+def _write_benchmark(root: Path, sheets: list[tuple[str, dict[str, Any], Record]]) -> None:
+    (root / "records").mkdir(parents=True)
+    (root / "benchmark.json").write_text(
+        json.dumps({"benchmark_version": "fixture-1", "schema_version": "drawing-extraction/v1"})
+    )
+    rows = []
+    for sheet_id, meta, record in sheets:
+        rows.append(json.dumps({"sheet_id": sheet_id, **meta}))
+        (root / "records" / f"{sheet_id}.json").write_text(json.dumps(record))
+    (root / "manifest.jsonl").write_text("\n".join(rows) + "\n")
+
+
+def test_invalid_ground_truth_is_refused(tmp_path: Path, example: Record) -> None:
+    example["dimensions"][0]["nominal"] = "120,0"  # valid prediction spelling, not canonical
+    _write_benchmark(tmp_path / "b", [("s0", {"split": "test"}, example)])
+    with pytest.raises(BenchmarkError, match="not canonical"):
+        load_benchmark(tmp_path / "b")
+
+
+def test_cli_reference_predictors_hit_metric_extremes(tmp_path: Path, example: Record) -> None:
+    from drawing_extraction.cli import evaluate_main, reference_main
+
+    bench = tmp_path / "bench"
+    _write_benchmark(
+        bench,
+        [
+            ("a", {"split": "test", "source": "synthetic"}, example),
+            ("b", {"split": "test", "source": "synthetic"}, empty_record()),
+            ("c", {"split": "dev", "source": "human"}, example),
+        ],
+    )
+    for kind in ("oracle", "empty"):
+        assert (
+            reference_main([kind, "--benchmark", str(bench), "--output", str(tmp_path / kind)]) == 0
+        )
+        out = tmp_path / f"{kind}.json"
+        args = [
+            *("--benchmark", str(bench)),
+            *("--predictions", str(tmp_path / kind)),
+            *("--output", str(out)),
+            *("--split", "test"),
+            *("--per-sheet", str(tmp_path / f"{kind}.jsonl")),
+            *("--resamples", "50"),
+        ]
+        assert evaluate_main(args) == 0
+        report = json.loads(out.read_text())
+        m = report["overall"]["metrics"]
+        assert report["overall"]["n_sheets"] == 2
+        assert report["predictions"]["valid"] == 2
+        assert report["predictions"]["extra_files_ignored"] == 0  # dev sheet "c" is not "extra"
+        assert m["schema_validity_rate"] == 1.0
+        assert m["absent_field_fpr"] == 0.0
+        if kind == "oracle":
+            assert m["critical.f1"] == 1.0
+            assert m["tolerance_fit.f1"] == 1.0
+        else:
+            assert m["critical.recall"] == 0.0
+            assert m["critical.precision"] is None
+        assert len((tmp_path / f"{kind}.jsonl").read_text().splitlines()) == 2

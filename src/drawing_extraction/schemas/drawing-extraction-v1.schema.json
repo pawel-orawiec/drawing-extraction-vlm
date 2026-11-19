@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/PawelML/drawing-extraction-vlm/schemas/drawing-extraction-v1.schema.json",
+  "title": "drawing-extraction/v1",
+  "description": "Structured data extracted from one technical drawing sheet. Contract: docs/specs/p1-0-eval-benchmark.md. Every field is always present; absent information is null (scalars) or [] (lists). Numbers are decimal strings as printed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "title_block", "dimensions", "gdt", "datums", "surface_finish", "bom"],
+  "properties": {
+    "schema_version": { "const": "drawing-extraction/v1" },
+    "title_block": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "drawing_number", "title", "revision", "material", "scale",
+        "units", "general_tolerance", "sheet", "date"
+      ],
+      "properties": {
+        "drawing_number": { "$ref": "#/$defs/text_or_null" },
+        "title": { "$ref": "#/$defs/text_or_null" },
+        "revision": { "$ref": "#/$defs/text_or_null" },
+        "material": { "$ref": "#/$defs/text_or_null" },
+        "scale": { "$ref": "#/$defs/text_or_null" },
+        "units": { "enum": ["mm", "in", null] },
+        "general_tolerance": { "$ref": "#/$defs/text_or_null" },
+        "sheet": { "$ref": "#/$defs/text_or_null" },
+        "date": {
+          "anyOf": [
+            { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+            { "type": "null" }
+          ]
+        }
+      }
+    },
+    "dimensions": { "type": "array", "items": { "$ref": "#/$defs/dimension" } },
+    "gdt": { "type": "array", "items": { "$ref": "#/$defs/gdt" } },
+    "datums": { "type": "array", "items": { "$ref": "#/$defs/datum_letter" } },
+    "surface_finish": { "type": "array", "items": { "$ref": "#/$defs/surface_finish" } },
+    "bom": { "type": "array", "items": { "$ref": "#/$defs/bom_row" } }
+  },
+  "$defs": {
+    "text_or_null": {
+      "anyOf": [{ "type": "string", "minLength": 1 }, { "type": "null" }]
+    },
+    "decimal": {
+      "description": "Decimal number as printed. Accepted spellings: 0.02, 0,02, .02, +0.02, -0.013, U+2212 minus. The evaluator canonicalizes; ground-truth records must already be canonical.",
+      "type": "string",
+      "pattern": "^[+\\-\u2212]?([0-9]+([.,][0-9]+)?|[.,][0-9]+)$"
+    },
+    "decimal_or_null": {
+      "anyOf": [{ "$ref": "#/$defs/decimal" }, { "type": "null" }]
+    },
+    "count": { "type": "integer", "minimum": 1 },
+    "datum_letter": { "type": "string", "pattern": "^[A-Z]{1,2}$" },
+    "fit_designation": {
+      "description": "ISO 286 tolerance class or fit, e.g. H7, g6, JS9, H7/g6. Case is significant.",
+      "type": "string",
+      "pattern": "^[A-Za-z]{1,2}[0-9]{1,2}(/[A-Za-z]{1,2}[0-9]{1,2})?$"
+    },
+    "tolerance": {
+      "anyOf": [
+        { "type": "null" },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["type", "value"],
+          "properties": { "type": { "const": "symmetric" }, "value": { "$ref": "#/$defs/decimal" } }
+        },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["type", "upper", "lower"],
+          "properties": {
+            "type": { "const": "deviation" },
+            "upper": { "$ref": "#/$defs/decimal" },
+            "lower": { "$ref": "#/$defs/decimal" }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["type", "max", "min"],
+          "properties": {
+            "type": { "const": "limits" },
+            "max": { "$ref": "#/$defs/decimal" },
+            "min": { "$ref": "#/$defs/decimal" }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["type", "designation"],
+          "properties": {
+            "type": { "const": "fit" },
+            "designation": { "$ref": "#/$defs/fit_designation" }
+          }
+        }
+      ]
+    },
+    "dimension": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "nominal", "count", "tolerance", "thread_designation", "angle"],
+      "properties": {
+        "kind": { "enum": ["linear", "diameter", "radius", "angular", "chamfer", "thread"] },
+        "nominal": {
+          "description": "Printed nominal value. Angular: degrees. Chamfer: leg length. Thread: major diameter.",
+          "$ref": "#/$defs/decimal"
+        },
+        "count": { "$ref": "#/$defs/count" },
+        "tolerance": { "$ref": "#/$defs/tolerance" },
+        "thread_designation": {
+          "description": "Thread callout as printed, e.g. M8x1.25, 1/4-20 UNC. Required for kind=thread, else null.",
+          "$ref": "#/$defs/text_or_null"
+        },
+        "angle": {
+          "description": "Chamfer angle in degrees (e.g. 45 for 1x45°); null for every other kind.",
+          "$ref": "#/$defs/decimal_or_null"
+        }
+      }
+    },
+    "gdt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["characteristic", "tolerance", "diameter_zone", "material_condition", "datums"],
+      "properties": {
+        "characteristic": {
+          "enum": [
+            "straightness", "flatness", "circularity", "cylindricity",
+            "profile_of_a_line", "profile_of_a_surface",
+            "parallelism", "perpendicularity", "angularity",
+            "position", "concentricity", "coaxiality", "symmetry",
+            "circular_runout", "total_runout"
+          ]
+        },
+        "tolerance": { "$ref": "#/$defs/decimal" },
+        "diameter_zone": { "type": "boolean" },
+        "material_condition": { "enum": ["M", "L", null] },
+        "datums": {
+          "description": "Datum references in frame order (primary, secondary, tertiary).",
+          "type": "array", "maxItems": 3, "items": { "$ref": "#/$defs/datum_letter" }
+        }
+      }
+    },
+    "surface_finish": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["parameter", "value", "count"],
+      "properties": {
+        "parameter": { "enum": ["Ra", "Rz"] },
+        "value": { "$ref": "#/$defs/decimal" },
+        "count": { "$ref": "#/$defs/count" }
+      }
+    },
+    "bom_row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["item", "part_number", "description", "quantity", "material"],
+      "properties": {
+        "item": { "type": "string", "minLength": 1 },
+        "part_number": { "$ref": "#/$defs/text_or_null" },
+        "description": { "$ref": "#/$defs/text_or_null" },
+        "quantity": { "$ref": "#/$defs/count" },
+        "material": { "$ref": "#/$defs/text_or_null" }
+      }
+    }
+  }
+}
