@@ -73,7 +73,7 @@ slice.
 - Not produced by this template: `angular` dimensions and `in` units.
   Coverage of `angular` comes with a later template.
 
-### Labelling conventions fixed by the generator
+### Labelling conventions (P1.0 decisions 5 and 6)
 
 These follow `benchmarks/examples/example-record.json` and the labelling guide:
 

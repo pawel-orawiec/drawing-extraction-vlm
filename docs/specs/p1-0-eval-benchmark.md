@@ -232,3 +232,9 @@ per sheet beyond a BOM table, and handwritten drawings.
    reference and possibly for training-data variants. Its terms must allow
    the intended use before any of its outputs enter training data
    (`AGENTS.md` data rules); an open-weights teacher avoids that question.
+5. **Repeated surface-texture requirements** (decided 2026-11-19): one
+   `surface_finish` item per (parameter, value); `count` is the number of
+   symbols on the sheet showing it. Repeated dimensions printed separately
+   stay separate items.
+6. **Limit dimensions** (decided 2026-11-19): `nominal` is the basic size
+   even though only the limits are printed (`⌀6.012/6.000` → `nominal: "6"`).
