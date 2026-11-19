@@ -33,6 +33,8 @@ packages = ["src/drawing_extraction"]
 [tool.ruff]
 target-version = "py312"
 line-length = 100
+# Spike scripts are kept verbatim as run, as ADR evidence; they are not product code.
+extend-exclude = ["docs/adr/spikes"]
 
 [tool.ruff.lint]
 select = ["B", "E", "F", "I", "RUF", "SIM", "UP"]
