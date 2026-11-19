@@ -89,6 +89,8 @@ effect of degradation can be separated from the effect of content.
 
 ## Generator
 
+Implementation contract: [`p1-0-synthetic-generator.md`](p1-0-synthetic-generator.md).
+
 - Python, deterministic: `(generator version, template id, seed)` → identical
   record, identical vector file and identical PNG bytes on the same pinned
   environment.
