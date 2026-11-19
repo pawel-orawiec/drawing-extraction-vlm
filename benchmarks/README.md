@@ -33,8 +33,11 @@ uv run drawing-reference-predictor {empty,oracle} --benchmark B --output P
 uv run drawing-validate-record path/to/record.json ...
 uv run drawing-validate-record --template > new-record.json
 
-# synthetic sheets; seeds must lie in the split's range (dev 100000-199999)
+# synthetic sheets; seeds must lie in the split's range (dev 100000-199999,
+# test 200000-999999). Templates: iso_a3_v1 (seen); iso_a3_h1 and asme_b_h1
+# (held out: refused for dev and train)
 uv run drawing-generate --output B --split dev --seeds 100000:100100
+uv run drawing-generate --output T --split test --template asme_b_h1 --seeds 200000:200100
 # every labelled string must be in the PDF text layer (fails the build otherwise)
 uv run drawing-textlayer-check --benchmark B [--cross-check] [--output report.json]
 ```
@@ -63,6 +66,8 @@ canonical.
      texture requirement shown on several symbols is one item whose `count`
      is the number of symbols;
    - for a limit dimension (`6.012/6.000`) `nominal` is the basic size;
+   - inch sheets: `.250` → `"0.250"`, `units: "in"` from the units note, the
+     general-tolerance block verbatim, `sheet` as printed (`"1 OF 1"`);
    - the title-block date as ISO `YYYY-MM-DD`.
 3. Run `drawing-validate-record` on the file until it prints `ok`.
 4. Keep the CAD source next to the record; both are committed.

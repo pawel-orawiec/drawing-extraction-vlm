@@ -1,5 +1,6 @@
-Noto Sans Symbols, Noto Sans Symbols2, Noto Sans Math
-(NotoSansSymbols-Regular.ttf, NotoSansSymbols2-Regular.ttf, NotoSansMath-Regular.ttf)
+Noto Sans Symbols, Noto Sans Symbols2, Noto Sans Math, Noto Sans Italic
+(NotoSansSymbols-Regular.ttf, NotoSansSymbols2-Regular.ttf, NotoSansMath-Regular.ttf,
+NotoSans-Italic.ttf)
 
 Copyright 2010, 2012-2020 Google Inc.; 2015-2020 Google LLC.
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

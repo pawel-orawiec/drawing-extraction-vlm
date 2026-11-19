@@ -238,3 +238,9 @@ per sheet beyond a BOM table, and handwritten drawings.
    stay separate items.
 6. **Limit dimensions** (decided 2026-11-19): `nominal` is the basic size
    even though only the limits are printed (`⌀6.012/6.000` → `nominal: "6"`).
+7. **Inch sheets** (2026-11-19, spec P1.0b): values are canonical decimals
+   (`.250` → `"0.250"`, `-.000` → `"0.000"`); `units: "in"` comes from the
+   "DIMENSIONS ARE IN INCHES" note; an inch general-tolerance block is
+   labelled verbatim with whitespace collapsed (`"X.XX ±.01 X.XXX ±.005"`);
+   `sheet` is labelled as printed (`"1 OF 1"`); `Ra 63` is a microinch value,
+   not converted.

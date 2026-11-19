@@ -1,8 +1,9 @@
-"""Synthetic generator: validity, text layer, determinism, mutations (spec P1.0a)."""
+"""Synthetic generator: validity, text layer, determinism, mutations (specs P1.0a, P1.0b)."""
 
 from __future__ import annotations
 
 import copy
+import functools
 import io
 import json
 from collections.abc import Callable
@@ -24,29 +25,87 @@ from drawing_extraction.iso_symbols import (
 from drawing_extraction.schema import ground_truth_errors
 from drawing_extraction.synth import GENERATOR_VERSION
 from drawing_extraction.synth.draw import Box, collisions
-from drawing_extraction.synth.fonts import GLYPH_FONT, MissingGlyphError, runs
+from drawing_extraction.synth.fonts import (
+    DEJAVU,
+    GLYPH_FONT,
+    LIBERATION,
+    NOTO_ITALIC,
+    FontSet,
+    MissingGlyphError,
+    runs,
+)
 from drawing_extraction.synth.generate import (
     GeneratedSheet,
     GenerationError,
     check_seed,
+    check_template,
     generate_sheet,
     sha256,
 )
 from drawing_extraction.textlayer import check_pdf
 
-TEMPLATE = "iso_a3_v1"
-ACCEPTANCE_SEEDS = range(100_000, 100_100)
+# Acceptance seeds per template; held-out templates only ever produce test seeds.
+ACCEPTANCE_SEEDS = {
+    "iso_a3_v1": range(100_000, 100_100),
+    "iso_a3_h1": range(200_000, 200_100),
+    "asme_b_h1": range(200_000, 200_100),
+}
 GOLDEN = Path(__file__).resolve().parent / "data" / "generator_golden.json"
+GOLDEN_SHEETS = (
+    ("iso_a3_v1", 100_000),
+    ("iso_a3_v1", 100_001),
+    ("iso_a3_v1", 100_002),
+    ("iso_a3_h1", 200_000),
+    ("asme_b_h1", 200_000),
+)
 
 Record = dict[str, Any]
 
+ALL_HARD_CASES = {
+    "fit",
+    "stacked_deviation",
+    "limits",
+    "gdt_modifier",
+    "three_datum_frame",
+    "multi_row_bom",
+    "count_prefix",
+    "absent_fields",
+}
+ISO_COVERAGE = {
+    "tolerances": {"symmetric", "deviation", "limits", "fit"},
+    "kinds": {"linear", "diameter", "radius", "chamfer", "thread"},
+    "hard_cases": ALL_HARD_CASES,
+    "units": {"mm"},
+}
+# Inch sheets carry no ISO 286 fits and, in this slice, no threads (spec P1.0b).
+EXPECTED_COVERAGE = {
+    "iso_a3_v1": ISO_COVERAGE,
+    "iso_a3_h1": ISO_COVERAGE,
+    "asme_b_h1": {
+        "tolerances": {"symmetric", "deviation", "limits"},
+        "kinds": {"linear", "diameter", "radius", "chamfer"},
+        "hard_cases": ALL_HARD_CASES - {"fit"},
+        "units": {"in"},
+    },
+}
+
+
+@functools.cache
+def _generated(template: str) -> tuple[GeneratedSheet, ...]:
+    return tuple(generate_sheet(template, seed, png=False) for seed in ACCEPTANCE_SEEDS[template])
+
+
+@pytest.fixture(scope="module", params=list(ACCEPTANCE_SEEDS))
+def template(request: pytest.FixtureRequest) -> str:
+    return str(request.param)
+
 
 @pytest.fixture(scope="module")
-def sheets() -> list[GeneratedSheet]:
-    return [generate_sheet(TEMPLATE, seed, png=False) for seed in ACCEPTANCE_SEEDS]
+def sheets(template: str) -> tuple[GeneratedSheet, ...]:
+    return _generated(template)
 
 
-def find(sheets: list[GeneratedSheet], predicate: Callable[[Record], bool]) -> GeneratedSheet:
+def find(sheets: tuple[GeneratedSheet, ...], predicate: Callable[[Record], bool]) -> GeneratedSheet:
     for sheet in sheets:
         if predicate(sheet.record):
             return sheet
@@ -56,12 +115,12 @@ def find(sheets: list[GeneratedSheet], predicate: Callable[[Record], bool]) -> G
 # -- acceptance --------------------------------------------------------------
 
 
-def test_records_are_valid_ground_truth(sheets: list[GeneratedSheet]) -> None:
+def test_records_are_valid_ground_truth(sheets: tuple[GeneratedSheet, ...]) -> None:
     for sheet in sheets:
         assert ground_truth_errors(sheet.record) == [], sheet.sheet_id
 
 
-def test_text_layer_passes_for_every_sheet(sheets: list[GeneratedSheet]) -> None:
+def test_text_layer_passes_for_every_sheet(sheets: tuple[GeneratedSheet, ...]) -> None:
     failures = {}
     for sheet in sheets:
         report = check_pdf(sheet.record, sheet.pdf)
@@ -70,28 +129,23 @@ def test_text_layer_passes_for_every_sheet(sheets: list[GeneratedSheet]) -> None
     assert failures == {}
 
 
-def test_coverage_of_hard_cases(sheets: list[GeneratedSheet]) -> None:
-    """The acceptance seeds exercise every tolerance type and every hard case."""
+def test_coverage_of_hard_cases(template: str, sheets: tuple[GeneratedSheet, ...]) -> None:
+    """The acceptance seeds exercise every tolerance type and hard case the template has."""
+    expected = EXPECTED_COVERAGE[template]
     tolerance_types = {
         d["tolerance"]["type"]
         for s in sheets
         for d in s.record["dimensions"]
         if d["tolerance"] is not None
     }
-    assert tolerance_types == {"symmetric", "deviation", "limits", "fit"}
+    assert tolerance_types == expected["tolerances"]
     kinds = {d["kind"] for s in sheets for d in s.record["dimensions"]}
-    assert kinds == {"linear", "diameter", "radius", "chamfer", "thread"}
+    assert kinds == expected["kinds"]
     cases = {c for s in sheets for c in s.meta["hard_cases"]}
-    assert cases == {
-        "fit",
-        "stacked_deviation",
-        "limits",
-        "gdt_modifier",
-        "three_datum_frame",
-        "multi_row_bom",
-        "count_prefix",
-        "absent_fields",
-    }
+    assert cases == expected["hard_cases"]
+    assert {s.record["title_block"]["units"] for s in sheets} == expected["units"]
+    groups = {s.meta["template_group"] for s in sheets}
+    assert groups == {"seen" if template == "iso_a3_v1" else "held_out"}
     for field in ("material", "general_tolerance", "revision"):
         assert any(s.record["title_block"][field] is None for s in sheets), field
     assert any(not s.record["gdt"] for s in sheets)
@@ -110,9 +164,22 @@ def _hashes(sheet: GeneratedSheet) -> dict[str, str]:
     }
 
 
-@pytest.mark.parametrize("seed", [100_000, 100_017, 100_042, 100_063, 100_099])
-def test_regeneration_is_byte_identical(seed: int) -> None:
-    first, second = generate_sheet(TEMPLATE, seed), generate_sheet(TEMPLATE, seed)
+@pytest.mark.parametrize(
+    ("template_id", "seed"),
+    [
+        ("iso_a3_v1", 100_000),
+        ("iso_a3_v1", 100_017),
+        ("iso_a3_v1", 100_042),
+        ("iso_a3_v1", 100_063),
+        ("iso_a3_v1", 100_099),
+        ("iso_a3_h1", 200_011),
+        ("iso_a3_h1", 200_077),
+        ("asme_b_h1", 200_011),
+        ("asme_b_h1", 200_077),
+    ],
+)
+def test_regeneration_is_byte_identical(template_id: str, seed: int) -> None:
+    first, second = generate_sheet(template_id, seed), generate_sheet(template_id, seed)
     assert _hashes(first) == _hashes(second)
 
 
@@ -121,15 +188,22 @@ def test_golden_hashes() -> None:
     regenerate tests/data/generator_golden.json (see its `how` field)."""
     golden = json.loads(GOLDEN.read_text())
     assert golden["generator_version"] == GENERATOR_VERSION
-    for seed, expected in golden["sheets"].items():
-        assert _hashes(generate_sheet(TEMPLATE, int(seed))) == expected, seed
+    for sheet_id, expected in golden["sheets"].items():
+        template_id, seed = sheet_id.rsplit("-", 1)
+        assert _hashes(generate_sheet(template_id, int(seed))) == expected, sheet_id
 
 
-def test_png_is_reference_resolution_grayscale() -> None:
-    image = Image.open(io.BytesIO(generate_sheet(TEMPLATE, 100_000).png))
+@pytest.mark.parametrize(
+    ("template_id", "seed", "size_in"),
+    [("iso_a3_v1", 100_000, (420 / 25.4, 297 / 25.4)), ("asme_b_h1", 200_000, (17, 11))],
+)
+def test_png_is_reference_resolution_grayscale(
+    template_id: str, seed: int, size_in: tuple[float, float]
+) -> None:
+    image = Image.open(io.BytesIO(generate_sheet(template_id, seed).png))
     assert image.mode == "L"
-    assert abs(image.width - 420 / 25.4 * 200) <= 1
-    assert abs(image.height - 297 / 25.4 * 200) <= 1
+    assert abs(image.width - size_in[0] * 200) <= 1
+    assert abs(image.height - size_in[1] * 200) <= 1
 
 
 # -- the check detects wrong labels (mutation tests) -------------------------
@@ -229,11 +303,14 @@ MUTATIONS: list[tuple[str, Callable[[Record], bool], Callable[[Record], None]]] 
     ("name", "has_feature", "mutate"), MUTATIONS, ids=[m[0] for m in MUTATIONS]
 )
 def test_wrong_label_fails_text_layer_check(
-    sheets: list[GeneratedSheet],
+    template: str,
+    sheets: tuple[GeneratedSheet, ...],
     name: str,
     has_feature: Callable[[Record], bool],
     mutate: Callable[[Record], None],
 ) -> None:
+    if name.startswith("fit") and "fit" not in EXPECTED_COVERAGE[template]["tolerances"]:
+        pytest.skip(f"{template} prints no fits")
     sheet = find(sheets, has_feature)
     record = copy.deepcopy(sheet.record)
     mutate(record)
@@ -243,10 +320,11 @@ def test_wrong_label_fails_text_layer_check(
 # -- fonts, layout and seed policy -------------------------------------------
 
 
-def test_every_drafting_symbol_has_a_glyph() -> None:
+@pytest.mark.parametrize("fonts", [DEJAVU, LIBERATION, NOTO_ITALIC], ids=lambda f: f.text)
+def test_every_drafting_symbol_has_a_glyph(fonts: FontSet) -> None:
     symbols = [*GDT_SYMBOL.values(), *MATERIAL_CONDITION_SYMBOL.values()]
-    for char in [*symbols, DIAMETER, PLUS_MINUS, DEGREE, *GLYPH_FONT]:
-        assert runs(char), char  # raises MissingGlyphError on tofu
+    for char in [*symbols, DIAMETER, PLUS_MINUS, DEGREE, "\u00d7", *GLYPH_FONT, *fonts.glyphs]:
+        assert runs(char, fonts), char  # raises MissingGlyphError on tofu
 
 
 def test_missing_glyph_is_refused() -> None:
@@ -263,6 +341,20 @@ def test_collision_detection() -> None:
     assert collisions([Box(-1, 0, 5, 5, "a")], frame)
 
 
+@pytest.mark.parametrize("split", ["dev", "train"])
+@pytest.mark.parametrize("template_id", ["iso_a3_h1", "asme_b_h1"])
+def test_held_out_template_is_refused_outside_test(template_id: str, split: str) -> None:
+    with pytest.raises(GenerationError, match="held out"):
+        check_template(split, template_id)
+    check_template("test", template_id)
+
+
+def test_cli_refuses_held_out_template_for_dev(tmp_path: Path) -> None:
+    argv = ["--output", str(tmp_path), "--split", "dev", "--seeds", "100000", "--no-png"]
+    assert generate_main([*argv, "--template", "iso_a3_h1"]) == 2
+    assert not (tmp_path / "manifest.jsonl").exists()
+
+
 @pytest.mark.parametrize(
     ("split", "seed"), [("dev", 99_999), ("dev", 200_000), ("test", 1_000_000), ("train", 5)]
 )
@@ -274,12 +366,21 @@ def test_seed_outside_split_range_is_refused(split: str, seed: int) -> None:
 # -- end to end: CLI, benchmark layout, evaluator -----------------------------
 
 
-def test_cli_builds_a_benchmark_the_evaluator_accepts(tmp_path: Path) -> None:
+@pytest.mark.parametrize(
+    ("template_id", "split", "low"),
+    [("iso_a3_v1", "dev", 100_000), ("asme_b_h1", "test", 200_000)],
+)
+def test_cli_builds_a_benchmark_the_evaluator_accepts(
+    tmp_path: Path, template_id: str, split: str, low: int
+) -> None:
     root = tmp_path / "bench"
-    assert generate_main(["--output", str(root), "--split", "dev", "--seeds", "100000:100006"]) == 0
-    assert (root / "sheets" / "iso_a3_v1-0100000" / "sheet.png").is_file()
+    seeds = f"{low}:{low + 5}"
+    argv = ["--output", str(root), "--split", split, "--seeds", seeds, "--template", template_id]
+    assert generate_main(argv) == 0
+    first = f"{template_id}-{low:07d}"
+    assert (root / "sheets" / first / "sheet.png").is_file()
     benchmark = load_benchmark(root)
-    assert len(benchmark.sheets) == 6
+    assert len(benchmark.sheets) == 5
     assert textlayer_main(["--benchmark", str(root)]) == 0
 
     metrics = {}
@@ -296,7 +397,7 @@ def test_cli_builds_a_benchmark_the_evaluator_accepts(tmp_path: Path) -> None:
     assert metrics["empty"]["absent_field_fpr"] == 0.0
 
     # Tampering with a stored label fails the build.
-    path = root / "records" / "iso_a3_v1-0100000.json"
+    path = root / "records" / f"{first}.json"
     record = json.loads(path.read_text())
     record["title_block"]["title"] = "Not on the sheet"
     path.write_text(json.dumps(record))
@@ -309,11 +410,14 @@ def test_cli_refuses_an_existing_benchmark(tmp_path: Path) -> None:
     assert generate_main(argv) == 2
 
 
-def write_golden(seeds: tuple[int, ...] = (100_000, 100_001, 100_002)) -> None:
+def write_golden() -> None:
     golden = {
         "generator_version": GENERATOR_VERSION,
         "how": "uv run python tests/test_generator.py --update-golden (after bumping the version)",
-        "sheets": {str(seed): _hashes(generate_sheet(TEMPLATE, seed)) for seed in seeds},
+        "sheets": {
+            f"{template_id}-{seed:07d}": _hashes(generate_sheet(template_id, seed))
+            for template_id, seed in GOLDEN_SHEETS
+        },
     }
     GOLDEN.write_text(json.dumps(golden, indent=2) + "\n")
 

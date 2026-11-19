@@ -147,6 +147,7 @@ def generate_main(argv: list[str] | None = None) -> int:
         TEMPLATES,
         GenerationError,
         check_seed,
+        check_template,
         generate_sheet,
         library_versions,
         manifest_row,
@@ -169,6 +170,7 @@ def generate_main(argv: list[str] | None = None) -> int:
         print(f"error: {args.output} already holds a benchmark", file=sys.stderr)
         return 2
     try:
+        check_template(args.split, args.template)
         for seed in args.seeds:
             check_seed(args.split, seed)
     except GenerationError as exc:

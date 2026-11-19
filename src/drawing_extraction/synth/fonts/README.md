@@ -11,7 +11,14 @@ would still look correct).
 | `NotoSansSymbols-Regular.ttf` | `⏤ ⌭ ⌒ ⌓ ⌯ ⌰ Ⓜ Ⓛ` | SIL OFL 1.1 ([`OFL-Noto.txt`](OFL-Noto.txt)) | Noto 20201225, unmodified (Debian `fonts-noto-core` 20201225-2) | `24b615ceb7d50a2c09060664ca9e24a160c9beb6bfca0563e8359369a4bc0993` |
 | `NotoSansSymbols2-Regular.ttf` | `⌖` | SIL OFL 1.1 | as above | `876598db5f1e3bef2bc77c4d94c5b0d5d2c1620be4878a06f18fb5434e331688` |
 | `NotoSansMath-Regular.ttf` | `⟂` | SIL OFL 1.1 | as above | `8242bd1e55368b27e32455260754cf9aa58f3ad7ea80664b66c21f1b09910d6c` |
+| `NotoSans-Italic.ttf` | lettering of held-out `iso_a3_h1` | SIL OFL 1.1 | as above | `5d7618dda819443fd07301c84adcee9fe8960c873ea5e5e1f0f59db384b78082` |
+| `LiberationSans-Regular.ttf` | lettering of held-out `asme_b_h1` | SIL OFL 1.1 ([`LICENSE-Liberation.txt`](LICENSE-Liberation.txt)) | Liberation Fonts 2.1.5, unmodified (Debian `fonts-liberation` 1:2.1.5-3) | `4659bc0c58c5028dd488ec928d41d9265db43d9b669fc14ca8b0832daca7b144` |
 
-The glyph → font table is `GLYPH_FONT` in [`../fonts.py`](../fonts.py).
+The two held-out lettering fonts never appear on `train` or `dev` sheets
+(spec P1.0b). They lack the drafting symbols, which they take from the Noto
+symbol fonts (`HELD_OUT_GLYPH_FONT`).
+
+The glyph → font tables are `GLYPH_FONT` (seen) and `HELD_OUT_GLYPH_FONT` in
+[`../fonts.py`](../fonts.py).
 Replacing any file changes rendered sheets and therefore requires a
 `GENERATOR_VERSION` bump.

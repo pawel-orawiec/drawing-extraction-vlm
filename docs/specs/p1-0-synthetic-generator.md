@@ -121,7 +121,9 @@ first attempt and none needs more than 5.
 **pypdfium2** (a different library from reportlab).
 
 - Primary extraction: each PDF text object separately, joined by newlines —
-  independent of the extractor's reading order and spacing heuristics.
+  independent of the extractor's reading order and spacing heuristics. A text
+  object that continues the previous one on the same baseline (a font switch
+  inside one string) is joined to it ([P1.0b](p1-0b-heldout-templates.md)).
 - Cross-check: pdfium page text and, when installed, `pdftotext -layout`.
   Composite needles may span lines there, so cross-check results are reported,
   and the primary check is the gate.
@@ -138,8 +140,9 @@ first attempt and none needs more than 5.
 | linear / diameter / radius | `[Nx] value`, `[Nx] ⌀value`, `[Nx] Rvalue` |
 | chamfer | `[Nx] value x angle°` |
 | thread | `[Nx] designation`; designation must start with `M{nominal}` |
-| symmetric / deviation / fit | `±v`; signed `upper`, `lower` (`+` optional); designation |
-| limits | `[Nx] [⌀]max`, `min`; nominal not checked (not printed) |
+| symmetric / fit | with the dimension: `[Nx] [⌀]value ±v`, `[Nx] [⌀]value H7` |
+| deviation | signed `upper`, `lower` (`+` optional; zero may carry either sign) |
+| limits | `[Nx] [⌀]max`, `min`; nominal not printed, must lie in `[min, max]` |
 | GD&T frame | ISO 1101 symbol, `[⌀]tolerance`, `Ⓜ`/`Ⓛ`, each datum letter |
 | datum | letter |
 | surface finish | `Ra value` / `Rz value` × count |

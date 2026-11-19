@@ -16,18 +16,53 @@ from reportlab.lib.units import mm
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfgen.canvas import Canvas
 
-from drawing_extraction.synth.fonts import CAP_HEIGHT_RATIO, register_fonts, runs
+from drawing_extraction.synth.fonts import DEJAVU, FontSet, register_fonts, runs
 
-# ISO 128 line widths (mm) and ISO 3098 lettering (cap height, mm).
-THICK = 0.5
-THIN = 0.25
-FRAME = 0.7
-H = 3.5
-SMALL = 0.7  # stacked deviations relative to H
+SMALL = 0.7  # stacked deviations relative to the cap height
 DASH_HIDDEN = (3.0, 1.5)
 DASH_CENTER = (12.0, 1.5, 1.5, 1.5)
 ARROW_LEN = 3.0
 ARROW_HALF_WIDTH = 0.6
+DATUM_STEM = 3.0
+DATUM_TRIANGLE = 3.0
+
+
+@dataclass(frozen=True)
+class Style:
+    """Line widths (mm), lettering font and cap height (mm) of one template.
+
+    The defaults are the seen template's ISO 128 line group 0.5 and 3.5 mm
+    ISO 3098 lettering in DejaVu Sans.
+    """
+
+    fonts: FontSet = DEJAVU
+    thick: float = 0.5
+    thin: float = 0.25
+    frame: float = 0.7
+    cap: float = 3.5
+
+    @property
+    def fcf_height(self) -> float:
+        return 2 * self.cap
+
+    @property
+    def datum_box(self) -> float:
+        return 2 * self.cap
+
+    @property
+    def datum_reach(self) -> float:
+        return DATUM_TRIANGLE * 0.87 + DATUM_STEM + self.datum_box
+
+    @property
+    def surface_short(self) -> float:
+        return 1.4 * self.cap
+
+    @property
+    def surface_long(self) -> float:
+        return 2.8 * self.cap
+
+    def font_size(self, cap_height: float) -> float:
+        return cap_height / self.fonts.cap_ratio
 
 
 @dataclass(frozen=True)
@@ -51,13 +86,10 @@ class Box:
         return self.x0 >= x0 and self.y0 >= y0 and self.x1 <= x1 and self.y1 <= y1
 
 
-def font_size(cap_height: float) -> float:
-    return cap_height / CAP_HEIGHT_RATIO
-
-
 class Pen:
-    def __init__(self, canvas: Canvas) -> None:
+    def __init__(self, canvas: Canvas, style: Style | None = None) -> None:
         register_fonts()
+        self.style = style or Style()
         self.c = canvas
         self.c.scale(mm, mm)
         self.c.setLineCap(0)
@@ -80,8 +112,8 @@ class Pen:
 
     # -- strokes -----------------------------------------------------------
 
-    def _stroke(self, weight: float, dash: Sequence[float] | None) -> None:
-        self.c.setLineWidth(weight)
+    def _stroke(self, weight: float | None, dash: Sequence[float] | None) -> None:
+        self.c.setLineWidth(self.style.thin if weight is None else weight)
         if dash:
             self.c.setDash(list(dash), 0)
         else:
@@ -93,7 +125,7 @@ class Pen:
         y1: float,
         x2: float,
         y2: float,
-        weight: float = THIN,
+        weight: float | None = None,
         dash: Sequence[float] | None = None,
         record: bool = False,
     ) -> None:
@@ -123,7 +155,7 @@ class Pen:
     def polyline(
         self,
         points: Sequence[tuple[float, float]],
-        weight: float = THIN,
+        weight: float | None = None,
         closed: bool = False,
         fill: bool = False,
     ) -> None:
@@ -136,7 +168,7 @@ class Pen:
             path.close()
         self.c.drawPath(path, stroke=1, fill=1 if fill else 0)
 
-    def rect(self, x: float, y: float, w: float, h: float, weight: float = THIN) -> None:
+    def rect(self, x: float, y: float, w: float, h: float, weight: float | None = None) -> None:
         self._stroke(weight, None)
         self.c.rect(x, y, w, h, stroke=1, fill=0)
 
@@ -145,17 +177,17 @@ class Pen:
         x: float,
         y: float,
         r: float,
-        weight: float = THICK,
+        weight: float | None = None,
         dash: Sequence[float] | None = None,
     ) -> None:
-        self._stroke(weight, dash)
+        self._stroke(self.style.thick if weight is None else weight, dash)
         self.c.circle(x, y, r, stroke=1, fill=0)
 
     def arc(
-        self, x: float, y: float, r: float, start: int, extent: int, weight: float = THICK
+        self, x: float, y: float, r: float, start: int, extent: int, weight: float | None = None
     ) -> None:
         """Arc of a circle centred at (x, y); angles in degrees, counter-clockwise."""
-        self._stroke(weight, None)
+        self._stroke(self.style.thick if weight is None else weight, None)
         path = self.c.beginPath()
         path.arc(x - r, y - r, x + r, y + r, startAng=start, extent=extent)
         self.c.drawPath(path, stroke=1, fill=0)
@@ -166,7 +198,7 @@ class Pen:
         ux, uy = dx / n, dy / n
         bx, by = x - ux * ARROW_LEN, y - uy * ARROW_LEN
         px, py = -uy * ARROW_HALF_WIDTH, ux * ARROW_HALF_WIDTH
-        self._stroke(THIN, None)
+        self._stroke(None, None)
         path = self.c.beginPath()
         path.moveTo(x, y)
         path.lineTo(bx + px, by + py)
@@ -176,25 +208,26 @@ class Pen:
 
     # -- text --------------------------------------------------------------
 
-    def text_width(self, text: str, cap: float = H) -> float:
-        size = font_size(cap)
-        return sum(pdfmetrics.stringWidth(t, f, size) for f, t in runs(text))
+    def text_width(self, text: str, cap: float | None = None) -> float:
+        size = self.style.font_size(self.style.cap if cap is None else cap)
+        return sum(pdfmetrics.stringWidth(t, f, size) for f, t in runs(text, self.style.fonts))
 
     def text(
         self,
         x: float,
         y: float,
         text: str,
-        cap: float = H,
+        cap: float | None = None,
         anchor: str = "start",
         record: bool = True,
     ) -> Box:
         """Draw `text` with its baseline at y; anchor is start, middle or end."""
-        size = font_size(cap)
+        cap = self.style.cap if cap is None else cap
+        size = self.style.font_size(cap)
         width = self.text_width(text, cap)
         x0 = {"start": x, "middle": x - width / 2, "end": x - width}[anchor]
         cursor = x0
-        for font, chunk in runs(text):
+        for font, chunk in runs(text, self.style.fonts):
             self.c.setFont(font, size)
             self.c.drawString(cursor, y, chunk)
             cursor += pdfmetrics.stringWidth(chunk, font, size)
@@ -224,6 +257,7 @@ STACK_GAP = 0.6
 
 def dim_text_size(pen: Pen, t: DimText) -> tuple[float, float, float]:
     """(width, height above baseline, depth below baseline)."""
+    H, font_size = pen.style.cap, pen.style.font_size
     width = pen.text_width(t.main + t.suffix)
     above, below = H + 0.2, 0.25 * font_size(H)
     if t.stacked:
@@ -243,6 +277,7 @@ def draw_dim_text(pen: Pen, x: float, y: float, t: DimText) -> Box:
     width, above, below = dim_text_size(pen, t)
     left = x + (1.0 if t.boxed else 0.0)
     b = pen.text(left, y, t.main + t.suffix, record=False)
+    H = pen.style.cap
     if t.stacked:
         small = SMALL * H
         sx = b.x1 + STACK_GAP
@@ -310,15 +345,15 @@ def vertical_dim_text_width(pen: Pen, t: DimText) -> float:
 # Symbols
 # --------------------------------------------------------------------------
 
-FCF_HEIGHT = 2 * H
-
 
 def fcf_width(pen: Pen, cells: Sequence[str]) -> float:
+    H, FCF_HEIGHT = pen.style.cap, pen.style.fcf_height
     return sum(max(FCF_HEIGHT, pen.text_width(cell) + H) for cell in cells)
 
 
 def feature_control_frame(pen: Pen, x: float, y: float, cells: Sequence[str]) -> Box:
     """ISO 1101 tolerance frame with its lower-left corner at (x, y)."""
+    H, FCF_HEIGHT = pen.style.cap, pen.style.fcf_height
     cx = x
     for cell in cells:
         w = max(FCF_HEIGHT, pen.text_width(cell) + H)
@@ -328,14 +363,9 @@ def feature_control_frame(pen: Pen, x: float, y: float, cells: Sequence[str]) ->
     return pen.box(x, y, cx, y + FCF_HEIGHT)
 
 
-DATUM_BOX = 2 * H
-DATUM_STEM = 3.0
-DATUM_TRIANGLE = 3.0
-DATUM_REACH = DATUM_TRIANGLE * 0.87 + DATUM_STEM + DATUM_BOX
-
-
 def datum_symbol(pen: Pen, x: float, y: float, dx: float, dy: float, letter: str) -> Box:
     """Datum feature symbol on an edge at (x, y), pointing outwards along (dx, dy)."""
+    H, DATUM_BOX = pen.style.cap, pen.style.datum_box
     px, py = -dy, dx
     half = DATUM_TRIANGLE / 2
     height = DATUM_TRIANGLE * 0.87
@@ -361,16 +391,14 @@ def datum_symbol(pen: Pen, x: float, y: float, dx: float, dy: float, letter: str
     )
 
 
-SURFACE_SHORT = 1.4 * H
-SURFACE_LONG = 2.8 * H
-
-
 def surface_symbol_width(pen: Pen, requirement: str) -> float:
+    SURFACE_LONG = pen.style.surface_long
     return SURFACE_LONG * math.tan(math.radians(30)) + 1.0 + pen.text_width(requirement) + 1.0
 
 
 def surface_symbol(pen: Pen, x: float, y: float, requirement: str) -> Box:
     """ISO 21920-1 symbol, material removal required, tip at (x, y) touching below."""
+    H, SURFACE_SHORT, SURFACE_LONG = pen.style.cap, pen.style.surface_short, pen.style.surface_long
     t30 = math.tan(math.radians(30))
     left = (x - SURFACE_SHORT * t30, y + SURFACE_SHORT)
     top = (x + SURFACE_LONG * t30, y + SURFACE_LONG)

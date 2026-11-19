@@ -21,6 +21,7 @@ import tempfile
 from collections import Counter
 from collections.abc import Mapping
 from dataclasses import dataclass, field
+from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
@@ -37,16 +38,21 @@ from drawing_extraction.iso_symbols import (
 Record = Mapping[str, Any]
 
 _DIA = "[" + "".join(DIAMETER_VARIANTS) + "]"
-_TIMES = "[x\u00d7]"
+_TIMES = "[xX\u00d7]"
 _MINUS = "[-\u2212]"
 # A number must not continue another number, nor carry a sign, prefix letter,
 # diameter or plus-minus sign that would make it a different printed item.
 _NUM_BEFORE = "(?<![0-9.,+\\-\u2212A-Za-z\u00b1" + "".join(DIAMETER_VARIANTS) + "])"
 _NUM_AFTER = r"(?![0-9.,°])"
 # Absence of a count prefix: "4x ⌀6" must not satisfy a count-1 "⌀6".
-_NO_COUNT = "(?<![0-9]x )(?<![0-9]x)(?<![0-9]\u00d7 )(?<![0-9]\u00d7)"
+_NO_COUNT = "".join(f"(?<![0-9]{sign} )(?<![0-9]{sign})" for sign in ("x", "X", "\u00d7"))
 _WORD_BEFORE = r"(?<![A-Za-z0-9])"
 _WORD_AFTER = r"(?![A-Za-z0-9])"
+# `units` is an enum: an inch sheet states it in a note ("DIMENSIONS ARE IN INCHES").
+_UNIT_WORDS = {
+    "mm": _WORD_BEFORE + "mm" + _WORD_AFTER,
+    "in": _WORD_BEFORE + "(?:in|inch|inches|INCH|INCHES)" + _WORD_AFTER,
+}
 
 
 @dataclass(frozen=True)
@@ -79,9 +85,13 @@ class TextLayerReport:
 
 
 def _number(value: str) -> str:
-    """Regex body for a canonical decimal: decimal comma and U+2212 accepted."""
+    """Regex body for a canonical decimal: decimal comma, U+2212 and a missing
+    leading zero (inch style `.250`) accepted."""
     sign, body = (_MINUS, value[1:]) if value.startswith("-") else ("", value)
-    return sign + re.escape(body).replace(r"\.", "[.,]")
+    zero = ""
+    if body.startswith("0."):
+        zero, body = "0?", body[1:]
+    return sign + zero + re.escape(body).replace(r"\.", "[.,]")
 
 
 def _bare_number(value: str) -> str:
@@ -89,7 +99,10 @@ def _bare_number(value: str) -> str:
 
 
 def _signed_number(value: str) -> str:
-    """A deviation as printed: '+' optional for positive values and zero."""
+    """A deviation as printed: '+' optional for positive values; zero may carry
+    either sign (ASME `-.000`)."""
+    if set(value) <= {"0", "."}:
+        return _NUM_BEFORE + r"[+\-\u2212]?" + _number(value) + _NUM_AFTER
     if value.startswith("-"):
         return r"(?<![0-9.,])" + _number(value) + _NUM_AFTER
     return _NUM_BEFORE + r"\+?" + _number(value) + _NUM_AFTER
@@ -146,23 +159,22 @@ def _dimension_needles(i: int, dim: Mapping[str, Any]) -> list[Needle]:
         # The basic size is not printed for limit dimensions; check the limits.
         needles.append(Needle(main(tol["max"]), f"{base} limit max {tol['max']}"))
         needles.append(Needle(_bare_number(tol["min"]), f"{base} limit min {tol['min']}"))
+    elif tol is not None and tol["type"] == "symmetric":
+        # Matched with its dimension, so a `±` elsewhere (a general-tolerance
+        # block) cannot stand in for it.
+        value = tol["value"]
+        pattern = main(nominal) + r"\s*" + PLUS_MINUS + r"\s*" + _number(value) + _NUM_AFTER
+        needles.append(Needle(pattern, f"{base} {kind} {nominal} ±{value} (count {count})"))
+    elif tol is not None and tol["type"] == "fit":
+        designation = tol["designation"]
+        pattern = main(nominal) + r"\s*" + re.escape(designation) + r"(?![A-Za-z0-9/])"
+        needles.append(Needle(pattern, f"{base} {kind} {nominal} {designation} (count {count})"))
     else:
         needles.append(Needle(main(nominal), f"{base} {kind} {nominal} (count {count})"))
 
-    if tol is not None:
-        kind_t = tol["type"]
-        if kind_t == "symmetric":
-            pattern = PLUS_MINUS + r"\s*" + _number(tol["value"]) + _NUM_AFTER
-            needles.append(Needle(pattern, f"{base} tolerance ±{tol['value']}"))
-        elif kind_t == "deviation":
-            for key in ("upper", "lower"):
-                needles.append(
-                    Needle(_signed_number(tol[key]), f"{base} deviation {key} {tol[key]}")
-                )
-        elif kind_t == "fit":
-            designation = tol["designation"]
-            pattern = _WORD_BEFORE + re.escape(designation) + r"(?![A-Za-z0-9/])"
-            needles.append(Needle(pattern, f"{base} fit {designation}"))
+    if tol is not None and tol["type"] == "deviation":
+        for key in ("upper", "lower"):
+            needles.append(Needle(_signed_number(tol[key]), f"{base} deviation {key} {tol[key]}"))
     return needles
 
 
@@ -175,7 +187,8 @@ def expected_needles(record: Record) -> list[Needle]:
     needles: list[Needle] = []
     for name, value in record["title_block"].items():
         if value is not None:
-            needles.append(Needle(_text(value), f"/title_block/{name} {value!r}"))
+            pattern = _UNIT_WORDS[value] if name == "units" else _text(value)
+            needles.append(Needle(pattern, f"/title_block/{name} {value!r}"))
 
     for i, dim in enumerate(record["dimensions"]):
         needles.extend(_dimension_needles(i, dim))
@@ -232,6 +245,9 @@ def forbidden_needles(record: Record) -> list[Needle]:
         )
     if record["title_block"]["general_tolerance"] is None:
         needles.append(Needle(r"ISO\s*2768", "ISO 2768 printed but general_tolerance is null"))
+        needles.append(
+            Needle(r"X\.XX", "inch general-tolerance block printed but general_tolerance is null")
+        )
     return needles
 
 
@@ -239,6 +255,16 @@ def label_inconsistencies(record: Record) -> list[str]:
     """Record-internal facts the drawing conventions imply."""
     problems = []
     for i, dim in enumerate(record["dimensions"]):
+        tol = dim["tolerance"]
+        # The basic size of a limit dimension is not printed; it must lie within
+        # the printed limits (P1.0 decision 6).
+        if tol is not None and tol["type"] == "limits":
+            low, nominal, high = (Decimal(v) for v in (tol["min"], dim["nominal"], tol["max"]))
+            if not low <= nominal <= high:
+                problems.append(
+                    f"/dimensions/{i}: nominal {dim['nominal']} outside limits "
+                    f"{tol['min']}..{tol['max']}"
+                )
         designation = dim["thread_designation"]
         metric = dim["kind"] == "thread" and designation and designation.startswith("M")
         if metric and not re.fullmatch(rf"M{re.escape(dim['nominal'])}(x.*)?", designation):
@@ -271,27 +297,81 @@ def check_text(record: Record, text: str) -> TextLayerReport:
     return report
 
 
-def text_objects(pdf: bytes, page_index: int = 0) -> list[str]:
-    """Text of each PDF text object on a page, exactly as stored, in file order."""
+@dataclass(frozen=True)
+class TextObject:
+    """One PDF text object: its text, baseline origin and ink right edge (points)."""
+
+    text: str
+    x: float
+    y: float
+    right: float
+    em: float  # font size in page space
+    upright: bool
+
+
+def _text_objects(pdf: bytes, page_index: int = 0) -> list[TextObject]:
     document = pdfium.PdfDocument(pdf)
     try:
         page = document[page_index]
         textpage = page.get_textpage()
-        runs = []
+        objects = []
         for obj in page.get_objects(filter=[pdfium_raw.FPDF_PAGEOBJ_TEXT]):
             n_bytes = pdfium_raw.FPDFTextObj_GetText(obj.raw, textpage.raw, None, 0)
             buffer = (ctypes.c_ushort * max(1, n_bytes // 2))()
             pdfium_raw.FPDFTextObj_GetText(obj.raw, textpage.raw, buffer, n_bytes)
-            runs.append(bytes(buffer).decode("utf-16-le").rstrip("\x00"))
-        return runs
+            matrix = obj.get_matrix()
+            right = obj.get_bounds()[2]
+            objects.append(
+                TextObject(
+                    text=bytes(buffer).decode("utf-16-le").rstrip("\x00"),
+                    x=matrix.e,
+                    y=matrix.f,
+                    right=right,
+                    em=obj.get_font_size() * abs(matrix.a),
+                    upright=matrix.b == 0 and matrix.c == 0 and matrix.a > 0,
+                )
+            )
+        return objects
     finally:
         document.close()
+
+
+def text_objects(pdf: bytes, page_index: int = 0) -> list[str]:
+    """Text of each PDF text object on a page, exactly as stored, in file order."""
+    return [obj.text for obj in _text_objects(pdf, page_index)]
+
+
+# A text object continues the previous one when it starts on the same baseline
+# within this many ems of the previous ink: a font switch inside one printed
+# string ("4X " + "⌀" + ".257") splits it into objects. Separate strings on a
+# sheet (table cells, frame cells) are at least 0.5 em apart.
+JOIN_GAP_EM = 0.4
+
+
+def text_runs(pdf: bytes, page_index: int = 0) -> list[str]:
+    """Text objects in file order, with continuations of one printed string joined."""
+    runs: list[str] = []
+    previous: TextObject | None = None
+    for obj in _text_objects(pdf, page_index):
+        joined = (
+            previous is not None
+            and obj.upright
+            and previous.upright
+            and abs(obj.y - previous.y) < 0.01 * previous.em
+            and -0.05 * previous.em <= obj.x - previous.right <= JOIN_GAP_EM * previous.em
+        )
+        if joined:
+            runs[-1] += obj.text
+        else:
+            runs.append(obj.text)
+        previous = obj
+    return runs
 
 
 def extract_text(pdf: bytes, method: str = "objects") -> str:
     """`objects` (primary), `page` (pdfium reading order) or `pdftotext` (poppler)."""
     if method == "objects":
-        return "\n".join(text_objects(pdf))
+        return "\n".join(text_runs(pdf))
     if method == "page":
         document = pdfium.PdfDocument(pdf)
         try:
