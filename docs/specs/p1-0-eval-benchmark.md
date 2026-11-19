@@ -1,0 +1,215 @@
+# Spec P1.0 — deterministic evaluation benchmark
+
+**Status:** accepted 2026-11-19. Teacher choice deferred to `P1.1`.
+
+## Problem
+
+Every later gate (`P1.1`–`P1.3`) compares models, adapters and engines by
+extraction quality. Without a frozen benchmark with trustworthy labels and a
+deterministic evaluator, none of those comparisons mean anything. `P1.0`
+delivers the benchmark, the output schema and the evaluator — not a model.
+
+## Why synthetic-first
+
+No openly licensed benchmark for structured extraction from mechanical
+drawings was found (November 2026). Published work (e.g. arXiv 2411.03707,
+2506.17374, 2510.21862) uses in-house or web-scraped sets of 400–1,400 drawings
+without a clear redistribution license. Labelling real drawings by hand is also
+the most expensive and error-prone step for a 10–15 h/week budget.
+
+Therefore:
+
+- **Synthetic sheets are the backbone.** A generator draws each sheet from a
+  structured record, so the record *is* the ground truth by construction.
+- **A small human-drafted slice** checks that results transfer beyond the
+  generator's own visual style.
+- **No scraped drawings** enter the committed or published benchmark.
+
+## Output schema (`drawing-extraction/v1`)
+
+One JSON object per sheet. Every field is always present; absent information is
+`null` (scalars) or `[]` (lists). Units are those printed on the drawing; the
+schema states them, it does not convert.
+
+```text
+title_block:
+  drawing_number, title, revision, material, scale, units ("mm" | "in"),
+  general_tolerance (e.g. "ISO 2768-m"), sheet (e.g. "1/2"), date (ISO 8601)
+dimensions[]:
+  kind ("linear" | "diameter" | "radius" | "angular" | "chamfer" | "thread"),
+  nominal (decimal string), count (int, "4x" -> 4, default 1),
+  tolerance: null | { type: "symmetric", value }
+                   | { type: "deviation", upper, lower }
+                   | { type: "limits", max, min }
+                   | { type: "fit", designation (e.g. "H7", "g6", "H7/g6") },
+  thread_designation (e.g. "M8x1.25") | null
+gdt[]:
+  characteristic (ISO 1101 name, e.g. "position", "flatness"),
+  tolerance (decimal string), diameter_zone (bool),
+  material_condition ("M" | "L" | null), datums (ordered list, e.g. ["A","B"])
+datums[]:            letters of datum feature symbols shown
+surface_finish[]:    { parameter ("Ra" | "Rz"), value (decimal string), count }
+bom[]:               { item, part_number, description, quantity, material }
+```
+
+Numbers are decimal **strings** (`"0.02"`, `"-0.013"`) so that the evaluator
+compares exactly what was printed, never a float rounding.
+
+The JSON Schema file lives in `src/` and is the single source for validation,
+constrained decoding (later `XGrammar`/`Outlines`) and documentation.
+
+## Benchmark composition (v1)
+
+| Split | Synthetic | Human-drafted | Use |
+|---|---|---|---|
+| `train` | unbounded, generator seeds `≥ 1 000 000` | — | training only (P1.2) |
+| `dev` | 200 | ≥ 20 | prompt/hyper-parameter tuning, debugging |
+| `test` | ≥ 450 | ≥ 50 | reporting only; never used for tuning |
+
+- `test` total ≥ 500 sheets (gate requirement).
+- **Held-out templates:** at least 25% of synthetic `test` sheets use sheet
+  layouts, title-block designs and font/line styles that never appear in
+  `train` or `dev`. Results are reported separately for seen and held-out
+  templates, so memorized layout cannot pass as extraction skill.
+- **Difficulty tiers**, recorded per sheet: annotation density (count of
+  scored items), degradation level, and presence of hard cases — fits,
+  stacked deviations, GD&T with datums and modifiers, multi-row BOMs,
+  `count`-prefixed dimensions, deliberately absent fields.
+- **Absent fields are designed in:** a controlled share of sheets omit
+  material, general tolerance, BOM, GD&T or revision, so the false-positive
+  rate is measured, not assumed.
+
+### Controlled degradation
+
+Applied after rendering, parameters recorded per sheet: scan-like noise, blur,
+rotation (± 2°), JPEG compression, downscaling, uneven contrast, stamps and
+fold lines. Level 0 (clean vector render) exists for every sheet, so the
+effect of degradation can be separated from the effect of content.
+
+## Generator
+
+- Python, deterministic: `(generator version, template id, seed)` → identical
+  record, identical vector file and identical PNG bytes on the same pinned
+  environment.
+- Draws real drafting entities (views with outlines and hidden lines, dimension
+  lines and arrows, tolerance text, fit designations, GD&T feature control
+  frames, datum symbols, surface-finish symbols, title block, BOM table).
+- Output per sheet: `record.json` (ground truth), vector `PDF`, raster `PNG` at
+  a fixed reference DPI, and `meta.json` (template, seed, degradation, tier,
+  generator commit, fonts, renderer versions).
+- Fonts are pinned and redistributable (OFL or equivalent), committed with
+  their license.
+- Candidate implementation: `ezdxf` (MIT) authoring DXF entities, rendered to
+  PDF/PNG. First implementation step is a **spike** confirming that
+  tolerances, fits and GD&T frames render correctly; if `ezdxf` cannot render
+  feature control frames, they are drawn from primitives. The choice is
+  recorded in an ADR.
+
+## Human-drafted slice
+
+- Drawings created by the project owner in an open CAD tool (e.g. FreeCAD
+  TechDraw) from self-made or permissively licensed part models, with sources
+  committed. No drawings from employers, clients or the web.
+- Labelled by hand in the same schema, then checked twice: an independent
+  re-entry of 20% of sheets and the automated text-layer check below.
+
+## Evaluator
+
+Input: a directory of predicted JSON objects (one per sheet; a missing or
+unparsable file counts as an invalid prediction). Output: a versioned metrics
+JSON in `artifacts/` plus a per-sheet error table.
+
+### Normalization (exact, documented, unit-tested)
+
+- Whitespace collapsed; decimal comma → point; leading `+` removed; `.02` →
+  `0.02`; trailing zeros are significant (`0.020` ≠ `0.02`, decision 3).
+- Fit designations case-sensitive (`H7` ≠ `h7` — they are different fits).
+- `±0.02` ≡ `{symmetric, "0.02"}`.
+- No fuzzy matching, no edit-distance credit.
+
+### Metrics
+
+1. **Schema validity rate** — share of sheets whose prediction parses and
+   validates against `drawing-extraction/v1`.
+2. **Scalar exact match** — per `title_block` field, over sheets where the
+   field is present in ground truth.
+3. **List-field precision / recall / F1** — per list (`dimensions`, `gdt`,
+   `datums`, `surface_finish`, `bom`), by **multiset matching of whole
+   canonical items**. An item counts only if every sub-field matches
+   (e.g. nominal, kind, count *and* tolerance). Duplicates count by
+   multiplicity.
+4. **Tolerance/fit exact match** — the `P1.0` headline field: recall and
+   precision over dimensions that carry a tolerance or fit, matched as whole
+   items.
+5. **Absent-field false-positive rate** — over all (sheet, field) pairs where
+   ground truth is `null`/`[]`, the share where the prediction is non-empty.
+6. **Critical-field F1** — micro-F1 over `dimensions` with tolerance,
+   `gdt`, and `title_block.material`; this is the number `P1.2` improves by
+   +20 pp.
+
+All metrics are reported overall and by split, template group (seen /
+held-out), source (synthetic / human), degradation level and difficulty tier,
+with sheet counts. Confidence intervals by bootstrap over sheets (fixed seed).
+
+## Independent checks (the oracle problem)
+
+The evaluator and the generator share the schema, so passing tests on generated
+data alone does not prove the labels are right. Independent evidence:
+
+1. **Text-layer check.** For every synthetic sheet, every printed string in the
+   ground truth (nominal values, tolerances, fits, title-block fields, BOM
+   cells) must occur in the vector PDF's text layer, extracted with a separate
+   library (`pdftotext` / PyMuPDF). A label that is not on the drawing fails
+   the build.
+2. **Human spot-check.** 30 random sheets per benchmark version reviewed
+   against a written checklist; results committed.
+3. **Evaluator self-tests.** Hand-written predictions with known scores:
+   perfect → all 1.0; empty → recall 0 and FPR 0; one hallucinated field →
+   exactly predicted FPR; swapped `H7`/`h7` → miss; `0,02` vs `0.02` → match.
+4. **Determinism test.** Regenerating a sample of sheets reproduces identical
+   record and image hashes.
+
+## Storage and versioning
+
+- Git holds: generator code, templates, fonts, seeds and split manifests, the
+  human-drafted sources and labels, and the evaluator.
+- Rendered sheets are not committed (≈ 150 MB+). Each benchmark version is
+  regenerated from its manifest and, for release, published as a versioned
+  dataset (Hugging Face) with manifest hashes.
+- `benchmark_version` is bumped on any change that alters records or images;
+  metrics from different versions are never compared.
+
+## Acceptance (gate P1.0)
+
+- [ ] `test` ≥ 500 sheets: ≥ 450 synthetic (≥ 25% held-out templates) and
+      ≥ 50 human-drafted; `dev` as specified.
+- [ ] Every ground-truth record validates against `drawing-extraction/v1`.
+- [ ] Text-layer check passes for 100% of synthetic sheets.
+- [ ] Human spot-check of 30 sheets committed with zero unresolved label errors.
+- [ ] Evaluator self-tests and determinism test pass in CI-equivalent local run.
+- [ ] A trivial reference predictor (empty output) and an oracle predictor
+      (ground truth) produce the expected metric extremes on the full `test`
+      split.
+- [ ] Python toolchain defined (`uv`, `ruff`, `mypy`, `pytest`) and recorded in
+      `AGENTS.md`.
+
+## Out of scope for P1.0
+
+Running any VLM, choosing the student or teacher model, resolution sweeps
+(`P1.1`), training data volume (`P1.2`), assembly drawings with multiple parts
+per sheet beyond a BOM table, and handwritten drawings.
+
+## Decisions
+
+1. **Drafting standards (v1):** ISO (metric; ISO 286 fits, ISO 1101 GD&T,
+   ISO 2768 general tolerances) in all splits, plus an ASME Y14.5 / inch
+   template family used **only** in the held-out `test` group.
+2. **Human-drafted slice:** ≥ 50 `test` + ≥ 20 `dev` sheets drafted by the
+   project owner (estimated 10–15 hours of drafting and labelling).
+3. **Trailing zeros are significant:** `0.020` ≠ `0.02`. The evaluator scores
+   what is printed.
+4. **Teacher model:** deferred to the `P1.1` spec. Ground truth comes from the
+   generator, not a teacher, so the teacher is needed mainly as a quality
+   reference and possibly for training-data variants. Its terms must allow
+   the intended use before any of its outputs enter training data
+   (`AGENTS.md` data rules); an open-weights teacher avoids that question.
