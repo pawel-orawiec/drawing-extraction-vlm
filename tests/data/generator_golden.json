@@ -1,0 +1,21 @@
+{
+  "generator_version": "0.1.0",
+  "how": "uv run python tests/test_generator.py --update-golden (after bumping the version)",
+  "sheets": {
+    "100000": {
+      "record": "081d780514c3b8575ffe21fc55a5323f2cb25fa77cf90f3623237cda00686d32",
+      "pdf": "cda8b443227db95cd3f972a75a883d3cbf964c5d3792b7b9162f179bb66cc624",
+      "png": "34142dbb831a7042e3ddc78c922c87c66138b6afcdd29e65de8043063918f3d7"
+    },
+    "100001": {
+      "record": "02b328925de170b28a2fe830d10eaa1fe6fd556e966b75b9761c60f1044e5942",
+      "pdf": "26b6e80eba3c9bc82813e5c390e7e01e79e31a5309d582557e95946b48e9595f",
+      "png": "fae724a87fbf92c076b41e52aeecc83fc638f927bae186a22e22ad8f8c326a96"
+    },
+    "100002": {
+      "record": "a559aac0b955057c2b89d71af80d2aad22a2f78076f859919d07bba74fd6e0b3",
+      "pdf": "8d3a56441c4874b88ff7da8fe137fefee1071b4d8320b09ebc08108f6190a1da",
+      "png": "0af3ac2929dfc4ce5a9ba1c6ce8574c7b4d5f5f052c1ef71a0cfd7a4c27aaf2a"
+    }
+  }
+}

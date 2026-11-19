@@ -16,8 +16,11 @@
 
 Gate `P1.0` is in progress: the output schema, normalization rules and
 evaluator are implemented; the renderer is decided in `docs/adr/0001`
-(reportlab + pypdfium2). The synthetic generator and the human-drafted slice
-are next.
+(reportlab + pypdfium2). The synthetic generator (template `iso_a3_v1`, level-0
+renders) and the text-layer check are implemented per
+`docs/specs/p1-0-synthetic-generator.md`. Next: degradation, held-out templates
+(including the ASME/inch family), frozen `dev`/`test` manifests, and the
+human-drafted slice.
 Do not start fine-tuning, engine work or kernels before `P1.0` and `P1.1` have
 accepted specs.
 

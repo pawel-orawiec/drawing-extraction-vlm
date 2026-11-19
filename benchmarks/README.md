@@ -10,8 +10,16 @@ Output schema: [`drawing-extraction-v1.schema.json`](../src/drawing_extraction/s
 ├── benchmark.json        {"benchmark_version": "...", "schema_version": "drawing-extraction/v1"}
 ├── manifest.jsonl        one line per sheet: {"sheet_id": "...", "split": "test", "source": "synthetic",
 │                          "template_group": "held_out", "degradation_level": 2, "tier": "hard", ...}
-└── records/<sheet_id>.json   ground truth, one drawing-extraction/v1 record per sheet
+├── records/<sheet_id>.json   ground truth, one drawing-extraction/v1 record per sheet
+└── sheets/<sheet_id>/        synthetic sheets only
+    ├── sheet.pdf             vector render with a real text layer
+    ├── sheet.png             8-bit grayscale raster at 200 DPI
+    └── meta.json             template, seed, scale, density, hard cases, hashes, versions
 ```
+
+Synthetic roots are generated, never committed; `benchmark.json` records the
+generator version, git commit, command, library versions and font hashes.
+Generator contract: [`docs/specs/p1-0-synthetic-generator.md`](../docs/specs/p1-0-synthetic-generator.md).
 
 Every manifest key other than `sheet_id` becomes a metric breakdown.
 Predictions are a flat directory of `<sheet_id>.json`.
@@ -24,6 +32,11 @@ uv run drawing-eval --benchmark B --predictions P --output artifacts/metrics.jso
 uv run drawing-reference-predictor {empty,oracle} --benchmark B --output P
 uv run drawing-validate-record path/to/record.json ...
 uv run drawing-validate-record --template > new-record.json
+
+# synthetic sheets; seeds must lie in the split's range (dev 100000-199999)
+uv run drawing-generate --output B --split dev --seeds 100000:100100
+# every labelled string must be in the PDF text layer (fails the build otherwise)
+uv run drawing-textlayer-check --benchmark B [--cross-check] [--output report.json]
 ```
 
 The evaluator refuses to run when any ground-truth record is invalid or not
@@ -46,6 +59,10 @@ canonical.
      `thread_designation` as printed with `x` (`M16x1.5`);
    - GD&T datums in frame order; `diameter_zone: true` when the frame shows `Ø`;
    - anything not on the sheet is `null` or `[]` — never guessed;
+   - identical dimensions printed separately are separate items; a surface
+     texture requirement shown on several symbols is one item whose `count`
+     is the number of symbols;
+   - for a limit dimension (`6.012/6.000`) `nominal` is the basic size;
    - the title-block date as ISO `YYYY-MM-DD`.
 3. Run `drawing-validate-record` on the file until it prints `ok`.
 4. Keep the CAD source next to the record; both are committed.

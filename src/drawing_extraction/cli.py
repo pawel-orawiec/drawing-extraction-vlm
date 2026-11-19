@@ -4,11 +4,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import platform
 import subprocess
 import sys
 from pathlib import Path
 from typing import Any
 
+from drawing_extraction import SCHEMA_VERSION
 from drawing_extraction.evaluate import (
     DEFAULT_RESAMPLES,
     DEFAULT_SEED,
@@ -129,3 +131,132 @@ def reference_main(argv: list[str] | None = None) -> int:
         (args.output / f"{sheet.sheet_id}.json").write_text(json.dumps(record, indent=2) + "\n")
     print(f"wrote {len(benchmark.sheets)} {args.kind} predictions to {args.output}")
     return 0
+
+
+def _seed_range(text: str) -> range:
+    low, sep, high = text.partition(":")
+    if not sep:
+        return range(int(low), int(low) + 1)
+    return range(int(low), int(high))
+
+
+def generate_main(argv: list[str] | None = None) -> int:
+    from drawing_extraction.synth import GENERATOR_VERSION
+    from drawing_extraction.synth.fonts import font_hashes
+    from drawing_extraction.synth.generate import (
+        TEMPLATES,
+        GenerationError,
+        check_seed,
+        generate_sheet,
+        library_versions,
+        manifest_row,
+        write_sheet,
+    )
+    from drawing_extraction.textlayer import check_pdf
+
+    parser = argparse.ArgumentParser(
+        description="Generate synthetic sheets into a benchmark root (spec P1.0a)."
+    )
+    parser.add_argument("--output", type=Path, required=True, help="benchmark root to create")
+    parser.add_argument("--split", required=True, choices=["dev", "test", "train"])
+    parser.add_argument("--seeds", type=_seed_range, required=True, help="LOW:HIGH (exclusive)")
+    parser.add_argument("--template", default="iso_a3_v1", choices=sorted(TEMPLATES))
+    parser.add_argument("--benchmark-version", default="unversioned")
+    parser.add_argument("--no-png", action="store_true", help="skip rasterization")
+    args = parser.parse_args(argv)
+
+    if (args.output / "manifest.jsonl").exists():
+        print(f"error: {args.output} already holds a benchmark", file=sys.stderr)
+        return 2
+    try:
+        for seed in args.seeds:
+            check_seed(args.split, seed)
+    except GenerationError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+
+    args.output.mkdir(parents=True, exist_ok=True)
+    info = {
+        "benchmark_version": args.benchmark_version,
+        "schema_version": SCHEMA_VERSION,
+        "generator_version": GENERATOR_VERSION,
+        **_git_provenance(),
+        # CPU-only work: record the host, not a GPU platform flag.
+        "host": {"machine": platform.machine(), "python": platform.python_version()},
+        "command": ["drawing-generate", *(argv if argv is not None else sys.argv[1:])],
+        "libraries": library_versions(),
+        "fonts": font_hashes(),
+    }
+    (args.output / "benchmark.json").write_text(json.dumps(info, indent=2) + "\n")
+    failures = 0
+    with (args.output / "manifest.jsonl").open("w") as manifest:
+        for seed in args.seeds:
+            sheet = generate_sheet(args.template, seed, png=not args.no_png)
+            report = check_pdf(sheet.record, sheet.pdf)
+            if not report.ok:  # a label that is not on the drawing fails the build
+                failures += 1
+                print(f"FAIL {sheet.sheet_id}", file=sys.stderr)
+                for error in report.errors():
+                    print(f"     {error}", file=sys.stderr)
+                continue
+            write_sheet(args.output, sheet)
+            manifest.write(json.dumps(manifest_row(sheet, args.split)) + "\n")
+    written = len(args.seeds) - failures
+    print(f"wrote {written} sheets to {args.output}; text-layer failures: {failures}")
+    return 1 if failures else 0
+
+
+def textlayer_main(argv: list[str] | None = None) -> int:
+    from drawing_extraction.textlayer import check_pdf
+
+    parser = argparse.ArgumentParser(
+        description="Check that every labelled string is printed in each sheet's PDF text layer."
+    )
+    parser.add_argument("--benchmark", type=Path, required=True)
+    parser.add_argument(
+        "--cross-check",
+        action="store_true",
+        help="also report pdfium page text and pdftotext results (informational)",
+    )
+    parser.add_argument("--output", type=Path, help="optional JSON report")
+    args = parser.parse_args(argv)
+
+    methods = ["objects", "page", "pdftotext"] if args.cross_check else ["objects"]
+    rows = [
+        json.loads(line)
+        for line in (args.benchmark / "manifest.jsonl").read_text().splitlines()
+        if line.strip()
+    ]
+    results: dict[str, dict[str, list[str]]] = {}
+    passed = dict.fromkeys(methods, 0)
+    checked = 0
+    for row in rows:
+        pdf_path = args.benchmark / "sheets" / row["sheet_id"] / "sheet.pdf"
+        if not pdf_path.is_file():
+            continue
+        checked += 1
+        record = json.loads((args.benchmark / "records" / f"{row['sheet_id']}.json").read_text())
+        pdf = pdf_path.read_bytes()
+        for method in methods:
+            report = check_pdf(record, pdf, method)
+            passed[method] += report.ok
+            if not report.ok:
+                results.setdefault(row["sheet_id"], {})[method] = report.errors()
+    for sheet_id, by_method in results.items():
+        for error in by_method.get("objects", []):
+            print(f"FAIL {sheet_id}: {error}")
+    for method in methods:
+        role = "gate" if method == "objects" else "cross-check"
+        print(f"{method:<10} ({role}): {passed[method]}/{checked} sheets pass")
+    if args.output:
+        report_json = {
+            **_git_provenance(),
+            "command": ["drawing-textlayer-check", *(argv if argv is not None else sys.argv[1:])],
+            "benchmark": str(args.benchmark),
+            "checked": checked,
+            "passed": passed,
+            "failures": results,
+        }
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(json.dumps(report_json, indent=2, ensure_ascii=False) + "\n")
+    return 0 if checked and passed["objects"] == checked else 1

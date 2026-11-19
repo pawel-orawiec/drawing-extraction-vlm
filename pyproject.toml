@@ -11,12 +11,17 @@ requires-python = ">=3.12"
 dependencies = [
     "jsonschema>=4.23",
     "numpy>=2.0",
+    "pillow>=11",
+    "pypdfium2>=5.15",
+    "reportlab>=5.1",
 ]
 
 [project.scripts]
 drawing-eval = "drawing_extraction.cli:evaluate_main"
 drawing-validate-record = "drawing_extraction.cli:validate_main"
 drawing-reference-predictor = "drawing_extraction.cli:reference_main"
+drawing-generate = "drawing_extraction.cli:generate_main"
+drawing-textlayer-check = "drawing_extraction.cli:textlayer_main"
 
 [dependency-groups]
 dev = [
@@ -25,6 +30,7 @@ dev = [
     "pytest",
     "ruff",
     "types-jsonschema",
+    "types-reportlab>=5.1.0.20261104",
 ]
 
 [tool.hatch.build.targets.wheel]
@@ -43,6 +49,11 @@ select = ["B", "E", "F", "I", "RUF", "SIM", "UP"]
 python_version = "3.12"
 strict = true
 files = ["src", "tests"]
+
+[[tool.mypy.overrides]]
+# pypdfium2 ships no type information.
+module = ["pypdfium2", "pypdfium2.*"]
+ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 addopts = "--strict-config --strict-markers -ra"
