@@ -15,7 +15,9 @@ from pathlib import Path
 from types import ModuleType
 from typing import Any
 
+import numpy
 import PIL
+import PIL.features
 import pypdfium2 as pdfium
 import pypdfium2.version as pdfium_version
 import reportlab
@@ -23,6 +25,7 @@ import reportlab
 from drawing_extraction import SCHEMA_VERSION
 from drawing_extraction.schema import Record, ground_truth_errors
 from drawing_extraction.synth import GENERATOR_VERSION
+from drawing_extraction.synth.degrade import DegradationError, degrade
 from drawing_extraction.synth.fonts import font_hashes
 from drawing_extraction.synth.plate import density, hard_cases, plate_record, sample_plate, tier
 from drawing_extraction.synth.templates import asme_b_h1, iso_a3_h1, iso_a3_v1
@@ -106,6 +109,8 @@ def library_versions() -> dict[str, str]:
         "pypdfium2": str(pdfium_version.PYPDFIUM_INFO),
         "pdfium": str(pdfium_version.PDFIUM_INFO),
         "pillow": str(PIL.__version__),
+        "libjpeg": str(PIL.features.version("jpg")),
+        "numpy": str(numpy.__version__),
     }
 
 
@@ -156,6 +161,28 @@ def generate_sheet(template_id: str, seed: int, *, png: bool = True) -> Generate
     raise GenerationError(
         f"seed {seed}: no layout after {MAX_ATTEMPTS} attempts; last: {failures[-1][:300]}"
     )
+
+
+def degrade_sheet(sheet: GeneratedSheet, level: int) -> GeneratedSheet:
+    """A degraded variant: same record and PDF, degraded PNG (spec P1.0c)."""
+    if level == 0:
+        return sheet
+    if not sheet.png:
+        raise GenerationError("degradation needs the level-0 PNG")
+    meta = sheet.meta
+    try:
+        png, params = degrade(sheet.png, meta["template"], meta["seed"], level)
+    except DegradationError as exc:
+        raise GenerationError(f"{sheet.sheet_id}: {exc}") from exc
+    variant_id = f"{sheet.sheet_id}-d{level}"
+    variant_meta = {
+        **meta,
+        "sheet_id": variant_id,
+        "level0_sheet_id": sheet.sheet_id,
+        "degradation": params,
+        "sha256": {**meta["sha256"], "png": sha256(png), "level0_png": meta["sha256"]["png"]},
+    }
+    return GeneratedSheet(variant_id, sheet.record, sheet.pdf, png, variant_meta)
 
 
 def manifest_row(sheet: GeneratedSheet, split: str) -> dict[str, Any]:

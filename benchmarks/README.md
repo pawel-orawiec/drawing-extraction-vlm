@@ -38,6 +38,8 @@ uv run drawing-validate-record --template > new-record.json
 # (held out: refused for dev and train)
 uv run drawing-generate --output B --split dev --seeds 100000:100100
 uv run drawing-generate --output T --split test --template asme_b_h1 --seeds 200000:200100
+# degraded variants (spec P1.0c): one row per seed and level, id <sheet_id>-d<L>
+uv run drawing-generate --output B --split dev --seeds 100000:100100 --levels 0,1,2,3
 # every labelled string must be in the PDF text layer (fails the build otherwise)
 uv run drawing-textlayer-check --benchmark B [--cross-check] [--output report.json]
 ```

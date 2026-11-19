@@ -1,5 +1,5 @@
 {
-  "generator_version": "0.2.0",
+  "generator_version": "0.3.0",
   "how": "uv run python tests/test_generator.py --update-golden (after bumping the version)",
   "sheets": {
     "iso_a3_v1-0100000": {
@@ -27,5 +27,9 @@
       "pdf": "48cd547c49ecfaab83541acc81871e63093d05b0cb0930d0ff79de8ed6cdc50a",
       "png": "2af9fa3b5f5855272ef85af86490d7af5632e68fc2b2384204792fe529cf9e05"
     }
+  },
+  "degraded": {
+    "iso_a3_v1-0100000-d3": "ce36d6c65a9be48040096405cca27e342fdf988e86a9e4035ff3c650b67f4b4d",
+    "asme_b_h1-0200000-d2": "cbbacdd354314a8babbd0b073e1792cf364d6cc6a152c96ad6776330b91269c0"
   }
 }

@@ -140,6 +140,18 @@ def _seed_range(text: str) -> range:
     return range(int(low), int(high))
 
 
+def _levels(text: str) -> tuple[int, ...]:
+    from drawing_extraction.synth.degrade import LEVELS
+
+    try:
+        levels = tuple(sorted({int(part) for part in text.split(",")}))
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"expected comma-separated levels, got {text!r}") from None
+    if not levels or any(level != 0 and level not in LEVELS for level in levels):
+        raise argparse.ArgumentTypeError(f"levels must be among 0, {sorted(LEVELS)}")
+    return levels
+
+
 def generate_main(argv: list[str] | None = None) -> int:
     from drawing_extraction.synth import GENERATOR_VERSION
     from drawing_extraction.synth.fonts import font_hashes
@@ -148,6 +160,7 @@ def generate_main(argv: list[str] | None = None) -> int:
         GenerationError,
         check_seed,
         check_template,
+        degrade_sheet,
         generate_sheet,
         library_versions,
         manifest_row,
@@ -164,10 +177,19 @@ def generate_main(argv: list[str] | None = None) -> int:
     parser.add_argument("--template", default="iso_a3_v1", choices=sorted(TEMPLATES))
     parser.add_argument("--benchmark-version", default="unversioned")
     parser.add_argument("--no-png", action="store_true", help="skip rasterization")
+    parser.add_argument(
+        "--levels",
+        type=_levels,
+        default=(0,),
+        help="degradation levels to write per seed, e.g. 0,3 (spec P1.0c)",
+    )
     args = parser.parse_args(argv)
 
     if (args.output / "manifest.jsonl").exists():
         print(f"error: {args.output} already holds a benchmark", file=sys.stderr)
+        return 2
+    if args.no_png and args.levels != (0,):
+        print("error: degraded levels need PNGs; drop --no-png", file=sys.stderr)
         return 2
     try:
         check_template(args.split, args.template)
@@ -201,9 +223,11 @@ def generate_main(argv: list[str] | None = None) -> int:
                 for error in report.errors():
                     print(f"     {error}", file=sys.stderr)
                 continue
-            write_sheet(args.output, sheet)
-            manifest.write(json.dumps(manifest_row(sheet, args.split)) + "\n")
-    written = len(args.seeds) - failures
+            for level in args.levels:
+                variant = degrade_sheet(sheet, level)
+                write_sheet(args.output, variant)
+                manifest.write(json.dumps(manifest_row(variant, args.split)) + "\n")
+    written = (len(args.seeds) - failures) * len(args.levels)
     print(f"wrote {written} sheets to {args.output}; text-layer failures: {failures}")
     return 1 if failures else 0
 

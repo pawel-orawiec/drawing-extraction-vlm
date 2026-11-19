@@ -39,6 +39,7 @@ from drawing_extraction.synth.generate import (
     GenerationError,
     check_seed,
     check_template,
+    degrade_sheet,
     generate_sheet,
     sha256,
 )
@@ -58,6 +59,8 @@ GOLDEN_SHEETS = (
     ("iso_a3_h1", 200_000),
     ("asme_b_h1", 200_000),
 )
+# Degraded variants pinned by (template, seed, level) (spec P1.0c).
+GOLDEN_DEGRADED = (("iso_a3_v1", 100_000, 3), ("asme_b_h1", 200_000, 2))
 
 Record = dict[str, Any]
 
@@ -191,6 +194,10 @@ def test_golden_hashes() -> None:
     for sheet_id, expected in golden["sheets"].items():
         template_id, seed = sheet_id.rsplit("-", 1)
         assert _hashes(generate_sheet(template_id, int(seed))) == expected, sheet_id
+    assert set(golden["degraded"]) == {f"{t}-{s:07d}-d{lv}" for t, s, lv in GOLDEN_DEGRADED}
+    for template_id, seed, level in GOLDEN_DEGRADED:
+        sheet = degrade_sheet(generate_sheet(template_id, seed), level)
+        assert sha256(sheet.png) == golden["degraded"][sheet.sheet_id], sheet.sheet_id
 
 
 @pytest.mark.parametrize(
@@ -417,6 +424,12 @@ def write_golden() -> None:
         "sheets": {
             f"{template_id}-{seed:07d}": _hashes(generate_sheet(template_id, seed))
             for template_id, seed in GOLDEN_SHEETS
+        },
+        "degraded": {
+            f"{template_id}-{seed:07d}-d{level}": sha256(
+                degrade_sheet(generate_sheet(template_id, seed), level).png
+            )
+            for template_id, seed, level in GOLDEN_DEGRADED
         },
     }
     GOLDEN.write_text(json.dumps(golden, indent=2) + "\n")

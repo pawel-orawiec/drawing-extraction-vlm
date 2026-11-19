@@ -9,8 +9,9 @@
 Produce synthetic drawing sheets whose ground-truth record is correct by
 construction, and an independent check that every labelled string is actually
 printed on the sheet. This slice delivers one ISO template and the text-layer
-check. It does not deliver degradation, held-out templates, the ASME family or
-frozen split manifests.
+check. Held-out templates and the ASME family are in
+[P1.0b](p1-0b-heldout-templates.md), degradation in
+[P1.0c](p1-0c-degradation.md); frozen split manifests are still to come.
 
 ## Inputs and outputs
 
@@ -26,7 +27,7 @@ frozen split manifests.
 `drawing-generate` writes a benchmark root in the layout of
 [`benchmarks/README.md`](../../benchmarks/README.md) plus
 `sheets/<sheet_id>/{sheet.pdf,sheet.png,meta.json}`. `sheet_id` is
-`<template_id>-<seed:07d>`.
+`<template_id>-<seed:07d>`; a degraded variant appends `-d<L>` (P1.0c).
 
 ### Determinism
 

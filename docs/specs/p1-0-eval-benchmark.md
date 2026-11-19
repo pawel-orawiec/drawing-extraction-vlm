@@ -85,7 +85,8 @@ constrained decoding (later `XGrammar`/`Outlines`) and documentation.
 Applied after rendering, parameters recorded per sheet: scan-like noise, blur,
 rotation (± 2°), JPEG compression, downscaling, uneven contrast, stamps and
 fold lines. Level 0 (clean vector render) exists for every sheet, so the
-effect of degradation can be separated from the effect of content.
+effect of degradation can be separated from the effect of content. Levels 1–3,
+their parameters and the variant sheet ids: [`p1-0c-degradation.md`](p1-0c-degradation.md).
 
 ## Generator
 
