@@ -15,8 +15,9 @@
 ## Current scope
 
 Gate `P1.0` is in progress: the output schema, normalization rules and
-evaluator are implemented; the synthetic generator (after an `ezdxf` rendering
-spike recorded in an ADR) and the human-drafted slice are next.
+evaluator are implemented; the renderer is decided in `docs/adr/0001`
+(reportlab + pypdfium2). The synthetic generator and the human-drafted slice
+are next.
 Do not start fine-tuning, engine work or kernels before `P1.0` and `P1.1` have
 accepted specs.
 

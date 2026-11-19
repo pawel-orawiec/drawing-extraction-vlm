@@ -100,11 +100,12 @@ effect of degradation can be separated from the effect of content.
   generator commit, fonts, renderer versions).
 - Fonts are pinned and redistributable (OFL or equivalent), committed with
   their license.
-- Candidate implementation: `ezdxf` (MIT) authoring DXF entities, rendered to
-  PDF/PNG. First implementation step is a **spike** confirming that
-  tolerances, fits and GD&T frames render correctly; if `ezdxf` cannot render
-  feature control frames, they are drawn from primitives. The choice is
-  recorded in an ADR.
+- Renderer: `reportlab` vector PDF with our own drafting primitives,
+  rasterized by `pypdfium2`; fonts committed (DejaVu Sans, Noto Sans Symbols /
+  Symbols2 / Math). Decided by
+  [ADR 0001](../adr/0001-sheet-renderer.md) after a spike showed that `ezdxf`
+  renders all text as outlines, which would make the text-layer check
+  impossible.
 
 ## Human-drafted slice
 
