@@ -151,10 +151,9 @@ class TransformersBackend:
             self.model_id,
             revision=self.revision,
             dtype=torch.bfloat16,
-            device_map="cuda",
             attn_implementation=self.attn_implementation,
         )
-        self._model = model.eval()  # type: ignore[no-untyped-call,unused-ignore]
+        self._model = model.to("cuda").eval()  # type: ignore[no-untyped-call,unused-ignore]
 
     def describe(self) -> dict[str, Any]:
         import torch

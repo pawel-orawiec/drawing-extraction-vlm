@@ -199,3 +199,11 @@ model's own processor.
   (Apache-2.0 on the model card at those revisions); teacher digest recorded.
 - 2026-11-20 decision: GPU packages are an optional `gpu` extra so the default
   quality gates stay CPU-only.
+- 2026-11-20 deviation: models load on CPU and move to the GPU instead of
+  `device_map="cuda"`, which needs the extra `accelerate` package.
+- 2026-11-20 smoke test (owner-approved exception, not used for decisions):
+  2 dev sheets × 3 models at 2048 px. All parse; 2880 visual tokens; peak GPU
+  memory 9.8 GB (4B) / 19.0 GB (9B); teacher valid with critical 5/5 on both
+  sheets; both students omit null keys (e.g. `thread_designation`), so their
+  answers are schema-invalid and score as empty — a raw-baseline finding,
+  left as is until dev prompt development.
