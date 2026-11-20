@@ -153,7 +153,7 @@ class TransformersBackend:
             dtype=torch.bfloat16,
             attn_implementation=self.attn_implementation,
         )
-        self._model = model.to("cuda").eval()  # type: ignore[no-untyped-call,unused-ignore]
+        self._model = model.to("cuda").eval()  # type: ignore[no-untyped-call,arg-type,unused-ignore]
 
     def describe(self) -> dict[str, Any]:
         import torch
