@@ -232,6 +232,63 @@ def generate_main(argv: list[str] | None = None) -> int:
     return 1 if failures else 0
 
 
+def freeze_main(argv: list[str] | None = None) -> int:
+    import os
+
+    from drawing_extraction.synth.freeze import FreezeError, freeze, lock_bytes
+
+    parser = argparse.ArgumentParser(
+        description="Generate the frozen synthetic splits and write their lock (spec P1.0d)."
+    )
+    parser.add_argument("--output", type=Path, required=True, help="lock file to write")
+    parser.add_argument("--jobs", type=int, default=os.cpu_count() or 1)
+    args = parser.parse_args(argv)
+    try:
+        lock = freeze(args.jobs)
+    except FreezeError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_bytes(lock_bytes(lock))
+    print(f"wrote {len(lock['sheets'])} sheet entries to {args.output}")
+    return 0
+
+
+def build_main(argv: list[str] | None = None) -> int:
+    import os
+
+    from drawing_extraction.synth.freeze import FreezeError, build
+
+    parser = argparse.ArgumentParser(
+        description="Rebuild one frozen split from its lock, checking every hash (spec P1.0d)."
+    )
+    parser.add_argument("--lock", type=Path, required=True)
+    parser.add_argument("--split", required=True, choices=["dev", "test"])
+    parser.add_argument("--output", type=Path, required=True, help="benchmark root to create")
+    parser.add_argument("--jobs", type=int, default=os.cpu_count() or 1)
+    args = parser.parse_args(argv)
+    if (args.output / "manifest.jsonl").exists():
+        print(f"error: {args.output} already holds a benchmark", file=sys.stderr)
+        return 2
+    provenance = {
+        **_git_provenance(),
+        "host": {"machine": platform.machine(), "python": platform.python_version()},
+        "command": ["drawing-build-benchmark", *(argv if argv is not None else sys.argv[1:])],
+    }
+    try:
+        mismatches = build(args.lock, args.split, args.output, args.jobs, provenance)
+    except FreezeError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    for line in mismatches[:20]:
+        print(f"MISMATCH {line}", file=sys.stderr)
+    if mismatches:
+        print(f"error: {len(mismatches)} hash mismatches; no manifest written", file=sys.stderr)
+        return 1
+    print(f"built {args.split} into {args.output}; every hash matches the lock")
+    return 0
+
+
 def textlayer_main(argv: list[str] | None = None) -> int:
     from drawing_extraction.textlayer import check_pdf
 

@@ -68,6 +68,9 @@ constrained decoding (later `XGrammar`/`Outlines`) and documentation.
 | `test` | ≥ 450 | ≥ 50 | reporting only; never used for tuning |
 
 - `test` total ≥ 500 sheets (gate requirement).
+- Synthetic `dev` and `test` are frozen as `p1.0-synthetic-v1`
+  ([P1.0d](p1-0d-frozen-splits.md)): 200 / 480 sheets, each drawing clean and
+  at one degraded level, test 50 % held out.
 - **Held-out templates:** at least 25% of synthetic `test` sheets use sheet
   layouts, title-block designs and font/line styles that never appear in
   `train` or `dev`. Results are reported separately for seen and held-out
@@ -169,7 +172,10 @@ plus a per-sheet JSONL table.
 
 All metrics are reported overall and by split, template group (seen /
 held-out), source (synthetic / human), degradation level and difficulty tier,
-with sheet counts. Confidence intervals by bootstrap over sheets (fixed seed).
+with sheet counts. Confidence intervals by bootstrap over sheets (fixed seed);
+sheets sharing a manifest `cluster` (a clean sheet and its degraded twin) are
+resampled together, and `cluster` is not a breakdown
+([P1.0d](p1-0d-frozen-splits.md), evaluator 1.1.0).
 
 ## Independent checks (the oracle problem)
 

@@ -11,6 +11,9 @@ Scoring model
       invalid and scored as an empty record: it loses recall, never adds false
       positives. Schema validity is reported separately.
     - Undefined ratios (0/0) are reported as null, never as 0 or 1.
+    - Bootstrap intervals resample clusters (manifest key `cluster`, e.g. a
+      clean sheet and its degraded twin); a sheet without one is its own
+      cluster. `cluster` is not a breakdown.
 """
 
 from __future__ import annotations
@@ -248,8 +251,21 @@ def _support(sums: Mapping[str, float]) -> dict[str, int]:
     return support
 
 
-def summarize(matrix: Floats, *, resamples: int, seed: int) -> dict[str, Any]:
-    """Point metrics, support and bootstrap CIs for the rows of a count matrix."""
+CLUSTER_KEY = "cluster"
+
+
+def summarize(
+    matrix: Floats,
+    *,
+    resamples: int,
+    seed: int,
+    clusters: Sequence[Hashable] | None = None,
+) -> dict[str, Any]:
+    """Point metrics, support and bootstrap CIs for the rows of a count matrix.
+
+    `clusters` labels each row; the bootstrap draws whole clusters. Without it
+    every row is its own cluster.
+    """
     n = matrix.shape[0]
     totals = matrix.sum(axis=0)
     sums = {key: totals[i : i + 1] for i, key in enumerate(COUNT_KEYS)}
@@ -260,11 +276,18 @@ def summarize(matrix: Floats, *, resamples: int, seed: int) -> dict[str, Any]:
         "support": _support({k: float(v[0]) for k, v in sums.items()}),
     }
     if resamples > 0 and n > 0:
+        if clusters is None:
+            index = np.arange(n)
+        else:
+            labels = {label: i for i, label in enumerate(dict.fromkeys(clusters))}
+            index = np.array([labels[label] for label in clusters])
+        m = int(index.max()) + 1
         rng = np.random.default_rng(seed)
-        weights = rng.multinomial(n, np.full(n, 1.0 / n), size=resamples).astype(np.float64)
+        cluster_weights = rng.multinomial(m, np.full(m, 1.0 / m), size=resamples)
+        weights = cluster_weights[:, index].astype(np.float64)
         boot_totals = weights @ matrix
         boot_sums = {key: boot_totals[:, i] for i, key in enumerate(COUNT_KEYS)}
-        boot = metrics_from_sums(boot_sums, np.full(resamples, float(n)))
+        boot = metrics_from_sums(boot_sums, weights.sum(axis=1))
         alpha = (1.0 - CONFIDENCE) / 2.0
         ci: dict[str, Any] = {}
         for name in HEADLINE_METRICS:
@@ -384,18 +407,20 @@ def build_report(
     matrix = np.array([[r.counts[k] for k in COUNT_KEYS] for r in results], dtype=np.float64)
     matrix = matrix.reshape(len(results), len(COUNT_KEYS))
     if group_by is None:
-        group_by = sorted({key for r in results for key in r.meta})
+        group_by = sorted({key for r in results for key in r.meta} - {CLUSTER_KEY})
+    clusters = [r.meta.get(CLUSTER_KEY, f"sheet:{r.sheet_id}") for r in results]
     breakdowns: dict[str, dict[str, Any]] = {}
     for key in group_by:
         values = sorted({str(r.meta.get(key)) for r in results})
-        breakdowns[key] = {
-            value: summarize(
-                matrix[[str(r.meta.get(key)) == value for r in results]],
+        breakdowns[key] = {}
+        for value in values:
+            rows = [str(r.meta.get(key)) == value for r in results]
+            breakdowns[key][value] = summarize(
+                matrix[rows],
                 resamples=resamples,
                 seed=seed,
+                clusters=[c for c, keep in zip(clusters, rows, strict=True) if keep],
             )
-            for value in values
-        }
     known = {f"{i}.json" for i in benchmark.manifest_ids | {s.sheet_id for s in benchmark.sheets}}
     extra = sorted(p.name for p in predictions.glob("*.json") if p.name not in known)
     return {
@@ -404,7 +429,12 @@ def build_report(
         "schema_version": SCHEMA_VERSION,
         "benchmark_version": benchmark.benchmark_version,
         "provenance": dict(provenance or {}),
-        "bootstrap": {"resamples": resamples, "seed": seed, "confidence": CONFIDENCE},
+        "bootstrap": {
+            "resamples": resamples,
+            "seed": seed,
+            "confidence": CONFIDENCE,
+            "unit": CLUSTER_KEY,
+        },
         "predictions": {
             "valid": sum(1 for r in results if not r.errors),
             "missing": sum(1 for r in results if r.errors == ["missing prediction file"]),
@@ -413,7 +443,7 @@ def build_report(
             ),
             "extra_files_ignored": len(extra),
         },
-        "overall": summarize(matrix, resamples=resamples, seed=seed),
+        "overall": summarize(matrix, resamples=resamples, seed=seed, clusters=clusters),
         "breakdowns": breakdowns,
     }
 

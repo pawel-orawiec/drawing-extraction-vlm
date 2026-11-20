@@ -287,3 +287,60 @@ def test_cli_reference_predictors_hit_metric_extremes(tmp_path: Path, example: R
             assert m["critical.recall"] == 0.0
             assert m["critical.precision"] is None
         assert len((tmp_path / f"{kind}.jsonl").read_text().splitlines()) == 2
+
+
+# -- cluster bootstrap (spec P1.0d) ------------------------------------------
+
+
+def _scored(example: Record, tmp_path: Path, bench: Benchmark) -> list[Any]:
+    from drawing_extraction.evaluate import evaluate_sheets
+
+    for sheet in bench.sheets:
+        pred = copy.deepcopy(sheet.record)
+        if sheet.sheet_id.startswith(("s0", "s3")):
+            pred["dimensions"] = pred["dimensions"][:4]
+        (tmp_path / f"{sheet.sheet_id}.json").write_text(json.dumps(pred))
+    return evaluate_sheets(bench, tmp_path)
+
+
+def test_singleton_clusters_reproduce_sheet_bootstrap(example: Record, tmp_path: Path) -> None:
+    plain = _benchmark(example)
+    named = Benchmark(
+        "test-0",
+        [Sheet(s.sheet_id, {**s.meta, "cluster": s.sheet_id}, s.record) for s in plain.sheets],
+    )
+    a = build_report(plain, _scored(example, tmp_path, plain), predictions=tmp_path, resamples=300)
+    b = build_report(named, _scored(example, tmp_path, named), predictions=tmp_path, resamples=300)
+    assert a["overall"] == b["overall"]
+    assert a["breakdowns"] == b["breakdowns"]
+    assert "cluster" not in b["breakdowns"]
+
+
+def test_paired_twins_do_not_narrow_the_interval(example: Record, tmp_path: Path) -> None:
+    """Doubling every sheet into a cluster of two must give the undoubled intervals."""
+    single = _benchmark(example)
+    doubled = Benchmark(
+        "test-0",
+        [
+            Sheet(f"{s.sheet_id}{twin}", {**s.meta, "cluster": s.sheet_id}, s.record)
+            for s in single.sheets
+            for twin in ("", "-d1")
+        ],
+    )
+    a = build_report(single, _scored(example, tmp_path, single), predictions=tmp_path)
+    b = build_report(doubled, _scored(example, tmp_path, doubled), predictions=tmp_path)
+    for name, ci in a["overall"]["ci95"].items():
+        assert b["overall"]["ci95"][name] == pytest.approx(ci), name
+    assert a["overall"]["metrics"] == pytest.approx(b["overall"]["metrics"])
+    # Treating the twins as independent would narrow the interval.
+    unpaired = Benchmark(
+        "test-0",
+        [
+            Sheet(s.sheet_id, {k: v for k, v in s.meta.items() if k != "cluster"}, s.record)
+            for s in doubled.sheets
+        ],
+    )
+    c = build_report(unpaired, _scored(example, tmp_path, unpaired), predictions=tmp_path)
+    wide = b["overall"]["ci95"]["critical.f1"]
+    narrow = c["overall"]["ci95"]["critical.f1"]
+    assert narrow["high"] - narrow["low"] < wide["high"] - wide["low"]

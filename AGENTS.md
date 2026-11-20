@@ -20,8 +20,10 @@ evaluator are implemented; the renderer is decided in `docs/adr/0001`
 text-layer check are implemented per `docs/specs/p1-0-synthetic-generator.md`,
 with the seen template `iso_a3_v1` and the held-out templates `iso_a3_h1` and
 `asme_b_h1` (inch) per `docs/specs/p1-0b-heldout-templates.md`, and
-degradation levels 1–3 per `docs/specs/p1-0c-degradation.md`. Next: frozen
-`dev`/`test` manifests and the human-drafted slice.
+degradation levels 1–3 per `docs/specs/p1-0c-degradation.md`. The synthetic
+`dev`/`test` splits are frozen in `benchmarks/frozen/p1.0-synthetic-v1.lock.json`
+per `docs/specs/p1-0d-frozen-splits.md`. Next: the human-drafted slice and the
+30-sheet human spot-check.
 Do not start fine-tuning, engine work or kernels before `P1.0` and `P1.1` have
 accepted specs.
 

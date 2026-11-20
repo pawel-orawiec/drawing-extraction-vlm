@@ -21,8 +21,26 @@ Synthetic roots are generated, never committed; `benchmark.json` records the
 generator version, git commit, command, library versions and font hashes.
 Generator contract: [`docs/specs/p1-0-synthetic-generator.md`](../docs/specs/p1-0-synthetic-generator.md).
 
-Every manifest key other than `sheet_id` becomes a metric breakdown.
+Every manifest key other than `sheet_id` and `cluster` becomes a metric
+breakdown. Sheets with the same `cluster` (a clean sheet and its degraded
+twin) are resampled together for confidence intervals.
 Predictions are a flat directory of `<sheet_id>.json`.
+
+## Frozen splits
+
+The synthetic part of benchmark `p1.0-synthetic-v1` is frozen in
+[`frozen/p1.0-synthetic-v1.lock.json`](frozen/p1.0-synthetic-v1.lock.json):
+`dev` 200 sheets, `test` 480 sheets (50 % held-out templates), each drawing
+clean and at one degraded level
+([spec P1.0d](../docs/specs/p1-0d-frozen-splits.md)). Rebuild a split, with
+every hash checked, instead of generating it by hand:
+
+```bash
+uv run drawing-build-benchmark --lock benchmarks/frozen/p1.0-synthetic-v1.lock.json \
+    --split dev --output /data/p1.0-dev
+```
+
+Tune on `dev` only. Score `test` only to report results.
 
 ## Commands
 
