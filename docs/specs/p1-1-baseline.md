@@ -76,7 +76,7 @@ in vLLM / TensorRT-LLM W4A16 is checked before `P1.2` picks one.
 ## Prompt, decoding and parsing (same for every model)
 
 - One versioned prompt file,
-  `src/drawing_extraction/baseline/prompts/extract-v1.txt`: the task, the
+  `src/drawing_extraction/baseline/prompts/extract-v2.txt` (v1 kept): the task, the
   `drawing-extraction/v1` field list, the labelling conventions (values as
   printed, units as printed, `null`/`[]` for absent, `N×` → `count`), and
   "answer with one JSON object only". Its SHA-256 is recorded in every run.
@@ -207,3 +207,15 @@ model's own processor.
   sheets; both students omit null keys (e.g. `thread_designation`), so their
   answers are schema-invalid and score as empty — a raw-baseline finding,
   left as is until dev prompt development.
+- 2026-11-20 deviation (owner): dev runs start without the HQ plan brief, on
+  the owner's explicit instruction ("do not make plans now, proceed with dev
+  runs"). Scope unchanged: `dev` only.
+- 2026-11-20 decision: prompt `extract-v2` (one targeted change: every
+  dimension key present, with an example). On the first 20 dev sheets at
+  2048 px, schema-valid answers rose from 0 (v1, 2-sheet smoke) to 14/20 (9B)
+  and 11/20 (4B); the remaining invalid answers are reading errors (thread
+  nominal "M4" for "4", datum letter as material condition). Prompt work
+  stops here to avoid fitting the prompt to dev; all models use v2.
+- 2026-11-20 decision: dev sweep run by `scripts/p1_1_dev_sweep.sh`
+  (teacher at 3307 px, then both students at 2048, 1024, 1536, 2560, 3307),
+  artifacts in `artifacts/p1.1/dev/<model>/<long side>/`.

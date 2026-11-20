@@ -17,7 +17,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from drawing_extraction.baseline import HARNESS_VERSION, load_prompt, prompt_sha256
+from drawing_extraction.baseline import DEFAULT_PROMPT, HARNESS_VERSION, load_prompt, prompt_sha256
 from drawing_extraction.baseline.backends import Backend, BackendError
 from drawing_extraction.baseline.image import resize_long_side
 from drawing_extraction.baseline.parse import parse_output
@@ -36,7 +36,7 @@ class RunConfig:
     split: str
     long_side: int
     output: Path
-    prompt: str = "extract-v1"
+    prompt: str = DEFAULT_PROMPT
     limit: int | None = None
     allow_test: bool = False
     resume: bool = False

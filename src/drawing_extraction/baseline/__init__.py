@@ -6,7 +6,7 @@ import hashlib
 from importlib import resources
 
 HARNESS_VERSION = "0.1.0"
-DEFAULT_PROMPT = "extract-v1"
+DEFAULT_PROMPT = "extract-v2"
 
 
 def load_prompt(name: str = DEFAULT_PROMPT) -> str:

@@ -423,7 +423,7 @@ def predict_main(argv: list[str] | None = None) -> int:
     parser.add_argument("--revision", help="Hugging Face revision (transformers backend)")
     parser.add_argument("--long-side", type=int, required=True, help="input long side in px")
     parser.add_argument("--output", type=Path, required=True, help="run directory")
-    parser.add_argument("--prompt", default="extract-v1")
+    parser.add_argument("--prompt", default="extract-v2")
     parser.add_argument("--max-new-tokens", type=int, default=4096)
     parser.add_argument("--num-ctx", type=int, default=16384)
     parser.add_argument("--limit", type=int, help="first N sheets only (smoke tests)")

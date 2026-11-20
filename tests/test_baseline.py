@@ -26,22 +26,23 @@ from drawing_extraction.schema import load_schema
 # ---------------------------------------------------------------- prompt
 
 
-def test_prompt_names_every_schema_field_and_enum() -> None:
-    prompt = load_prompt()
+@pytest.mark.parametrize("name", ["extract-v1", "extract-v2"])
+def test_prompt_names_every_schema_field_and_enum(name: str) -> None:
+    prompt = load_prompt(name)
     schema = load_schema()
     defs = schema["$defs"]
     for key in schema["properties"]:
         assert f'"{key}"' in prompt, key
     for key in schema["properties"]["title_block"]["properties"]:
         assert f'"{key}"' in prompt, key
-    for name in ("dimension", "gdt", "surface_finish", "bom_row"):
-        for key in defs[name]["properties"]:
-            assert f'"{key}"' in prompt, (name, key)
+    for part in ("dimension", "gdt", "surface_finish", "bom_row"):
+        for key in defs[part]["properties"]:
+            assert f'"{key}"' in prompt, (part, key)
     for value in defs["dimension"]["properties"]["kind"]["enum"]:
         assert f'"{value}"' in prompt, value
     for value in defs["gdt"]["properties"]["characteristic"]["enum"]:
         assert f'"{value}"' in prompt, value
-    assert prompt_sha256(prompt) == prompt_sha256(load_prompt("extract-v1"))
+    assert prompt_sha256(prompt) == prompt_sha256(load_prompt(name))
 
 
 # ---------------------------------------------------------------- parsing
