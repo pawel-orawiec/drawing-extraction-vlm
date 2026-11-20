@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benchmark spot-check</title>
+<style>
+:root {
+  --bg: #f6f6f4; --panel: #ffffff; --text: #1d1d1b; --muted: #6b6b66;
+  --line: #deded8; --accent: #2f5fb3; --yes: #2e7d4f; --no: #b3261e; --unsure: #a86b00;
+  --sheet-bg: #e9e9e4;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161615; --panel: #1f1f1d; --text: #ecece8; --muted: #a2a29b;
+    --line: #34342f; --accent: #7fa5ec; --yes: #5fbf86; --no: #f08a83; --unsure: #e0ad4d;
+    --sheet-bg: #2a2a27;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center;
+  padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--panel); }
+header h1 { font-size: 16px; margin: 0; }
+header .grow { flex: 1; }
+button, select { font: inherit; color: var(--text); background: var(--panel);
+  border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; cursor: pointer; }
+button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+main { display: grid; grid-template-columns: minmax(0, 1fr) 440px; height: calc(100vh - 54px); }
+@media (max-width: 900px) { main { grid-template-columns: 1fr; height: auto; }
+  #viewer { height: 70vh; } }
+#viewer { position: relative; overflow: auto; background: var(--sheet-bg); }
+#viewer img { display: block; margin: 0 auto; background: #fff; cursor: zoom-in; }
+#viewer.fit img { max-width: 100%; max-height: 100%; object-fit: contain; height: 100%; }
+#viewer.zoomed img { cursor: zoom-out; max-width: none; }
+aside { overflow: auto; padding: 14px 16px 40px; background: var(--panel); border-left: 1px solid var(--line); }
+.meta { color: var(--muted); font-size: 13px; }
+.sid { font: 600 15px ui-monospace, Menlo, monospace; }
+h2 { font-size: 14px; margin: 18px 0 6px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.item { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.item p { margin: 0 0 6px; }
+.choices { display: flex; gap: 6px; }
+.choices label { border: 1px solid var(--line); border-radius: 6px; padding: 3px 10px; cursor: pointer; user-select: none; }
+.choices input { display: none; }
+.choices input[value=yes]:checked + span { color: var(--yes); font-weight: 600; }
+.choices input[value=no]:checked + span { color: var(--no); font-weight: 600; }
+.choices input[value=unsure]:checked + span { color: var(--unsure); font-weight: 600; }
+.choices label:has(input:checked) { border-color: currentColor; }
+textarea { width: 100%; min-height: 64px; font: inherit; color: var(--text); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 6px; padding: 6px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+td, th { text-align: left; padding: 3px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 500; }
+.mono { font-family: ui-monospace, Menlo, monospace; }
+.absent { color: var(--muted); font-style: italic; }
+.nav { display: flex; gap: 8px; align-items: center; margin-top: 10px; }
+.status-done { color: var(--yes); } .status-flag { color: var(--no); }
+.help { font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Benchmark spot-check</h1>
+  <span id="progress" class="meta"></span>
+  <span class="grow"></span>
+  <span><button data-zoom="fit">Fit</button> <button data-zoom="1">100 %</button> <button data-zoom="2">200 %</button></span>
+  <select id="jump" aria-label="Go to sheet"></select>
+  <button id="prev" title="Previous sheet (←)">←</button>
+  <button id="next" title="Next sheet (→)">→</button>
+  <label class="meta"><input type="file" id="load" accept=".json" hidden><button id="loadbtn">Load results…</button></label>
+  <button id="save" class="primary">Save results</button>
+</header>
+<main>
+  <div id="viewer" class="fit">
+    <img id="sheet" alt="drawing sheet">
+  </div>
+  <aside id="panel"></aside>
+</main>
+<script>
+const DATA = /*SPOT_CHECK_DATA*/null;
+const KEY = "spot-check:" + DATA.sample_sha256;
+let state = { sheets: {} };
+try { const s = localStorage.getItem(KEY); if (s) state = JSON.parse(s); } catch (e) {}
+let index = 0;
+try { index = Math.min(+(localStorage.getItem(KEY + ":index") || 0), DATA.sheets.length - 1); } catch (e) {}
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); localStorage.setItem(KEY + ":index", index); } catch (e) {} };
+const entry = (sid) => (state.sheets[sid] ||= { answers: {}, note: "" });
+const itemKeys = Object.keys(DATA.items);
+const statusOf = (sid) => {
+  const a = (state.sheets[sid] || {}).answers || {};
+  if (itemKeys.some((k) => a[k] && a[k] !== "yes")) return "flag";
+  return itemKeys.every((k) => a[k]) ? "done" : "open";
+};
+
+function tol(t) {
+  if (!t) return '<span class="absent">no tolerance</span>';
+  if (t.type === "symmetric") return "± " + t.value;
+  if (t.type === "deviation") return `upper ${t.upper} / lower ${t.lower}`;
+  if (t.type === "limits") return `limits ${t.max} / ${t.min} <span class="absent">(nominal not printed)</span>`;
+  if (t.type === "fit") return "fit " + t.designation;
+  return esc(JSON.stringify(t));
+}
+const KIND = { linear: "", diameter: "⌀", radius: "R", angular: "∠", chamfer: "", thread: "" };
+function dimension(d) {
+  let v = (KIND[d.kind] ?? d.kind + " ") + d.nominal;
+  if (d.kind === "angular") v += "°";
+  if (d.kind === "chamfer" && d.angle) v += " × " + d.angle + "°";
+  if (d.thread_designation) v = d.thread_designation + ` <span class="absent">(major ⌀ ${d.nominal})</span>`;
+  return `<td>${d.count > 1 ? d.count + "×" : ""}</td><td>${d.kind}</td><td class="mono">${v}</td><td class="mono">${tol(d.tolerance)}</td>`;
+}
+const MC = { M: "Ⓜ", L: "Ⓛ" };
+function gdt(g) {
+  return `<td>${g.characteristic.replace(/_/g, " ")}</td><td class="mono">${g.diameter_zone ? "⌀" : ""}${g.tolerance}${g.material_condition ? " " + MC[g.material_condition] : ""}</td><td class="mono">${g.datums.length ? g.datums.join(" | ") : '<span class="absent">none</span>'}</td>`;
+}
+function table(head, rows) {
+  if (!rows.length) return '<p class="absent">none listed — check that the sheet has none</p>';
+  return `<table><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr>${rows.map((r) => `<tr>${r}</tr>`).join("")}</table>`;
+}
+function degradation(d) {
+  if (!d || !d.level) return "clean render (level 0)";
+  const parts = [`level ${d.level}`, `rotation ${d.rotation_deg}°`, `effective ${d.effective_dpi} DPI`];
+  parts.push(d.stamp ? `stamp “${esc(d.stamp.text)}”` : "no stamp");
+  parts.push(d.folds.length ? `${d.folds.length} fold line(s)` : "no fold");
+  return parts.join(" · ");
+}
+
+function render() {
+  const s = DATA.sheets[index];
+  const e = entry(s.sheet_id);
+  const r = s.record;
+  $("sheet").src = s.image;
+  const tb = r.title_block;
+  const tbRows = Object.keys(tb).map((k) => `<td>${k.replace(/_/g, " ")}</td><td class="mono">${tb[k] === null ? '<span class="absent">absent (blank on sheet)</span>' : esc(tb[k])}</td>`);
+  $("panel").innerHTML = `
+    <div class="sid">${esc(s.sheet_id)}</div>
+    <div class="meta">${s.split} split · template ${esc(s.template)} · ${degradation(s.degradation)}</div>
+    <div class="nav"><span class="meta">Sheet ${index + 1} of ${DATA.sheets.length}</span></div>
+    <h2>Checklist</h2>
+    <div class="help">Click the image to zoom at that point. Answer every question; explain every “no” or “unsure” in the note.</div>
+    ${itemKeys.map((k, i) => `
+      <div class="item"><p><b>${i + 1}. ${k.replace(/_/g, " ")}</b> — ${esc(DATA.items[k])}</p>
+      <div class="choices">${DATA.answers.map((a) => `<label><input type="radio" name="${k}" value="${a}" ${e.answers[k] === a ? "checked" : ""}><span>${a}</span></label>`).join("")}</div></div>`).join("")}
+    <h2>Note</h2>
+    <textarea id="note" placeholder="What is wrong or unclear, and where on the sheet?">${esc(e.note || "")}</textarea>
+    <h2>Labels: dimensions (${r.dimensions.length})</h2>
+    ${table(["count", "kind", "value", "tolerance"], r.dimensions.map(dimension))}
+    <h2>Labels: GD&amp;T frames (${r.gdt.length})</h2>
+    ${table(["characteristic", "zone", "datums"], r.gdt.map(gdt))}
+    <h2>Labels: datum symbols</h2>
+    ${r.datums.length ? `<p class="mono">${r.datums.join(", ")}</p>` : '<p class="absent">none listed — check that the sheet has none</p>'}
+    <h2>Labels: surface finish</h2>
+    ${table(["parameter", "value", "symbols on sheet"], r.surface_finish.map((f) => `<td>${f.parameter}</td><td class="mono">${f.value}</td><td>${f.count}</td>`))}
+    <h2>Labels: title block</h2>
+    ${table(["field", "value"], tbRows)}
+    <h2>Labels: parts list (${r.bom.length})</h2>
+    ${table(["item", "part number", "description", "qty", "material"], r.bom.map((b) => `<td>${esc(b.item ?? "")}</td><td class="mono">${esc(b.part_number ?? "")}</td><td>${esc(b.description ?? "")}</td><td>${b.quantity ?? ""}</td><td>${esc(b.material ?? "")}</td>`))}
+  `;
+  $("panel").querySelectorAll("input[type=radio]").forEach((input) =>
+    input.addEventListener("change", () => { e.answers[input.name] = input.value; persist(); refresh(); }));
+  $("note").addEventListener("input", (ev) => { e.note = ev.target.value; persist(); });
+  $("panel").scrollTop = 0;
+  persist();
+  refresh();
+}
+
+function refresh() {
+  const statuses = DATA.sheets.map((s) => statusOf(s.sheet_id));
+  const done = statuses.filter((x) => x !== "open").length;
+  const flagged = statuses.filter((x) => x === "flag").length;
+  $("progress").textContent = `${done} / ${DATA.sheets.length} reviewed · ${flagged} flagged`;
+  $("jump").innerHTML = DATA.sheets.map((s, i) =>
+    `<option value="${i}" ${i === index ? "selected" : ""}>${statuses[i] === "done" ? "✓" : statuses[i] === "flag" ? "✗" : "·"} ${i + 1}. ${esc(s.sheet_id)}</option>`).join("");
+}
+
+function go(i) { if (i >= 0 && i < DATA.sheets.length) { index = i; setZoom("fit"); render(); } }
+$("prev").onclick = () => go(index - 1);
+$("next").onclick = () => go(index + 1);
+$("jump").onchange = (ev) => go(+ev.target.value);
+document.addEventListener("keydown", (ev) => {
+  if (ev.target.tagName === "TEXTAREA") return;
+  if (ev.key === "ArrowLeft") go(index - 1);
+  if (ev.key === "ArrowRight") go(index + 1);
+});
+
+const viewer = $("viewer"), img = $("sheet");
+function setZoom(z, fx = 0.5, fy = 0.5) {
+  if (z === "fit") { viewer.className = "fit"; img.style.width = ""; return; }
+  viewer.className = "zoomed";
+  img.style.width = img.naturalWidth * z + "px";
+  img.style.height = "auto";
+  viewer.scrollLeft = fx * img.offsetWidth - viewer.clientWidth / 2;
+  viewer.scrollTop = fy * img.offsetHeight - viewer.clientHeight / 2;
+}
+img.addEventListener("click", (ev) => {
+  if (viewer.className === "fit") {
+    const b = img.getBoundingClientRect();
+    setZoom(1, (ev.clientX - b.left) / b.width, (ev.clientY - b.top) / b.height);
+  } else setZoom("fit");
+});
+document.querySelectorAll("[data-zoom]").forEach((b) => b.onclick = () => setZoom(b.dataset.zoom === "fit" ? "fit" : +b.dataset.zoom));
+
+$("save").onclick = () => {
+  const out = {
+    benchmark_version: DATA.benchmark_version, lock_sha256: DATA.lock_sha256, sample_sha256: DATA.sample_sha256,
+    reviewer: "project owner", saved: new Date().toISOString(), checklist: DATA.items,
+    sheets: DATA.sheets.map((s) => ({ sheet_id: s.sheet_id, answers: entry(s.sheet_id).answers, note: entry(s.sheet_id).note || "", resolution: entry(s.sheet_id).resolution || "" })),
+  };
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 2) + "\n"], { type: "application/json" }));
+  a.download = "spot-check-results.json";
+  a.click();
+};
+$("loadbtn").onclick = () => $("load").click();
+$("load").onchange = async (ev) => {
+  const f = ev.target.files[0]; if (!f) return;
+  try {
+    const loaded = JSON.parse(await f.text());
+    if (loaded.sample_sha256 !== DATA.sample_sha256) { alert("This results file is for a different sample."); return; }
+    state = { sheets: {} };
+    for (const s of loaded.sheets) state.sheets[s.sheet_id] = { answers: s.answers || {}, note: s.note || "", resolution: s.resolution || "" };
+    persist(); render();
+  } catch (err) { alert("Could not read the file: " + err); }
+};
+render();
+</script>
+</body>
+</html>

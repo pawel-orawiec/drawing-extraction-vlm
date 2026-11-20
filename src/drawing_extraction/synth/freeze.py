@@ -105,7 +105,7 @@ def _produce(
     return rows
 
 
-def _run(entries: list[Entry], output: Path | None, jobs: int) -> dict[str, dict[str, Any]]:
+def regenerate(entries: list[Entry], output: Path | None, jobs: int) -> dict[str, dict[str, Any]]:
     drawings = list(_drawings(entries))
     target = str(output) if output is not None else None
     if jobs <= 1:
@@ -117,7 +117,7 @@ def _run(entries: list[Entry], output: Path | None, jobs: int) -> dict[str, dict
 
 def freeze(jobs: int) -> dict[str, Any]:
     entries = plan()
-    produced = _run(entries, None, jobs)
+    produced = regenerate(entries, None, jobs)
     return {
         "benchmark_version": BENCHMARK_VERSION,
         "generator_version": GENERATOR_VERSION,
@@ -154,6 +154,18 @@ def check_lock(lock: dict[str, Any]) -> list[str]:
     return problems
 
 
+def hash_mismatches(
+    lock: dict[str, Any], entries: list[Entry], produced: dict[str, dict[str, Any]]
+) -> list[str]:
+    expected = {s["sheet_id"]: s["sha256"] for s in lock["sheets"]}
+    return [
+        f"{e.sheet_id}: {kind} {produced[e.sheet_id]['sha256'][kind]} != lock {want}"
+        for e in entries
+        for kind, want in expected[e.sheet_id].items()
+        if produced[e.sheet_id]["sha256"][kind] != want
+    ]
+
+
 def build(
     lock_path: Path,
     split: str,
@@ -174,15 +186,9 @@ def build(
     entries = [e for e in plan() if e.split == split]
     if not entries:
         raise FreezeError(f"lock has no {split!r} sheets")
-    expected = {s["sheet_id"]: s["sha256"] for s in lock["sheets"] if s["split"] == split}
     output.mkdir(parents=True, exist_ok=True)
-    produced = _run(entries, output, jobs)
-    mismatches = [
-        f"{e.sheet_id}: {kind} {produced[e.sheet_id]['sha256'][kind]} != lock {want}"
-        for e in entries
-        for kind, want in expected[e.sheet_id].items()
-        if produced[e.sheet_id]["sha256"][kind] != want
-    ]
+    produced = regenerate(entries, output, jobs)
+    mismatches = hash_mismatches(lock, entries, produced)
     if mismatches:
         return mismatches
     info = {

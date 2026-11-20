@@ -42,6 +42,22 @@ uv run drawing-build-benchmark --lock benchmarks/frozen/p1.0-synthetic-v1.lock.j
 
 Tune on `dev` only. Score `test` only to report results.
 
+### Human spot-check
+
+30 sheets fixed in code (all templates, both splits, every level) are
+reviewed by a person against six questions
+([spec P1.0e](../docs/specs/p1-0e-spot-check.md)):
+
+```bash
+uv run drawing-spot-check prepare --lock benchmarks/frozen/p1.0-synthetic-v1.lock.json
+# open build/spot-check/review.html, answer, press "Save results", then:
+uv run drawing-spot-check verify --lock benchmarks/frozen/p1.0-synthetic-v1.lock.json \
+    --results benchmarks/spot-check/p1.0-synthetic-v1.results.json
+```
+
+`verify` exits 0 only when every sheet is answered and every `no` or `unsure`
+has a note and a resolution.
+
 ## Commands
 
 ```bash

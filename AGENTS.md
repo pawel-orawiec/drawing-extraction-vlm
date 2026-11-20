@@ -22,8 +22,9 @@ with the seen template `iso_a3_v1` and the held-out templates `iso_a3_h1` and
 `asme_b_h1` (inch) per `docs/specs/p1-0b-heldout-templates.md`, and
 degradation levels 1–3 per `docs/specs/p1-0c-degradation.md`. The synthetic
 `dev`/`test` splits are frozen in `benchmarks/frozen/p1.0-synthetic-v1.lock.json`
-per `docs/specs/p1-0d-frozen-splits.md`. Next: the human-drafted slice and the
-30-sheet human spot-check.
+per `docs/specs/p1-0d-frozen-splits.md`. The spot-check tooling is ready per
+`docs/specs/p1-0e-spot-check.md`; the review itself and the human-drafted
+slice are owner work and still open.
 Do not start fine-tuning, engine work or kernels before `P1.0` and `P1.1` have
 accepted specs.
 

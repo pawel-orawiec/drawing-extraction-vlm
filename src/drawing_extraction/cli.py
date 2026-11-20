@@ -343,3 +343,46 @@ def textlayer_main(argv: list[str] | None = None) -> int:
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(json.dumps(report_json, indent=2, ensure_ascii=False) + "\n")
     return 0 if checked and passed["objects"] == checked else 1
+
+
+def spot_check_main(argv: list[str] | None = None) -> int:
+    import os
+
+    from drawing_extraction.synth.freeze import FreezeError
+    from drawing_extraction.synth.spotcheck import prepare, summary, verify
+
+    parser = argparse.ArgumentParser(
+        description="Prepare or verify the human spot-check of the frozen benchmark (spec P1.0e)."
+    )
+    sub = parser.add_subparsers(dest="action", required=True)
+    prep = sub.add_parser("prepare", help="regenerate the sample and write review.html")
+    prep.add_argument("--lock", type=Path, required=True)
+    prep.add_argument("--output", type=Path, default=Path("build/spot-check"))
+    prep.add_argument("--jobs", type=int, default=os.cpu_count() or 1)
+    ver = sub.add_parser("verify", help="check a results file downloaded from review.html")
+    ver.add_argument("--lock", type=Path, required=True)
+    ver.add_argument("--results", type=Path, required=True)
+    args = parser.parse_args(argv)
+    try:
+        if args.action == "prepare":
+            mismatches = prepare(args.lock, args.output, args.jobs)
+            for line in mismatches[:20]:
+                print(f"MISMATCH {line}", file=sys.stderr)
+            if mismatches:
+                print(f"error: {len(mismatches)} hash mismatches; no page written", file=sys.stderr)
+                return 1
+            print(f"open {(args.output / 'review.html').resolve()} in a browser")
+            return 0
+        results = json.loads(args.results.read_text())
+        problems = verify(args.lock, results)
+    except FreezeError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    for problem in problems:
+        print(f"PROBLEM {problem}")
+    counts = summary(results)
+    print(
+        f"{counts['sheets']} sheets: {counts['passed']} passed, {counts['flagged']} flagged; "
+        f"{len(problems)} problems"
+    )
+    return 1 if problems else 0
