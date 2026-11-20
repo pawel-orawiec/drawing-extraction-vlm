@@ -1,8 +1,7 @@
 # Spec P1.1 — teacher vs raw student baseline and visual-token budget
 
-**Status:** draft 2026-11-20. Open questions Q1–Q3 below are the owner's to
-decide; nothing here runs a model until they are answered and this spec is
-accepted.
+**Status:** draft 2026-11-20. Models decided by the owner (see "Owner decisions"); nothing runs until
+this spec is accepted and the HQ plan brief for `P1.1` is approved.
 **Parent:** [`docs/roadmap.md`](../roadmap.md) gate `P1.1`; benchmark and
 evaluator from [`p1-0-eval-benchmark.md`](p1-0-eval-benchmark.md).
 
@@ -29,30 +28,40 @@ resolution drives latency and memory in `P1.3` and `P2.x`.
   the whole benchmark. A configuration change after a `test` score is a new
   configuration, reported as such, never a replacement.
 
-## Models
+## Models (decided 2026-11-20)
 
-### Student (raw, no training)
+Local models found on the workstation (2026-11-20): ollama `qwen3.6:27b`
+(Q4_K_M, vision, Apache-2.0), `qwen3.5:9b`, `qwen3.5-27b-ud`,
+`qwen3.5:35b-a3b`, Gemma 4 variants, `qwen3-vl:8b`; Hugging Face cache
+`unsloth/Qwen3.5-9B` (BF16). Every model below is pinned by revision or
+digest, and its license is read from that revision and recorded in ADR 0002
+(model family) before results are published.
 
-Two candidates, both scored, so `P1.2` can pick by quality and by
-fine-tuning memory:
+### Student (raw, no training): newest small family
 
-| Candidate | Size | License (to verify on the pinned model card) | BF16 weights |
-|---|---|---|---|
-| `Qwen/Qwen3-VL-8B-Instruct` | 8B | Apache-2.0 | ≈ 17 GB |
-| `Qwen/Qwen3-VL-4B-Instruct` | 4B | Apache-2.0 | ≈ 9 GB |
+The student must run in plain PyTorch BF16 on the 24 GB card (this gate),
+be fine-tuned (`P1.2`) and be compared BF16 vs W4A16 (`P1.3`), so it is
+≤ ~9B.
 
-Pinned by Hugging Face revision hash; the license is read from that revision
-and recorded in an ADR (`docs/adr/0002`, model family) before results are
-published. Alternatives if a license or memory check fails: InternVL3.5-8B,
-Granite Vision 4B (both to be verified the same way).
+| Candidate | Size | License (to verify) | BF16 weights | Note |
+|---|---|---|---|---|
+| `Qwen3.5-9B` | 9B | Apache-2.0 | ≈ 18 GB | already in the HF cache; tight at high resolution |
+| `Qwen3.5-4B` | 4B | Apache-2.0 | ≈ 9 GB | cheapest to fine-tune |
 
-### Teacher (quality reference)
+Qwen3.5 uses hybrid linear attention; support in the fine-tuning stack and
+in vLLM / TensorRT-LLM W4A16 is checked before `P1.2` picks one.
 
-Not run on the RTX 3090; recorded with `"platform": "api:<provider>"`, never
-`rtx3090_server`. Benchmark sheets are synthetic or owner-drafted, so sending
-them to an API exposes no confidential data. Using teacher outputs as
-**training data** (`P1.2`) additionally needs an ADR showing the provider's
-terms allow it (`AGENTS.md` data rules); `P1.1` uses them only for scoring.
+### Teacher (quality reference): newest large model, local
+
+- **`Qwen3.8-27B`**, 4-bit quantized (GGUF Q4_K_M via ollama / llama.cpp),
+  run on the RTX 3090 (`"platform": "rtx3090_server"`, engine and
+  quantization recorded). Not a PyTorch BF16 run; its score is "teacher at
+  Q4", not the BF16 model's score.
+- Fallback and second reference: `qwen3.6:27b` (already local).
+- Thinking mode off, temperature 0; the exact ollama options are recorded.
+- Local and open-weight: no API cost, no data leaves the machine, and no
+  terms-of-use question if teacher outputs later become training data
+  (license still recorded in the ADR).
 
 ## Prompt, decoding and parsing (same for every model)
 
@@ -75,8 +84,8 @@ The image's long side is resized (aspect kept, area-averaging) to
 **1024, 1536, 2048, 2560 and 3307 px** (3307 = full 200 DPI A3; B-size sheets
 scale accordingly), then handed to the model's own processor. The actual
 visual-token count per sheet is read from the processor and reported, since
-it differs per model family. Sweep on `dev` for both students; the teacher at
-its provider's maximum supported resolution (recorded).
+it differs per model family. Sweep on `dev` for every student candidate; the teacher at full
+resolution (or the largest that fits, recorded).
 
 ## Measurements and outputs
 
@@ -103,37 +112,33 @@ Per (model, revision, resolution) configuration:
   configuration (no CPU offload, which would change the engine).
 - A non-deterministic rerun (same config, 10 dev sheets, different output
   text) is investigated before any result is reported.
-- A teacher API error is retried at most 3 times; a sheet still failing is an
-  invalid prediction and is counted, not dropped.
+- A teacher run error (timeout, crash) is retried at most 3 times; a sheet
+  still failing is an invalid prediction and is counted, not dropped.
 
 ## Acceptance
 
-- [ ] Q1–Q3 answered; ADR 0002 records the student family, revisions and
+- [x] Q1–Q3 answered.
+- [ ] ADR 0002 records the student family, revisions and
       licenses.
 - [ ] Parser and run harness tested without a GPU (fixtures of raw outputs:
       fenced, unfenced, truncated, extra text).
-- [ ] Dev sweep: both students at all five resolutions (or "does not fit"),
+- [ ] Dev sweep: every student candidate at all five resolutions (or "does not fit"),
       with tokens, memory and metrics; quality-vs-tokens plot from the
       artifacts.
-- [ ] Dev: teacher scored once at its maximum resolution.
+- [ ] Dev: teacher scored once at the full 3307 px resolution (or its largest that fits).
 - [ ] Decision log names the `test` configuration of each model before any
       `test` run.
-- [ ] After `P1.0` acceptance: teacher and both students scored on `test`,
+- [ ] After `P1.0` acceptance: teacher and the chosen students scored on `test`,
       reported with intervals and breakdowns; latency per `AGENTS.md` rule 1
       for the students.
 - [ ] `ruff`, `mypy --strict`, `pytest` pass.
 
-## Open questions for the owner
+## Owner decisions
 
-- **Q1 — Teacher.** (a) a large open-weights model through a hosted API
-  (e.g. Qwen3-VL-235B-A22B, Apache-2.0): its outputs can later be training
-  data without a terms question; (b) a commercial frontier model: probably
-  stronger, but its terms must be checked before outputs train anything;
-  (c) both, (b) only as a quality ceiling. Recommended: (a), optionally (c)
-  if the API cost is acceptable.
-- **Q2 — Student candidates.** Recommended: Qwen3-VL-8B and Qwen3-VL-4B as
-  above.
-- **Q3 — API budget.** One teacher pass over `dev` + `test` is 680 sheets.
+- **Q1 teacher / Q2 students** (2026-11-20): newest models; the 27B is the
+  teacher (Qwen3.8-27B Q4 local, `qwen3.6:27b` fallback); students
+  Qwen3.5-9B and Qwen3.5-4B. Roadmap gates unchanged.
+- **Q3 API budget:** not needed (teacher is local).
 
 ## Out of scope
 
@@ -148,3 +153,9 @@ model's own processor.
   human-drafted slice too).
 - 2026-11-20 decision: resolution sweep by long side in pixels, visual tokens
   measured, because token counts are not comparable across model families.
+- 2026-11-20 decision: student candidates widened to Qwen3.5-9B / 4B plus
+  Qwen3-VL-8B (superseded by the next entry; owner asked about newer models; Qwen3.6 / 3.8 open weights
+  are 27B+ and do not fit BF16 on 24 GB).
+- 2026-11-20 decision (owner): newest models only; Qwen3-VL dropped. Teacher
+  Qwen3.8-27B Q4 run locally; students Qwen3.5-9B / 4B in BF16 (gates need
+  a BF16-runnable, fine-tunable student on 24 GB).
