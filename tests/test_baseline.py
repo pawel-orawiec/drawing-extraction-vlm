@@ -281,3 +281,21 @@ def test_ollama_backend_reports_unreachable_server() -> None:
     backend = OllamaBackend("m:1", host="http://127.0.0.1:9", timeout=2)
     with pytest.raises(BackendError):
         backend.generate(b"x", "p")
+
+
+# ---------------------------------------------------------------- transformers helpers
+
+
+def test_transformers_backend_helpers_without_gpu(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from drawing_extraction.baseline import backends
+
+    assert backends._as_list(None) == []
+    assert backends._as_list(7) == [7]
+    assert backends._as_list([1, 2]) == [1, 2]
+    card = tmp_path / "README.md"
+    card.write_text("---\nlicense: apache-2.0\npipeline_tag: image-text-to-text\n---\n# Model\n")
+    hub = pytest.importorskip("huggingface_hub")
+    monkeypatch.setattr(hub, "hf_hub_download", lambda *a, **k: str(card))
+    assert backends._hf_license("org/model", "abc") == "apache-2.0"

@@ -43,17 +43,27 @@ The student must run in plain PyTorch BF16 on the 24 GB card (this gate),
 be fine-tuned (`P1.2`) and be compared BF16 vs W4A16 (`P1.3`), so it is
 ≤ ~9B.
 
-| Candidate | Size | License (to verify) | BF16 weights | Note |
+| Candidate | Revision (pinned) | License (model card) | BF16 weights | Note |
 |---|---|---|---|---|
-| `Qwen3.5-9B` | 9B | Apache-2.0 | ≈ 18 GB | already in the HF cache; tight at high resolution |
-| `Qwen3.5-4B` | 4B | Apache-2.0 | ≈ 9 GB | cheapest to fine-tune |
+| `Qwen/Qwen3.5-9B` | `c202236235762e1c871ad0ccb60c8ee5ba337b9a` | apache-2.0 | 19.3 GB | tight at high resolution |
+| `Qwen/Qwen3.5-4B` | `851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a` | apache-2.0 | 9.3 GB | cheapest to fine-tune |
+
+Official `Qwen/` repos, not re-uploads (the cached `unsloth/Qwen3.5-9B` is
+not used). Both are `image-text-to-text`; the processor (patch 16, merge 2,
+i.e. 32 × 32 px per visual token) allows up to 16.7 Mpx, above the full A3
+image (7.7 Mpx), so the harness resolution is what the model sees.
+Engine: `torch 2.10.0+cu128`, `transformers 5.5.0`, SDPA attention, optional
+`gpu` extra (`uv run --extra gpu ...`); benchmark libraries (numpy, Pillow,
+pypdfium2, reportlab) are unchanged in `uv.lock`, so frozen hashes hold.
 
 Qwen3.5 uses hybrid linear attention; support in the fine-tuning stack and
 in vLLM / TensorRT-LLM W4A16 is checked before `P1.2` picks one.
 
 ### Teacher (quality reference): newest large model, local
 
-- **`Qwen3.8-27B`**, 4-bit quantized (GGUF Q4_K_M via ollama / llama.cpp),
+- **`Qwen3.8-27B`**, 4-bit quantized: ollama `qwen3.8:27b`, digest
+  `aaee06c39dcf…`, 27.3B, Q4_K_M, capabilities include vision, license
+  Apache (ollama 0.40.16, llama.cpp runner),
   run on the RTX 3090 (`"platform": "rtx3090_server"`, engine and
   quantization recorded). Not a PyTorch BF16 run; its score is "teacher at
   Q4", not the BF16 model's score.
@@ -119,7 +129,9 @@ parsing succeeds, and `sheets.jsonl` (status, prompt/output tokens,
 truncation, wall seconds — informational, not a latency benchmark).
 `--resume` continues an interrupted run only with identical benchmark,
 split, resolution, prompt and model. `--split test` is refused without
-`--allow-test`. The PyTorch BF16 backend for the students is the next slice.
+`--allow-test`. `--backend transformers --model Qwen/Qwen3.5-9B --revision <sha>` runs a
+student in BF16 and also records visual-token count, image grid and peak GPU
+memory per sheet; out-of-memory is reported as a failed sheet.
 
 ## Failure behaviour
 
@@ -133,8 +145,8 @@ split, resolution, prompt and model. `--split test` is refused without
 ## Acceptance
 
 - [x] Q1–Q3 answered.
-- [ ] ADR 0002 records the student family, revisions and
-      licenses.
+- [x] ADR 0002 records the student family, revisions and licenses
+      ([`0002-model-family.md`](../adr/0002-model-family.md)).
 - [x] Parser and run harness tested without a GPU (fixtures of raw outputs:
       fenced, unfenced, truncated, extra text; fake ollama server; oracle
       answers score 1.0; failures counted, not dropped; resume; `test`
@@ -183,3 +195,7 @@ model's own processor.
 - 2026-11-20 decision: parser also drops one leading `<think>` block, since
   Qwen3.x can emit one even with thinking requested off; nothing else is
   repaired.
+- 2026-11-20 decision: students pinned to the official `Qwen/` revisions above
+  (Apache-2.0 on the model card at those revisions); teacher digest recorded.
+- 2026-11-20 decision: GPU packages are an optional `gpu` extra so the default
+  quality gates stay CPU-only.

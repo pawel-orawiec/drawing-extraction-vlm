@@ -405,7 +405,12 @@ def spot_check_main(argv: list[str] | None = None) -> int:
 
 
 def predict_main(argv: list[str] | None = None) -> int:
-    from drawing_extraction.baseline.backends import BackendError, OllamaBackend
+    from drawing_extraction.baseline.backends import (
+        Backend,
+        BackendError,
+        OllamaBackend,
+        TransformersBackend,
+    )
     from drawing_extraction.baseline.run import RunConfig, RunError, run
 
     parser = argparse.ArgumentParser(
@@ -413,8 +418,9 @@ def predict_main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--benchmark", type=Path, required=True)
     parser.add_argument("--split", required=True, choices=["dev", "test"])
-    parser.add_argument("--backend", required=True, choices=["ollama"])
-    parser.add_argument("--model", required=True, help="e.g. qwen3.8:27b")
+    parser.add_argument("--backend", required=True, choices=["ollama", "transformers"])
+    parser.add_argument("--model", required=True, help="e.g. qwen3.8:27b or Qwen/Qwen3.5-9B")
+    parser.add_argument("--revision", help="Hugging Face revision (transformers backend)")
     parser.add_argument("--long-side", type=int, required=True, help="input long side in px")
     parser.add_argument("--output", type=Path, required=True, help="run directory")
     parser.add_argument("--prompt", default="extract-v1")
@@ -428,7 +434,15 @@ def predict_main(argv: list[str] | None = None) -> int:
         help="required for --split test; only for configurations frozen in the decision log",
     )
     args = parser.parse_args(argv)
-    backend = OllamaBackend(args.model, max_new_tokens=args.max_new_tokens, num_ctx=args.num_ctx)
+    backend: Backend
+    if args.backend == "ollama":
+        backend = OllamaBackend(
+            args.model, max_new_tokens=args.max_new_tokens, num_ctx=args.num_ctx
+        )
+    else:
+        backend = TransformersBackend(
+            args.model, revision=args.revision, max_new_tokens=args.max_new_tokens
+        )
     config = RunConfig(
         benchmark=args.benchmark,
         split=args.split,

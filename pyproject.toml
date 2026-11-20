@@ -16,6 +16,15 @@ dependencies = [
     "reportlab>=5.1",
 ]
 
+[project.optional-dependencies]
+# P1.1 students in plain PyTorch BF16 (RTX 3090, CUDA 12.8 wheels):
+# uv run --extra gpu drawing-predict --backend transformers ...
+gpu = [
+    "torch==2.10.0",
+    "torchvision==0.25.0",
+    "transformers==5.5.0",
+]
+
 [project.scripts]
 drawing-eval = "drawing_extraction.cli:evaluate_main"
 drawing-validate-record = "drawing_extraction.cli:validate_main"
@@ -62,3 +71,17 @@ ignore_missing_imports = true
 [tool.pytest.ini_options]
 addopts = "--strict-config --strict-markers -ra"
 testpaths = ["tests"]
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu128" }]
+torchvision = [{ index = "pytorch-cu128" }]
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+# The `gpu` extra is optional; the default quality gates run without it.
+[[tool.mypy.overrides]]
+module = ["torch", "torch.*", "transformers", "transformers.*", "huggingface_hub", "huggingface_hub.*"]
+ignore_missing_imports = true

@@ -25,6 +25,10 @@ degradation levels 1–3 per `docs/specs/p1-0c-degradation.md`. The synthetic
 per `docs/specs/p1-0d-frozen-splits.md`. The spot-check tooling is ready per
 `docs/specs/p1-0e-spot-check.md`; the review itself and the human-drafted
 slice are owner work and still open.
+`P1.1` (spec `docs/specs/p1-1-baseline.md`, draft; models in
+`docs/adr/0002-model-family.md`): the prediction harness `drawing-predict`
+(ollama teacher, PyTorch BF16 students via `uv run --extra gpu`) is built
+and tested without inference; model runs wait for the approved plan brief.
 Do not start fine-tuning, engine work or kernels before `P1.0` and `P1.1` have
 accepted specs.
 

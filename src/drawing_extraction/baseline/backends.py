@@ -117,3 +117,148 @@ class OllamaBackend:
             seconds=seconds,
             extra={"thinking_chars": len(message.get("thinking") or "")},
         )
+
+
+@dataclass
+class TransformersBackend:
+    """Raw student in plain PyTorch BF16 (Hugging Face transformers), batch size 1.
+
+    Needs the `gpu` extra. The model's own processor sees the image already
+    resized by the harness; its pixel limit is checked to be above the
+    sweep's largest image so it never silently downsizes further.
+    """
+
+    model_id: str
+    revision: str | None = None
+    max_new_tokens: int = 4096
+    attn_implementation: str = "sdpa"
+    _model: Any = field(default=None, init=False, repr=False)
+    _processor: Any = field(default=None, init=False, repr=False)
+
+    def _load(self) -> None:
+        if self._model is not None:
+            return
+        import torch
+        from transformers import AutoModelForImageTextToText, AutoProcessor
+
+        if not torch.cuda.is_available():
+            raise BackendError("CUDA is not available")
+        # transformers is partly untyped; the ignores are unused when it is not installed.
+        self._processor = AutoProcessor.from_pretrained(  # type: ignore[no-untyped-call,unused-ignore]
+            self.model_id, revision=self.revision
+        )
+        model = AutoModelForImageTextToText.from_pretrained(
+            self.model_id,
+            revision=self.revision,
+            dtype=torch.bfloat16,
+            device_map="cuda",
+            attn_implementation=self.attn_implementation,
+        )
+        self._model = model.eval()  # type: ignore[no-untyped-call,unused-ignore]
+
+    def describe(self) -> dict[str, Any]:
+        import torch
+        import transformers
+
+        self._load()
+        config = self._model.config
+        image_processor = self._processor.image_processor
+        return {
+            "engine": "pytorch",
+            "engine_version": {
+                "torch": torch.__version__,
+                "cuda": torch.version.cuda,
+                "transformers": transformers.__version__,
+            },
+            "model": self.model_id,
+            "model_digest": getattr(config, "_commit_hash", None) or self.revision,
+            "architecture": getattr(config, "architectures", None),
+            "license_first_line": _hf_license(self.model_id, self.revision),
+            "dtype": "bfloat16",
+            "attn_implementation": self.attn_implementation,
+            "gpu": torch.cuda.get_device_name(0),
+            "processor_size": dict(getattr(image_processor, "size", {}) or {}),
+            "patch_size": getattr(image_processor, "patch_size", None),
+            "merge_size": getattr(image_processor, "merge_size", None),
+            "options": {"do_sample": False, "max_new_tokens": self.max_new_tokens},
+            "precision": "bfloat16",
+        }
+
+    def generate(self, png: bytes, prompt: str) -> Generation:
+        import io
+
+        import torch
+        from PIL import Image
+
+        self._load()
+        image = Image.open(io.BytesIO(png)).convert("RGB")
+        messages = [
+            {
+                "role": "user",
+                "content": [{"type": "image", "image": image}, {"type": "text", "text": prompt}],
+            }
+        ]
+        try:
+            inputs = self._processor.apply_chat_template(
+                messages,
+                tokenize=True,
+                add_generation_prompt=True,
+                return_dict=True,
+                return_tensors="pt",
+                enable_thinking=False,
+            ).to(self._model.device)
+            image_token = self._processor.tokenizer.convert_tokens_to_ids(
+                self._processor.image_token
+            )
+            visual_tokens = int((inputs["input_ids"] == image_token).sum())
+            torch.cuda.reset_peak_memory_stats()
+            torch.cuda.synchronize()
+            start = time.perf_counter()
+            with torch.inference_mode():
+                output = self._model.generate(
+                    **inputs, max_new_tokens=self.max_new_tokens, do_sample=False
+                )
+            torch.cuda.synchronize()
+            seconds = time.perf_counter() - start
+        except torch.OutOfMemoryError as exc:
+            torch.cuda.empty_cache()
+            raise BackendError(f"out of memory: {exc}") from exc
+        prompt_length = inputs["input_ids"].shape[1]
+        new = output[0, prompt_length:]
+        eos = set(_as_list(self._model.generation_config.eos_token_id))
+        truncated = len(new) >= self.max_new_tokens and int(new[-1]) not in eos
+        text = self._processor.decode(new, skip_special_tokens=True)
+        grid = inputs.get("image_grid_thw")
+        return Generation(
+            text=text,
+            prompt_tokens=int(prompt_length),
+            output_tokens=len(new),
+            truncated=truncated,
+            seconds=seconds,
+            extra={
+                "visual_tokens": visual_tokens,
+                "image_grid_thw": grid[0].tolist() if grid is not None else None,
+                "peak_memory_mib": round(torch.cuda.max_memory_allocated() / 2**20),
+            },
+        )
+
+
+def _as_list(value: Any) -> list[int]:
+    if value is None:
+        return []
+    return [int(v) for v in value] if isinstance(value, list | tuple) else [int(value)]
+
+
+def _hf_license(model_id: str, revision: str | None) -> str | None:
+    """`license:` from the model card front matter at that revision (None if unknown)."""
+    try:
+        from huggingface_hub import hf_hub_download
+
+        path = hf_hub_download(model_id, "README.md", revision=revision)
+    except Exception:
+        return None
+    with open(path, encoding="utf-8") as card:
+        for line in card:
+            if line.startswith("license:"):
+                return line.split(":", 1)[1].strip()
+    return None
