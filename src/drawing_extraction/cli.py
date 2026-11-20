@@ -39,6 +39,22 @@ def _git_provenance() -> dict[str, Any]:
     return {"git_commit": git("rev-parse", "HEAD"), "git_dirty": bool(status)}
 
 
+def _gpu_platform() -> dict[str, Any]:
+    """Platform flag from the GPU actually present (AGENTS.md hardware truth)."""
+    try:
+        proc = subprocess.run(
+            ["nvidia-smi", "--query-gpu=name,driver_version", "--format=csv,noheader"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        gpus = [line.strip() for line in proc.stdout.splitlines() if line.strip()]
+    except OSError:
+        gpus = []
+    on_3090 = platform.machine() == "x86_64" and any("RTX 3090" in g for g in gpus)
+    return {"platform": "rtx3090_server" if on_3090 else "unknown", "gpus": gpus}
+
+
 def evaluate_main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Score predictions against a P1.0 benchmark.")
     parser.add_argument("--benchmark", type=Path, required=True, help="benchmark root directory")
@@ -386,3 +402,60 @@ def spot_check_main(argv: list[str] | None = None) -> int:
         f"{len(problems)} problems"
     )
     return 1 if problems else 0
+
+
+def predict_main(argv: list[str] | None = None) -> int:
+    from drawing_extraction.baseline.backends import BackendError, OllamaBackend
+    from drawing_extraction.baseline.run import RunConfig, RunError, run
+
+    parser = argparse.ArgumentParser(
+        description="Run one model configuration over a benchmark split (spec P1.1)."
+    )
+    parser.add_argument("--benchmark", type=Path, required=True)
+    parser.add_argument("--split", required=True, choices=["dev", "test"])
+    parser.add_argument("--backend", required=True, choices=["ollama"])
+    parser.add_argument("--model", required=True, help="e.g. qwen3.8:27b")
+    parser.add_argument("--long-side", type=int, required=True, help="input long side in px")
+    parser.add_argument("--output", type=Path, required=True, help="run directory")
+    parser.add_argument("--prompt", default="extract-v1")
+    parser.add_argument("--max-new-tokens", type=int, default=4096)
+    parser.add_argument("--num-ctx", type=int, default=16384)
+    parser.add_argument("--limit", type=int, help="first N sheets only (smoke tests)")
+    parser.add_argument("--resume", action="store_true")
+    parser.add_argument(
+        "--allow-test",
+        action="store_true",
+        help="required for --split test; only for configurations frozen in the decision log",
+    )
+    args = parser.parse_args(argv)
+    backend = OllamaBackend(args.model, max_new_tokens=args.max_new_tokens, num_ctx=args.num_ctx)
+    config = RunConfig(
+        benchmark=args.benchmark,
+        split=args.split,
+        long_side=args.long_side,
+        output=args.output,
+        prompt=args.prompt,
+        limit=args.limit,
+        allow_test=args.allow_test,
+        resume=args.resume,
+    )
+    provenance = {
+        **_git_provenance(),
+        **_gpu_platform(),
+        "host": {"machine": platform.machine(), "python": platform.python_version()},
+        "command": ["drawing-predict", *(argv if argv is not None else sys.argv[1:])],
+    }
+    try:
+        counts = run(config, backend, provenance, progress=print)
+    except (RunError, BackendError, BenchmarkError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    print(
+        f"done: {counts['ok']} parsed, {counts['invalid']} unparseable, "
+        f"{counts['error']} failed, {counts['skipped']} already done"
+    )
+    print(
+        f"score with: drawing-eval --benchmark {args.benchmark} --split {args.split} "
+        f"--predictions {args.output / 'predictions'} --output {args.output / 'metrics.json'}"
+    )
+    return 0

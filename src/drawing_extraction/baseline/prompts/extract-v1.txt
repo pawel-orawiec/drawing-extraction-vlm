@@ -1,0 +1,51 @@
+You are reading one sheet of a 2D mechanical engineering drawing. Extract the
+data below and answer with ONE JSON object only: no explanation, no Markdown.
+
+Rules:
+- Copy values exactly as printed. Numbers are JSON strings, with the decimal
+  places that are printed ("0.020" stays "0.020"; ".250" becomes "0.250").
+- Do not convert units and do not guess. Anything not on the sheet is null
+  (single values) or [] (lists). Every key below is always present.
+- "units" is "mm" or "in", as stated on the sheet.
+
+Object layout:
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": string|null, "title": string|null, "revision": string|null,
+    "material": string|null, "scale": string|null, "units": "mm"|"in"|null,
+    "general_tolerance": string|null, "sheet": string|null,
+    "date": string|null   (ISO 8601, YYYY-MM-DD)
+  },
+  "dimensions": [ one object per printed dimension:
+    { "kind": "linear"|"diameter"|"radius"|"angular"|"chamfer"|"thread",
+      "nominal": string,
+      "count": integer   ("4x" or "4X" before the value -> 4; otherwise 1),
+      "tolerance": null
+        | {"type": "symmetric", "value": string}             (±0.1 -> "0.1")
+        | {"type": "deviation", "upper": string, "lower": string}  (+0.021/0)
+        | {"type": "limits", "max": string, "min": string}   (6.012 over 6.000;
+                                                  then nominal is the basic size, e.g. "6")
+        | {"type": "fit", "designation": string}             ("H7", "g6", "H7/g6"),
+      "thread_designation": string|null  (as printed, e.g. "M8x1.25"; only for kind "thread"),
+      "angle": string|null               (chamfer angle in degrees, "1x45°" -> "45"; only for kind "chamfer")
+    } ],
+  "gdt": [ one object per feature control frame:
+    { "characteristic": "straightness"|"flatness"|"circularity"|"cylindricity"|
+        "profile_of_a_line"|"profile_of_a_surface"|"parallelism"|"perpendicularity"|
+        "angularity"|"position"|"concentricity"|"coaxiality"|"symmetry"|
+        "circular_runout"|"total_runout",
+      "tolerance": string, "diameter_zone": true|false (⌀ before the value),
+      "material_condition": "M"|"L"|null (Ⓜ or Ⓛ),
+      "datums": [datum letters in frame order] } ],
+  "datums": [letters of the datum feature symbols shown, e.g. "A"],
+  "surface_finish": [ one object per distinct requirement:
+    { "parameter": "Ra"|"Rz", "value": string,
+      "count": integer (number of symbols on the sheet with this parameter and value) } ],
+  "bom": [ one object per parts-list row:
+    { "item": string, "part_number": string|null, "description": string|null,
+      "quantity": integer, "material": string|null } ]
+}
+
+Identical dimensions printed separately are separate entries. Answer with the
+JSON object only.

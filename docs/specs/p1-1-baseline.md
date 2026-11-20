@@ -65,15 +65,17 @@ in vLLM / TensorRT-LLM W4A16 is checked before `P1.2` picks one.
 
 ## Prompt, decoding and parsing (same for every model)
 
-- One versioned prompt file, `prompts/extract-v1.txt`: the task, the
+- One versioned prompt file,
+  `src/drawing_extraction/baseline/prompts/extract-v1.txt`: the task, the
   `drawing-extraction/v1` field list, the labelling conventions (values as
   printed, units as printed, `null`/`[]` for absent, `N×` → `count`), and
   "answer with one JSON object only". Its SHA-256 is recorded in every run.
 - Greedy decoding (no sampling), batch size 1, `max_new_tokens` 4096 (raised
   only by a dev decision). No constrained/grammar decoding in the raw
   baseline; it may be an ablation later.
-- Parsing, fixed in code and tested: strip one surrounding Markdown code
-  fence if present, then `json.loads`; anything else is an invalid
+- Parsing, fixed in code and tested (`baseline/parse.py`): drop one leading
+  `<think>…</think>` block, strip one surrounding Markdown code fence if
+  present, then `json.loads`; the result must be an object; anything else is an invalid
   prediction. The evaluator already scores invalid predictions as empty
   records (they lose recall, never add false positives). Raw model text is
   kept next to each parsed prediction.
@@ -106,6 +108,19 @@ Per (model, revision, resolution) configuration:
   id and revision, benchmark version and lock SHA-256, prompt SHA-256,
   decoding parameters, exact command), predictions, raw outputs, metrics.
 
+## Harness (`drawing-predict`)
+
+`drawing-predict --benchmark B --split dev --backend ollama --model M
+--long-side N --output artifacts/p1.1/<model>/<N>` writes `run.json`
+(harness version, prompt hash, backend identity incl. model digest, license
+line, quantization, engine version, platform from `nvidia-smi`, git commit,
+command), `raw/<id>.txt` for every sheet, `predictions/<id>.json` when
+parsing succeeds, and `sheets.jsonl` (status, prompt/output tokens,
+truncation, wall seconds — informational, not a latency benchmark).
+`--resume` continues an interrupted run only with identical benchmark,
+split, resolution, prompt and model. `--split test` is refused without
+`--allow-test`. The PyTorch BF16 backend for the students is the next slice.
+
 ## Failure behaviour
 
 - Out-of-memory at a resolution: recorded as "does not fit" for that
@@ -120,8 +135,11 @@ Per (model, revision, resolution) configuration:
 - [x] Q1–Q3 answered.
 - [ ] ADR 0002 records the student family, revisions and
       licenses.
-- [ ] Parser and run harness tested without a GPU (fixtures of raw outputs:
-      fenced, unfenced, truncated, extra text).
+- [x] Parser and run harness tested without a GPU (fixtures of raw outputs:
+      fenced, unfenced, truncated, extra text; fake ollama server; oracle
+      answers score 1.0; failures counted, not dropped; resume; `test`
+      refused without `--allow-test`). `drawing-predict` reads real model
+      metadata from the local ollama (no inference run yet).
 - [ ] Dev sweep: every student candidate at all five resolutions (or "does not fit"),
       with tokens, memory and metrics; quality-vs-tokens plot from the
       artifacts.
@@ -159,3 +177,9 @@ model's own processor.
 - 2026-11-20 decision (owner): newest models only; Qwen3-VL dropped. Teacher
   Qwen3.8-27B Q4 run locally; students Qwen3.5-9B / 4B in BF16 (gates need
   a BF16-runnable, fine-tunable student on 24 GB).
+- 2026-11-20 deviation: `qwen3.8:27b` needs a newer ollama than the installed
+  0.30.7; the owner updates ollama (needs root). `qwen3.6:27b` is local
+  meanwhile.
+- 2026-11-20 decision: parser also drops one leading `<think>` block, since
+  Qwen3.x can emit one even with thinking requested off; nothing else is
+  repaired.
