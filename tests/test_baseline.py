@@ -26,7 +26,7 @@ from drawing_extraction.schema import load_schema
 # ---------------------------------------------------------------- prompt
 
 
-@pytest.mark.parametrize("name", ["extract-v1", "extract-v2"])
+@pytest.mark.parametrize("name", ["extract-v1", "extract-v2", "extract-v3"])
 def test_prompt_names_every_schema_field_and_enum(name: str) -> None:
     prompt = load_prompt(name)
     schema = load_schema()

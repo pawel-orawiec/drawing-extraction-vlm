@@ -76,7 +76,7 @@ in vLLM / TensorRT-LLM W4A16 is checked before `P1.2` picks one.
 ## Prompt, decoding and parsing (same for every model)
 
 - One versioned prompt file,
-  `src/drawing_extraction/baseline/prompts/extract-v2.txt` (v1 kept): the task, the
+  `src/drawing_extraction/baseline/prompts/extract-v3.txt` (v1, v2 kept): the task, the
   `drawing-extraction/v1` field list, the labelling conventions (values as
   printed, units as printed, `null`/`[]` for absent, `N×` → `count`), and
   "answer with one JSON object only". Its SHA-256 is recorded in every run.
@@ -215,7 +215,20 @@ model's own processor.
   2048 px, schema-valid answers rose from 0 (v1, 2-sheet smoke) to 14/20 (9B)
   and 11/20 (4B); the remaining invalid answers are reading errors (thread
   nominal "M4" for "4", datum letter as material condition). Prompt work
-  stops here to avoid fitting the prompt to dev; all models use v2.
+  stops here to avoid fitting the prompt to dev (superseded below).
 - 2026-11-20 decision: dev sweep run by `scripts/p1_1_dev_sweep.sh`
   (teacher at 3307 px, then both students at 2048, 1024, 1536, 2560, 3307),
   artifacts in `artifacts/p1.1/dev/<model>/<long side>/`.
+- 2026-11-20 finding: the ollama/llama.cpp runner caps image size. At
+  3307 px the teacher's prompt is 4973 tokens (≈ 4100 visual tokens, about
+  a 2450 px long side), versus 3739 tokens at 2048 px; so the teacher's
+  "3307" run is its largest image that fits, not full resolution. Reported
+  with its token count, as the spec allows.
+- 2026-11-20 decision: prompt `extract-v3`. The full dev teacher run with v2
+  (kept in git-ignored `build/p1.1-superseded/prompt-v2/`) had schema
+  validity 0.635, critical precision 0.98, recall 0.60, F1 0.74; all 77 schema
+  errors were a dimension `nominal` with its prefix ("M8", "M5x0.8", "R2"),
+  because v2 never said that `nominal` is the bare number (thread: major
+  diameter). v3 adds exactly that rule. This is a statement of the labelling
+  convention, not a fit to dev; the sweep restarts from scratch with v3 for
+  every model.
