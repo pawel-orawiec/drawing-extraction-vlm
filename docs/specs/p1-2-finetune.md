@@ -1,7 +1,7 @@
 # Spec P1.2 — fine-tuning the student
 
-**Status:** draft 2026-11-21. Student chosen by the owner (see "Owner
-decisions"); training starts after this spec is accepted.
+**Status:** accepted 2026-11-21 (owner). Student chosen by the owner (see "Owner
+decisions"). Training still waits for accepted `P1.0` and `P1.1` specs (AGENTS.md).
 **Parent:** [`docs/roadmap.md`](../roadmap.md) gate `P1.2`; baseline and
 harness from [`p1-1-baseline.md`](p1-1-baseline.md); models from
 [`ADR 0002`](../adr/0002-model-family.md).
@@ -103,7 +103,7 @@ weights are kept outside git (`build/`), identified by SHA-256 in
 
 ## Acceptance
 
-- [ ] Spec accepted by the owner.
+- [x] Spec accepted by the owner.
 - [ ] Training-data builder with the contamination guard, tested.
 - [ ] `drawing-predict --adapter` tested without a GPU.
 - [ ] Memory and correctness probe recorded; framework chosen.

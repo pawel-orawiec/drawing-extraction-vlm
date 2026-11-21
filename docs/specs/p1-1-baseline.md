@@ -286,3 +286,12 @@ model's own processor.
   linear-attention fast kernels are installed. The sweep and the latency
   run use transformers' PyTorch fallback (they are not), so this latency is
   the unoptimized PyTorch BF16 baseline, not an engine number.
+- 2026-11-21 result: latency, Qwen3.5-9B BF16 at 2560 px
+  (`artifacts/p1.1/dev/latency/qwen3.5-9b-2560.json`, commit `8a1cd5a`,
+  `rtx3090_server`, batch 1, concurrency 1, 20 warmup + 200 timed `dev`
+  requests, linear-attention fast kernels not installed): seconds per sheet
+  p50 34.3, p95 49.1, p99 52.3; ms per output token p50 37.2, p95 39.9,
+  p99 42.0; output tokens p50 921. Time is dominated by decoding the
+  ≈ 900-token answer.
+- 2026-11-21 decision: the 4B gets the same latency run, since it is the
+  `P1.2` student.
