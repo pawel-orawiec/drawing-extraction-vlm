@@ -114,6 +114,34 @@ def encode(processor: Any, png: bytes, prompt: str, target: str) -> dict[str, An
     return dict(full)
 
 
+def answer_span(labels: list[int]) -> int:
+    """Number of answer tokens; they must form one block at the end of the sequence."""
+    n = sum(1 for label in labels if label != IGNORE)
+    if n == 0 or any(label == IGNORE for label in labels[-n:]):
+        raise TrainError("answer tokens are not one block at the end of the sequence")
+    return n
+
+
+def answer_loss(model: Any, batch: dict[str, Any]) -> Any:
+    """Mean cross-entropy over the answer tokens, computing logits only where needed.
+
+    Full-sequence logits (≈ 6k tokens x 248k vocabulary in FP32 ≈ 5.7 GiB) do not
+    fit next to the model; the answer is the last `n` tokens, so the logits of the
+    last `n + 1` positions (each predicting the next token) are enough.
+    """
+    import torch
+
+    labels = batch["labels"]
+    n = answer_span(labels[0].tolist())
+    inputs = {k: v for k, v in batch.items() if k != "labels"}
+    logits = model(**inputs, logits_to_keep=n + 1).logits  # positions L-n-1 .. L-1
+    predicted = logits[:, :-1, :].float()  # positions L-n-1 .. L-2 predict tokens L-n .. L-1
+    target = labels[:, -n:]
+    return torch.nn.functional.cross_entropy(
+        predicted.reshape(-1, predicted.shape[-1]), target.reshape(-1)
+    )
+
+
 def _jsonl(path: Path) -> list[dict[str, Any]]:
     return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
 
@@ -176,7 +204,7 @@ def train(
         losses = []
         with torch.no_grad():
             for row in val_rows:
-                losses.append(float(model(**example(row)).loss))
+                losses.append(float(answer_loss(model, example(row))))
         model.train()
         return sum(losses) / len(losses)
 
@@ -230,7 +258,7 @@ def train(
                     order = list(range(len(train_rows)))
                     random.shuffle(order)
                 batch = example(train_rows[order.pop()])
-                loss = model(**batch).loss / config.grad_accum
+                loss = answer_loss(model, batch) / config.grad_accum
                 loss.backward()
                 loss_sum += float(loss)
                 tokens += int((batch["labels"] != IGNORE).sum())

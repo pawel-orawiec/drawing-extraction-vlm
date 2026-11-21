@@ -159,3 +159,9 @@ quantization and engines (`P1.3`).
   full conversation; loss covers the answer and `<|im_end|>`. A dev sheet at
   2560 px is 5942 tokens, 390 of them the compact answer (raw models wrote
   ≈ 900).
+- 2026-11-21 deviation: first probe at 2560 px ran out of memory in the
+  loss, not in the model: full-sequence logits (≈ 5.9k tokens × 248k
+  vocabulary, FP32) need 5.7 GiB on top of 18.3 GiB in use. The loss now
+  takes logits for the answer positions only (`logits_to_keep`); a unit
+  test shows it equals the full shifted cross-entropy. Kept as
+  `build/p1.2/probe-peft-2560-oom/`.

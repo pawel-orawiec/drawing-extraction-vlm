@@ -137,3 +137,37 @@ def test_lora_targets_language_layers_and_optionally_vision() -> None:
     assert not any(re.fullmatch(text_only, n) for n in skipped + vision)
     assert all(re.fullmatch(with_vision, n) for n in language + vision)
     assert not any(re.fullmatch(with_vision, n) for n in skipped)
+
+
+def test_answer_span_requires_one_block_at_the_end() -> None:
+    from drawing_extraction.train.lora import IGNORE, TrainError, answer_span
+
+    assert answer_span([IGNORE, IGNORE, 7, 8, 9]) == 3
+    with pytest.raises(TrainError):
+        answer_span([IGNORE, 7, IGNORE, 8])
+    with pytest.raises(TrainError):
+        answer_span([IGNORE, IGNORE])
+
+
+def test_answer_loss_equals_full_logits_loss() -> None:
+    torch = pytest.importorskip("torch")
+    from drawing_extraction.train.lora import IGNORE, answer_loss
+
+    torch.manual_seed(0)
+    full_logits = torch.randn(1, 10, 13)
+    ids = torch.randint(0, 13, (1, 10))
+    labels = ids.clone()
+    labels[0, :6] = IGNORE
+
+    class Out:
+        def __init__(self, logits: Any) -> None:
+            self.logits = logits
+
+    def model(input_ids: Any, logits_to_keep: int) -> Out:
+        return Out(full_logits[:, -logits_to_keep:, :])
+
+    expected = torch.nn.functional.cross_entropy(
+        full_logits[0, :-1], labels[0, 1:], ignore_index=IGNORE
+    )
+    got = answer_loss(model, {"input_ids": ids, "labels": labels})
+    assert torch.allclose(got, expected)
