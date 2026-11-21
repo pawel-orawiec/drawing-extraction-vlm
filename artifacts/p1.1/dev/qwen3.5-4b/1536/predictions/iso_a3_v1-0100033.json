@@ -1,0 +1,104 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "DX-24067-07",
+    "title": "Clamping plate",
+    "revision": null,
+    "material": "EN AW-7075-T651",
+    "scale": "1:1",
+    "units": "mm",
+    "general_tolerance": "ISO 2768-fH",
+    "sheet": "1/1",
+    "date": "2023-03-17"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "40",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "24",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "200",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.1"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "184",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "20",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "radius",
+      "nominal": "2",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "5.5",
+      "count": 4,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.2"
+      },
+      "thread_designation": null,
+      "angle": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "position",
+      "tolerance": "0.2",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A",
+        "B",
+        "C"
+      ]
+    }
+  ],
+  "datums": [
+    "A",
+    "B",
+    "C"
+  ],
+  "surface_finish": [
+    {
+      "parameter": "Rz",
+      "value": "25",
+      "count": 1
+    }
+  ],
+  "bom": []
+}

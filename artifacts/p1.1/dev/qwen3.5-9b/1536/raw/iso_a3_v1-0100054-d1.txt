@@ -1,0 +1,106 @@
+```json
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "BP-23079-11",
+    "title": "Cover plate",
+    "revision": "A",
+    "material": "C45E",
+    "scale": "2:1",
+    "units": "mm",
+    "general_tolerance": "ISO 2768-c",
+    "sheet": "1/1",
+    "date": "2024-08-31"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "100",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "70",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "80",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "0.1",
+        "lower": "0"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "65",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "35",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "16",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.05"
+      },
+      "thread_designation": null,
+      "angle": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "parallelism",
+      "tolerance": "0.02",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": [
+        "A"
+      ]
+    },
+    {
+      "characteristic": "position",
+      "tolerance": "0.1",
+      "diameter_zone": true,
+      "material_condition": "M",
+      "datums": [
+        "A",
+        "B"
+      ]
+    }
+  ],
+  "datums": [
+    "A",
+    "B"
+  ],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "3.2",
+      "count": 1
+    }
+  ],
+  "bom": []
+}
+```

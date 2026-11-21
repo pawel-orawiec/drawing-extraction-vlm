@@ -1,0 +1,185 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "PL-77966",
+    "title": "Spacer plate",
+    "revision": "B",
+    "material": "EN-GJL-250",
+    "scale": "1:1",
+    "units": "mm",
+    "general_tolerance": "ISO 2768-m",
+    "sheet": "1/1",
+    "date": "2023-02-07"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "145",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "121",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "72.5",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "95",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.2"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "71",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "47.5",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "15",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "radius",
+      "nominal": "4",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "4.5",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "8",
+      "count": 1,
+      "tolerance": {
+        "type": "fit",
+        "designation": "JS7"
+      },
+      "thread_designation": null,
+      "angle": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "position",
+      "tolerance": "0.2",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "characteristic": "flatness",
+      "tolerance": "0.02",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": []
+    },
+    {
+      "characteristic": "perpendicularity",
+      "tolerance": "0.03",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A"
+      ]
+    }
+  ],
+  "datums": [
+    "A",
+    "B",
+    "C"
+  ],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "12.5",
+      "count": 1
+    },
+    {
+      "parameter": "Ra",
+      "value": "0.4",
+      "count": 1
+    }
+  ],
+  "bom": [
+    {
+      "item": "1",
+      "part_number": "PL-77966",
+      "description": "Spacer plate",
+      "quantity": 1,
+      "material": "EN-GJL-250"
+    },
+    {
+      "item": "2",
+      "part_number": "ISO 4762 M6x20",
+      "description": "Socket head cap screw",
+      "quantity": 1,
+      "material": "8.8"
+    },
+    {
+      "item": "3",
+      "part_number": "ISO 8734 6x20",
+      "description": "Dowel pin",
+      "quantity": 4,
+      "material": null
+    },
+    {
+      "item": "4",
+      "part_number": "ISO 4032 M10",
+      "description": "Hex nut",
+      "quantity": 1,
+      "material": null
+    },
+    {
+      "item": "5",
+      "part_number": "ISO 7089 8",
+      "description": "Plain washer",
+      "quantity": 6,
+      "material": "St"
+    }
+  ]
+}

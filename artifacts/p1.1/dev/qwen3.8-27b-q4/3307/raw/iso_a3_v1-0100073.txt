@@ -1,0 +1,39 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "AP-75843",
+    "title": "Cover plate",
+    "revision": null,
+    "material": "EN AW-7075-T651",
+    "scale": "1:1",
+    "units": "mm",
+    "general_tolerance": "ISO 2768-fH",
+    "sheet": "1/1",
+    "date": "2025-12-06"
+  },
+  "dimensions": [
+    { "kind": "linear", "nominal": "70", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "46", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "35", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "75.1", "count": 1, "tolerance": { "type": "limits", "max": "75.1", "min": "74.9" }, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "110", "count": 1, "tolerance": { "type": "symmetric", "value": "0.05" }, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "126", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "150", "count": 1, "tolerance": { "type": "deviation", "upper": "0.05", "lower": "-0.02" }, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "25", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "diameter", "nominal": "9", "count": 4, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "diameter", "nominal": "35", "count": 1, "tolerance": { "type": "deviation", "upper": "0.015", "lower": "-0.005" }, "thread_designation": null, "angle": null },
+    { "kind": "thread", "nominal": "10", "count": 2, "tolerance": null, "thread_designation": "M10x1.5", "angle": null }
+  ],
+  "gdt": [
+    { "characteristic": "position", "tolerance": "0.3", "diameter_zone": true, "material_condition": null, "datums": ["A", "B", "C"] },
+    { "characteristic": "flatness", "tolerance": "0.05", "diameter_zone": false, "material_condition": null, "datums": [] },
+    { "characteristic": "perpendicularity", "tolerance": "0.02", "diameter_zone": true, "material_condition": null, "datums": ["A"] }
+  ],
+  "datums": ["A", "B", "C"],
+  "surface_finish": [
+    { "parameter": "Ra", "value": "0.4", "count": 1 },
+    { "parameter": "Rz", "value": "6.3", "count": 1 },
+    { "parameter": "Ra", "value": "12.5", "count": 1 }
+  ],
+  "bom": []
+}

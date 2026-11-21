@@ -1,0 +1,103 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "MP-63798",
+    "title": "Base plate",
+    "revision": null,
+    "material": "EN AW-7075-T651",
+    "scale": "1:1",
+    "units": "mm",
+    "general_tolerance": null,
+    "sheet": "1/1",
+    "date": "2024-10-24"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "190",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "60",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.2"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "20",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "chamfer",
+      "nominal": "5",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": "45"
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "flatness",
+      "tolerance": "0.02",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": []
+    }
+  ],
+  "datums": [],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "12.5",
+      "count": 1
+    },
+    {
+      "parameter": "Ra",
+      "value": "1.6",
+      "count": 1
+    }
+  ],
+  "bom": [
+    {
+      "item": "1",
+      "part_number": "MP-63798",
+      "description": "Base plate",
+      "quantity": 1,
+      "material": "EN AW-7075-T651"
+    },
+    {
+      "item": "2",
+      "part_number": null,
+      "description": "Hex nut",
+      "quantity": 6,
+      "material": "8"
+    },
+    {
+      "item": "3",
+      "part_number": null,
+      "description": "Deep groove ball bearing",
+      "quantity": 6,
+      "material": null
+    },
+    {
+      "item": "4",
+      "part_number": "DIN 472 32x1.2",
+      "description": "Retaining ring",
+      "quantity": 4,
+      "material": "C75S"
+    }
+  ]
+}

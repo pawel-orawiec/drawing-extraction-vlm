@@ -1,0 +1,104 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "BP-43382",
+    "title": "Mounting plate",
+    "revision": "E",
+    "material": "EN-GJL-250",
+    "scale": "2:1",
+    "units": "mm",
+    "general_tolerance": "Rz 25",
+    "sheet": "1/1",
+    "date": "2023-12-30"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "55",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.1"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "130",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "0.2",
+        "lower": "0"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "10",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "0.2",
+        "lower": "0"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "chamfer",
+      "nominal": "1",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": "45"
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "flatness",
+      "tolerance": "0.1",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": []
+    },
+    {
+      "characteristic": "surface_roughness",
+      "tolerance": "1.6",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": []
+    }
+  ],
+  "datums": [],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "1.6",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "25",
+      "count": 1
+    }
+  ],
+  "bom": [
+    {
+      "item": "1",
+      "part_number": "BP-43382",
+      "description": "Mounting plate",
+      "quantity": 1,
+      "material": "EN-GJL-250"
+    },
+    {
+      "item": "2",
+      "part_number": null,
+      "description": "Socket head cap screw",
+      "quantity": 4,
+      "material": "10.9"
+    }
+  ]
+}

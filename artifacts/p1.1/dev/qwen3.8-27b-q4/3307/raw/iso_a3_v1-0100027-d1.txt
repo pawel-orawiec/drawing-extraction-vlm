@@ -1,0 +1,34 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "DX-8550-04",
+    "title": "Adapter plate",
+    "revision": "D",
+    "material": "CuZn39Pb3",
+    "scale": "1:1",
+    "units": "mm",
+    "general_tolerance": "ISO 2768-c",
+    "sheet": "1/1",
+    "date": "2026-08-10"
+  },
+  "dimensions": [
+    { "kind": "linear", "nominal": "140", "count": 1, "tolerance": { "type": "deviation", "upper": "0.1", "lower": "0" }, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "116.05", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "115.95", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "70", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "77.5", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "131", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "155", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "10", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "radius", "nominal": "5", "count": 4, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "diameter", "nominal": "9", "count": 4, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "diameter", "nominal": "8", "count": 1, "tolerance": { "type": "fit", "designation": "F7" }, "thread_designation": null, "angle": null }
+  ],
+  "gdt": [],
+  "datums": [],
+  "surface_finish": [
+    { "parameter": "Ra", "value": "1.6", "count": 1 },
+    { "parameter": "Ra", "value": "6.3", "count": 1 }
+  ],
+  "bom": []
+}

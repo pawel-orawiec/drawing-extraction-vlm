@@ -1,0 +1,41 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "MP-72981-19",
+    "title": "Sensor bracket plate",
+    "revision": "A",
+    "material": "CuZn39Pb3",
+    "scale": "1:1",
+    "units": "mm",
+    "general_tolerance": "ISO 2768-c",
+    "sheet": "1/1",
+    "date": "2026-03-21"
+  },
+  "dimensions": [
+    { "kind": "linear", "nominal": "125", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "62.5", "count": 1, "tolerance": { "type": "deviation", "upper": "0", "lower": "-0.1" }, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "70", "count": 1, "tolerance": { "type": "symmetric", "value": "0.02" }, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "105", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "140", "count": 1, "tolerance": { "type": "deviation", "upper": "+0.05", "lower": "-0.02" }, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "5", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "chamfer", "nominal": "2", "count": 4, "tolerance": null, "thread_designation": null, "angle": "45" },
+    { "kind": "chamfer", "nominal": "0.5", "count": 1, "tolerance": null, "thread_designation": null, "angle": "45" },
+    { "kind": "diameter", "nominal": "22", "count": 1, "tolerance": { "type": "fit", "designation": "JS7" }, "thread_designation": null, "angle": null },
+    { "kind": "thread", "nominal": "10", "count": 2, "tolerance": null, "thread_designation": "M10", "angle": null }
+  ],
+  "gdt": [
+    { "characteristic": "flatness", "tolerance": "0.1", "diameter_zone": false, "material_condition": null, "datums": [] },
+    { "characteristic": "perpendicularity", "tolerance": "0.02", "diameter_zone": true, "material_condition": null, "datums": ["A"] }
+  ],
+  "datums": ["A"],
+  "surface_finish": [
+    { "parameter": "Rz", "value": "25", "count": 1 }
+  ],
+  "bom": [
+    { "item": "1", "part_number": "MP-72981-19", "description": "Sensor bracket plate", "quantity": 1, "material": "CuZn39Pb3" },
+    { "item": "2", "part_number": "ISO 4032 M10", "description": "Hex nut", "quantity": 1, "material": "8" },
+    { "item": "3", "part_number": "6204-2RS", "description": "Deep groove ball bearing", "quantity": 2, "material": null },
+    { "item": "4", "part_number": "ISO 4762 M6x20", "description": "Socket head cap screw", "quantity": 8, "material": "8.8" },
+    { "item": "5", "part_number": "ISO 4762 M8x25", "description": "Socket head cap screw", "quantity": 6, "material": "10.9" }
+  ]
+}

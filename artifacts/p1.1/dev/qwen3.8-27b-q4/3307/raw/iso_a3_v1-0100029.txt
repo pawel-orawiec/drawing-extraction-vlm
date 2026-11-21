@@ -1,0 +1,35 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "PL-64885-04",
+    "title": "Guide rail end plate",
+    "revision": "E",
+    "material": "42CrMo4",
+    "scale": "2:1",
+    "units": "mm",
+    "general_tolerance": "ISO 2768-c",
+    "sheet": "1/1",
+    "date": "2025-06-01"
+  },
+  "dimensions": [
+    { "kind": "linear", "nominal": "70", "count": 1, "tolerance": { "type": "symmetric", "value": "0.3" }, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "46", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "51", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "75", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "radius", "nominal": "2", "count": 4, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "diameter", "nominal": "4.5", "count": 4, "tolerance": { "type": "fit", "designation": "H13" }, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "12.1", "count": 1, "tolerance": { "type": "limits", "max": "12.1", "min": "11.9" }, "thread_designation": null, "angle": null }
+  ],
+  "gdt": [
+    { "characteristic": "parallelism", "tolerance": "0.05", "diameter_zone": false, "material_condition": null, "datums": ["A"] }
+  ],
+  "datums": ["A"],
+  "surface_finish": [
+    { "parameter": "Rz", "value": "6.3", "count": 1 },
+    { "parameter": "Ra", "value": "3.2", "count": 1 }
+  ],
+  "bom": [
+    { "item": "1", "part_number": "PL-64885-04", "description": "Guide rail end plate", "quantity": 1, "material": "42CrMo4" },
+    { "item": "2", "part_number": null, "description": "Socket head cap screw", "quantity": 2, "material": null }
+  ]
+}
