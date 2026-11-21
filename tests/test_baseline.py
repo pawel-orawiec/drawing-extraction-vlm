@@ -395,3 +395,20 @@ def test_predict_refuses_adapter_with_ollama(tmp_path: Path) -> None:
     argv = ["--benchmark", str(tmp_path), "--split", "dev", "--backend", "ollama"]
     argv += ["--model", "m", "--long-side", "2048", "--output", str(tmp_path / "o")]
     assert predict_main([*argv, "--adapter", str(tmp_path)]) == 2
+
+
+def test_adapter_mismatches_catches_unloaded_lora() -> None:
+    torch = pytest.importorskip("torch")
+    from drawing_extraction.baseline.backends import adapter_mismatches
+
+    a = torch.ones(2, 3)
+    saved = {"base_model.model.m.layers.0.q.lora_A.weight": a}
+    good = {"base_model.model.m.layers.0.q.lora_A.default.weight": a.clone()}
+    assert adapter_mismatches(good, saved) == []
+    zeroed = {"base_model.model.m.layers.0.q.lora_A.default.weight": torch.zeros(2, 3)}
+    assert adapter_mismatches(zeroed, saved) == [
+        "base_model.model.m.layers.0.q.lora_A.weight: value differs"
+    ]
+    renamed = {"base_model.model.layers.0.q.lora_A.default.weight": a.clone()}
+    assert "not in the model" in adapter_mismatches(renamed, saved)[0]
+    assert adapter_mismatches(good, {}) == ["adapter holds no tensors"]

@@ -181,3 +181,15 @@ quantization and engines (`P1.3`).
   fallback. The raw 4B is therefore re-scored on `dev` at 2560 px with
   `fla-core` and compared with the `P1.1` run (critical F1 difference and
   identical-output count); the adapter is compared with that re-run.
+- 2026-11-21 result: run 1 (`build/p1.2/r1/`, 250 steps, 2000 sheets, 2.97 h,
+  peak 12.6 GiB) val loss 0.0030 / 0.0017 / 0.0005 / 0.00039 / 0.00039 at
+  steps 50–250; best adapter from step 200.
+- 2026-11-21 deviation: the first dev evaluation of run 1 is invalid. The
+  backend loaded the adapter with transformers' `load_adapter`, which renamed
+  the Qwen3.5 keys (dropped `language_model`), reported every LoRA weight
+  MISSING as a warning and ran the base model: 161/200 outputs were
+  byte-identical to the `P1.1` raw run, critical F1 0.735 vs 0.738. The
+  backend now loads with `peft.PeftModel.from_pretrained` and refuses to run
+  unless every saved adapter tensor is in the model bit for bit
+  (`adapter_mismatches`, unit-tested). The invalid run is kept under
+  `build/p1.2-superseded/` and not reported as a result.

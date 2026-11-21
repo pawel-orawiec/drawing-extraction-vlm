@@ -149,15 +149,26 @@ class TransformersBackend:
         self._processor = AutoProcessor.from_pretrained(  # type: ignore[no-untyped-call,unused-ignore]
             self.model_id, revision=self.revision
         )
-        model = AutoModelForImageTextToText.from_pretrained(
+        model: Any = AutoModelForImageTextToText.from_pretrained(
             self.model_id,
             revision=self.revision,
             dtype=torch.bfloat16,
             attn_implementation=self.attn_implementation,
         )
         if self.adapter is not None:
+            # PEFT's own loader: transformers' `load_adapter` renames Qwen3.5 keys
+            # (drops `language_model`) and silently leaves every LoRA weight at init.
+            from peft import PeftModel
+            from safetensors.torch import load_file
+
             adapter_identity(self.adapter)  # fails early on an incomplete adapter directory
-            model.load_adapter(str(self.adapter))
+            model = PeftModel.from_pretrained(model, str(self.adapter), is_trainable=False)
+            saved = load_file(str(self.adapter / "adapter_model.safetensors"))
+            problems = adapter_mismatches(dict(model.named_parameters()), saved)
+            if problems:
+                raise BackendError(
+                    f"adapter {self.adapter} did not load ({len(problems)}): {problems[:3]}"
+                )
         self._model = model.to("cuda").eval()  # type: ignore[no-untyped-call,arg-type,unused-ignore]
 
     def describe(self) -> dict[str, Any]:
@@ -282,6 +293,29 @@ def adapter_identity(adapter: Path) -> dict[str, Any]:
         "peft_type": config.get("peft_type"),
         "r": config.get("r"),
     }
+
+
+def adapter_mismatches(loaded: dict[str, Any], saved: dict[str, Any]) -> list[str]:
+    """Saved LoRA tensors that are absent from, or differ in, the loaded model.
+
+    PEFT saves `X.lora_A.weight` for the parameter `X.lora_A.default.weight`.
+    An empty list means every saved tensor is in the model, bit for bit.
+    """
+    import torch
+
+    problems = []
+    for key, tensor in saved.items():
+        name = key.replace(".lora_A.weight", ".lora_A.default.weight").replace(
+            ".lora_B.weight", ".lora_B.default.weight"
+        )
+        param = loaded.get(name)
+        if param is None:
+            problems.append(f"{key}: not in the model")
+        elif not torch.equal(param.detach().cpu().to(tensor.dtype), tensor):
+            problems.append(f"{key}: value differs")
+    if not saved:
+        problems.append("adapter holds no tensors")
+    return problems
 
 
 def _digest_with_adapter(base: str | None, adapter: Path | None) -> str | None:
