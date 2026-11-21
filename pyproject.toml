@@ -28,6 +28,9 @@ gpu = [
 # uv run --extra gpu --extra train ...
 train = [
     "peft==0.22.0",
+    # Triton kernels for Qwen3.5's Gated DeltaNet layers (transformers detects `fla`);
+    # fla-core rather than flash-linear-attention, which needs transformers >= 5.6.2.
+    "fla-core==0.6.0",
 ]
 
 [project.scripts]

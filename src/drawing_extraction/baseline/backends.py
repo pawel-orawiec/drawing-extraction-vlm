@@ -176,6 +176,7 @@ class TransformersBackend:
                 # Optional fast kernels for Qwen3.5's linear-attention layers; when
                 # absent, transformers falls back to a plain PyTorch implementation.
                 "flash-linear-attention": _version("flash-linear-attention"),
+                "fla-core": _version("fla-core"),
                 "causal-conv1d": _version("causal-conv1d"),
             },
             "model": self.model_id,

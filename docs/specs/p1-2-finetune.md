@@ -165,3 +165,19 @@ quantization and engines (`P1.3`).
   takes logits for the answer positions only (`logits_to_keep`); a unit
   test shows it equals the full shifted cross-entropy. Kept as
   `build/p1.2/probe-peft-2560-oom/`.
+- 2026-11-21 result: memory probe (`build/p1.2/probe-peft-2560/`, 20 steps
+  × 8 sheets at 2560 px, PyTorch fallback for linear attention): peak
+  15.0 GiB, 125 s per optimizer step, train loss 0.098 → 0.012, val loss
+  (10 sheets) 0.0139. 16-bit LoRA of the 4B fits; unsloth not needed.
+- 2026-11-21 decision: `fla-core==0.6.0` in the `train` extra (Triton
+  Gated DeltaNet kernels; `flash-linear-attention` itself needs
+  transformers ≥ 5.6.2). 3-step probe: 41 s per step (3.0× faster), peak
+  12.8 GiB, losses 0.0986 / 0.0702 / 0.0610 vs 0.0984 / 0.0692 / 0.0608
+  with the fallback. `causal-conv1d` stays absent (its torch fallback is
+  cheap), so transformers still prints the "fast path" warning. Run
+  metadata records `fla-core` from here on.
+- 2026-11-21 decision: kernel parity for evaluation. With `fla-core`
+  installed, inference also uses it, while the `P1.1` raw baseline used the
+  fallback. The raw 4B is therefore re-scored on `dev` at 2560 px with
+  `fla-core` and compared with the `P1.1` run (critical F1 difference and
+  identical-output count); the adapter is compared with that re-run.

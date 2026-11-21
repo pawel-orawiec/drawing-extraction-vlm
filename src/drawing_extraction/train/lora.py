@@ -229,6 +229,7 @@ def train(
             "transformers": transformers.__version__,
             "peft": _version("peft"),
             "flash-linear-attention": _version("flash-linear-attention"),
+            "fla-core": _version("fla-core"),
             "causal-conv1d": _version("causal-conv1d"),
         },
         "gpu": torch.cuda.get_device_name(0),
