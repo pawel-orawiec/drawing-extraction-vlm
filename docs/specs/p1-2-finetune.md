@@ -1,0 +1,131 @@
+# Spec P1.2 — fine-tuning the student
+
+**Status:** draft 2026-11-21. Student chosen by the owner (see "Owner
+decisions"); training starts after this spec is accepted.
+**Parent:** [`docs/roadmap.md`](../roadmap.md) gate `P1.2`; baseline and
+harness from [`p1-1-baseline.md`](p1-1-baseline.md); models from
+[`ADR 0002`](../adr/0002-model-family.md).
+
+## Problem
+
+Train an adapter for the raw student so that, on the frozen `test` split, its
+**critical F1 improves by at least +20 percentage points over the raw student
+and ends within 3 % of the teacher** (roadmap gate, unchanged). Both
+reference numbers are the `P1.1` `test` scores of the frozen `P1.1`
+configurations, which wait for `P1.0` acceptance.
+
+## Student (owner decision 2026-11-21)
+
+`Qwen/Qwen3.5-4B` at revision `851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a`,
+BF16, 2560 px long side (its frozen `P1.1` `test` configuration).
+
+Why: on `dev` the raw 9B already scores 0.895 critical F1 at 2560 px, so
+"+20 pp" (1.095) is unreachable for it and the gate would have to change.
+The raw 4B scores 0.738, so the gate asks for ≈ 0.94, while the teacher
+scores 0.964 (3 % below: ≈ 0.935). The 4B is also the one that trains
+comfortably in 16-bit on 24 GB (ADR 0002 support check).
+
+**Dev guidance only** (the gate is judged on `test`): critical F1 ≥ 0.938
+and ≥ 0.935 at 2560 px on `dev`, with schema validity and absent-field FPR
+no worse than the raw 4B.
+
+## Training data
+
+- **Source:** the synthetic generator, split `train`, seeds ≥ 1 000 000
+  (`p1-0d`), seen template `iso_a3_v1` only. The generator refuses held-out
+  templates for `train`; they stay unseen until `test`.
+- **Labels:** the generator's records (ground truth by construction), not
+  teacher outputs. The target text is the record serialized exactly as the
+  `extract-v3` prompt asks (every key present, `null` where absent), so
+  training and inference use one format. Teacher outputs would only add
+  teacher errors on data whose truth is known. Distilling from the teacher
+  on unlabeled real drawings is out of scope here.
+- **Degradation:** levels 0–3 mixed as in the benchmark (each drawing
+  clean and at one degraded level), plus the same resize to 2560 px used at
+  inference.
+- **Size:** first run 1 000 drawings (2 000 sheets); a size ablation (500,
+  1 000, 2 000 drawings) on `dev` decides whether more data helps.
+- **Validation inside training:** a separate fresh slice of `train` seeds
+  (100 drawings) for loss curves and early stopping. `dev` is used to choose
+  between a small number of finished runs, each logged in the decision log,
+  never for per-step decisions.
+- **Contamination guard:** before training, a check proves that no training
+  seed is in the lock and that no training image hash equals a frozen sheet
+  hash. Data card: provenance `synthetic`, generator version, seed ranges,
+  license of the generator output.
+
+## Method
+
+- **16-bit LoRA** on the BF16 base (not QLoRA: unsloth advises against
+  4-bit training for Qwen3.5). Language layers (attention, linear-attention
+  and MLP projections) first; the vision tower frozen. One ablation with
+  LoRA on the vision tower too.
+- **Framework:** unsloth (already used for Qwen3.5 on this workstation) or
+  plain transformers + PEFT + TRL, picked by a memory and correctness probe
+  (20 steps at 2560 px). Pinned versions in an optional `train` extra.
+- **Loss** on the answer tokens only (the image and prompt are masked).
+- **Starting hyperparameters** (changed only through the decision log): rank
+  16, alpha 16, learning rate 1e-4 cosine, 1–2 epochs, effective batch 8 by
+  gradient accumulation, gradient checkpointing, seed fixed.
+- **Memory:** if 2560 px does not fit for training with batch 1 and
+  checkpointing, train at 2048 px and evaluate at both; recorded, not
+  silent.
+
+## Evaluation
+
+The `P1.1` harness with one addition, `--adapter <dir>`: same prompt
+`extract-v3`, same 2560 px, same greedy decoding, same evaluator `1.1.0`.
+Reported per run: critical F1 with intervals, schema validity, absent-field
+FPR, tolerance/fit F1, breakdown by degradation level, and on `test` by
+template group (seen vs held out) and source (synthetic vs human-drafted).
+
+## Risks
+
+- **Template overfitting.** Training sees only `iso_a3_v1`; half of
+  synthetic `test` is held-out templates (one in inches) plus the
+  human-drafted slice. `dev` cannot show this, because `dev` has only the
+  seen template. Mitigations: degradation and layout variety from the
+  generator, a small LoRA rank, the vision tower frozen by default. Held-out
+  results are reported separately on `test`, whatever they show.
+- **Generator idiosyncrasies.** The adapter may learn the generator's
+  habits instead of reading; the held-out and human-drafted parts of `test`
+  are the check.
+- **Schema drift.** An adapter could output a format the evaluator rejects;
+  schema validity is a reported metric, never repaired.
+
+## Outputs
+
+`artifacts/p1.2/<run>/`: `train.json` (data card, seeds, image hashes, base
+model revision, framework versions, hyperparameters, git commit, platform,
+command), loss curves, and the `dev` evaluation as in `P1.1`. Adapter
+weights are kept outside git (`build/`), identified by SHA-256 in
+`train.json`; publication is `P1.4`.
+
+## Acceptance
+
+- [ ] Spec accepted by the owner.
+- [ ] Training-data builder with the contamination guard, tested.
+- [ ] `drawing-predict --adapter` tested without a GPU.
+- [ ] Memory and correctness probe recorded; framework chosen.
+- [ ] First training run and its `dev` evaluation.
+- [ ] Ablations (data size, vision LoRA) on `dev`; configuration frozen in
+      the decision log before `test`.
+- [ ] After `P1.0` acceptance and the `P1.1` `test` runs: the adapter scored
+      on `test`; gate met or not, reported either way.
+- [ ] `ruff`, `mypy --strict`, `pytest` pass.
+
+## Owner decisions
+
+- 2026-11-21: fine-tune `Qwen3.5-4B`; the roadmap gate stays as written.
+
+## Out of scope
+
+Teacher distillation on unlabeled real drawings, RL, the 9B student,
+quantization and engines (`P1.3`).
+
+## Decision log
+
+- 2026-11-21 decision (owner): student `Qwen3.5-4B`, because the raw 9B
+  (0.895 `dev`) cannot gain +20 pp; gate unchanged.
+- 2026-11-21 decision: labels from the generator, not the teacher (truth is
+  known by construction for synthetic sheets).

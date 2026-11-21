@@ -24,6 +24,9 @@ is older. The owner asked for the newest models.
   state `license: apache-2.0`, `pipeline_tag: image-text-to-text`.
   `P1.2` picks one of them by `dev` results, fine-tuning memory and engine
   support.
+  2026-11-21 (owner): `P1.2` fine-tunes the 4B; the raw 9B already scores
+  0.895 `dev` critical F1, which leaves no room for the gate's +20 pp
+  (see [`p1-2-finetune.md`](../specs/p1-2-finetune.md)).
 - **Teacher:** Qwen3.8-27B, quantized Q4_K_M, run locally through ollama
   (`qwen3.8:27b`, digest `aaee06c39dcf2437cde036998d960e1fc1494b8191be7cc9657d01e509097813`,
   license file: Apache License 2.0). Fallback: `qwen3.6:27b` (digest
