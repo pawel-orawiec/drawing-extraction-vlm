@@ -168,6 +168,10 @@ class TransformersBackend:
                 "torch": torch.__version__,
                 "cuda": torch.version.cuda,
                 "transformers": transformers.__version__,
+                # Optional fast kernels for Qwen3.5's linear-attention layers; when
+                # absent, transformers falls back to a plain PyTorch implementation.
+                "flash-linear-attention": _version("flash-linear-attention"),
+                "causal-conv1d": _version("causal-conv1d"),
             },
             "model": self.model_id,
             "model_digest": getattr(config, "_commit_hash", None) or self.revision,
@@ -246,6 +250,16 @@ def _as_list(value: Any) -> list[int]:
     if value is None:
         return []
     return [int(v) for v in value] if isinstance(value, list | tuple) else [int(value)]
+
+
+def _version(distribution: str) -> str | None:
+    """Installed version of a package, or None when it is not installed."""
+    from importlib import metadata
+
+    try:
+        return metadata.version(distribution)
+    except metadata.PackageNotFoundError:
+        return None
 
 
 def _hf_license(model_id: str, revision: str | None) -> str | None:

@@ -35,6 +35,7 @@ drawing-freeze = "drawing_extraction.cli:freeze_main"
 drawing-build-benchmark = "drawing_extraction.cli:build_main"
 drawing-spot-check = "drawing_extraction.cli:spot_check_main"
 drawing-predict = "drawing_extraction.cli:predict_main"
+drawing-latency = "drawing_extraction.cli:latency_main"
 
 [dependency-groups]
 dev = [

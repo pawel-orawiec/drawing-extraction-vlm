@@ -43,3 +43,35 @@ is older. The owner asked for the newest models.
   resolutions may not fit and are then reported as "does not fit".
 - A newer family later means a new ADR and new baseline runs, never a
   swap inside existing results.
+
+## Support check (2026-11-21, desk research, not yet run here)
+
+Recorded so `P1.2` / `P1.3` specs start from it; each point is re-verified by
+an actual run before a gate depends on it.
+
+- **Fine-tuning.** Unsloth documents Qwen3.5 vision, text and RL fine-tuning
+  and ships a Qwen3.5-4B vision notebook. Its guide advises **against
+  QLoRA (4-bit) training** for Qwen3.5 because of larger-than-usual
+  quantization error, i.e. 16-bit LoRA. On 24 GB this is easy for the 4B
+  (9.3 GB weights) and tight for the 9B (19.3 GB weights before activations
+  at ≈ 4.5k visual tokens); a memory probe decides. Text-only QLoRA of
+  `unsloth/Qwen3.5-9B` already runs on this workstation in another project
+  (unsloth 2026.6.2, transformers 5.5.0).
+- **W4A16 serving.** vLLM loads community Qwen3.5 W4A16 checkpoints in the
+  `compressed-tensors` format (llm-compressor, Marlin kernels), usually with
+  the vision tower and the Gated DeltaNet layers kept in BF16. An AWQ export
+  from another tool was reported to crash vLLM on DeltaNet projection shapes
+  not divisible by the group size.
+- **TensorRT-LLM.** Official Qwen3.5 guides cover the MoE models on
+  Hopper/Blackwell; nothing found for dense 4B/9B on Ampere. `P1.3` should
+  therefore plan on vLLM for the RTX 3090.
+- **Linear-attention kernels.** The `P1.1` runs used transformers' PyTorch
+  fallback for the Gated DeltaNet layers (`flash-linear-attention` and
+  `causal-conv1d` not installed); run metadata records this from harness
+  0.1.0 onwards. Wall times from these runs are not representative of an
+  optimized engine.
+
+Sources: unsloth.ai/docs (Qwen3.5 fine-tune guide); huggingface.co model
+cards `LostGentoo/Qwen3.5-4B-AWQ`, `confamnode/Qwen3.5-9B-quantized.w4a16`;
+github.com/intel/auto-round/issues/1496; nvidia.github.io/TensorRT-LLM
+deployment guides for Qwen3.5.

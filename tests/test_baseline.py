@@ -15,8 +15,9 @@ import pytest
 from PIL import Image
 
 from drawing_extraction.baseline import load_prompt, prompt_sha256
-from drawing_extraction.baseline.backends import BackendError, Generation, OllamaBackend
+from drawing_extraction.baseline.backends import BackendError, Generation, OllamaBackend, _version
 from drawing_extraction.baseline.image import resize_long_side
+from drawing_extraction.baseline.latency import LatencyConfig, LatencyError, measure, percentile
 from drawing_extraction.baseline.parse import parse_output
 from drawing_extraction.baseline.run import RETRIES, RunConfig, RunError, run
 from drawing_extraction.cli import generate_main
@@ -300,3 +301,56 @@ def test_transformers_backend_helpers_without_gpu(
     hub = pytest.importorskip("huggingface_hub")
     monkeypatch.setattr(hub, "hf_hub_download", lambda *a, **k: str(card))
     assert backends._hf_license("org/model", "abc") == "apache-2.0"
+
+
+# ---------------------------------------------------------------- latency
+
+
+def test_percentile_is_nearest_rank_and_observed() -> None:
+    values = [float(v) for v in range(1, 201)]
+    assert percentile(values, 50) == 100.0
+    assert percentile(values, 95) == 190.0
+    assert percentile(values, 99) == 198.0
+    assert percentile(values, 100) == 200.0
+    assert percentile([3.0], 99) == 3.0
+    with pytest.raises(ValueError):
+        percentile([], 50)
+
+
+@dataclass
+class TimedBackend:
+    calls: int = 0
+
+    def describe(self) -> dict[str, Any]:
+        return {"engine": "fake"}
+
+    def generate(self, png: bytes, prompt: str) -> Generation:
+        self.calls += 1
+        return Generation("{}", 900, 100 + self.calls, False, 0.001 * self.calls)
+
+
+def test_latency_needs_rule_1_counts_and_separates_warmup(bench: Path, tmp_path: Path) -> None:
+    out = tmp_path / "latency.json"
+    with pytest.raises(LatencyError, match="warmup"):
+        measure(LatencyConfig(bench, 2048, out, warmup=19), TimedBackend())
+    with pytest.raises(LatencyError, match="timed"):
+        measure(LatencyConfig(bench, 2048, out, timed=199), TimedBackend())
+    backend = TimedBackend()
+    result = measure(LatencyConfig(bench, 2048, out), backend)
+    assert backend.calls == 220
+    phases = [r["phase"] for r in result["requests"]]
+    assert phases == ["warmup"] * 20 + ["timed"] * 200
+    seconds = result["summary"]["seconds_per_sheet"]
+    assert seconds["n"] == 200 and seconds["min"] == pytest.approx(0.021)
+    assert seconds["p50"] == pytest.approx(0.120) and seconds["p99"] == pytest.approx(0.218)
+    # dev sheets are cycled
+    ids = [r["sheet_id"] for r in result["requests"]]
+    assert ids[0] == ids[len(set(ids))]
+    assert json.loads(out.read_text())["timed_requests"] == 200
+    with pytest.raises(LatencyError, match="never overwritten"):
+        measure(LatencyConfig(bench, 2048, out), TimedBackend())
+
+
+def test_version_of_missing_package_is_none() -> None:
+    assert _version("pytest") is not None
+    assert _version("no-such-package-xyz") is None

@@ -473,3 +473,53 @@ def predict_main(argv: list[str] | None = None) -> int:
         f"--predictions {args.output / 'predictions'} --output {args.output / 'metrics.json'}"
     )
     return 0
+
+
+def latency_main(argv: list[str] | None = None) -> int:
+    from drawing_extraction.baseline.backends import BackendError, TransformersBackend
+    from drawing_extraction.baseline.latency import (
+        MIN_TIMED,
+        MIN_WARMUP,
+        LatencyConfig,
+        LatencyError,
+        measure,
+    )
+
+    parser = argparse.ArgumentParser(
+        description="Latency of one student configuration on dev (AGENTS.md rule 1, spec P1.1)."
+    )
+    parser.add_argument("--benchmark", type=Path, required=True, help="built dev benchmark")
+    parser.add_argument("--model", required=True, help="e.g. Qwen/Qwen3.5-9B")
+    parser.add_argument("--revision", required=True)
+    parser.add_argument("--long-side", type=int, required=True)
+    parser.add_argument("--output", type=Path, required=True, help="JSON file to write")
+    parser.add_argument("--prompt", default="extract-v3")
+    parser.add_argument("--max-new-tokens", type=int, default=4096)
+    parser.add_argument("--warmup", type=int, default=MIN_WARMUP)
+    parser.add_argument("--timed", type=int, default=MIN_TIMED)
+    args = parser.parse_args(argv)
+    backend = TransformersBackend(
+        args.model, revision=args.revision, max_new_tokens=args.max_new_tokens
+    )
+    config = LatencyConfig(
+        benchmark=args.benchmark,
+        long_side=args.long_side,
+        output=args.output,
+        prompt=args.prompt,
+        warmup=args.warmup,
+        timed=args.timed,
+    )
+    provenance = {
+        **_git_provenance(),
+        **_gpu_platform(),
+        "host": {"machine": platform.machine(), "python": platform.python_version()},
+        "command": ["drawing-latency", *(argv if argv is not None else sys.argv[1:])],
+    }
+    try:
+        result = measure(config, backend, provenance, progress=print)
+    except (LatencyError, BackendError, BenchmarkError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    s = result["summary"]["seconds_per_sheet"]
+    print(f"seconds per sheet: p50 {s['p50']:.2f}  p95 {s['p95']:.2f}  p99 {s['p99']:.2f}")
+    return 0
