@@ -295,3 +295,11 @@ model's own processor.
 - 2026-11-21 decision: the 4B gets the same latency run, since it is the
   `P1.2` student.
 - 2026-11-21 decision (owner): spec accepted; the gate stays open until the `test` runs.
+- 2026-11-21 result: latency, Qwen3.5-4B BF16 at 2560 px
+  (`artifacts/p1.1/dev/latency/qwen3.5-4b-2560.json`, commit `4c38aec`,
+  same setup as the 9B): seconds per sheet p50 29.4, p95 42.6, p99 46.3;
+  ms per output token p50 31.7, p95 32.8, p99 33.5. The 4B decodes only
+  ≈ 15 % faster per token than the 9B (37.2 ms) despite half the weights,
+  so batch-1 decoding here is dominated by per-token overhead (Python /
+  kernel launches, PyTorch linear-attention fallback), not by memory
+  bandwidth. A hypothesis for `P1.3` / `P2.1` profiling, not yet shown.
