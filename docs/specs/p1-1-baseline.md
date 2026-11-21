@@ -133,6 +133,13 @@ split, resolution, prompt and model. `--split test` is refused without
 student in BF16 and also records visual-token count, image grid and peak GPU
 memory per sheet; out-of-memory is reported as a failed sheet.
 
+`drawing-latency --benchmark B --model M --revision R --long-side N --output
+artifacts/p1.1/dev/latency/<model>-<N>.json` is the rule-1 timing run for a
+student: ≥ 20 warmup and ≥ 200 timed requests over cycled `dev` sheets,
+batch 1, `generate` only (synchronized at both ends), nearest-rank
+p50/p95/p99 of seconds per sheet and of ms per output token. Any error
+aborts the run; an existing result file is never overwritten.
+
 ## Failure behaviour
 
 - Out-of-memory at a resolution: recorded as "does not fit" for that
@@ -271,3 +278,11 @@ model's own processor.
   revisions) at 2560 px, teacher `qwen3.8:27b` at 3307 px requested (its
   largest, ≈ 2450 px after ollama's cap). Chosen on `dev` only; the `test`
   run still waits for `P1.0` acceptance.
+- 2026-11-21 decision: repeatability check per "Failure behaviour": the
+  first 10 `dev` sheets rerun for the teacher (3307) and both students
+  (2560) gave byte-identical raw outputs to the sweep (30/30).
+- 2026-11-21 decision: latency for the `test` configuration of the 9B
+  (2560 px) by `drawing-latency`; run metadata now records whether the
+  linear-attention fast kernels are installed. The sweep and the latency
+  run use transformers' PyTorch fallback (they are not), so this latency is
+  the unoptimized PyTorch BF16 baseline, not an engine number.
