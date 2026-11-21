@@ -576,3 +576,55 @@ def train_data_main(argv: list[str] | None = None) -> int:
         f"failed drawings: {len(card['failed_drawings'])}; contamination guard passed"
     )
     return 0
+
+
+def train_main(argv: list[str] | None = None) -> int:
+    from drawing_extraction.train.lora import TrainConfig, TrainError, train
+
+    parser = argparse.ArgumentParser(description="16-bit LoRA training of the student (spec P1.2).")
+    parser.add_argument("--dataset", type=Path, required=True, help="drawing-train-data output")
+    parser.add_argument("--output", type=Path, required=True, help="run directory to create")
+    parser.add_argument("--model", required=True)
+    parser.add_argument("--revision", required=True)
+    parser.add_argument("--long-side", type=int, default=2560)
+    parser.add_argument("--rank", type=int, default=16)
+    parser.add_argument("--alpha", type=int, default=16)
+    parser.add_argument("--learning-rate", type=float, default=1e-4)
+    parser.add_argument("--epochs", type=float, default=1.0)
+    parser.add_argument("--grad-accum", type=int, default=8)
+    parser.add_argument("--max-steps", type=int, help="cap optimizer steps (memory probe)")
+    parser.add_argument("--eval-every", type=int, default=50)
+    parser.add_argument("--val-limit", type=int, default=50)
+    parser.add_argument("--vision-lora", action="store_true")
+    parser.add_argument("--seed", type=int, default=0)
+    args = parser.parse_args(argv)
+    config = TrainConfig(
+        dataset=args.dataset,
+        output=args.output,
+        model_id=args.model,
+        revision=args.revision,
+        long_side=args.long_side,
+        rank=args.rank,
+        alpha=args.alpha,
+        learning_rate=args.learning_rate,
+        epochs=args.epochs,
+        grad_accum=args.grad_accum,
+        max_steps=args.max_steps,
+        eval_every=args.eval_every,
+        val_limit=args.val_limit,
+        vision_lora=args.vision_lora,
+        seed=args.seed,
+    )
+    provenance = {
+        **_git_provenance(),
+        **_gpu_platform(),
+        "host": {"machine": platform.machine(), "python": platform.python_version()},
+        "command": ["drawing-train", *(argv if argv is not None else sys.argv[1:])],
+    }
+    try:
+        result = train(config, provenance, progress=print)
+    except TrainError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    print(f"done: {json.dumps(result)}")
+    return 0

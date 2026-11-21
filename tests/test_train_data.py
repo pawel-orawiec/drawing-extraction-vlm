@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import itertools
 import json
 from pathlib import Path
 from typing import Any
@@ -98,3 +99,41 @@ def test_guard_failure_writes_no_examples(tmp_path: Path) -> None:
     with pytest.raises(DataError, match="contamination"):
         build(DataConfig(output=out, lock=bad_lock, drawings=1, val_drawings=1))
     assert not (out / "train.jsonl").exists() and not (out / "dataset.json").exists()
+
+
+# ---------------------------------------------------------------- LoRA helpers (no GPU)
+
+
+def test_lr_schedule_warms_up_then_decays_to_zero() -> None:
+    from drawing_extraction.train.lora import lr_at
+
+    lrs = [lr_at(s, 100, 1e-4, 0.03) for s in range(100)]
+    assert lrs[0] == pytest.approx(1e-4 / 3) and lrs[2] == pytest.approx(1e-4)
+    assert all(a >= b for a, b in itertools.pairwise(lrs[2:]))
+    assert lrs[-1] < 1e-6
+
+
+def test_answer_labels_mask_the_prompt_and_need_a_prefix() -> None:
+    from drawing_extraction.train.lora import IGNORE, TrainError, answer_labels
+
+    assert answer_labels([1, 2, 3, 4, 5], [1, 2, 3]) == [IGNORE, IGNORE, IGNORE, 4, 5]
+    with pytest.raises(TrainError, match="prefix"):
+        answer_labels([1, 9, 3, 4], [1, 2, 3])
+    with pytest.raises(TrainError, match="no answer"):
+        answer_labels([1, 2, 3], [1, 2, 3])
+
+
+def test_lora_targets_language_layers_and_optionally_vision() -> None:
+    import re
+
+    from drawing_extraction.train.lora import target_modules
+
+    lm = "model.language_model.layers.3."
+    language = [lm + "self_attn.q_proj", lm + "linear_attn.in_proj_qkv", lm + "mlp.down_proj"]
+    skipped = [lm + "linear_attn.in_proj_a", lm + "linear_attn.in_proj_b", "lm_head"]
+    vision = ["model.visual.blocks.7.attn.qkv", "model.visual.blocks.7.mlp.linear_fc2"]
+    text_only, with_vision = target_modules(False), target_modules(True)
+    assert all(re.fullmatch(text_only, n) for n in language)
+    assert not any(re.fullmatch(text_only, n) for n in skipped + vision)
+    assert all(re.fullmatch(with_vision, n) for n in language + vision)
+    assert not any(re.fullmatch(with_vision, n) for n in skipped)

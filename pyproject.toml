@@ -24,6 +24,11 @@ gpu = [
     "torchvision==0.25.0",
     "transformers==5.5.0",
 ]
+# P1.2 LoRA training and adapter loading (use together with gpu):
+# uv run --extra gpu --extra train ...
+train = [
+    "peft==0.22.0",
+]
 
 [project.scripts]
 drawing-eval = "drawing_extraction.cli:evaluate_main"
@@ -37,6 +42,7 @@ drawing-spot-check = "drawing_extraction.cli:spot_check_main"
 drawing-predict = "drawing_extraction.cli:predict_main"
 drawing-latency = "drawing_extraction.cli:latency_main"
 drawing-train-data = "drawing_extraction.cli:train_data_main"
+drawing-train = "drawing_extraction.cli:train_main"
 
 [dependency-groups]
 dev = [
@@ -85,5 +91,5 @@ explicit = true
 
 # The `gpu` extra is optional; the default quality gates run without it.
 [[tool.mypy.overrides]]
-module = ["torch", "torch.*", "transformers", "transformers.*", "huggingface_hub", "huggingface_hub.*"]
+module = ["torch", "torch.*", "transformers", "transformers.*", "huggingface_hub", "huggingface_hub.*", "peft", "peft.*"]
 ignore_missing_imports = true

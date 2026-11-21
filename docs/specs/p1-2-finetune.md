@@ -143,3 +143,19 @@ quantization and engines (`P1.3`).
 - 2026-11-21 decision: adapters are loaded unmerged with transformers'
   `load_adapter`; the resume key becomes `<revision>+adapter:<weights
   sha256>`, so a run cannot be resumed with different adapter weights.
+- 2026-11-21 decision: framework, first try plain transformers + PEFT
+  (`peft==0.22.0`, newest, in the `train` extra; adds accelerate and psutil,
+  no change to the libraries the frozen benchmark depends on). Unsloth is
+  tried only if this does not fit or is too slow. `drawing-train`: batch 1,
+  gradient accumulation, gradient checkpointing, FP32 LoRA weights on the
+  BF16 base, AdamW, warmup then cosine, the adapter with the lowest
+  validation loss is kept.
+- 2026-11-21 decision: LoRA targets: language-model attention
+  (`q/k/v/o_proj`), linear attention (`in_proj_qkv`, `in_proj_z`,
+  `out_proj`) and MLP; not `in_proj_a/b` (32-wide gates) or `lm_head`.
+  Vision blocks only in the `--vision-lora` ablation.
+- 2026-11-21 check (CPU): with the real Qwen3.5-4B chat template the
+  prompt (ending in the empty think block) is an exact token prefix of the
+  full conversation; loss covers the answer and `<|im_end|>`. A dev sheet at
+  2560 px is 5942 tokens, 390 of them the compact answer (raw models wrote
+  ≈ 900).
