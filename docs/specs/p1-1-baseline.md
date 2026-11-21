@@ -1,7 +1,6 @@
 # Spec P1.1 — teacher vs raw student baseline and visual-token budget
 
-**Status:** draft 2026-11-20. Models decided by the owner (see "Owner decisions"); nothing runs until
-this spec is accepted and the HQ plan brief for `P1.1` is approved.
+**Status:** accepted 2026-11-21 (owner). `test` runs wait for `P1.0` acceptance.
 **Parent:** [`docs/roadmap.md`](../roadmap.md) gate `P1.1`; benchmark and
 evaluator from [`p1-0-eval-benchmark.md`](p1-0-eval-benchmark.md).
 
@@ -295,3 +294,4 @@ model's own processor.
   ≈ 900-token answer.
 - 2026-11-21 decision: the 4B gets the same latency run, since it is the
   `P1.2` student.
+- 2026-11-21 decision (owner): spec accepted; the gate stays open until the `test` runs.
