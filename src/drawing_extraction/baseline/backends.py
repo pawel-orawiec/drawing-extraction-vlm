@@ -12,6 +12,7 @@ import time
 import urllib.error
 import urllib.request
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Any, Protocol
 
 
@@ -132,6 +133,7 @@ class TransformersBackend:
     revision: str | None = None
     max_new_tokens: int = 4096
     attn_implementation: str = "sdpa"
+    adapter: Path | None = None  # PEFT LoRA directory (P1.2), loaded unmerged
     _model: Any = field(default=None, init=False, repr=False)
     _processor: Any = field(default=None, init=False, repr=False)
 
@@ -153,6 +155,9 @@ class TransformersBackend:
             dtype=torch.bfloat16,
             attn_implementation=self.attn_implementation,
         )
+        if self.adapter is not None:
+            adapter_identity(self.adapter)  # fails early on an incomplete adapter directory
+            model.load_adapter(str(self.adapter))
         self._model = model.to("cuda").eval()  # type: ignore[no-untyped-call,arg-type,unused-ignore]
 
     def describe(self) -> dict[str, Any]:
@@ -174,7 +179,10 @@ class TransformersBackend:
                 "causal-conv1d": _version("causal-conv1d"),
             },
             "model": self.model_id,
-            "model_digest": getattr(config, "_commit_hash", None) or self.revision,
+            "model_digest": _digest_with_adapter(
+                getattr(config, "_commit_hash", None) or self.revision, self.adapter
+            ),
+            "adapter": adapter_identity(self.adapter) if self.adapter is not None else None,
             "architecture": getattr(config, "architectures", None),
             "license_first_line": _hf_license(self.model_id, self.revision),
             "dtype": "bfloat16",
@@ -250,6 +258,37 @@ def _as_list(value: Any) -> list[int]:
     if value is None:
         return []
     return [int(v) for v in value] if isinstance(value, list | tuple) else [int(value)]
+
+
+ADAPTER_FILES = ("adapter_config.json", "adapter_model.safetensors")
+
+
+def adapter_identity(adapter: Path) -> dict[str, Any]:
+    """Path and SHA-256 of a PEFT adapter's files; raises BackendError if one is missing."""
+    import hashlib
+
+    missing = [name for name in ADAPTER_FILES if not (adapter / name).is_file()]
+    if missing:
+        raise BackendError(f"adapter {adapter}: missing {', '.join(missing)}")
+    hashes = {
+        name: hashlib.sha256((adapter / name).read_bytes()).hexdigest() for name in ADAPTER_FILES
+    }
+    config = json.loads((adapter / "adapter_config.json").read_text())
+    return {
+        "path": str(adapter),
+        "sha256": hashes,
+        "base_model": config.get("base_model_name_or_path"),
+        "peft_type": config.get("peft_type"),
+        "r": config.get("r"),
+    }
+
+
+def _digest_with_adapter(base: str | None, adapter: Path | None) -> str | None:
+    """Base revision, plus the adapter weights hash when one is loaded (resume key)."""
+    if adapter is None:
+        return base
+    weights = adapter_identity(adapter)["sha256"]["adapter_model.safetensors"]
+    return f"{base}+adapter:{weights}"
 
 
 def _version(distribution: str) -> str | None:

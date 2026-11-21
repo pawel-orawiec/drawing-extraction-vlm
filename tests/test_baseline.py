@@ -354,3 +354,44 @@ def test_latency_needs_rule_1_counts_and_separates_warmup(bench: Path, tmp_path:
 def test_version_of_missing_package_is_none() -> None:
     assert _version("pytest") is not None
     assert _version("no-such-package-xyz") is None
+
+
+# ---------------------------------------------------------------- adapters (P1.2)
+
+
+def _adapter(root: Path, weights: bytes = b"w") -> Path:
+    root.mkdir(parents=True, exist_ok=True)
+    config = {"base_model_name_or_path": "Qwen/Qwen3.5-4B", "peft_type": "LORA", "r": 16}
+    (root / "adapter_config.json").write_text(json.dumps(config))
+    (root / "adapter_model.safetensors").write_bytes(weights)
+    return root
+
+
+def test_adapter_identity_hashes_files_and_rejects_incomplete(tmp_path: Path) -> None:
+    from drawing_extraction.baseline import backends
+
+    identity = backends.adapter_identity(_adapter(tmp_path / "a"))
+    assert identity["peft_type"] == "LORA" and identity["r"] == 16
+    assert identity["base_model"] == "Qwen/Qwen3.5-4B"
+    assert set(identity["sha256"]) == {"adapter_config.json", "adapter_model.safetensors"}
+    (tmp_path / "b").mkdir()
+    (tmp_path / "b" / "adapter_config.json").write_text("{}")
+    with pytest.raises(BackendError, match=r"adapter_model\.safetensors"):
+        backends.adapter_identity(tmp_path / "b")
+
+
+def test_adapter_changes_the_resume_digest(tmp_path: Path) -> None:
+    from drawing_extraction.baseline import backends
+
+    one = backends._digest_with_adapter("rev", _adapter(tmp_path / "one", b"1"))
+    two = backends._digest_with_adapter("rev", _adapter(tmp_path / "two", b"2"))
+    assert backends._digest_with_adapter("rev", None) == "rev"
+    assert one is not None and one.startswith("rev+adapter:") and one != two
+
+
+def test_predict_refuses_adapter_with_ollama(tmp_path: Path) -> None:
+    from drawing_extraction.cli import predict_main
+
+    argv = ["--benchmark", str(tmp_path), "--split", "dev", "--backend", "ollama"]
+    argv += ["--model", "m", "--long-side", "2048", "--output", str(tmp_path / "o")]
+    assert predict_main([*argv, "--adapter", str(tmp_path)]) == 2

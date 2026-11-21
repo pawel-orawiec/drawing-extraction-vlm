@@ -427,6 +427,7 @@ def predict_main(argv: list[str] | None = None) -> int:
     parser.add_argument("--max-new-tokens", type=int, default=4096)
     parser.add_argument("--num-ctx", type=int, default=16384)
     parser.add_argument("--limit", type=int, help="first N sheets only (smoke tests)")
+    parser.add_argument("--adapter", type=Path, help="PEFT LoRA directory (transformers backend)")
     parser.add_argument("--resume", action="store_true")
     parser.add_argument(
         "--allow-test",
@@ -435,13 +436,19 @@ def predict_main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
     backend: Backend
+    if args.adapter is not None and args.backend != "transformers":
+        print("error: --adapter needs --backend transformers", file=sys.stderr)
+        return 2
     if args.backend == "ollama":
         backend = OllamaBackend(
             args.model, max_new_tokens=args.max_new_tokens, num_ctx=args.num_ctx
         )
     else:
         backend = TransformersBackend(
-            args.model, revision=args.revision, max_new_tokens=args.max_new_tokens
+            args.model,
+            revision=args.revision,
+            max_new_tokens=args.max_new_tokens,
+            adapter=args.adapter,
         )
     config = RunConfig(
         benchmark=args.benchmark,
@@ -497,9 +504,13 @@ def latency_main(argv: list[str] | None = None) -> int:
     parser.add_argument("--max-new-tokens", type=int, default=4096)
     parser.add_argument("--warmup", type=int, default=MIN_WARMUP)
     parser.add_argument("--timed", type=int, default=MIN_TIMED)
+    parser.add_argument("--adapter", type=Path, help="PEFT LoRA directory")
     args = parser.parse_args(argv)
     backend = TransformersBackend(
-        args.model, revision=args.revision, max_new_tokens=args.max_new_tokens
+        args.model,
+        revision=args.revision,
+        max_new_tokens=args.max_new_tokens,
+        adapter=args.adapter,
     )
     config = LatencyConfig(
         benchmark=args.benchmark,
@@ -522,4 +533,46 @@ def latency_main(argv: list[str] | None = None) -> int:
         return 2
     s = result["summary"]["seconds_per_sheet"]
     print(f"seconds per sheet: p50 {s['p50']:.2f}  p95 {s['p95']:.2f}  p99 {s['p99']:.2f}")
+    return 0
+
+
+def train_data_main(argv: list[str] | None = None) -> int:
+    import os
+
+    from drawing_extraction.train.data import FIRST_TRAIN_SEED, DataConfig, DataError, build
+
+    parser = argparse.ArgumentParser(
+        description="Build P1.2 training data from the generator, with the contamination guard."
+    )
+    parser.add_argument("--output", type=Path, required=True, help="dataset directory to create")
+    parser.add_argument("--lock", type=Path, required=True, help="frozen benchmark lock to guard")
+    parser.add_argument("--drawings", type=int, required=True, help="train drawings (x2 sheets)")
+    parser.add_argument("--val-drawings", type=int, default=100)
+    parser.add_argument("--first-seed", type=int, default=FIRST_TRAIN_SEED)
+    parser.add_argument("--prompt", default="extract-v3")
+    parser.add_argument("--jobs", type=int, default=os.cpu_count() or 1)
+    args = parser.parse_args(argv)
+    config = DataConfig(
+        output=args.output,
+        lock=args.lock,
+        drawings=args.drawings,
+        val_drawings=args.val_drawings,
+        first_seed=args.first_seed,
+        prompt=args.prompt,
+        jobs=args.jobs,
+    )
+    provenance = {
+        **_git_provenance(),
+        "host": {"machine": platform.machine(), "python": platform.python_version()},
+        "command": ["drawing-train-data", *(argv if argv is not None else sys.argv[1:])],
+    }
+    try:
+        card = build(config, provenance)
+    except DataError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    print(
+        f"wrote {card['sheets']} sheets to {args.output}; "
+        f"failed drawings: {len(card['failed_drawings'])}; contamination guard passed"
+    )
     return 0

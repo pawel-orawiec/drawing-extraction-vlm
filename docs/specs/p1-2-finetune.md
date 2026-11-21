@@ -104,8 +104,11 @@ weights are kept outside git (`build/`), identified by SHA-256 in
 ## Acceptance
 
 - [x] Spec accepted by the owner.
-- [ ] Training-data builder with the contamination guard, tested.
-- [ ] `drawing-predict --adapter` tested without a GPU.
+- [x] Training-data builder with the contamination guard, tested
+      (`drawing-train-data`, `tests/test_train_data.py`).
+- [x] `drawing-predict --adapter` tested without a GPU (adapter identity,
+      resume key, refusal with ollama); loading a real adapter is first
+      exercised by the probe.
 - [ ] Memory and correctness probe recorded; framework chosen.
 - [ ] First training run and its `dev` evaluation.
 - [ ] Ablations (data size, vision LoRA) on `dev`; configuration frozen in
@@ -129,3 +132,14 @@ quantization and engines (`P1.3`).
   (0.895 `dev`) cannot gain +20 pp; gate unchanged.
 - 2026-11-21 decision: labels from the generator, not the teacher (truth is
   known by construction for synthetic sheets).
+- 2026-11-21 decision: target text is the record as compact JSON (no
+  spaces), same key order as the prompt layout. Fewer output tokens than
+  the raw models' indented answers, and decoding dominates latency
+  (`P1.1`: ≈ 37 ms per output token).
+- 2026-11-21 decision: `drawing-train-data` writes the dataset under
+  `build/` (images are never committed); `dataset.json` is the data card.
+  Seeds: train from 1 000 000, then the `val` slice right after it. A text-
+  layer failure drops that drawing and is listed in the card.
+- 2026-11-21 decision: adapters are loaded unmerged with transformers'
+  `load_adapter`; the resume key becomes `<revision>+adapter:<weights
+  sha256>`, so a run cannot be resumed with different adapter weights.

@@ -36,6 +36,7 @@ drawing-build-benchmark = "drawing_extraction.cli:build_main"
 drawing-spot-check = "drawing_extraction.cli:spot_check_main"
 drawing-predict = "drawing_extraction.cli:predict_main"
 drawing-latency = "drawing_extraction.cli:latency_main"
+drawing-train-data = "drawing_extraction.cli:train_data_main"
 
 [dependency-groups]
 dev = [
