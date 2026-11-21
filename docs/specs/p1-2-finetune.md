@@ -109,7 +109,7 @@ weights are kept outside git (`build/`), identified by SHA-256 in
 - [x] `drawing-predict --adapter` tested without a GPU (adapter identity,
       resume key, refusal with ollama); loading a real adapter is first
       exercised by the probe.
-- [ ] Memory and correctness probe recorded; framework chosen.
+- [x] Memory and correctness probe recorded; framework chosen.
 - [ ] First training run and its `dev` evaluation.
 - [ ] Ablations (data size, vision LoRA) on `dev`; configuration frozen in
       the decision log before `test`.
@@ -193,3 +193,7 @@ quantization and engines (`P1.3`).
   unless every saved adapter tensor is in the model bit for bit
   (`adapter_mismatches`, unit-tested). The invalid run is kept under
   `build/p1.2-superseded/` and not reported as a result.
+- 2026-11-21 deviation: unattended overnight run without a Plan Brief; the
+  owner asked for it directly ("run another training when the RTX is idle").
+  Run 2 is the planned vision-LoRA ablation (`scripts/p1_2_run2.sh`), queued
+  after the run-1 evaluation; no gate, data or hyperparameter change.
