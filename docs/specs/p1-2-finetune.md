@@ -110,7 +110,7 @@ weights are kept outside git (`build/`), identified by SHA-256 in
       resume key, refusal with ollama); loading a real adapter is first
       exercised by the probe.
 - [x] Memory and correctness probe recorded; framework chosen.
-- [ ] First training run and its `dev` evaluation.
+- [x] First training run and its `dev` evaluation.
 - [ ] Ablations (data size, vision LoRA) on `dev`; configuration frozen in
       the decision log before `test`.
 - [ ] After `P1.0` acceptance and the `P1.1` `test` runs: the adapter scored
@@ -197,3 +197,15 @@ quantization and engines (`P1.3`).
   owner asked for it directly ("run another training when the RTX is idle").
   Run 2 is the planned vision-LoRA ablation (`scripts/p1_2_run2.sh`), queued
   after the run-1 evaluation; no gate, data or hyperparameter change.
+- 2026-11-22 result: run 1 on `dev` at 2560 px (adapter loaded with the
+  checked PEFT path, `artifacts/p1.2/dev/qwen3.5-4b-r1/2560/`): critical F1
+  0.9995 [0.9985, 1.000], schema validity 1.000, absent-field FPR 0.000;
+  0 of 200 sheets with a schema error. Raw 4B with the same kernels: 0.735
+  [0.684, 0.783]. Caveat: `dev` holds only the seen template `iso_a3_v1`,
+  the template trained on, so this is in-distribution; generalisation to the
+  held-out templates is only measured on `test`.
+- 2026-11-22 result: kernel parity. Raw 4B with `fla-core`
+  (`artifacts/p1.2/dev/qwen3.5-4b-raw-fla/2560/`) vs the `P1.1` run with the
+  PyTorch fallback: critical F1 0.735 vs 0.738 (difference −0.003, inside
+  both intervals), schema validity 0.745 vs 0.755, 161/200 outputs
+  byte-identical. The kernels do not change the baseline materially.
