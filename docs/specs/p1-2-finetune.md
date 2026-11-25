@@ -209,3 +209,15 @@ quantization and engines (`P1.3`).
   PyTorch fallback: critical F1 0.735 vs 0.738 (difference −0.003, inside
   both intervals), schema validity 0.745 vs 0.755, 161/200 outputs
   byte-identical. The kernels do not change the baseline materially.
+- 2026-11-25 result: run 2, vision-LoRA ablation (`build/p1.2/r2-vision/`,
+  same data and hyperparameters as run 1 plus LoRA on the vision blocks):
+  4.47 h (run 1: 2.97 h), peak 13.6 GiB, val loss 0.0016 / 0.00056 /
+  0.00014 / 0.00011 / 0.00011 at steps 50–250 (run 1 best 0.00039). `dev`
+  at 2560 px (`artifacts/p1.2/dev/qwen3.5-4b-r2-vision/2560/`): critical F1
+  1.000 [1.000, 1.000], schema validity 1.000, absent-field FPR 0.000.
+- 2026-11-25 question: `dev` is saturated (run 1 0.9995, run 2 1.000; seen
+  template only), so it cannot separate the configurations or the data-size
+  ablation. Choosing between runs before `test` needs a harder selection
+  signal that is not `test`, e.g. a `dev`-style slice of held-out-template
+  drawings from fresh seeds. That would change the benchmark design, so it
+  is an owner decision and a spec change first.

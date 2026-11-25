@@ -1,0 +1,5 @@
+{"step": 50, "val_loss": 0.0016}
+{"step": 100, "val_loss": 0.00056}
+{"step": 150, "val_loss": 0.00014}
+{"step": 200, "val_loss": 0.00011}
+{"step": 250, "val_loss": 0.00011}
