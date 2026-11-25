@@ -1,0 +1,134 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "PL-46041",
+    "title": "Bearing support plate",
+    "revision": null,
+    "material": "C45E",
+    "scale": "1:2",
+    "units": "mm",
+    "general_tolerance": "ISO 2768-fH",
+    "sheet": "1/1",
+    "date": "2025-02-17"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "65",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.02"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "32.5",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "80",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "160",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "8",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.2"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "22.025",
+      "count": 1,
+      "tolerance": {
+        "type": "limits",
+        "max": "22.025",
+        "min": "22.000"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "radius",
+      "nominal": "6",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "flatness",
+      "tolerance": "1.6",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": []
+    },
+    {
+      "characteristic": "flatness",
+      "tolerance": "6.3",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": []
+    }
+  ],
+  "datums": [],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "1.6",
+      "count": 1
+    },
+    {
+      "parameter": "Ra",
+      "value": "6.3",
+      "count": 1
+    }
+  ],
+  "bom": [
+    {
+      "item": "1",
+      "part_number": "PL-46041",
+      "description": "Bearing support plate",
+      "quantity": 1,
+      "material": "C45E"
+    },
+    {
+      "item": "2",
+      "part_number": "DIN 472 32x1.2",
+      "description": "Retaining ring",
+      "quantity": 1,
+      "material": "C75S"
+    },
+    {
+      "item": "3",
+      "part_number": "ISO 4032 M10",
+      "description": "Hex nut",
+      "quantity": 6,
+      "material": "8"
+    }
+  ]
+}

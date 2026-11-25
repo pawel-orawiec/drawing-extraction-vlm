@@ -83,7 +83,7 @@ templates.
       on the new template.
 - [x] Oracle / empty predictors give the expected extremes on the built set.
 - [x] One sheet rendered and looked at.
-- [ ] Raw 4B and run 1 (and run 2) scored on the set at 2560 px.
+- [x] Raw 4B and run 1 (and run 2) scored on the set at 2560 px.
 - [x] `ruff`, `mypy --strict`, `pytest` pass.
 
 ## Decision log
@@ -111,3 +111,12 @@ templates.
 - 2026-11-25 known gap: the text-layer join rule assumes a space narrower
   than about 0.4 em; a future monospaced template must avoid a space
   between a count and a symbol-font glyph, as this one does.
+- 2026-11-25 result: scored at 2560 px (`scripts/p1_2_select.sh`,
+  `artifacts/p1.2/select/`). Critical F1 [95 % CI]: run 1 0.9965
+  [0.993, 0.999], run 2 (vision LoRA) 0.9961 [0.991, 1.000], raw 4B 0.651
+  [0.584, 0.708]; schema validity 1.0 / 1.0 / 0.635; absent-field FPR
+  0 / 0 / 0.020. On `dev` (seen layout) the same models score 0.9995, 1.000
+  and 0.735, so the unseen layout costs the fine-tuned runs about 0.003
+  critical F1. The vision LoRA gives no measurable gain; the remaining
+  errors are mostly dimensions and occur at every degradation level,
+  including level 0.

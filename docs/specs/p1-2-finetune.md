@@ -221,3 +221,8 @@ quantization and engines (`P1.3`).
   signal that is not `test`, e.g. a `dev`-style slice of held-out-template
   drawings from fresh seeds. That would change the benchmark design, so it
   is an owner decision and a spec change first.
+- 2026-11-25 result: the question above is answered by the selection set
+  `p1.2-select-v1` (spec [`p1-2a-selection-set.md`](p1-2a-selection-set.md)).
+  On that unseen layout run 1 scores critical F1 0.9965 and run 2 0.9961
+  (CIs overlap), raw 4B 0.651. Run 1 (language-only LoRA) stays the
+  reference configuration; vision LoRA brings no measurable gain.
