@@ -251,16 +251,23 @@ def generate_main(argv: list[str] | None = None) -> int:
 def freeze_main(argv: list[str] | None = None) -> int:
     import os
 
-    from drawing_extraction.synth.freeze import FreezeError, freeze, lock_bytes
+    from drawing_extraction.synth.freeze import (
+        BENCHMARK_VERSION,
+        SET_VERSIONS,
+        FreezeError,
+        freeze,
+        lock_bytes,
+    )
 
     parser = argparse.ArgumentParser(
-        description="Generate the frozen synthetic splits and write their lock (spec P1.0d)."
+        description="Generate a frozen synthetic set and write its lock (specs P1.0d, P1.2a)."
     )
     parser.add_argument("--output", type=Path, required=True, help="lock file to write")
+    parser.add_argument("--set", default=BENCHMARK_VERSION, choices=SET_VERSIONS)
     parser.add_argument("--jobs", type=int, default=os.cpu_count() or 1)
     args = parser.parse_args(argv)
     try:
-        lock = freeze(args.jobs)
+        lock = freeze(args.jobs, args.set)
     except FreezeError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1

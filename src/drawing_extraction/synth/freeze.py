@@ -1,4 +1,4 @@
-"""Frozen synthetic `dev` / `test` splits (spec P1.0d).
+"""Frozen synthetic `dev` / `test` splits (spec P1.0d) and the selection set (spec P1.2a).
 
 `plan()` is the composition as data; `drawing-freeze` generates every sheet and
 writes the lock (hashes); `drawing-build-benchmark` regenerates one split and
@@ -42,6 +42,18 @@ COMPOSITION: dict[str, tuple[tuple[str, int, int], ...]] = {
 }
 LEVEL_RULE = "drawing i of a template: level 0 and level 1 + i mod 3"
 
+Composition = dict[str, tuple[tuple[str, int, int], ...]]
+
+# Selection set (spec P1.2a): a `selection` template, `dev` split only, used to
+# choose between runs without touching the `test` held-out templates.
+SELECTION_VERSION = "p1.2-select-v1"
+SELECTION: Composition = {"dev": (("iso_a3_s1", 150_000, 100),)}
+SET_VERSIONS = (BENCHMARK_VERSION, SELECTION_VERSION)
+LOCK_FILES = {
+    BENCHMARK_VERSION: "benchmarks/frozen/p1.0-synthetic-v1.lock.json",
+    SELECTION_VERSION: "benchmarks/frozen/p1.2-select-v1.lock.json",
+}
+
 
 class FreezeError(RuntimeError):
     pass
@@ -57,9 +69,18 @@ class Entry:
     cluster: str
 
 
-def plan() -> list[Entry]:
+def composition_of(version: str) -> Composition:
+    """The composition of a named set, looked up at call time."""
+    if version == BENCHMARK_VERSION:
+        return COMPOSITION
+    if version == SELECTION_VERSION:
+        return SELECTION
+    raise FreezeError(f"unknown benchmark set {version!r}; expected one of {list(SET_VERSIONS)}")
+
+
+def plan(composition: Composition | None = None) -> list[Entry]:
     entries = []
-    for split, parts in COMPOSITION.items():
+    for split, parts in (COMPOSITION if composition is None else composition).items():
         for template, first, drawings in parts:
             for i in range(drawings):
                 seed = first + i
@@ -115,17 +136,21 @@ def regenerate(entries: list[Entry], output: Path | None, jobs: int) -> dict[str
         return {row["sheet_id"]: row for f in futures for row in f.result()}
 
 
-def freeze(jobs: int) -> dict[str, Any]:
-    entries = plan()
+def freeze(jobs: int, version: str = BENCHMARK_VERSION) -> dict[str, Any]:
+    composition = composition_of(version)
+    entries = plan(composition)
     produced = regenerate(entries, None, jobs)
+    how = f"uv run drawing-freeze --output {LOCK_FILES[version]}"
+    if version != BENCHMARK_VERSION:
+        how += f" --set {version}"
     return {
-        "benchmark_version": BENCHMARK_VERSION,
+        "benchmark_version": version,
         "generator_version": GENERATOR_VERSION,
         "schema_version": SCHEMA_VERSION,
-        "how": "uv run drawing-freeze --output benchmarks/frozen/p1.0-synthetic-v1.lock.json",
+        "how": how,
         "composition": {
             split: [{"template": t, "first_seed": s, "drawings": n} for t, s, n in parts]
-            for split, parts in COMPOSITION.items()
+            for split, parts in composition.items()
         },
         "level_rule": LEVEL_RULE,
         "libraries": library_versions(),
@@ -138,18 +163,19 @@ def lock_bytes(lock: dict[str, Any]) -> bytes:
     return (json.dumps(lock, indent=1, ensure_ascii=False) + "\n").encode()
 
 
-def check_lock(lock: dict[str, Any]) -> list[str]:
+def check_lock(lock: dict[str, Any], version: str = BENCHMARK_VERSION) -> list[str]:
     """Problems that make a lock unusable with this code, without regenerating."""
     problems = []
-    if lock.get("benchmark_version") != BENCHMARK_VERSION:
-        problems.append(f"lock is {lock.get('benchmark_version')!r}, code is {BENCHMARK_VERSION}")
+    if lock.get("benchmark_version") != version or version not in SET_VERSIONS:
+        problems.append(f"lock is {lock.get('benchmark_version')!r}, code is {version}")
+        return problems
     if lock.get("generator_version") != GENERATOR_VERSION:
         problems.append(
             f"lock was made by generator {lock.get('generator_version')}, "
             f"this is {GENERATOR_VERSION}: build a new benchmark version"
         )
     listed = [{k: v for k, v in s.items() if k != "sha256"} for s in lock.get("sheets", [])]
-    if listed != [asdict(e) for e in plan()]:
+    if listed != [asdict(e) for e in plan(composition_of(version))]:
         problems.append("lock entries differ from the composition in code")
     return problems
 
@@ -180,10 +206,11 @@ def build(
     """
     raw = lock_path.read_bytes()
     lock = json.loads(raw)
-    problems = check_lock(lock)
+    version = str(lock.get("benchmark_version"))
+    problems = check_lock(lock, version)
     if problems:
         raise FreezeError("; ".join(problems))
-    entries = [e for e in plan() if e.split == split]
+    entries = [e for e in plan(composition_of(version)) if e.split == split]
     if not entries:
         raise FreezeError(f"lock has no {split!r} sheets")
     output.mkdir(parents=True, exist_ok=True)

@@ -70,6 +70,7 @@ class Forms:
     count_sign: str = "x"
     chamfer_sign: str = "x"
     signed_zero: bool = False  # ASME inch: "+.000" / "-.000" instead of "0"
+    count_space: bool = True  # "4x ⌀9"; False prints "4x⌀9" (selection template)
 
     def num(self, value: str) -> str:
         text = value
@@ -81,7 +82,9 @@ class Forms:
         return text.replace(".", ",") if self.decimal_comma else text
 
     def count(self, n: int) -> str:
-        return f"{n}{self.count_sign} " if n > 1 else ""
+        if n <= 1:
+            return ""
+        return f"{n}{self.count_sign}" + (" " if self.count_space else "")
 
     def chamfer(self, size: str, angle: str) -> str:
         return f"{self.num(size)}{self.chamfer_sign}{angle}{DEGREE}"

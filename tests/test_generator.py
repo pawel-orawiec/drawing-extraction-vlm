@@ -50,6 +50,7 @@ ACCEPTANCE_SEEDS = {
     "iso_a3_v1": range(100_000, 100_100),
     "iso_a3_h1": range(200_000, 200_100),
     "asme_b_h1": range(200_000, 200_100),
+    "iso_a3_s1": range(150_000, 150_100),  # selection: dev seeds only (spec P1.2a)
 }
 GOLDEN = Path(__file__).resolve().parent / "data" / "generator_golden.json"
 GOLDEN_SHEETS = (
@@ -58,6 +59,7 @@ GOLDEN_SHEETS = (
     ("iso_a3_v1", 100_002),
     ("iso_a3_h1", 200_000),
     ("asme_b_h1", 200_000),
+    ("iso_a3_s1", 150_000),
 )
 # Degraded variants pinned by (template, seed, level) (spec P1.0c).
 GOLDEN_DEGRADED = (("iso_a3_v1", 100_000, 3), ("asme_b_h1", 200_000, 2))
@@ -84,6 +86,7 @@ ISO_COVERAGE = {
 EXPECTED_COVERAGE = {
     "iso_a3_v1": ISO_COVERAGE,
     "iso_a3_h1": ISO_COVERAGE,
+    "iso_a3_s1": ISO_COVERAGE,
     "asme_b_h1": {
         "tolerances": {"symmetric", "deviation", "limits"},
         "kinds": {"linear", "diameter", "radius", "chamfer"},
@@ -148,7 +151,8 @@ def test_coverage_of_hard_cases(template: str, sheets: tuple[GeneratedSheet, ...
     assert cases == expected["hard_cases"]
     assert {s.record["title_block"]["units"] for s in sheets} == expected["units"]
     groups = {s.meta["template_group"] for s in sheets}
-    assert groups == {"seen" if template == "iso_a3_v1" else "held_out"}
+    expected_group = {"iso_a3_v1": "seen", "iso_a3_s1": "selection"}.get(template, "held_out")
+    assert groups == {expected_group}
     for field in ("material", "general_tolerance", "revision"):
         assert any(s.record["title_block"][field] is None for s in sheets), field
     assert any(not s.record["gdt"] for s in sheets)
@@ -179,6 +183,8 @@ def _hashes(sheet: GeneratedSheet) -> dict[str, str]:
         ("iso_a3_h1", 200_077),
         ("asme_b_h1", 200_011),
         ("asme_b_h1", 200_077),
+        ("iso_a3_s1", 150_011),
+        ("iso_a3_s1", 150_077),
     ],
 )
 def test_regeneration_is_byte_identical(template_id: str, seed: int) -> None:
@@ -354,6 +360,13 @@ def test_held_out_template_is_refused_outside_test(template_id: str, split: str)
     with pytest.raises(GenerationError, match="held out"):
         check_template(split, template_id)
     check_template("test", template_id)
+
+
+@pytest.mark.parametrize("split", ["train", "test"])
+def test_selection_template_is_refused_outside_dev(split: str) -> None:
+    with pytest.raises(GenerationError, match="selection"):
+        check_template(split, "iso_a3_s1")
+    check_template("dev", "iso_a3_s1")
 
 
 def test_cli_refuses_held_out_template_for_dev(tmp_path: Path) -> None:

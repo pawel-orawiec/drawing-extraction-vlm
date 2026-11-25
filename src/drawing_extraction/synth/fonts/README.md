@@ -13,9 +13,11 @@ would still look correct).
 | `NotoSansMath-Regular.ttf` | `⟂` | SIL OFL 1.1 | as above | `8242bd1e55368b27e32455260754cf9aa58f3ad7ea80664b66c21f1b09910d6c` |
 | `NotoSans-Italic.ttf` | lettering of held-out `iso_a3_h1` | SIL OFL 1.1 | as above | `5d7618dda819443fd07301c84adcee9fe8960c873ea5e5e1f0f59db384b78082` |
 | `LiberationSans-Regular.ttf` | lettering of held-out `asme_b_h1` | SIL OFL 1.1 ([`LICENSE-Liberation.txt`](LICENSE-Liberation.txt)) | Liberation Fonts 2.1.5, unmodified (Debian `fonts-liberation` 1:2.1.5-3) | `4659bc0c58c5028dd488ec928d41d9265db43d9b669fc14ca8b0832daca7b144` |
+| `LiberationMono-Regular.ttf` | lettering of selection `iso_a3_s1` (spec P1.2a) | SIL OFL 1.1 ([`LICENSE-Liberation.txt`](LICENSE-Liberation.txt)) | as above | `395fa5ab8d40c8eba390ced528744ea75a7f69aabf3e68b6f925ca0e39a27370` |
 
 The two held-out lettering fonts never appear on `train` or `dev` sheets
-(spec P1.0b). They lack the drafting symbols, which they take from the Noto
+(spec P1.0b); the selection lettering font appears only on selection sheets
+(`dev` split, spec P1.2a). They lack the drafting symbols, which they take from the Noto
 symbol fonts (`HELD_OUT_GLYPH_FONT`).
 
 The glyph → font tables are `GLYPH_FONT` (seen) and `HELD_OUT_GLYPH_FONT` in

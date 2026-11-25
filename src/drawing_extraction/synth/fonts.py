@@ -20,6 +20,7 @@ FONT_FILES: dict[str, str] = {
     "dx-math": "NotoSansMath-Regular.ttf",
     "dx-liberation": "LiberationSans-Regular.ttf",  # held-out lettering
     "dx-noto-italic": "NotoSans-Italic.ttf",  # held-out lettering
+    "dx-liberation-mono": "LiberationMono-Regular.ttf",  # selection lettering (spec P1.2a)
 }
 TEXT_FONT = "dx-text"
 
@@ -64,6 +65,8 @@ class FontSet:
 DEJAVU = FontSet(TEXT_FONT, CAP_HEIGHT_RATIO, GLYPH_FONT)
 LIBERATION = FontSet("dx-liberation", 1409 / 2048, HELD_OUT_GLYPH_FONT)
 NOTO_ITALIC = FontSet("dx-noto-italic", 714 / 1000, HELD_OUT_GLYPH_FONT)
+# The selection template takes its drafting symbols from the same Noto fonts.
+LIBERATION_MONO = FontSet("dx-liberation-mono", 1349 / 2048, HELD_OUT_GLYPH_FONT)
 
 
 class MissingGlyphError(ValueError):

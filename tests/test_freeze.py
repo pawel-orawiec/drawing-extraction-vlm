@@ -118,3 +118,40 @@ def test_lock_from_another_generator_is_refused(tmp_path: Path) -> None:
         lock["generator_version"] = GENERATOR_VERSION
         lock_path.write_bytes(fz.lock_bytes(lock))
         fz.build(lock_path, "test", tmp_path / "t", jobs=1)
+
+
+def test_selection_set_is_dev_only_and_disjoint_from_frozen_dev() -> None:
+    """Spec P1.2a: one selection template, dev seeds, no overlap with p1.0 dev."""
+    entries = fz.plan(fz.composition_of(fz.SELECTION_VERSION))
+    assert len(entries) == 200 and {e.split for e in entries} == {"dev"}
+    assert {TEMPLATES[e.template].TEMPLATE_GROUP for e in entries} == {"selection"}
+    frozen = {(e.template, e.seed) for e in fz.plan()}
+    assert not frozen & {(e.template, e.seed) for e in entries}
+    assert all(150_000 <= e.seed < 150_100 for e in entries)
+    templates = {e.template for e in fz.plan()}
+    assert not templates & {e.template for e in entries}
+
+
+def test_unknown_set_is_refused() -> None:
+    with pytest.raises(fz.FreezeError, match="unknown benchmark set"):
+        fz.freeze(jobs=1, version="nope")
+
+
+def test_selection_lock_builds_and_is_not_a_p1_0_lock(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(fz, "SELECTION", {"dev": (("iso_a3_s1", 150_000, 2),)})
+    lock_path = tmp_path / "select.lock.json"
+    lock_path.write_bytes(fz.lock_bytes(fz.freeze(jobs=1, version=fz.SELECTION_VERSION)))
+    lock = json.loads(lock_path.read_text())
+    assert lock["how"].endswith(f"--set {fz.SELECTION_VERSION}")
+    assert fz.check_lock(lock) != []  # not accepted where a p1.0 lock is expected
+    assert fz.check_lock(lock, fz.SELECTION_VERSION) == []
+    root = tmp_path / "select"
+    assert fz.build(lock_path, "dev", root, jobs=1) == []
+    benchmark = load_benchmark(root)
+    assert [s.meta["template_group"] for s in benchmark.sheets] == ["selection"] * 4
+    info = json.loads((root / "benchmark.json").read_text())
+    assert info["benchmark_version"] == fz.SELECTION_VERSION
+    with pytest.raises(fz.FreezeError):
+        fz.build(lock_path, "test", tmp_path / "none", jobs=1)
