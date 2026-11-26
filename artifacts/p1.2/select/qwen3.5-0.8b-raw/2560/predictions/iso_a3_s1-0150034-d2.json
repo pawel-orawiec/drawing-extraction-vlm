@@ -1,0 +1,90 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "MP-39485",
+    "title": "Motor mounting plate",
+    "revision": "01",
+    "material": "EN-GJL-250",
+    "scale": "2:1",
+    "units": "mm",
+    "general_tolerance": "ISO 2768-mK",
+    "sheet": "1/1",
+    "date": "2025-07-15"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "90",
+      "count": 1,
+      "tolerance": "±0.02",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "70",
+      "count": 1,
+      "tolerance": "±0.02",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "50",
+      "count": 1,
+      "tolerance": "±0.02",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "40",
+      "count": 1,
+      "tolerance": "±0.1",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "60.1",
+      "count": 1,
+      "tolerance": "±0.1",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "20",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "straightness",
+      "tolerance": "0.020",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A",
+        "B",
+        "C"
+      ]
+    }
+  ],
+  "datums": [
+    "A",
+    "B",
+    "C"
+  ],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "12.5",
+      "count": 1
+    }
+  ],
+  "bom": []
+}

@@ -237,3 +237,15 @@ quantization and engines (`P1.3`).
 - 2026-11-26 check: 2B smoke test, 1 optimizer step at 2560 px, peak
   6.8 GiB; its adapter loads (bit-exact check) and predicts one selection
   sheet.
+- 2026-11-26 result: smaller students on `p1.2-select-v1` at 2560 px,
+  run-1 recipe. Critical F1 [95 % CI]: 2B 0.9917 [0.985, 0.997], 0.8B
+  0.9856 [0.977, 0.993] (4B run 1: 0.9965 [0.993, 0.999]); schema validity
+  0.995 for both; absent-field FPR 0 / 0.0075. Training 250 steps took
+  1.8 h (2B, peak 7.7 GiB) and 1.1 h (0.8B, 4.7 GiB) against 2.8 h for
+  the 4B. Raw bases: 2B 0.030, 0.8B 0.020 critical F1, schema validity
+  0.035 / 0.045 (mostly missing required fields; 24 of 200 0.8B outputs
+  unparseable). So fine-tuning, not the base model, carries the result,
+  and the 2B loses about 0.005 critical F1 against the 4B (CIs just
+  overlap). Selection-set scoring runs of the fine-tuned students record
+  `git_dirty: true` only because their training logs were copied into
+  `artifacts/` and not yet committed when scoring started; code was clean.

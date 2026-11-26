@@ -1,0 +1,149 @@
+{
+  "title_block": {
+    "drawing_number": "MP-65408",
+    "title": "Clamping plate",
+    "revision": "A",
+    "material": "42CrMo4",
+    "scale": "1:1",
+    "units": "mm",
+    "general_tolerance": "ISO 2768-m",
+    "sheet": "1/1",
+    "date": "2024-07-22"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "85",
+      "count": 1,
+      "tolerance": "0.1",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "45",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "105",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "145.2",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "144.8",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "13.5",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "radius",
+      "nominal": "2",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "25",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "0.01",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "parallelism",
+      "tolerance": "0.1",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A"
+      ]
+    },
+    {
+      "characteristic": "circularity",
+      "tolerance": "0.3",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A",
+        "B"
+      ]
+    }
+  ],
+  "datums": [
+    "A",
+    "B"
+  ],
+  "surface_finish": [
+    {
+      "parameter": "Rz",
+      "value": "25",
+      "count": 1
+    }
+  ],
+  "bom": [
+    {
+      "item": "Clamping plate",
+      "part_number": "MP-65408",
+      "description": null,
+      "quantity": 1,
+      "material": "42CrMo4"
+    },
+    {
+      "item": "Dowel pin",
+      "part_number": "ISO 8734 6x20",
+      "description": null,
+      "quantity": 8,
+      "material": "1.3505"
+    },
+    {
+      "item": "Socket head cap screw",
+      "part_number": "ISO 4762 M6x20",
+      "description": null,
+      "quantity": 6,
+      "material": "8.8"
+    },
+    {
+      "item": "Socket head cap screw",
+      "part_number": "ISO 4762 M8x25",
+      "description": null,
+      "quantity": 8,
+      "material": "10.9"
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "title_block": {
+    "drawing_number": "BP-66399",
+    "title": "Guide rail end plate",
+    "revision": "01",
+    "material": "CuZn39Pb3",
+    "scale": "2:1",
+    "units": "mm",
+    "general_tolerance": "Ra 3.2",
+    "sheet": "1/1",
+    "date": "2023-09-27"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "55",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.1"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "35",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "27.5",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.02"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "65",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "22",
+      "count": 1,
+      "tolerance": {
+        "type": "fit",
+        "designation": "G7"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "chamfer",
+      "nominal": "45",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": "45"
+    },
+    {
+      "kind": "linear",
+      "nominal": "32.5",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "6",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.1"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "45",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "+0.1",
+        "lower": "0"
+      },
+      "thread_designation": null,
+      "angle": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "parallelism",
+      "tolerance": "0.02",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A"
+      ]
+    },
+    {
+      "characteristic": "flatness",
+      "tolerance": "0.02",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A"
+      ]
+    },
+    {
+      "characteristic": "perpendicularity",
+      "tolerance": "0.05",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A"
+      ]
+    },
+    {
+      "characteristic": "circularity",
+      "tolerance": "0.4",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A"
+      ]
+    }
+  ],
+  "datums": [
+    "A"
+  ],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "0.4",
+      "count": 1
+    },
+    {
+      "parameter": "Ra",
+      "value": "3.2",
+      "count": 1
+    }
+  ],
+  "bom": [
+    {
+      "item": "Guide rail end plate",
+      "part_number": "BP-66399",
+      "description": null,
+      "quantity": 1,
+      "material": "CuZn39Pb3"
+    },
+    {
+      "item": "Dowel pin",
+      "part_number": null,
+      "description": null,
+      "quantity": 6,
+      "material": "1.3505"
+    },
+    {
+      "item": "Socket head cap screw",
+      "part_number": "ISO 4762 M8x25",
+      "description": null,
+      "quantity": 6,
+      "material": "10.9"
+    },
+    {
+      "item": "Socket head cap screw",
+      "part_number": null,
+      "description": null,
+      "quantity": 1,
+      "material": "8.8"
+    }
+  ]
+}

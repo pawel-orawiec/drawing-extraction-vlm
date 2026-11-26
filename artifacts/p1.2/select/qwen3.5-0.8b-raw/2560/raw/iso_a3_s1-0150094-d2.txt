@@ -1,0 +1,119 @@
+```json
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "AP-45526",
+    "title": "Mounting plate",
+    "revision": "D",
+    "material": "EN AW-7075-T651",
+    "scale": "1:1",
+    "units": "mm",
+    "general_tolerance": "ISO 2768-f",
+    "sheet": "1/1",
+    "date": "2026-02-25"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "65",
+      "count": 1,
+      "tolerance": "32.5 ±0.05",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "41",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "32.5 ±0.05",
+      "count": 1,
+      "tolerance": "±0.05",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "57.5",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "70 ±0.1",
+      "count": 1,
+      "tolerance": "±0.1",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "91",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "115",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "15",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "straightness",
+      "tolerance": "Ra 12.5",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": [
+        "A",
+        "B"
+      ]
+    }
+  ],
+  "datums": [
+    "A",
+    "B"
+  ],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "Ra 0.8",
+      "count": 1
+    },
+    {
+      "parameter": "Ra",
+      "value": "Ra 3.2",
+      "count": 1
+    }
+  ],
+  "bom": [
+    {
+      "item": "Mounting plate",
+      "part_number": "AP-45526",
+      "description": "Mounting plate",
+      "quantity": 1,
+      "material": "EN AW-7075-T651"
+    }
+  ]
+}
+```

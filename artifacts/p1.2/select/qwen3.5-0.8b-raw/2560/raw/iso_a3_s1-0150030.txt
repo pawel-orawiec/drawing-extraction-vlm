@@ -1,0 +1,131 @@
+```json
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "AP-78757",
+    "title": "Clamping plate",
+    "revision": null,
+    "material": "C45E",
+    "scale": "1:1",
+    "units": "mm",
+    "general_tolerance": "ISO 2768-fH",
+    "sheet": "1/1",
+    "date": "2025-03-21"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "165",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "125",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "82.5",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "30",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "70",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "30",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "11",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "6",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "angular",
+      "nominal": "45",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": "0.5x45°"
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "straightness",
+      "tolerance": null,
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    }
+  ],
+  "datums": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": null,
+      "count": 0
+    },
+    {
+      "parameter": "Rz",
+      "value": null,
+      "count": 0
+    }
+  ],
+  "bom": [
+    {
+      "item": "Clamping plate",
+      "part_number": "AP-78757",
+      "description": "Clamping plate",
+      "quantity": 1,
+      "material": "C45E"
+    }
+  ]
+}
+```

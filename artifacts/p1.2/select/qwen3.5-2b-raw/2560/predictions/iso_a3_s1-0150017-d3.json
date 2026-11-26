@@ -1,0 +1,131 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "AP-42831",
+    "title": "Motor mounting plate",
+    "revision": "E",
+    "material": "EN AW-7075-T651",
+    "scale": "1:2",
+    "units": "mm",
+    "general_tolerance": "ISO 2768-f",
+    "sheet": "1/1",
+    "date": "2026-03-04"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "80",
+      "count": 1,
+      "tolerance": "0.05",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "50",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "40",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "80",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "130",
+      "count": 1,
+      "tolerance": "0.2",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "160",
+      "count": 1,
+      "tolerance": "0.1",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "16",
+      "count": 1,
+      "tolerance": "0.025",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "16",
+      "count": 1,
+      "tolerance": "0.000",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "chamfer",
+      "nominal": "1.5",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": "45"
+    },
+    {
+      "kind": "linear",
+      "nominal": "10",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "straightness",
+      "tolerance": "0.01",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "characteristic": "circularity",
+      "tolerance": "Ra 1.6",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A"
+      ]
+    }
+  ],
+  "datums": [
+    "A",
+    "B",
+    "C"
+  ],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "6.3",
+      "count": 1
+    }
+  ],
+  "bom": []
+}

@@ -1,0 +1,126 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "MP-98362",
+    "title": "Adapter plate",
+    "revision": "B",
+    "material": "42CrMo4",
+    "scale": "1:1",
+    "units": "mm",
+    "general_tolerance": "Ra 6.3",
+    "sheet": "1/1",
+    "date": "2025-01-16"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "115",
+      "count": 1,
+      "tolerance": "0.1",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "57.5",
+      "count": 1,
+      "tolerance": "0.3",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "90",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "115",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "50",
+      "count": 1,
+      "tolerance": "H8",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "12",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "115",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "57.5",
+      "count": 1,
+      "tolerance": "0.1",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "57.5",
+      "count": 1,
+      "tolerance": "0.3",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "115",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "straightness",
+      "tolerance": "Ra 0.4",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": []
+    },
+    {
+      "characteristic": "flatness",
+      "tolerance": "Ra 6.3",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": []
+    }
+  ],
+  "datums": [],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "0.4",
+      "count": 1
+    },
+    {
+      "parameter": "Ra",
+      "value": "6.3",
+      "count": 1
+    }
+  ],
+  "bom": []
+}

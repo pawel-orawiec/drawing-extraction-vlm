@@ -1,0 +1,575 @@
+{
+  "title_block": {
+    "drawing_number": "BP-85861-13",
+    "title": "Bearing support plate",
+    "revision": "D",
+    "material": null,
+    "scale": "2:1",
+    "units": "mm",
+    "general_tolerance": "ISO 2768-m",
+    "sheet": "1/1",
+    "date": "2023-06-28"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "45",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.1"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "22.5",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.1"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "30",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "+0.1",
+        "lower": "0"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "60",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "+0.1",
+        "lower": "+0.05"
+      }
+    },
+    {
+      "kind": "diameter",
+      "nominal": "16",
+      "count": 1,
+      "tolerance": null,
+      "fit": "H7"
+    },
+    {
+      "kind": "linear",
+      "nominal": "20",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.2"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "20",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.2"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "45",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.1"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "22.5",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.1"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "30",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "+0.1",
+        "lower": "0"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "60",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "+0.1",
+        "lower": "+0.05"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "45",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.1"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "22.5",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.1"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "30",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "+0.1",
+        "lower": "0"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "60",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "+0.1",
+        "lower": "+0.05"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "45",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.1"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "22.5",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.1"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "30",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "+0.1",
+        "lower": "0"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "60",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "+0.1",
+        "lower": "+0.05"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "45",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.1"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "22.5",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.1"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "30",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "+0.1",
+        "lower": "0"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "60",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "+0.1",
+        "lower": "+0.05"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "45",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.1"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "22.5",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.1"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "30",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "+0.1",
+        "lower": "0"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "60",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "+0.1",
+        "lower": "+0.05"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "45",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.1"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "22.5",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.1"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "30",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "+0.1",
+        "lower": "0"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "60",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "+0.1",
+        "lower": "+0.05"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "45",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.1"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "22.5",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.1"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "30",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "+0.1",
+        "lower": "0"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "60",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "+0.1",
+        "lower": "+0.05"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "45",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.1"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "22.5",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.1"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "30",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "+0.1",
+        "lower": "0"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "60",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "+0.1",
+        "lower": "+0.05"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "45",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.1"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "22.5",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.1"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "30",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "+0.1",
+        "lower": "0"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "60",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "+0.1",
+        "lower": "+0.05"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "45",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.1"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "22.5",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.1"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "30",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "+0.1",
+        "lower": "0"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "60",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "+0.1",
+        "lower": "+0.05"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "45",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.1"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "22.5",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.1"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "30",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "+0.1",
+        "lower": "0"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "60",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "+0.1",
+        "lower": "+0.05"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "45",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.1"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "22.5",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.1"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "30",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "+0.1",
+        "lower": "0"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "60",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "+0.1",
+        "lower": "+0.05"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "45",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.1"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "22.5",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.1"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "30",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "+0.1",
+        "lower": "0"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "60",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "+0.1",
+        "lower": "+0.05"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "45",
+      "count": 1,
+      "toler

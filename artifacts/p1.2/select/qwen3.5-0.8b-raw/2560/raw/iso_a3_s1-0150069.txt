@@ -1,0 +1,609 @@
+```json
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "BP-35217-09",
+    "title": "Adapter plate",
+    "revision": "B",
+    "material": "S235JR",
+    "scale": "1:1",
+    "units": "mm",
+    "general_tolerance": null,
+    "sheet": "1/1",
+    "date": "2025-02-08"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "80",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "50",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "40",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "110",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "80",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "12",
+      "count": 1,
+      "tolerance": "0.2",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "40.021",
+      "count": 1,
+      "tolerance": "0.000",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "40.000",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "0.5",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": "45"
+    },
+    {
+      "kind": "linear",
+      "nominal": "0.1",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "50",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "40",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "straightness",
+      "tolerance": "0.05",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": [
+        "A",
+        "B",
+        "C"
+      ]
+    }
+  ],
+  "datums": [
+    "A",
+    "B",
+    "C"
+  ],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value":

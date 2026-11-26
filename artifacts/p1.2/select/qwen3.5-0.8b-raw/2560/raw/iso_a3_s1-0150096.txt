@@ -1,0 +1,499 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": null,
+    "title": "Bearing support plate",
+    "revision": "B",
+    "material": "EN AW-7075-T651",
+    "scale": "1:1",
+    "units": "mm",
+    "general_tolerance": "ISO 2768-f",
+    "sheet": "1/1",
+    "date": "2024-03-14"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "129",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "145+0.2_0",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "64",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "40 ±0.05",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "72.5",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "129",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "12.1",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "11.9",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "25",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "4.5",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "0.05",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "0.01",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "angular",
+      "nominal": "0.5x45°",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": "45"
+    },
+    {
+      "kind": "angular",
+      "nominal": "H13",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "angular",
+      "nominal": "H7",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "angular",
+      "nominal": "Ra 0.4",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "M8x25",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": "M8x25",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "M6x20",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": "M6x20",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "M8x1.25",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": "M8x1.25",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "M6x1.25",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": "M6x1.25",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "M8x1.25",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": "M8x1.25",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "M6x1.25",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": "M6x1.25",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "M8x1.25",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": "M8x1.25",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "M6x1.25",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": "M6x1.25",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "M8x1.25",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": "M8x1.25",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "M6x1.25",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": "M6x1.25",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "M8x1.25",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": "M8x1.25",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "M6x1.25",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": "M6x1.25",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "M8x1.25",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": "M8x1.25",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "M6x1.25",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": "M6x1.25",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "M8x1.25",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": "M8x1.25",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "M6x1.25",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": "M6x1.25",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "M8x1.25",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": "M8x1.25",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "M6x1.25",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": "M6x1.25",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "M8x1.25",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": "M8x1.25",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "M6x1.25",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": "M6x1.25",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "M8x1.25",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": "M8x1.25",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "M6x1.25",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": "M6x1.25",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "M8x1.25",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": "M8x1.25",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "M6x1.25",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": "M6x1.25",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "M8x1.25",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": "M8x1.25",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "M6x1.25",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": "M6x1.25",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "M8x1.25",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": "M8x1.25",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "M6x1.25",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": "M6x1.25",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "M8x1.25",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": "M8x1.25",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "M6x1.25",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": "M6x1.25",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "M8x1.25",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": "M8x1.25",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "M6x1.25",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": "M6x1.25",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "M8x1.25",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": "M8x1.25",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "M6x1.25",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": "M6x1.25",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "M8x1.25",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": "M8x1.25",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "M6x1.25",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": "M6x1.25",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "M8x1.25",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": "M8x1.25",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "M6x1.25",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": "M6x1.25",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "M8x1.25",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": "M8x1.25",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "M6x1.25",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": "M6x1.25",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "M8x1.25",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": "M8x1.25",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "M6x1.25",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": "M6x1.25",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "M8x1.25",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": "M8x1.25",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "M6x1.25",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": "M6x1.25",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "M8x1.25",
+      "count": 1,
+      "tolerance

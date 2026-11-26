@@ -1,0 +1,110 @@
+```json
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "AP-42831",
+    "title": "Motor mounting plate",
+    "revision": "E",
+    "material": "EN AW-7075-T651",
+    "scale": "1:2",
+    "units": "mm",
+    "general_tolerance": "ISO 2768-f",
+    "sheet": "1/1",
+    "date": "2026-03-04"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "80",
+      "count": 4,
+      "tolerance": "0.05",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "50",
+      "count": 2,
+      "tolerance": "0.05",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "40",
+      "count": 2,
+      "tolerance": "0.05",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "130 ±0.2",
+      "count": 1,
+      "tolerance": "0.2",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "160 ±0.1",
+      "count": 1,
+      "tolerance": "0.1",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "16.025",
+      "count": 1,
+      "tolerance": "16.000",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "angular",
+      "nominal": "1.5x45°",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": "45"
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "straightness",
+      "tolerance": "0.01",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    }
+  ],
+  "datums": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "1.6",
+      "count": 1
+    }
+  ],
+  "bom": [
+    {
+      "item": "Motor mounting plate",
+      "part_number": "AP-42831",
+      "description": "Motor mounting plate",
+      "quantity": 1,
+      "material": "EN AW-7075-T651"
+    }
+  ]
+}
+```

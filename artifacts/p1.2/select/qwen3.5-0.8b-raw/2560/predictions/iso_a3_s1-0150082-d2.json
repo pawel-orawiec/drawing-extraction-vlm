@@ -1,0 +1,111 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "MP-85972",
+    "title": "Base plate",
+    "revision": "02",
+    "material": null,
+    "scale": "1:1",
+    "units": "mm",
+    "general_tolerance": "ISO 2768-mK",
+    "sheet": "1/1",
+    "date": "2024-11-26"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "185",
+      "count": 1,
+      "tolerance": "±0.2",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "92.5",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "50",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "45",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "90",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "25.015",
+      "count": 1,
+      "tolerance": "25.000",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "6.6",
+      "count": 4,
+      "tolerance": "0.2",
+      "thread_designation": "M",
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "0.05",
+      "count": 1,
+      "tolerance": "A",
+      "thread_designation": null,
+      "angle": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "straightness",
+      "tolerance": "0.020",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A",
+        "B",
+        "C"
+      ]
+    }
+  ],
+  "datums": [
+    "A",
+    "B",
+    "C"
+  ],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "0.020",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.050",
+      "count": 1
+    }
+  ],
+  "bom": []
+}

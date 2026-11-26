@@ -1,0 +1,129 @@
+```json
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "MP-48932",
+    "title": "Motor mounting plate",
+    "revision": "B",
+    "material": null,
+    "scale": "1:1",
+    "units": "mm",
+    "general_tolerance": "ISO 2768-fH",
+    "sheet": "1/1",
+    "date": "2023-09-06"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "110",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "70",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "55 ±0.1",
+      "count": 1,
+      "tolerance": {"type": "symmetric", "value": "0.1"},
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "95 ±0.1",
+      "count": 1,
+      "tolerance": {"type": "symmetric", "value": "0.1"},
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "150",
+      "count": 1,
+      "tolerance": {"type": "symmetric", "value": "0.1"},
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "190 ±0.1",
+      "count": 1,
+      "tolerance": {"type": "symmetric", "value": "0.1"},
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "50",
+      "count": 1,
+      "tolerance": {"type": "deviation", "upper": "H6", "lower": "H6"},
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "12.05",
+      "count": 1,
+      "tolerance": {"type": "limits", "max": "12.05", "min": "11.95"},
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "11.95",
+      "count": 1,
+      "tolerance": {"type": "limits", "max": "12.05", "min": "11.95"},
+      "thread_designation": null,
+      "angle": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "straightness",
+      "tolerance": "0.020",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": [
+        "A",
+        "B",
+        "C"
+      ]
+    }
+  ],
+  "datums": [
+    "A",
+    "B",
+    "C"
+  ],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "0.020",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.020",
+      "count": 1
+    }
+  ],
+  "bom": [
+    {
+      "item": "Motor mounting plate",
+      "part_number": "MP-48932",
+      "description": "Motor mounting plate",
+      "quantity": 1,
+      "material": null
+    }
+  ]
+}
+```

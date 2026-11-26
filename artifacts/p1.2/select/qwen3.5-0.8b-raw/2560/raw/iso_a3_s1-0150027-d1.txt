@@ -1,0 +1,114 @@
+```json
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "AP-27137-04",
+    "title": "Guide rail end plate",
+    "revision": "A",
+    "material": "C45E",
+    "scale": "2:1",
+    "units": "mm",
+    "general_tolerance": "ISO 2768-m",
+    "sheet": "1/1",
+    "date": "2025-01-25"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "70",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "+0.1 +0.05"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "40",
+      "count": 1,
+      "tolerance": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "20",
+      "count": 1,
+      "tolerance": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "35",
+      "count": 1,
+      "tolerance": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "20",
+      "count": 1,
+      "tolerance": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "12",
+      "count": 1,
+      "tolerance": null
+    },
+    {
+      "kind": "angular",
+      "nominal": "45",
+      "count": 1,
+      "tolerance": null
+    },
+    {
+      "kind": "angular",
+      "nominal": "45",
+      "count": 1,
+      "tolerance": null
+    },
+    {
+      "kind": "angular",
+      "nominal": "45",
+      "count": 1,
+      "tolerance": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "straightness",
+      "tolerance": "0.05",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": [
+        "A",
+        "B",
+        "C"
+      ]
+    }
+  ],
+  "datums": [
+    "A",
+    "B",
+    "C"
+  ],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.05",
+      "count": 1
+    }
+  ],
+  "bom": [
+    {
+      "item": "Guide rail end plate",
+      "part_number": "AP-27137-04",
+      "description": "Guide rail end plate",
+      "quantity": 1,
+      "material": "C45E"
+    }
+  ]
+}
+```

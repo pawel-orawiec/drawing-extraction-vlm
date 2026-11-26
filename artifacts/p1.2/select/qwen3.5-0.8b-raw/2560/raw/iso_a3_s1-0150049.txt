@@ -1,0 +1,107 @@
+```json
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "AP-11984",
+    "title": "Sensor bracket plate",
+    "revision": null,
+    "material": "EN-GJL-250",
+    "scale": "1:1",
+    "units": "mm",
+    "general_tolerance": "ISO 2768-c",
+    "sheet": "1/1",
+    "date": "2023-03-27"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "75",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "+0.05",
+        "lower": "-0.02"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "25",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "+0.1",
+        "lower": null
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "55",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "+0.02",
+        "lower": null
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "10",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "+0.05",
+        "lower": null
+      },
+      "thread_designation": null,
+      "angle": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "straightness",
+      "tolerance": "0.020",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    }
+  ],
+  "datums": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "0.020",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.020",
+      "count": 1
+    }
+  ],
+  "bom": [
+    {
+      "item": "Sensor bracket plate",
+      "part_number": "AP-11984",
+      "description": "Sensor bracket plate",
+      "quantity": 1,
+      "material": "EN-GJL-250"
+    }
+  ]
+}
+```

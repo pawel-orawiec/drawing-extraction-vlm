@@ -1,0 +1,130 @@
+```json
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "PL-5784-13",
+    "title": "Sensor bracket plate",
+    "revision": "A",
+    "material": "S355J2",
+    "scale": "2:1",
+    "units": "mm",
+    "general_tolerance": "ISO 2768-c",
+    "sheet": "1/1",
+    "date": "2025-11-15"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "50",
+      "count": 1,
+      "tolerance": "34 ±0.05",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "34",
+      "count": 1,
+      "tolerance": "±0.05",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "25",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "52.5",
+      "count": 1,
+      "tolerance": "+0.2",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "89",
+      "count": 1,
+      "tolerance": "-0.1",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "105",
+      "count": 1,
+      "tolerance": "+0.2",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "8",
+      "count": 1,
+      "tolerance": "+0.2",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "5.5",
+      "count": 4,
+      "tolerance": "0.02",
+      "thread_designation": null,
+      "angle": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "straightness",
+      "tolerance": "Ra 12.5",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    }
+  ],
+  "datums": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "0.8",
+      "count": 2
+    },
+    {
+      "parameter": "Ra",
+      "value": "0.8",
+      "count": 1
+    }
+  ],
+  "bom": [
+    {
+      "item": "Sensor bracket plate",
+      "part_number": "PL-5784-13",
+      "description": "Sensor bracket plate",
+      "quantity": 1,
+      "material": "S355J2"
+    },
+    {
+      "item": "Socket head cap screw",
+      "part_number": "ISO 4762 M8x25",
+      "description": "Socket head cap screw",
+      "quantity": 8,
+      "material": "10.9"
+    }
+  ]
+}
+```

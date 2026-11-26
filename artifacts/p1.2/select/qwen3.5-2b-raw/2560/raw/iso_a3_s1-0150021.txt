@@ -1,0 +1,588 @@
+{
+  "title_block": {
+    "drawing_number": "PL-10918",
+    "title": "Spacer plate",
+    "revision": "03",
+    "material": "POM-C",
+    "scale": "1:1",
+    "units": "mm",
+    "general_tolerance": "Ra 3.2",
+    "sheet": "1/1",
+    "date": "2023-08-04"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "120",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "60",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "100",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "200",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "32",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "6",
+      "count": 1,
+      "tolerance": "±0.3",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "160",
+      "count": 1,
+      "tolerance": "+0.05/-0.02",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "10",
+      "count": 2,
+      "tolerance": null,
+      "thread_designation": "M10",
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "1.5",
+      "count": 2,
+      "tolerance": null,
+      "thread_designation": "x1.5",
+      "angle": null
+    },
+    {
+      "kind": "chamfer",
+      "nominal": "4",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": "45"
+    },
+    {
+      "kind": "radius",
+      "nominal": "4",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "flatness",
+      "nominal": "0.05",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "parallelism",
+      "nominal": "0.02",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "perpendicularity",
+      "nominal": "0.01",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "circularity",
+      "nominal": "6.3",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "cylindricity",
+      "nominal": "0.8",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "circular",
+      "nominal": "0.015",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "circular",
+      "nominal": "0.005",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "circular",
+      "nominal": "0.015",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "circular",
+      "nominal": "0.005",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "angularity",
+      "nominal": "0.8",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "angularity",
+      "nominal": "0.01",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.020"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.05"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.015"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.005"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.015"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.005"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.020"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.05"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.015"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.005"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.015"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.005"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.020"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.05"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.015"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.005"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.015"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.005"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.020"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.05"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.015"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.005"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.015"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.005"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.020"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.05"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.015"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.005"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.015"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.005"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.020"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.05"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.015"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.005"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.015"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.005"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.020"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.05"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.015"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.005"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.015"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.005"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.020"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.05"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.015"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.005"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.015"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.005"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.020"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.05"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.015"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.005"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.015"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.005"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.020"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.05"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.015"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.005"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.015"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.005"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.020"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.05"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.015"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.005"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.015"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.005"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.020"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.05"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.015"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.005"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.015"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.005"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.020"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.05"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.015"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.005"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.015"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.005"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.020"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.05"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.015"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.005"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.015"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.005"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.020"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.05"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.015"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.005"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.015"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.005"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.020"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.05"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.015"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.005"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.015"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.005"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.020"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.05"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.015"
+    },
+    {
+      "kind": "symmetry",
+      "value": "0.005

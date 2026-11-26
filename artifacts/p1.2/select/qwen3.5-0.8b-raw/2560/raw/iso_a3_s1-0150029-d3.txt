@@ -1,0 +1,128 @@
+```json
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "PL-48550",
+    "title": "Clamping plate",
+    "revision": "03",
+    "material": "POM-C",
+    "scale": "2:1",
+    "units": "mm",
+    "general_tolerance": "Ra 12.5",
+    "sheet": "1/1",
+    "date": "2026-08-06"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "50",
+      "count": 1,
+      "tolerance": "±0.3",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "20",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "25",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "70",
+      "count": 1,
+      "tolerance": "99.9",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "100.1",
+      "count": 1,
+      "tolerance": "99.9",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "50",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "75",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "10.2",
+      "count": 1,
+      "tolerance": "9.8",
+      "thread_designation": null,
+      "angle": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "straightness",
+      "tolerance": "Ra 12.5",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A",
+        "B",
+        "C"
+      ]
+    }
+  ],
+  "datums": [
+    "A",
+    "B",
+    "C"
+  ],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "0.8",
+      "count": 1
+    },
+    {
+      "parameter": "Ra",
+      "value": "12.5",
+      "count": 1
+    }
+  ],
+  "bom": [
+    {
+      "item": "Clamping plate",
+      "part_number": "PL-48550",
+      "description": "Clamping plate",
+      "quantity": 1,
+      "material": "POM-C"
+    },
+    {
+      "item": "Socket head cap screw",
+      "part_number": null,
+      "description": "Socket head cap screw",
+      "quantity": 8,
+      "material": null
+    }
+  ]
+}
+```

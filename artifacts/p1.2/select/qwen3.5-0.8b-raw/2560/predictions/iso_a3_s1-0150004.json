@@ -1,0 +1,100 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "BP-54900",
+    "title": "Mounting plate",
+    "revision": null,
+    "material": "C75S",
+    "scale": "1:1",
+    "units": "mm",
+    "general_tolerance": null,
+    "sheet": "1/1",
+    "date": "2026-05-25"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "121",
+      "count": 2,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "145",
+      "count": 2,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "21",
+      "count": 2,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "+0.1",
+        "lower": "+0.05"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "45",
+      "count": 2,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "straightness",
+      "tolerance": "0.01",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    }
+  ],
+  "datums": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": null,
+      "count": 0
+    },
+    {
+      "parameter": "Rz",
+      "value": null,
+      "count": 0
+    }
+  ],
+  "bom": [
+    {
+      "item": "Mounting plate",
+      "part_number": "BP-54900",
+      "description": "Mounting plate",
+      "quantity": 1,
+      "material": null
+    },
+    {
+      "item": "Retaining ring",
+      "part_number": "DIN 472 32x1.2",
+      "description": "Retaining ring",
+      "quantity": 1,
+      "material": "C75S"
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+```json
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "MP-97887-11",
+    "title": "Bearing support plate",
+    "revision": null,
+    "material": "X5CrNi18-10",
+    "scale": "1:1",
+    "units": "mm",
+    "general_tolerance": "Ra 3.2",
+    "sheet": "1/1",
+    "date": "2024-11-10"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "170",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "146 ±0.05",
+      "count": 1,
+      "tolerance": {"type": "symmetric", "value": "0.05"},
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "85 ±0.3",
+      "count": 1,
+      "tolerance": {"type": "symmetric", "value": "0.3"},
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "56 ±0.02",
+      "count": 1,
+      "tolerance": {"type": "symmetric", "value": "0.02"},
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "40 ±0.1",
+      "count": 1,
+      "tolerance": {"type": "symmetric", "value": "0.1"},
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "80 ±0.05",
+      "count": 1,
+      "tolerance": {"type": "symmetric", "value": "0.05"},
+      "thread_designation": null,
+      "angle": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "straightness",
+      "tolerance": "Ra 3.2",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    }
+  ],
+  "datums": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "0.4",
+      "count": 1
+    },
+    {
+      "parameter": "Ra",
+      "value": "3.2",
+      "count": 1
+    }
+  ],
+  "bom": [
+    {
+      "item": "Bearing support plate",
+      "part_number": "MP-97887-11",
+      "description": "Bearing support plate",
+      "quantity": 1,
+      "material": "X5CrNi18-10"
+    },
+    {
+      "item": "Hex nut",
+      "part_number": "ISO 4032 M10",
+      "description": "Hex nut",
+      "quantity": 2,
+      "material": "8"
+    },
+    {
+      "item": "Retaining ring",
+      "part_number": null,
+      "description": "Retaining ring",
+      "quantity": 4,
+      "material": "C75S"
+    },
+    {
+      "item": "Socket head cap screw",
+      "part_number": "ISO 4762 M6x20",
+      "description": "Socket head cap screw",
+      "quantity": 8,
+      "material": "8.8"
+    }
+  ]
+}
+```

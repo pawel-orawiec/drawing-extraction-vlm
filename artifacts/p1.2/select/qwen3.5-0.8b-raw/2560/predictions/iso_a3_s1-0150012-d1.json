@@ -1,0 +1,129 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "DX-31431",
+    "title": "Clamping plate",
+    "revision": "E",
+    "material": "POM-C",
+    "scale": "2:1",
+    "units": "mm",
+    "general_tolerance": "ISO 2768-m",
+    "sheet": "1/1",
+    "date": "2025-12-06"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "100",
+      "count": 1,
+      "tolerance": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "50",
+      "count": 1,
+      "tolerance": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "70",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.0"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "60",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "+0.05",
+        "lower": "-0.02"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "30",
+      "count": 1,
+      "tolerance": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "22",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "+0.015",
+        "lower": "-0.005"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "10",
+      "count": 1,
+      "tolerance": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "straightness",
+      "tolerance": "0.0",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A",
+        "B",
+        "C"
+      ]
+    }
+  ],
+  "datums": [
+    "A",
+    "B",
+    "C"
+  ],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "0.0",
+      "count": 0
+    },
+    {
+      "parameter": "Rz",
+      "value": "0.0",
+      "count": 0
+    }
+  ],
+  "bom": [
+    {
+      "item": "Clamping plate",
+      "part_number": "DX-31431",
+      "description": "Clamping plate",
+      "quantity": 1,
+      "material": "POM-C"
+    },
+    {
+      "item": "Plain washer",
+      "part_number": "ISO 7089 8",
+      "description": "Plain washer",
+      "quantity": 4,
+      "material": "St"
+    },
+    {
+      "item": "Socket head cap screw",
+      "part_number": "",
+      "description": "Socket head cap screw",
+      "quantity": 2,
+      "material": "10.9"
+    },
+    {
+      "item": "Dowel pin",
+      "part_number": "",
+      "description": "Dowel pin",
+      "quantity": 8,
+      "material": "1.3505"
+    }
+  ]
+}

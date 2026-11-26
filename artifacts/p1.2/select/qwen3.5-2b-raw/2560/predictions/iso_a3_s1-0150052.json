@@ -1,0 +1,142 @@
+{
+  "title_block": {
+    "drawing_number": "MP-74468",
+    "title": "Clamping plate",
+    "revision": null,
+    "material": "EN AW-6082-T6",
+    "scale": "1:1",
+    "units": "mm",
+    "general_tolerance": "ISO 2768-mK",
+    "sheet": "1/1",
+    "date": "2024-07-27"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "135",
+      "count": 1,
+      "tolerance": "0.020",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "95",
+      "count": 1,
+      "tolerance": "0.200",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "67.5",
+      "count": 1,
+      "tolerance": "0.100",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "87.5",
+      "count": 1,
+      "tolerance": "0.200",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "175.2",
+      "count": 1,
+      "tolerance": "0.200",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "25",
+      "count": 1,
+      "tolerance": "+0.030/+0.010",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "10",
+      "count": 1,
+      "tolerance": "+0.100",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "chamfer",
+      "nominal": "45",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": "45"
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "⊥",
+      "tolerance": "0.030",
+      "diameter_zone": true,
+      "material_condition": "A",
+      "datums": [
+        "A"
+      ]
+    }
+  ],
+  "datums": [
+    "A"
+  ],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "1.6",
+      "count": 1
+    },
+    {
+      "parameter": "Ra",
+      "value": "3.2",
+      "count": 1
+    }
+  ],
+  "bom": [
+    {
+      "item": "Clamping plate",
+      "part_number": "MP-74468",
+      "description": null,
+      "quantity": 1,
+      "material": "EN AW-6082-T6"
+    },
+    {
+      "item": "Hex nut",
+      "part_number": "ISO 4032 M10",
+      "description": null,
+      "quantity": 2,
+      "material": "8"
+    },
+    {
+      "item": "Retaining ring",
+      "part_number": "DIN 472 32x1.2",
+      "description": null,
+      "quantity": 6,
+      "material": "C75S"
+    },
+    {
+      "item": "Deep groove ball bearing",
+      "part_number": "6204-2RS",
+      "description": null,
+      "quantity": 8,
+      "material": null
+    },
+    {
+      "item": "Dowel pin",
+      "part_number": "ISO 8734 6x20",
+      "description": null,
+      "quantity": 6,
+      "material": null
+    }
+  ]
+}

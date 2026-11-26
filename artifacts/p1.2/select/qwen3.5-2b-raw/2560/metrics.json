@@ -1,0 +1,907 @@
+{
+  "metrics_schema": "drawing-extraction-metrics/v1",
+  "evaluator_version": "1.1.0",
+  "schema_version": "drawing-extraction/v1",
+  "benchmark_version": "p1.2-select-v1",
+  "provenance": {
+    "git_commit": "944ee4a6b8f9ad0263be99132d41b6f78868879a",
+    "git_dirty": false,
+    "command": [
+      "drawing-eval",
+      "--benchmark",
+      "build/benchmarks/p1.2-select",
+      "--split",
+      "dev",
+      "--predictions",
+      "artifacts/p1.2/select/qwen3.5-2b-raw/2560/predictions",
+      "--output",
+      "artifacts/p1.2/select/qwen3.5-2b-raw/2560/metrics.json",
+      "--per-sheet",
+      "artifacts/p1.2/select/qwen3.5-2b-raw/2560/per_sheet.jsonl"
+    ]
+  },
+  "bootstrap": {
+    "resamples": 1000,
+    "seed": 20261119,
+    "confidence": 0.95,
+    "unit": "cluster"
+  },
+  "predictions": {
+    "valid": 7,
+    "missing": 3,
+    "invalid": 190,
+    "extra_files_ignored": 0
+  },
+  "overall": {
+    "n_sheets": 200,
+    "metrics": {
+      "schema_validity_rate": 0.035,
+      "absent_field_fpr": 0.007537688442211055,
+      "critical.precision": 0.36,
+      "critical.recall": 0.01565217391304348,
+      "critical.f1": 0.03,
+      "tolerance_fit.precision": 0.6,
+      "tolerance_fit.recall": 0.013432835820895522,
+      "tolerance_fit.f1": 0.026277372262773723,
+      "dimensions.precision": 0.6857142857142857,
+      "dimensions.recall": 0.025613660618996798,
+      "dimensions.f1": 0.04938271604938271,
+      "gdt.precision": 0.07142857142857142,
+      "gdt.recall": 0.0064516129032258064,
+      "gdt.f1": 0.011834319526627219,
+      "datums.precision": 0.8888888888888888,
+      "datums.recall": 0.031007751937984496,
+      "datums.f1": 0.0599250936329588,
+      "surface_finish.precision": 0.8461538461538461,
+      "surface_finish.recall": 0.03594771241830065,
+      "surface_finish.f1": 0.06896551724137931,
+      "bom.precision": 0.0,
+      "bom.recall": 0.0,
+      "bom.f1": 0.0,
+      "title_block.drawing_number.exact_match": 0.035,
+      "title_block.title.exact_match": 0.035,
+      "title_block.revision.exact_match": 0.013333333333333334,
+      "title_block.material.exact_match": 0.041176470588235294,
+      "title_block.scale.exact_match": 0.035,
+      "title_block.units.exact_match": 0.035,
+      "title_block.general_tolerance.exact_match": 0.03529411764705882,
+      "title_block.sheet.exact_match": 0.035,
+      "title_block.date.exact_match": 0.035
+    },
+    "support": {
+      "dimensions.gt_items": 1874,
+      "gdt.gt_items": 310,
+      "datums.gt_items": 258,
+      "surface_finish.gt_items": 306,
+      "bom.gt_items": 216,
+      "tolerance_fit.gt_items": 670,
+      "critical.gt_items": 1150,
+      "absent.pairs": 398,
+      "title_block.drawing_number.present": 200,
+      "title_block.title.present": 200,
+      "title_block.revision.present": 150,
+      "title_block.material.present": 170,
+      "title_block.scale.present": 200,
+      "title_block.units.present": 200,
+      "title_block.general_tolerance.present": 170,
+      "title_block.sheet.present": 200,
+      "title_block.date.present": 200
+    },
+    "ci95": {
+      "critical.f1": {
+        "low": 0.008645761977529148,
+        "high": 0.0560003294892916,
+        "defined_resamples": 1000
+      },
+      "tolerance_fit.f1": {
+        "low": 0.0029940119760479044,
+        "high": 0.0582044073596709,
+        "defined_resamples": 1000
+      },
+      "absent_field_fpr": {
+        "low": 0.0,
+        "high": 0.01770506766141513,
+        "defined_resamples": 1000
+      },
+      "schema_validity_rate": {
+        "low": 0.01,
+        "high": 0.065,
+        "defined_resamples": 1000
+      }
+    }
+  },
+  "breakdowns": {
+    "degradation_level": {
+      "0": {
+        "n_sheets": 100,
+        "metrics": {
+          "schema_validity_rate": 0.03,
+          "absent_field_fpr": 0.010050251256281407,
+          "critical.precision": 0.20833333333333334,
+          "critical.recall": 0.008695652173913044,
+          "critical.f1": 0.01669449081803005,
+          "tolerance_fit.precision": 1.0,
+          "tolerance_fit.recall": 0.0029850746268656717,
+          "tolerance_fit.f1": 0.005952380952380952,
+          "dimensions.precision": 0.7037037037037037,
+          "dimensions.recall": 0.020277481323372464,
+          "dimensions.f1": 0.03941908713692946,
+          "gdt.precision": 0.05,
+          "gdt.recall": 0.0064516129032258064,
+          "gdt.f1": 0.011428571428571429,
+          "datums.precision": 0.5,
+          "datums.recall": 0.007751937984496124,
+          "datums.f1": 0.015267175572519083,
+          "surface_finish.precision": 0.8333333333333334,
+          "surface_finish.recall": 0.032679738562091505,
+          "surface_finish.f1": 0.06289308176100629,
+          "bom.precision": null,
+          "bom.recall": 0.0,
+          "bom.f1": 0.0,
+          "title_block.drawing_number.exact_match": 0.03,
+          "title_block.title.exact_match": 0.03,
+          "title_block.revision.exact_match": 0.02666666666666667,
+          "title_block.material.exact_match": 0.03529411764705882,
+          "title_block.scale.exact_match": 0.03,
+          "title_block.units.exact_match": 0.03,
+          "title_block.general_tolerance.exact_match": 0.03529411764705882,
+          "title_block.sheet.exact_match": 0.03,
+          "title_block.date.exact_match": 0.03
+        },
+        "support": {
+          "dimensions.gt_items": 937,
+          "gdt.gt_items": 155,
+          "datums.gt_items": 129,
+          "surface_finish.gt_items": 153,
+          "bom.gt_items": 108,
+          "tolerance_fit.gt_items": 335,
+          "critical.gt_items": 575,
+          "absent.pairs": 199,
+          "title_block.drawing_number.present": 100,
+          "title_block.title.present": 100,
+          "title_block.revision.present": 75,
+          "title_block.material.present": 85,
+          "title_block.scale.present": 100,
+          "title_block.units.present": 100,
+          "title_block.general_tolerance.present": 85,
+          "title_block.sheet.present": 100,
+          "title_block.date.present": 100
+        },
+        "ci95": {
+          "critical.f1": {
+            "low": 0.0,
+            "high": 0.03664185750636132,
+            "defined_resamples": 1000
+          },
+          "tolerance_fit.f1": {
+            "low": 0.0,
+            "high": 0.018465838509316768,
+            "defined_resamples": 1000
+          },
+          "absent_field_fpr": {
+            "low": 0.0,
+            "high": 0.030303030303030304,
+            "defined_resamples": 1000
+          },
+          "schema_validity_rate": {
+            "low": 0.0,
+            "high": 0.06,
+            "defined_resamples": 1000
+          }
+        }
+      },
+      "1": {
+        "n_sheets": 34,
+        "metrics": {
+          "schema_validity_rate": 0.058823529411764705,
+          "absent_field_fpr": 0.014925373134328358,
+          "critical.precision": 0.5714285714285714,
+          "critical.recall": 0.0425531914893617,
+          "critical.f1": 0.07920792079207921,
+          "tolerance_fit.precision": 0.6666666666666666,
+          "tolerance_fit.recall": 0.05454545454545454,
+          "tolerance_fit.f1": 0.10084033613445378,
+          "dimensions.precision": 0.7894736842105263,
+          "dimensions.recall": 0.04643962848297214,
+          "dimensions.f1": 0.08771929824561403,
+          "gdt.precision": 0.0,
+          "gdt.recall": 0.0,
+          "gdt.f1": 0.0,
+          "datums.precision": 1.0,
+          "datums.recall": 0.05,
+          "datums.f1": 0.09523809523809523,
+          "surface_finish.precision": 0.5,
+          "surface_finish.recall": 0.021739130434782608,
+          "surface_finish.f1": 0.041666666666666664,
+          "bom.precision": null,
+          "bom.recall": 0.0,
+          "bom.f1": 0.0,
+          "title_block.drawing_number.exact_match": 0.058823529411764705,
+          "title_block.title.exact_match": 0.058823529411764705,
+          "title_block.revision.exact_match": 0.0,
+          "title_block.material.exact_match": 0.0625,
+          "title_block.scale.exact_match": 0.058823529411764705,
+          "title_block.units.exact_match": 0.058823529411764705,
+          "title_block.general_tolerance.exact_match": 0.06896551724137931,
+          "title_block.sheet.exact_match": 0.058823529411764705,
+          "title_block.date.exact_match": 0.058823529411764705
+        },
+        "support": {
+          "dimensions.gt_items": 323,
+          "gdt.gt_items": 46,
+          "datums.gt_items": 40,
+          "surface_finish.gt_items": 46,
+          "bom.gt_items": 32,
+          "tolerance_fit.gt_items": 110,
+          "critical.gt_items": 188,
+          "absent.pairs": 67,
+          "title_block.drawing_number.present": 34,
+          "title_block.title.present": 34,
+          "title_block.revision.present": 27,
+          "title_block.material.present": 32,
+          "title_block.scale.present": 34,
+          "title_block.units.present": 34,
+          "title_block.general_tolerance.present": 29,
+          "title_block.sheet.present": 34,
+          "title_block.date.present": 34
+        },
+        "ci95": {
+          "critical.f1": {
+            "low": 0.0,
+            "high": 0.1858821902654867,
+            "defined_resamples": 1000
+          },
+          "tolerance_fit.f1": {
+            "low": 0.0,
+            "high": 0.23703703703703705,
+            "defined_resamples": 1000
+          },
+          "absent_field_fpr": {
+            "low": 0.0,
+            "high": 0.046875,
+            "defined_resamples": 1000
+          },
+          "schema_validity_rate": {
+            "low": 0.0,
+            "high": 0.14705882352941177,
+            "defined_resamples": 1000
+          }
+        }
+      },
+      "2": {
+        "n_sheets": 33,
+        "metrics": {
+          "schema_validity_rate": 0.030303030303030304,
+          "absent_field_fpr": 0.0,
+          "critical.precision": 0.6666666666666666,
+          "critical.recall": 0.010869565217391304,
+          "critical.f1": 0.0213903743315508,
+          "tolerance_fit.precision": 0.0,
+          "tolerance_fit.recall": 0.0,
+          "tolerance_fit.f1": 0.0,
+          "dimensions.precision": 0.5333333333333333,
+          "dimensions.recall": 0.025889967637540454,
+          "dimensions.f1": 0.04938271604938271,
+          "gdt.precision": 1.0,
+          "gdt.recall": 0.02040816326530612,
+          "gdt.f1": 0.04,
+          "datums.precision": 1.0,
+          "datums.recall": 0.05,
+          "datums.f1": 0.09523809523809523,
+          "surface_finish.precision": 1.0,
+          "surface_finish.recall": 0.038461538461538464,
+          "surface_finish.f1": 0.07407407407407407,
+          "bom.precision": 0.0,
+          "bom.recall": 0.0,
+          "bom.f1": 0.0,
+          "title_block.drawing_number.exact_match": 0.030303030303030304,
+          "title_block.title.exact_match": 0.030303030303030304,
+          "title_block.revision.exact_match": 0.0,
+          "title_block.material.exact_match": 0.038461538461538464,
+          "title_block.scale.exact_match": 0.030303030303030304,
+          "title_block.units.exact_match": 0.030303030303030304,
+          "title_block.general_tolerance.exact_match": 0.0,
+          "title_block.sheet.exact_match": 0.030303030303030304,
+          "title_block.date.exact_match": 0.030303030303030304
+        },
+        "support": {
+          "dimensions.gt_items": 309,
+          "gdt.gt_items": 49,
+          "datums.gt_items": 40,
+          "surface_finish.gt_items": 52,
+          "bom.gt_items": 32,
+          "tolerance_fit.gt_items": 109,
+          "critical.gt_items": 184,
+          "absent.pairs": 73,
+          "title_block.drawing_number.present": 33,
+          "title_block.title.present": 33,
+          "title_block.revision.present": 24,
+          "title_block.material.present": 26,
+          "title_block.scale.present": 33,
+          "title_block.units.present": 33,
+          "title_block.general_tolerance.present": 26,
+          "title_block.sheet.present": 33,
+          "title_block.date.present": 33
+        },
+        "ci95": {
+          "critical.f1": {
+            "low": 0.0,
+            "high": 0.06858128078817734,
+            "defined_resamples": 1000
+          },
+          "tolerance_fit.f1": {
+            "low": 0.0,
+            "high": 0.0,
+            "defined_resamples": 1000
+          },
+          "absent_field_fpr": {
+            "low": 0.0,
+            "high": 0.0,
+            "defined_resamples": 1000
+          },
+          "schema_validity_rate": {
+            "low": 0.0,
+            "high": 0.09090909090909091,
+            "defined_resamples": 1000
+          }
+        }
+      },
+      "3": {
+        "n_sheets": 33,
+        "metrics": {
+          "schema_validity_rate": 0.030303030303030304,
+          "absent_field_fpr": 0.0,
+          "critical.precision": 0.3333333333333333,
+          "critical.recall": 0.014778325123152709,
+          "critical.f1": 0.02830188679245283,
+          "tolerance_fit.precision": 0.5,
+          "tolerance_fit.recall": 0.017241379310344827,
+          "tolerance_fit.f1": 0.03333333333333333,
+          "dimensions.precision": 0.6666666666666666,
+          "dimensions.recall": 0.019672131147540985,
+          "dimensions.f1": 0.03821656050955414,
+          "gdt.precision": 0.0,
+          "gdt.recall": 0.0,
+          "gdt.f1": 0.0,
+          "datums.precision": 1.0,
+          "datums.recall": 0.061224489795918366,
+          "datums.f1": 0.11538461538461539,
+          "surface_finish.precision": 1.0,
+          "surface_finish.recall": 0.05454545454545454,
+          "surface_finish.f1": 0.10344827586206896,
+          "bom.precision": null,
+          "bom.recall": 0.0,
+          "bom.f1": 0.0,
+          "title_block.drawing_number.exact_match": 0.030303030303030304,
+          "title_block.title.exact_match": 0.030303030303030304,
+          "title_block.revision.exact_match": 0.0,
+          "title_block.material.exact_match": 0.037037037037037035,
+          "title_block.scale.exact_match": 0.030303030303030304,
+          "title_block.units.exact_match": 0.030303030303030304,
+          "title_block.general_tolerance.exact_match": 0.03333333333333333,
+          "title_block.sheet.exact_match": 0.030303030303030304,
+          "title_block.date.exact_match": 0.030303030303030304
+        },
+        "support": {
+          "dimensions.gt_items": 305,
+          "gdt.gt_items": 60,
+          "datums.gt_items": 49,
+          "surface_finish.gt_items": 55,
+          "bom.gt_items": 44,
+          "tolerance_fit.gt_items": 116,
+          "critical.gt_items": 203,
+          "absent.pairs": 59,
+          "title_block.drawing_number.present": 33,
+          "title_block.title.present": 33,
+          "title_block.revision.present": 24,
+          "title_block.material.present": 27,
+          "title_block.scale.present": 33,
+          "title_block.units.present": 33,
+          "title_block.general_tolerance.present": 30,
+          "title_block.sheet.present": 33,
+          "title_block.date.present": 33
+        },
+        "ci95": {
+          "critical.f1": {
+            "low": 0.0,
+            "high": 0.08144796380090498,
+            "defined_resamples": 1000
+          },
+          "tolerance_fit.f1": {
+            "low": 0.0,
+            "high": 0.09838097818723748,
+            "defined_resamples": 1000
+          },
+          "absent_field_fpr": {
+            "low": 0.0,
+            "high": 0.0,
+            "defined_resamples": 1000
+          },
+          "schema_validity_rate": {
+            "low": 0.0,
+            "high": 0.09090909090909091,
+            "defined_resamples": 1000
+          }
+        }
+      }
+    },
+    "source": {
+      "synthetic": {
+        "n_sheets": 200,
+        "metrics": {
+          "schema_validity_rate": 0.035,
+          "absent_field_fpr": 0.007537688442211055,
+          "critical.precision": 0.36,
+          "critical.recall": 0.01565217391304348,
+          "critical.f1": 0.03,
+          "tolerance_fit.precision": 0.6,
+          "tolerance_fit.recall": 0.013432835820895522,
+          "tolerance_fit.f1": 0.026277372262773723,
+          "dimensions.precision": 0.6857142857142857,
+          "dimensions.recall": 0.025613660618996798,
+          "dimensions.f1": 0.04938271604938271,
+          "gdt.precision": 0.07142857142857142,
+          "gdt.recall": 0.0064516129032258064,
+          "gdt.f1": 0.011834319526627219,
+          "datums.precision": 0.8888888888888888,
+          "datums.recall": 0.031007751937984496,
+          "datums.f1": 0.0599250936329588,
+          "surface_finish.precision": 0.8461538461538461,
+          "surface_finish.recall": 0.03594771241830065,
+          "surface_finish.f1": 0.06896551724137931,
+          "bom.precision": 0.0,
+          "bom.recall": 0.0,
+          "bom.f1": 0.0,
+          "title_block.drawing_number.exact_match": 0.035,
+          "title_block.title.exact_match": 0.035,
+          "title_block.revision.exact_match": 0.013333333333333334,
+          "title_block.material.exact_match": 0.041176470588235294,
+          "title_block.scale.exact_match": 0.035,
+          "title_block.units.exact_match": 0.035,
+          "title_block.general_tolerance.exact_match": 0.03529411764705882,
+          "title_block.sheet.exact_match": 0.035,
+          "title_block.date.exact_match": 0.035
+        },
+        "support": {
+          "dimensions.gt_items": 1874,
+          "gdt.gt_items": 310,
+          "datums.gt_items": 258,
+          "surface_finish.gt_items": 306,
+          "bom.gt_items": 216,
+          "tolerance_fit.gt_items": 670,
+          "critical.gt_items": 1150,
+          "absent.pairs": 398,
+          "title_block.drawing_number.present": 200,
+          "title_block.title.present": 200,
+          "title_block.revision.present": 150,
+          "title_block.material.present": 170,
+          "title_block.scale.present": 200,
+          "title_block.units.present": 200,
+          "title_block.general_tolerance.present": 170,
+          "title_block.sheet.present": 200,
+          "title_block.date.present": 200
+        },
+        "ci95": {
+          "critical.f1": {
+            "low": 0.008645761977529148,
+            "high": 0.0560003294892916,
+            "defined_resamples": 1000
+          },
+          "tolerance_fit.f1": {
+            "low": 0.0029940119760479044,
+            "high": 0.0582044073596709,
+            "defined_resamples": 1000
+          },
+          "absent_field_fpr": {
+            "low": 0.0,
+            "high": 0.01770506766141513,
+            "defined_resamples": 1000
+          },
+          "schema_validity_rate": {
+            "low": 0.01,
+            "high": 0.065,
+            "defined_resamples": 1000
+          }
+        }
+      }
+    },
+    "split": {
+      "dev": {
+        "n_sheets": 200,
+        "metrics": {
+          "schema_validity_rate": 0.035,
+          "absent_field_fpr": 0.007537688442211055,
+          "critical.precision": 0.36,
+          "critical.recall": 0.01565217391304348,
+          "critical.f1": 0.03,
+          "tolerance_fit.precision": 0.6,
+          "tolerance_fit.recall": 0.013432835820895522,
+          "tolerance_fit.f1": 0.026277372262773723,
+          "dimensions.precision": 0.6857142857142857,
+          "dimensions.recall": 0.025613660618996798,
+          "dimensions.f1": 0.04938271604938271,
+          "gdt.precision": 0.07142857142857142,
+          "gdt.recall": 0.0064516129032258064,
+          "gdt.f1": 0.011834319526627219,
+          "datums.precision": 0.8888888888888888,
+          "datums.recall": 0.031007751937984496,
+          "datums.f1": 0.0599250936329588,
+          "surface_finish.precision": 0.8461538461538461,
+          "surface_finish.recall": 0.03594771241830065,
+          "surface_finish.f1": 0.06896551724137931,
+          "bom.precision": 0.0,
+          "bom.recall": 0.0,
+          "bom.f1": 0.0,
+          "title_block.drawing_number.exact_match": 0.035,
+          "title_block.title.exact_match": 0.035,
+          "title_block.revision.exact_match": 0.013333333333333334,
+          "title_block.material.exact_match": 0.041176470588235294,
+          "title_block.scale.exact_match": 0.035,
+          "title_block.units.exact_match": 0.035,
+          "title_block.general_tolerance.exact_match": 0.03529411764705882,
+          "title_block.sheet.exact_match": 0.035,
+          "title_block.date.exact_match": 0.035
+        },
+        "support": {
+          "dimensions.gt_items": 1874,
+          "gdt.gt_items": 310,
+          "datums.gt_items": 258,
+          "surface_finish.gt_items": 306,
+          "bom.gt_items": 216,
+          "tolerance_fit.gt_items": 670,
+          "critical.gt_items": 1150,
+          "absent.pairs": 398,
+          "title_block.drawing_number.present": 200,
+          "title_block.title.present": 200,
+          "title_block.revision.present": 150,
+          "title_block.material.present": 170,
+          "title_block.scale.present": 200,
+          "title_block.units.present": 200,
+          "title_block.general_tolerance.present": 170,
+          "title_block.sheet.present": 200,
+          "title_block.date.present": 200
+        },
+        "ci95": {
+          "critical.f1": {
+            "low": 0.008645761977529148,
+            "high": 0.0560003294892916,
+            "defined_resamples": 1000
+          },
+          "tolerance_fit.f1": {
+            "low": 0.0029940119760479044,
+            "high": 0.0582044073596709,
+            "defined_resamples": 1000
+          },
+          "absent_field_fpr": {
+            "low": 0.0,
+            "high": 0.01770506766141513,
+            "defined_resamples": 1000
+          },
+          "schema_validity_rate": {
+            "low": 0.01,
+            "high": 0.065,
+            "defined_resamples": 1000
+          }
+        }
+      }
+    },
+    "template": {
+      "iso_a3_s1": {
+        "n_sheets": 200,
+        "metrics": {
+          "schema_validity_rate": 0.035,
+          "absent_field_fpr": 0.007537688442211055,
+          "critical.precision": 0.36,
+          "critical.recall": 0.01565217391304348,
+          "critical.f1": 0.03,
+          "tolerance_fit.precision": 0.6,
+          "tolerance_fit.recall": 0.013432835820895522,
+          "tolerance_fit.f1": 0.026277372262773723,
+          "dimensions.precision": 0.6857142857142857,
+          "dimensions.recall": 0.025613660618996798,
+          "dimensions.f1": 0.04938271604938271,
+          "gdt.precision": 0.07142857142857142,
+          "gdt.recall": 0.0064516129032258064,
+          "gdt.f1": 0.011834319526627219,
+          "datums.precision": 0.8888888888888888,
+          "datums.recall": 0.031007751937984496,
+          "datums.f1": 0.0599250936329588,
+          "surface_finish.precision": 0.8461538461538461,
+          "surface_finish.recall": 0.03594771241830065,
+          "surface_finish.f1": 0.06896551724137931,
+          "bom.precision": 0.0,
+          "bom.recall": 0.0,
+          "bom.f1": 0.0,
+          "title_block.drawing_number.exact_match": 0.035,
+          "title_block.title.exact_match": 0.035,
+          "title_block.revision.exact_match": 0.013333333333333334,
+          "title_block.material.exact_match": 0.041176470588235294,
+          "title_block.scale.exact_match": 0.035,
+          "title_block.units.exact_match": 0.035,
+          "title_block.general_tolerance.exact_match": 0.03529411764705882,
+          "title_block.sheet.exact_match": 0.035,
+          "title_block.date.exact_match": 0.035
+        },
+        "support": {
+          "dimensions.gt_items": 1874,
+          "gdt.gt_items": 310,
+          "datums.gt_items": 258,
+          "surface_finish.gt_items": 306,
+          "bom.gt_items": 216,
+          "tolerance_fit.gt_items": 670,
+          "critical.gt_items": 1150,
+          "absent.pairs": 398,
+          "title_block.drawing_number.present": 200,
+          "title_block.title.present": 200,
+          "title_block.revision.present": 150,
+          "title_block.material.present": 170,
+          "title_block.scale.present": 200,
+          "title_block.units.present": 200,
+          "title_block.general_tolerance.present": 170,
+          "title_block.sheet.present": 200,
+          "title_block.date.present": 200
+        },
+        "ci95": {
+          "critical.f1": {
+            "low": 0.008645761977529148,
+            "high": 0.0560003294892916,
+            "defined_resamples": 1000
+          },
+          "tolerance_fit.f1": {
+            "low": 0.0029940119760479044,
+            "high": 0.0582044073596709,
+            "defined_resamples": 1000
+          },
+          "absent_field_fpr": {
+            "low": 0.0,
+            "high": 0.01770506766141513,
+            "defined_resamples": 1000
+          },
+          "schema_validity_rate": {
+            "low": 0.01,
+            "high": 0.065,
+            "defined_resamples": 1000
+          }
+        }
+      }
+    },
+    "template_group": {
+      "selection": {
+        "n_sheets": 200,
+        "metrics": {
+          "schema_validity_rate": 0.035,
+          "absent_field_fpr": 0.007537688442211055,
+          "critical.precision": 0.36,
+          "critical.recall": 0.01565217391304348,
+          "critical.f1": 0.03,
+          "tolerance_fit.precision": 0.6,
+          "tolerance_fit.recall": 0.013432835820895522,
+          "tolerance_fit.f1": 0.026277372262773723,
+          "dimensions.precision": 0.6857142857142857,
+          "dimensions.recall": 0.025613660618996798,
+          "dimensions.f1": 0.04938271604938271,
+          "gdt.precision": 0.07142857142857142,
+          "gdt.recall": 0.0064516129032258064,
+          "gdt.f1": 0.011834319526627219,
+          "datums.precision": 0.8888888888888888,
+          "datums.recall": 0.031007751937984496,
+          "datums.f1": 0.0599250936329588,
+          "surface_finish.precision": 0.8461538461538461,
+          "surface_finish.recall": 0.03594771241830065,
+          "surface_finish.f1": 0.06896551724137931,
+          "bom.precision": 0.0,
+          "bom.recall": 0.0,
+          "bom.f1": 0.0,
+          "title_block.drawing_number.exact_match": 0.035,
+          "title_block.title.exact_match": 0.035,
+          "title_block.revision.exact_match": 0.013333333333333334,
+          "title_block.material.exact_match": 0.041176470588235294,
+          "title_block.scale.exact_match": 0.035,
+          "title_block.units.exact_match": 0.035,
+          "title_block.general_tolerance.exact_match": 0.03529411764705882,
+          "title_block.sheet.exact_match": 0.035,
+          "title_block.date.exact_match": 0.035
+        },
+        "support": {
+          "dimensions.gt_items": 1874,
+          "gdt.gt_items": 310,
+          "datums.gt_items": 258,
+          "surface_finish.gt_items": 306,
+          "bom.gt_items": 216,
+          "tolerance_fit.gt_items": 670,
+          "critical.gt_items": 1150,
+          "absent.pairs": 398,
+          "title_block.drawing_number.present": 200,
+          "title_block.title.present": 200,
+          "title_block.revision.present": 150,
+          "title_block.material.present": 170,
+          "title_block.scale.present": 200,
+          "title_block.units.present": 200,
+          "title_block.general_tolerance.present": 170,
+          "title_block.sheet.present": 200,
+          "title_block.date.present": 200
+        },
+        "ci95": {
+          "critical.f1": {
+            "low": 0.008645761977529148,
+            "high": 0.0560003294892916,
+            "defined_resamples": 1000
+          },
+          "tolerance_fit.f1": {
+            "low": 0.0029940119760479044,
+            "high": 0.0582044073596709,
+            "defined_resamples": 1000
+          },
+          "absent_field_fpr": {
+            "low": 0.0,
+            "high": 0.01770506766141513,
+            "defined_resamples": 1000
+          },
+          "schema_validity_rate": {
+            "low": 0.01,
+            "high": 0.065,
+            "defined_resamples": 1000
+          }
+        }
+      }
+    },
+    "tier": {
+      "hard": {
+        "n_sheets": 120,
+        "metrics": {
+          "schema_validity_rate": 0.03333333333333333,
+          "absent_field_fpr": 0.008771929824561403,
+          "critical.precision": 0.2857142857142857,
+          "critical.recall": 0.013404825737265416,
+          "critical.f1": 0.02560819462227913,
+          "tolerance_fit.precision": 0.5555555555555556,
+          "tolerance_fit.recall": 0.011061946902654867,
+          "tolerance_fit.f1": 0.021691973969631236,
+          "dimensions.precision": 0.6666666666666666,
+          "dimensions.recall": 0.023728813559322035,
+          "dimensions.f1": 0.04582651391162029,
+          "gdt.precision": 0.045454545454545456,
+          "gdt.recall": 0.005,
+          "gdt.f1": 0.009009009009009009,
+          "datums.precision": 0.875,
+          "datums.recall": 0.03608247422680412,
+          "datums.f1": 0.06930693069306931,
+          "surface_finish.precision": 0.875,
+          "surface_finish.recall": 0.038461538461538464,
+          "surface_finish.f1": 0.07368421052631578,
+          "bom.precision": 0.0,
+          "bom.recall": 0.0,
+          "bom.f1": 0.0,
+          "title_block.drawing_number.exact_match": 0.03333333333333333,
+          "title_block.title.exact_match": 0.03333333333333333,
+          "title_block.revision.exact_match": 0.011363636363636364,
+          "title_block.material.exact_match": 0.0425531914893617,
+          "title_block.scale.exact_match": 0.03333333333333333,
+          "title_block.units.exact_match": 0.03333333333333333,
+          "title_block.general_tolerance.exact_match": 0.029411764705882353,
+          "title_block.sheet.exact_match": 0.03333333333333333,
+          "title_block.date.exact_match": 0.03333333333333333
+        },
+        "support": {
+          "dimensions.gt_items": 1180,
+          "gdt.gt_items": 200,
+          "datums.gt_items": 194,
+          "surface_finish.gt_items": 182,
+          "bom.gt_items": 192,
+          "tolerance_fit.gt_items": 452,
+          "critical.gt_items": 746,
+          "absent.pairs": 228,
+          "title_block.drawing_number.present": 120,
+          "title_block.title.present": 120,
+          "title_block.revision.present": 88,
+          "title_block.material.present": 94,
+          "title_block.scale.present": 120,
+          "title_block.units.present": 120,
+          "title_block.general_tolerance.present": 102,
+          "title_block.sheet.present": 120,
+          "title_block.date.present": 120
+        },
+        "ci95": {
+          "critical.f1": {
+            "low": 0.005161290322580645,
+            "high": 0.04994212187033511,
+            "defined_resamples": 1000
+          },
+          "tolerance_fit.f1": {
+            "low": 0.0,
+            "high": 0.048365079365079354,
+            "defined_resamples": 1000
+          },
+          "absent_field_fpr": {
+            "low": 0.0,
+            "high": 0.02912621359223301,
+            "defined_resamples": 1000
+          },
+          "schema_validity_rate": {
+            "low": 0.008333333333333333,
+            "high": 0.06666666666666667,
+            "defined_resamples": 1000
+          }
+        }
+      },
+      "medium": {
+        "n_sheets": 80,
+        "metrics": {
+          "schema_validity_rate": 0.0375,
+          "absent_field_fpr": 0.0058823529411764705,
+          "critical.precision": 0.5333333333333333,
+          "critical.recall": 0.019801980198019802,
+          "critical.f1": 0.03818615751789976,
+          "tolerance_fit.precision": 0.6666666666666666,
+          "tolerance_fit.recall": 0.01834862385321101,
+          "tolerance_fit.f1": 0.03571428571428571,
+          "dimensions.precision": 0.7142857142857143,
+          "dimensions.recall": 0.02881844380403458,
+          "dimensions.f1": 0.055401662049861494,
+          "gdt.precision": 0.16666666666666666,
+          "gdt.recall": 0.00909090909090909,
+          "gdt.f1": 0.017241379310344827,
+          "datums.precision": 1.0,
+          "datums.recall": 0.015625,
+          "datums.f1": 0.03076923076923077,
+          "surface_finish.precision": 0.8,
+          "surface_finish.recall": 0.03225806451612903,
+          "surface_finish.f1": 0.06201550387596899,
+          "bom.precision": null,
+          "bom.recall": 0.0,
+          "bom.f1": 0.0,
+          "title_block.drawing_number.exact_match": 0.0375,
+          "title_block.title.exact_match": 0.0375,
+          "title_block.revision.exact_match": 0.016129032258064516,
+          "title_block.material.exact_match": 0.039473684210526314,
+          "title_block.scale.exact_match": 0.0375,
+          "title_block.units.exact_match": 0.0375,
+          "title_block.general_tolerance.exact_match": 0.04411764705882353,
+          "title_block.sheet.exact_match": 0.0375,
+          "title_block.date.exact_match": 0.0375
+        },
+        "support": {
+          "dimensions.gt_items": 694,
+          "gdt.gt_items": 110,
+          "datums.gt_items": 64,
+          "surface_finish.gt_items": 124,
+          "bom.gt_items": 24,
+          "tolerance_fit.gt_items": 218,
+          "critical.gt_items": 404,
+          "absent.pairs": 170,
+          "title_block.drawing_number.present": 80,
+          "title_block.title.present": 80,
+          "title_block.revision.present": 62,
+          "title_block.material.present": 76,
+          "title_block.scale.present": 80,
+          "title_block.units.present": 80,
+          "title_block.general_tolerance.present": 68,
+          "title_block.sheet.present": 80,
+          "title_block.date.present": 80
+        },
+        "ci95": {
+          "critical.f1": {
+            "low": 0.0,
+            "high": 0.08920712510356255,
+            "defined_resamples": 1000
+          },
+          "tolerance_fit.f1": {
+            "low": 0.0,
+            "high": 0.10258620689655171,
+            "defined_resamples": 1000
+          },
+          "absent_field_fpr": {
+            "low": 0.0,
+            "high": 0.01875,
+            "defined_resamples": 1000
+          },
+          "schema_validity_rate": {
+            "low": 0.0,
+            "high": 0.0875,
+            "defined_resamples": 1000
+          }
+        }
+      }
+    }
+  }
+}

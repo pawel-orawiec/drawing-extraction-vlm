@@ -1,0 +1,119 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "DX-54746-11",
+    "title": "Cover plate",
+    "revision": "2023-05-05",
+    "material": "X5CrNi18-10",
+    "scale": "2:1",
+    "units": "mm",
+    "general_tolerance": "Ra 6.3",
+    "sheet": "1/1",
+    "date": "2023-05-05"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "42.5",
+      "count": 1,
+      "tolerance": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "85 ±0.05",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "0.05",
+        "lower": "-0.02"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "22.5 ±0.05 -0.02",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "+0.05",
+        "lower": "-0.02"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "12 ±0.3",
+      "count": 1,
+      "tolerance": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "20",
+      "count": 1,
+      "tolerance": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "20",
+      "count": 1,
+      "tolerance": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "straightness",
+      "tolerance": "0.02",
+      "diameter_zone": true,
+      "material_condition": "M",
+      "datums": [
+        "A",
+        "A"
+      ]
+    }
+  ],
+  "datums": [
+    "A"
+  ],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "6.3",
+      "count": 1
+    }
+  ],
+  "bom": [
+    {
+      "item": "Cover plate",
+      "part_number": "DX-54746-11",
+      "description": "Cover plate",
+      "quantity": 1,
+      "material": "X5CrNi18-10"
+    },
+    {
+      "item": "Hex nut",
+      "part_number": "ISO 4032 M10",
+      "description": "Hex nut",
+      "quantity": 1,
+      "material": "8"
+    },
+    {
+      "item": "Deep groove ball bearing",
+      "part_number": "6204-2RS",
+      "description": "Deep groove ball bearing",
+      "quantity": 8,
+      "material": ""
+    },
+    {
+      "item": "Plain washer",
+      "part_number": "ISO 7089 8",
+      "description": "Plain washer",
+      "quantity": 1,
+      "material": "St"
+    },
+    {
+      "item": "Socket head cap screw",
+      "part_number": "ISO 4762 M6x20",
+      "description": "Socket head cap screw",
+      "quantity": 8,
+      "material": ""
+    }
+  ]
+}
