@@ -249,3 +249,8 @@ quantization and engines (`P1.3`).
   overlap). Selection-set scoring runs of the fine-tuned students record
   `git_dirty: true` only because their training logs were copied into
   `artifacts/` and not yet committed when scoring started; code was clean.
+- 2026-11-26 decision (owner): rule-1 latency of the fine-tuned 4B, 2B and
+  0.8B (run-1 recipe) on `dev` at 2560 px (`scripts/p1_2_latency.sh`,
+  `artifacts/p1.2/dev/latency/`). LoRA unmerged and fla-core installed for
+  all three, so they compare like-for-like with each other; the P1.1 raw
+  latency (no fast kernels, indented answers) is not like-for-like.
