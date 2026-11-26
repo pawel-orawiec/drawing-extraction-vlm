@@ -254,3 +254,16 @@ quantization and engines (`P1.3`).
   `artifacts/p1.2/dev/latency/`). LoRA unmerged and fla-core installed for
   all three, so they compare like-for-like with each other; the P1.1 raw
   latency (no fast kernels, indented answers) is not like-for-like.
+- 2026-11-26 result: latency, fine-tuned students (run-1 recipe) on `dev`
+  at 2560 px (`artifacts/p1.2/dev/latency/`, commit `adb925e`,
+  `rtx3090_server`, batch 1, concurrency 1, 20 warmup + 200 timed
+  requests, max new tokens 4096, LoRA unmerged, fla-core 0.6.0, no
+  truncation). Seconds per sheet p50 / p95 / p99: 4B 23.4 / 33.9 / 35.2,
+  2B 17.0 / 24.5 / 25.6, 0.8B 16.1 / 23.2 / 24.5. ms per output token
+  p50: 48.3 / 35.0 / 33.0. Output tokens p50 484 for all three (the
+  compact JSON halves the raw 4B's 933). The 0.8B is only 6 % faster than
+  the 2B with 2.5x fewer weights, so batch-1 decoding is dominated by
+  per-token overhead. The fine-tuned 4B decodes slower per token than the
+  raw 4B in P1.1 (31.7 ms, no adapter, no fla-core); the unmerged LoRA
+  layers are the likely cause, a hypothesis to test (merged adapter) in
+  `P1.3`, not yet shown.
