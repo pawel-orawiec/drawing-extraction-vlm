@@ -226,3 +226,14 @@ quantization and engines (`P1.3`).
   On that unseen layout run 1 scores critical F1 0.9965 and run 2 0.9961
   (CIs overlap), raw 4B 0.651. Run 1 (language-only LoRA) stays the
   reference configuration; vision LoRA brings no measurable gain.
+- 2026-11-26 decision (owner): try smaller students, `Qwen/Qwen3.5-2B`
+  (rev `15852e8c16360a2fea060d615a32b45270f8a8fc`) and `Qwen/Qwen3.5-0.8B`
+  (rev `2fc06364715b967f1860aea9cf38778875588b17`), both Apache-2.0, same
+  family as ADR 0002, with the run-1 recipe unchanged, scored on
+  `p1.2-select-v1` (`scripts/p1_2_small.sh`). Exploratory: the 4B stays the
+  P1.2 student until a result says otherwise and the owner agrees.
+- 2026-11-26 deviation: unattended run of about 8 h started without a Plan
+  Brief, because the owner asked for it directly before leaving.
+- 2026-11-26 check: 2B smoke test, 1 optimizer step at 2560 px, peak
+  6.8 GiB; its adapter loads (bit-exact check) and predicts one selection
+  sheet.
