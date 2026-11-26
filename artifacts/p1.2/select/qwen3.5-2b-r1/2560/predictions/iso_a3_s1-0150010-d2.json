@@ -1,0 +1,110 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "AP-23596-19",
+    "title": "Sensor bracket plate",
+    "revision": "A",
+    "material": "S235JR",
+    "scale": "1:1",
+    "units": "mm",
+    "general_tolerance": null,
+    "sheet": "1/1",
+    "date": "2026-02-12"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "165",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "70",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "15",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "11",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "125",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "30",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "12",
+      "count": 2,
+      "tolerance": null,
+      "thread_designation": "M12x1.75",
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "60",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.05"
+      },
+      "thread_designation": null,
+      "angle": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "flatness",
+      "tolerance": "0.05",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": []
+    },
+    {
+      "characteristic": "position",
+      "tolerance": "0.2",
+      "diameter_zone": true,
+      "material_condition": true,
+      "datums": [
+        "A",
+        "B",
+        "C"
+      ]
+    }
+  ],
+  "datums": [
+    "A",
+    "B",
+    "C"
+  ],
+  "surface_finish": [],
+  "bom": []
+}
