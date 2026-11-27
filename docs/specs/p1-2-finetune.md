@@ -267,3 +267,13 @@ quantization and engines (`P1.3`).
   raw 4B in P1.1 (31.7 ms, no adapter, no fla-core); the unmerged LoRA
   layers are the likely cause, a hypothesis to test (merged adapter) in
   `P1.3`, not yet shown.
+- 2026-11-27 decision (owner, brief `p1-2-day`): data-size ablation run on
+  the 2B (cheaper, and the likely final student), 500 and 2 000 drawings,
+  run-1 recipe otherwise unchanged, compared on `p1.2-select-v1`
+  (`scripts/p1_2_datasize.sh`). Each size gets its own training set from
+  seed 1 000 000 with its 100 `val` drawings right after it (the builder's
+  rule), so `val` loss differs between sizes and only the selection-set
+  score is compared.
+- 2026-11-27 decision (owner, brief `p1-2-day`): test merging the LoRA into
+  the weights (2B and 4B): accuracy on `p1.2-select-v1` and rule-1 latency
+  against the unmerged adapters.
