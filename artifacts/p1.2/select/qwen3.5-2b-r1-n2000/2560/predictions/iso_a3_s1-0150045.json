@@ -1,0 +1,154 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "BP-78041-09",
+    "title": "Spacer plate",
+    "revision": "01",
+    "material": null,
+    "scale": "2:1",
+    "units": "mm",
+    "general_tolerance": "ISO 2768-m",
+    "sheet": "1/1",
+    "date": "2024-10-27"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "95",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "70",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "10",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "radius",
+      "nominal": "4",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "9",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "70",
+      "count": 1,
+      "tolerance": {
+        "type": "limits",
+        "max": "71.05",
+        "min": "70.95"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "46",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "0.2",
+        "lower": "0"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "30",
+      "count": 1,
+      "tolerance": {
+        "type": "fit",
+        "designation": "F7"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "47.5",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "35",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.2"
+      },
+      "thread_designation": null,
+      "angle": null
+    }
+  ],
+  "gdt": [],
+  "datums": [],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "1.6",
+      "count": 1
+    },
+    {
+      "parameter": "Ra",
+      "value": "3.2",
+      "count": 1
+    }
+  ],
+  "bom": [
+    {
+      "item": "1",
+      "part_number": "BP-78041-09",
+      "description": "Spacer plate",
+      "quantity": 1,
+      "material": null
+    },
+    {
+      "item": "2",
+      "part_number": null,
+      "description": "Socket head cap screw",
+      "quantity": 1,
+      "material": "8.8"
+    },
+    {
+      "item": "3",
+      "part_number": "ISO 8734 6x20",
+      "description": "Dowel pin",
+      "quantity": 2,
+      "material": null
+    },
+    {
+      "item": "4",
+      "part_number": "ISO 4032 M10",
+      "description": "Hex nut",
+      "quantity": 8,
+      "material": "8"
+    }
+  ]
+}

@@ -311,3 +311,10 @@ quantization and engines (`P1.3`).
   33.9 / 35.2); ms per output token p50 30.1 (unmerged 48.3; raw 4B in
   P1.1 31.7). Merged, the 4B is 37 % faster and the merged 2B is 28 %
   faster than the merged 4B for 0.0014 less critical F1 (CIs overlap).
+- 2026-11-27 result: data size, 2B with 2 000 drawings (500 steps, 3.6 h,
+  peak 7.5 GiB, `artifacts/p1.2/r1-2B-n2000/`, no failed drawings):
+  critical F1 on `p1.2-select-v1` 0.9939 [0.988, 0.999], schema validity
+  1.0, absent-field FPR 0, dimensions F1 0.984. Size series 500 / 1 000 /
+  2 000 drawings: 0.9904 / 0.9917 / 0.9939, dimensions F1 0.965 / 0.973 /
+  0.984. A small upward trend, every CI overlapping: more synthetic data
+  of the seen layout gives at most a few thousandths here.
