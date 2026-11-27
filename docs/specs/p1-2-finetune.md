@@ -288,3 +288,18 @@ quantization and engines (`P1.3`).
   [0.982, 0.997], schema validity 1.0, absent-field FPR 0, dimensions F1
   0.965 (1 000 drawings: 0.9917 [0.985, 0.997], 0.995, 0, 0.973). Halving
   the data changes nothing measurable at this set size.
+- 2026-11-27 deviation (correction): the 2026-11-26 note that the
+  selection-set runs of the fine-tuned students record `git_dirty: true`
+  was wrong. Their own `git_dirty` is `false` (untracked files are not
+  counted); the `true` found was inside `benchmark_info`, the provenance of
+  the `build/benchmarks/p1.2-select` build, made from an uncommitted tree
+  on top of `cdae783` before `c7e0016`. Its sheet hashes match the lock.
+- 2026-11-27 result: merged adapter, 2B run 1 (`--merge-adapter`, commit
+  `a6ad403`, `rtx3090_server`). On `p1.2-select-v1`: critical F1 0.9943
+  [0.990, 0.998] (unmerged 0.9917), schema validity 1.0, absent-field FPR
+  0; 197 of 200 predictions byte-identical to the unmerged run. Latency on
+  `dev` at 2560 px (batch 1, 20 warmup + 200 timed, max new tokens 4096,
+  no truncation): seconds per sheet p50 / p95 / p99 10.6 / 15.0 / 15.7
+  (unmerged 17.0 / 24.5 / 25.6); ms per output token p50 21.7 (unmerged
+  35.0). Merging removes the per-token LoRA overhead and makes the
+  fine-tuned 2B 38 % faster with no measurable accuracy change.

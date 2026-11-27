@@ -1,0 +1,202 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "DX-68739",
+    "title": "Mounting plate",
+    "revision": "03",
+    "material": "POM-C",
+    "scale": "1:1",
+    "units": "mm",
+    "general_tolerance": "ISO 2768-f",
+    "sheet": "1/1",
+    "date": "2023-02-02"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "110",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "85",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "0.1",
+        "lower": "0"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "20",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "0.1",
+        "lower": "0"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "chamfer",
+      "nominal": "4",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": "45"
+    },
+    {
+      "kind": "diameter",
+      "nominal": "5.5",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "90",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "0.1",
+        "lower": "0"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "65",
+      "count": 1,
+      "tolerance": {
+        "type": "limits",
+        "max": "65.1",
+        "min": "64.9"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "30",
+      "count": 1,
+      "tolerance": {
+        "type": "fit",
+        "designation": "F7"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "55",
+      "count": 1,
+      "tolerance": {
+        "type": "limits",
+        "max": "55.2",
+        "min": "54.8"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "42.5",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "chamfer",
+      "nominal": "1",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": "45"
+    },
+    {
+      "kind": "thread",
+      "nominal": "4",
+      "count": 2,
+      "tolerance": null,
+      "thread_designation": "M4",
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "65",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.05"
+      },
+      "thread_designation": null,
+      "angle": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "flatness",
+      "tolerance": "0.01",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": []
+    },
+    {
+      "characteristic": "parallelism",
+      "tolerance": "0.02",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": [
+        "A"
+      ]
+    }
+  ],
+  "datums": [
+    "A"
+  ],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "0.4",
+      "count": 1
+    },
+    {
+      "parameter": "Ra",
+      "value": "12.5",
+      "count": 1
+    }
+  ],
+  "bom": [
+    {
+      "item": "1",
+      "part_number": "DX-68739",
+      "description": "Mounting plate",
+      "quantity": 1,
+      "material": "POM-C"
+    },
+    {
+      "item": "2",
+      "part_number": "ISO 8734 6x20",
+      "description": "Dowel pin",
+      "quantity": 1,
+      "material": "1.3505"
+    },
+    {
+      "item": "3",
+      "part_number": "ISO 4762 M6x20",
+      "description": "Socket head cap screw",
+      "quantity": 8,
+      "material": "8.8"
+    }
+  ]
+}

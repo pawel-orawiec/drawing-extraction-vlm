@@ -1,0 +1,121 @@
+{
+  "harness_version": "0.1.0",
+  "benchmark": "build/benchmarks/p1.2-select",
+  "benchmark_version": "p1.2-select-v1",
+  "benchmark_info": {
+    "benchmark_version": "p1.2-select-v1",
+    "split": "dev",
+    "schema_version": "drawing-extraction/v1",
+    "generator_version": "0.3.0",
+    "lock_sha256": "1d5cbe0828bab396afb160c2f50464cc2e25da394e7b31480a2ffd598c376071",
+    "libraries": {
+      "reportlab": "5.1.0",
+      "pypdfium2": "5.15.2",
+      "pdfium": "159.0.8149.0@sourcebuild-toolchained",
+      "pillow": "13.0.0",
+      "libjpeg": "6.2",
+      "numpy": "2.5.5"
+    },
+    "fonts": {
+      "DejaVuSans.ttf": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280",
+      "NotoSansSymbols-Regular.ttf": "24b615ceb7d50a2c09060664ca9e24a160c9beb6bfca0563e8359369a4bc0993",
+      "NotoSansSymbols2-Regular.ttf": "876598db5f1e3bef2bc77c4d94c5b0d5d2c1620be4878a06f18fb5434e331688",
+      "NotoSansMath-Regular.ttf": "8242bd1e55368b27e32455260754cf9aa58f3ad7ea80664b66c21f1b09910d6c",
+      "LiberationSans-Regular.ttf": "4659bc0c58c5028dd488ec928d41d9265db43d9b669fc14ca8b0832daca7b144",
+      "NotoSans-Italic.ttf": "5d7618dda819443fd07301c84adcee9fe8960c873ea5e5e1f0f59db384b78082",
+      "LiberationMono-Regular.ttf": "395fa5ab8d40c8eba390ced528744ea75a7f69aabf3e68b6f925ca0e39a27370"
+    },
+    "git_commit": "cdae783494208ba369bad2cea3e7e8733a02a7a6",
+    "git_dirty": true,
+    "host": {
+      "machine": "x86_64",
+      "python": "3.12.3"
+    },
+    "command": [
+      "drawing-build-benchmark",
+      "--lock",
+      "benchmarks/frozen/p1.2-select-v1.lock.json",
+      "--split",
+      "dev",
+      "--output",
+      "build/benchmarks/p1.2-select"
+    ]
+  },
+  "split": "dev",
+  "sheets_planned": 200,
+  "long_side_px": 2560,
+  "prompt": "extract-v3",
+  "prompt_sha256": "691731e737d743a0949d5dbb5ea935aa4832146191dce640f409ba365c7a124c",
+  "backend": {
+    "engine": "pytorch",
+    "engine_version": {
+      "torch": "2.10.0+cu128",
+      "cuda": "12.8",
+      "transformers": "5.5.0",
+      "flash-linear-attention": null,
+      "fla-core": "0.6.0",
+      "causal-conv1d": null
+    },
+    "model": "Qwen/Qwen3.5-2B",
+    "model_digest": "15852e8c16360a2fea060d615a32b45270f8a8fc+adapter:65f9d0f75c9faa7657bb05637d0cff3420b6c9916b014002ec38ec555c746904+merged",
+    "adapter": {
+      "path": "build/p1.2/r1-2B/adapter",
+      "sha256": {
+        "adapter_config.json": "6447ccdb8edde05b8d4bd2b465c9a290abe999e1a21cac68fe8234366ac50e19",
+        "adapter_model.safetensors": "65f9d0f75c9faa7657bb05637d0cff3420b6c9916b014002ec38ec555c746904"
+      },
+      "base_model": "Qwen/Qwen3.5-2B",
+      "peft_type": "LORA",
+      "r": 16
+    },
+    "adapter_merged": true,
+    "architecture": [
+      "Qwen3_5ForConditionalGeneration"
+    ],
+    "license_first_line": "apache-2.0",
+    "dtype": "bfloat16",
+    "attn_implementation": "sdpa",
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "processor_size": {
+      "longest_edge": 16777216,
+      "shortest_edge": 65536
+    },
+    "patch_size": 16,
+    "merge_size": 2,
+    "options": {
+      "do_sample": false,
+      "max_new_tokens": 4096
+    },
+    "precision": "bfloat16"
+  },
+  "git_commit": "a6ad4037ebe9f2e2c37d71895b5196adf8793a32",
+  "git_dirty": false,
+  "platform": "rtx3090_server",
+  "gpus": [
+    "NVIDIA GeForce RTX 3090, 580.178.04"
+  ],
+  "host": {
+    "machine": "x86_64",
+    "python": "3.12.3"
+  },
+  "command": [
+    "drawing-predict",
+    "--benchmark",
+    "build/benchmarks/p1.2-select",
+    "--split",
+    "dev",
+    "--backend",
+    "transformers",
+    "--model",
+    "Qwen/Qwen3.5-2B",
+    "--revision",
+    "15852e8c16360a2fea060d615a32b45270f8a8fc",
+    "--adapter",
+    "build/p1.2/r1-2B/adapter",
+    "--merge-adapter",
+    "--long-side",
+    "2560",
+    "--output",
+    "artifacts/p1.2/select/qwen3.5-2b-r1-merged/2560"
+  ]
+}
