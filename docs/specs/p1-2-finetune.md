@@ -283,3 +283,8 @@ quantization and engines (`P1.3`).
   (`+merged`). On the 2B run-1 adapter, all 150 merged weight matrices
   match W + (alpha / r) B A computed in FP32 to max abs error 3.0e-4
   (1.9e-3 of the matrix's largest entry, i.e. BF16 rounding).
+- 2026-11-27 result: data size, 2B with 500 drawings (125 steps, 55 min,
+  `artifacts/p1.2/r1-2B-n500/`): critical F1 on `p1.2-select-v1` 0.9904
+  [0.982, 0.997], schema validity 1.0, absent-field FPR 0, dimensions F1
+  0.965 (1 000 drawings: 0.9917 [0.985, 0.997], 0.995, 0, 0.973). Halving
+  the data changes nothing measurable at this set size.
