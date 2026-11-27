@@ -303,3 +303,11 @@ quantization and engines (`P1.3`).
   (unmerged 17.0 / 24.5 / 25.6); ms per output token p50 21.7 (unmerged
   35.0). Merging removes the per-token LoRA overhead and makes the
   fine-tuned 2B 38 % faster with no measurable accuracy change.
+- 2026-11-27 result: merged adapter, 4B run 1 (same setup as the 2B). On
+  `p1.2-select-v1`: critical F1 0.9957 [0.992, 0.999] (unmerged 0.9965),
+  schema validity 1.0, absent-field FPR 0; 195 of 200 predictions
+  byte-identical to the unmerged run. Latency on `dev` (commit `7b259ad`):
+  seconds per sheet p50 / p95 / p99 14.7 / 20.8 / 21.7 (unmerged 23.4 /
+  33.9 / 35.2); ms per output token p50 30.1 (unmerged 48.3; raw 4B in
+  P1.1 31.7). Merged, the 4B is 37 % faster and the merged 2B is 28 %
+  faster than the merged 4B for 0.0014 less critical F1 (CIs overlap).

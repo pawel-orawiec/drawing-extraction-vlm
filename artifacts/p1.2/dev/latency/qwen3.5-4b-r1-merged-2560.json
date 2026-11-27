@@ -1,0 +1,2313 @@
+{
+  "harness_version": "0.1.0",
+  "kind": "latency",
+  "scope": "backend.generate (prefill + decode), batch 1, concurrency 1, torch.cuda.synchronize() at both boundaries; image resize and processor excluded",
+  "benchmark": "build/benchmarks/p1.0-dev",
+  "benchmark_version": "p1.0-synthetic-v1",
+  "split": "dev",
+  "long_side_px": 2560,
+  "prompt": "extract-v3",
+  "prompt_sha256": "691731e737d743a0949d5dbb5ea935aa4832146191dce640f409ba365c7a124c",
+  "warmup_requests": 20,
+  "timed_requests": 200,
+  "backend": {
+    "engine": "pytorch",
+    "engine_version": {
+      "torch": "2.10.0+cu128",
+      "cuda": "12.8",
+      "transformers": "5.5.0",
+      "flash-linear-attention": null,
+      "fla-core": "0.6.0",
+      "causal-conv1d": null
+    },
+    "model": "Qwen/Qwen3.5-4B",
+    "model_digest": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a+adapter:78a751a550de2c74ca5fe9e900a8af7b49e46e4d6e8de24291f2c9e201eb30f8+merged",
+    "adapter": {
+      "path": "build/p1.2/r1/adapter",
+      "sha256": {
+        "adapter_config.json": "bb8631768dbe85bfbb15599dabcfbe5de0101d66939855a18b5231f955b6a300",
+        "adapter_model.safetensors": "78a751a550de2c74ca5fe9e900a8af7b49e46e4d6e8de24291f2c9e201eb30f8"
+      },
+      "base_model": "Qwen/Qwen3.5-4B",
+      "peft_type": "LORA",
+      "r": 16
+    },
+    "adapter_merged": true,
+    "architecture": [
+      "Qwen3_5ForConditionalGeneration"
+    ],
+    "license_first_line": "apache-2.0",
+    "dtype": "bfloat16",
+    "attn_implementation": "sdpa",
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "processor_size": {
+      "longest_edge": 16777216,
+      "shortest_edge": 65536
+    },
+    "patch_size": 16,
+    "merge_size": 2,
+    "options": {
+      "do_sample": false,
+      "max_new_tokens": 4096
+    },
+    "precision": "bfloat16"
+  },
+  "git_commit": "7b259ad1109a1b193b8b56cfecccd463f731c3d2",
+  "git_dirty": false,
+  "platform": "rtx3090_server",
+  "gpus": [
+    "NVIDIA GeForce RTX 3090, 580.178.04"
+  ],
+  "host": {
+    "machine": "x86_64",
+    "python": "3.12.3"
+  },
+  "command": [
+    "drawing-latency",
+    "--benchmark",
+    "build/benchmarks/p1.0-dev",
+    "--model",
+    "Qwen/Qwen3.5-4B",
+    "--revision",
+    "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "--adapter",
+    "build/p1.2/r1/adapter",
+    "--merge-adapter",
+    "--long-side",
+    "2560",
+    "--output",
+    "artifacts/p1.2/dev/latency/qwen3.5-4b-r1-merged-2560.json"
+  ],
+  "summary": {
+    "seconds_per_sheet": {
+      "n": 200,
+      "p50": 14.656450870039407,
+      "p95": 20.828826220007613,
+      "p99": 21.722177869000006,
+      "mean": 14.912120235092297,
+      "min": 7.80867080099415,
+      "max": 22.689750142977573
+    },
+    "ms_per_output_token": {
+      "n": 200,
+      "p50": 30.086139861062357,
+      "p95": 31.560659760888377,
+      "p99": 32.52459396810456,
+      "mean": 30.2195141921966,
+      "min": 28.888801969497383,
+      "max": 33.129828351636625
+    },
+    "output_tokens": {
+      "n": 200,
+      "p50": 484.0,
+      "p95": 721.0,
+      "p99": 749.0,
+      "mean": 496.45,
+      "min": 236.0,
+      "max": 779.0
+    },
+    "truncated": 0
+  },
+  "requests": [
+    {
+      "phase": "warmup",
+      "sheet_id": "iso_a3_v1-0100000",
+      "seconds": 12.5750657269964,
+      "prompt_tokens": 5552,
+      "output_tokens": 391,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9845
+    },
+    {
+      "phase": "warmup",
+      "sheet_id": "iso_a3_v1-0100000-d1",
+      "seconds": 11.932625169982202,
+      "prompt_tokens": 5552,
+      "output_tokens": 391,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "warmup",
+      "sheet_id": "iso_a3_v1-0100001",
+      "seconds": 15.257871450972743,
+      "prompt_tokens": 5552,
+      "output_tokens": 512,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "warmup",
+      "sheet_id": "iso_a3_v1-0100001-d2",
+      "seconds": 15.310477145016193,
+      "prompt_tokens": 5552,
+      "output_tokens": 512,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "warmup",
+      "sheet_id": "iso_a3_v1-0100002",
+      "seconds": 17.773748073959723,
+      "prompt_tokens": 5552,
+      "output_tokens": 606,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "warmup",
+      "sheet_id": "iso_a3_v1-0100002-d3",
+      "seconds": 17.837145288998727,
+      "prompt_tokens": 5552,
+      "output_tokens": 606,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "warmup",
+      "sheet_id": "iso_a3_v1-0100003",
+      "seconds": 17.709027692035306,
+      "prompt_tokens": 5552,
+      "output_tokens": 604,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "warmup",
+      "sheet_id": "iso_a3_v1-0100003-d1",
+      "seconds": 17.77490038104588,
+      "prompt_tokens": 5552,
+      "output_tokens": 604,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "warmup",
+      "sheet_id": "iso_a3_v1-0100004",
+      "seconds": 12.768626163015142,
+      "prompt_tokens": 5552,
+      "output_tokens": 421,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "warmup",
+      "sheet_id": "iso_a3_v1-0100004-d2",
+      "seconds": 12.847687144007068,
+      "prompt_tokens": 5552,
+      "output_tokens": 421,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "warmup",
+      "sheet_id": "iso_a3_v1-0100005",
+      "seconds": 18.37582391698379,
+      "prompt_tokens": 5552,
+      "output_tokens": 629,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "warmup",
+      "sheet_id": "iso_a3_v1-0100005-d3",
+      "seconds": 18.474226580001414,
+      "prompt_tokens": 5552,
+      "output_tokens": 629,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "warmup",
+      "sheet_id": "iso_a3_v1-0100006",
+      "seconds": 13.268339098023716,
+      "prompt_tokens": 5552,
+      "output_tokens": 440,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "warmup",
+      "sheet_id": "iso_a3_v1-0100006-d1",
+      "seconds": 13.364941376959905,
+      "prompt_tokens": 5552,
+      "output_tokens": 440,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "warmup",
+      "sheet_id": "iso_a3_v1-0100007",
+      "seconds": 15.299962813034654,
+      "prompt_tokens": 5552,
+      "output_tokens": 515,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "warmup",
+      "sheet_id": "iso_a3_v1-0100007-d2",
+      "seconds": 15.418965062999632,
+      "prompt_tokens": 5552,
+      "output_tokens": 515,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "warmup",
+      "sheet_id": "iso_a3_v1-0100008",
+      "seconds": 18.315420971019194,
+      "prompt_tokens": 5552,
+      "output_tokens": 627,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "warmup",
+      "sheet_id": "iso_a3_v1-0100008-d3",
+      "seconds": 18.452035464986693,
+      "prompt_tokens": 5552,
+      "output_tokens": 627,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "warmup",
+      "sheet_id": "iso_a3_v1-0100009",
+      "seconds": 14.80116909800563,
+      "prompt_tokens": 5552,
+      "output_tokens": 494,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "warmup",
+      "sheet_id": "iso_a3_v1-0100009-d1",
+      "seconds": 14.757748481992166,
+      "prompt_tokens": 5552,
+      "output_tokens": 494,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100010",
+      "seconds": 15.805085730040446,
+      "prompt_tokens": 5552,
+      "output_tokens": 533,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100010-d2",
+      "seconds": 15.840931228012778,
+      "prompt_tokens": 5552,
+      "output_tokens": 533,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100011",
+      "seconds": 11.854968180996366,
+      "prompt_tokens": 5552,
+      "output_tokens": 386,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100011-d3",
+      "seconds": 11.872378612984903,
+      "prompt_tokens": 5552,
+      "output_tokens": 386,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100012",
+      "seconds": 8.534261454013176,
+      "prompt_tokens": 5552,
+      "output_tokens": 263,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100012-d1",
+      "seconds": 8.551332421018742,
+      "prompt_tokens": 5552,
+      "output_tokens": 263,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100013",
+      "seconds": 21.062289004970808,
+      "prompt_tokens": 5552,
+      "output_tokens": 725,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100013-d2",
+      "seconds": 21.01421889400808,
+      "prompt_tokens": 5552,
+      "output_tokens": 725,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100014",
+      "seconds": 18.021283426962327,
+      "prompt_tokens": 5552,
+      "output_tokens": 614,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100014-d3",
+      "seconds": 18.03691968502244,
+      "prompt_tokens": 5552,
+      "output_tokens": 614,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100015",
+      "seconds": 14.315500000026077,
+      "prompt_tokens": 5552,
+      "output_tokens": 475,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100015-d1",
+      "seconds": 14.232737343001645,
+      "prompt_tokens": 5552,
+      "output_tokens": 475,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100016",
+      "seconds": 13.623805216979235,
+      "prompt_tokens": 5552,
+      "output_tokens": 451,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100016-d2",
+      "seconds": 13.643192855000962,
+      "prompt_tokens": 5552,
+      "output_tokens": 451,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100017",
+      "seconds": 9.815937755978666,
+      "prompt_tokens": 5552,
+      "output_tokens": 311,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100017-d3",
+      "seconds": 9.918091086961795,
+      "prompt_tokens": 5552,
+      "output_tokens": 311,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100018",
+      "seconds": 14.933942678035237,
+      "prompt_tokens": 5552,
+      "output_tokens": 501,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100018-d1",
+      "seconds": 15.036989948013797,
+      "prompt_tokens": 5552,
+      "output_tokens": 501,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100019",
+      "seconds": 17.42787385400152,
+      "prompt_tokens": 5552,
+      "output_tokens": 592,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100019-d2",
+      "seconds": 17.51295859797392,
+      "prompt_tokens": 5552,
+      "output_tokens": 592,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100020",
+      "seconds": 12.652960358944256,
+      "prompt_tokens": 5552,
+      "output_tokens": 416,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100020-d3",
+      "seconds": 12.734509358007926,
+      "prompt_tokens": 5552,
+      "output_tokens": 416,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100021",
+      "seconds": 16.158651350007858,
+      "prompt_tokens": 5552,
+      "output_tokens": 544,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100021-d1",
+      "seconds": 16.192747264984064,
+      "prompt_tokens": 5552,
+      "output_tokens": 544,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100022",
+      "seconds": 18.557103675964754,
+      "prompt_tokens": 5552,
+      "output_tokens": 636,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100022-d2",
+      "seconds": 18.652602520014625,
+      "prompt_tokens": 5552,
+      "output_tokens": 636,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100023",
+      "seconds": 20.941620329977013,
+      "prompt_tokens": 5552,
+      "output_tokens": 721,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100023-d3",
+      "seconds": 20.828826220007613,
+      "prompt_tokens": 5552,
+      "output_tokens": 721,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100024",
+      "seconds": 14.421401598025113,
+      "prompt_tokens": 5552,
+      "output_tokens": 479,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100024-d1",
+      "seconds": 14.352917706011795,
+      "prompt_tokens": 5552,
+      "output_tokens": 479,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100025",
+      "seconds": 12.337485780008137,
+      "prompt_tokens": 5552,
+      "output_tokens": 400,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100025-d2",
+      "seconds": 12.219165018002968,
+      "prompt_tokens": 5552,
+      "output_tokens": 400,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100026",
+      "seconds": 20.370366651040968,
+      "prompt_tokens": 5552,
+      "output_tokens": 696,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100026-d3",
+      "seconds": 21.03899770101998,
+      "prompt_tokens": 5552,
+      "output_tokens": 726,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100027",
+      "seconds": 14.46478359302273,
+      "prompt_tokens": 5552,
+      "output_tokens": 481,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100027-d1",
+      "seconds": 14.393436017970089,
+      "prompt_tokens": 5552,
+      "output_tokens": 481,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100028",
+      "seconds": 12.719876535993535,
+      "prompt_tokens": 5552,
+      "output_tokens": 417,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100028-d2",
+      "seconds": 12.691216146049555,
+      "prompt_tokens": 5552,
+      "output_tokens": 417,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100029",
+      "seconds": 14.327420064015314,
+      "prompt_tokens": 5552,
+      "output_tokens": 474,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100029-d3",
+      "seconds": 14.252539528009947,
+      "prompt_tokens": 5552,
+      "output_tokens": 474,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100030",
+      "seconds": 21.722177869000006,
+      "prompt_tokens": 5552,
+      "output_tokens": 749,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100030-d1",
+      "seconds": 21.696135253005195,
+      "prompt_tokens": 5552,
+      "output_tokens": 749,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100031",
+      "seconds": 10.727594712981954,
+      "prompt_tokens": 5552,
+      "output_tokens": 344,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100031-d2",
+      "seconds": 10.707377151004039,
+      "prompt_tokens": 5552,
+      "output_tokens": 344,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100032",
+      "seconds": 15.938045867020264,
+      "prompt_tokens": 5552,
+      "output_tokens": 535,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100032-d3",
+      "seconds": 15.898096471035387,
+      "prompt_tokens": 5552,
+      "output_tokens": 535,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100033",
+      "seconds": 11.934565468982328,
+      "prompt_tokens": 5552,
+      "output_tokens": 388,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100033-d1",
+      "seconds": 11.912941918009892,
+      "prompt_tokens": 5552,
+      "output_tokens": 388,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100034",
+      "seconds": 20.98087754199514,
+      "prompt_tokens": 5552,
+      "output_tokens": 723,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100034-d2",
+      "seconds": 21.006844639021438,
+      "prompt_tokens": 5552,
+      "output_tokens": 723,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100035",
+      "seconds": 19.275845822994597,
+      "prompt_tokens": 5552,
+      "output_tokens": 662,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100035-d3",
+      "seconds": 19.39232240099227,
+      "prompt_tokens": 5552,
+      "output_tokens": 662,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100036",
+      "seconds": 12.681217233999632,
+      "prompt_tokens": 5552,
+      "output_tokens": 416,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100036-d1",
+      "seconds": 12.704806606983766,
+      "prompt_tokens": 5552,
+      "output_tokens": 416,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100037",
+      "seconds": 16.612725378014147,
+      "prompt_tokens": 5552,
+      "output_tokens": 563,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100037-d2",
+      "seconds": 16.724498811003286,
+      "prompt_tokens": 5552,
+      "output_tokens": 563,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100038",
+      "seconds": 7.80867080099415,
+      "prompt_tokens": 5552,
+      "output_tokens": 236,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100038-d3",
+      "seconds": 7.818639490986243,
+      "prompt_tokens": 5552,
+      "output_tokens": 236,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100039",
+      "seconds": 13.174125201010611,
+      "prompt_tokens": 5552,
+      "output_tokens": 432,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100039-d1",
+      "seconds": 13.107549472013488,
+      "prompt_tokens": 5552,
+      "output_tokens": 432,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100040",
+      "seconds": 20.722497145005036,
+      "prompt_tokens": 5552,
+      "output_tokens": 711,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100040-d2",
+      "seconds": 20.69294609397184,
+      "prompt_tokens": 5552,
+      "output_tokens": 711,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100041",
+      "seconds": 15.979237610998098,
+      "prompt_tokens": 5552,
+      "output_tokens": 538,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100041-d3",
+      "seconds": 16.089663305028807,
+      "prompt_tokens": 5552,
+      "output_tokens": 538,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100042",
+      "seconds": 11.678033059986774,
+      "prompt_tokens": 5552,
+      "output_tokens": 379,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100042-d1",
+      "seconds": 11.746469580975827,
+      "prompt_tokens": 5552,
+      "output_tokens": 379,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100043",
+      "seconds": 17.762503979960456,
+      "prompt_tokens": 5552,
+      "output_tokens": 603,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100043-d2",
+      "seconds": 17.832607959979214,
+      "prompt_tokens": 5552,
+      "output_tokens": 603,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100044",
+      "seconds": 17.60094942903379,
+      "prompt_tokens": 5552,
+      "output_tokens": 599,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100044-d3",
+      "seconds": 17.765176306013018,
+      "prompt_tokens": 5552,
+      "output_tokens": 599,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100045",
+      "seconds": 12.155230274016503,
+      "prompt_tokens": 5552,
+      "output_tokens": 396,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100045-d1",
+      "seconds": 12.23573028598912,
+      "prompt_tokens": 5552,
+      "output_tokens": 396,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100046",
+      "seconds": 12.698756680998486,
+      "prompt_tokens": 5552,
+      "output_tokens": 415,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100046-d2",
+      "seconds": 12.71386286302004,
+      "prompt_tokens": 5552,
+      "output_tokens": 415,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100047",
+      "seconds": 13.315729275986087,
+      "prompt_tokens": 5552,
+      "output_tokens": 438,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100047-d3",
+      "seconds": 13.387727900000755,
+      "prompt_tokens": 5552,
+      "output_tokens": 438,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100048",
+      "seconds": 16.538914257020224,
+      "prompt_tokens": 5552,
+      "output_tokens": 553,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100048-d1",
+      "seconds": 16.501083983981516,
+      "prompt_tokens": 5552,
+      "output_tokens": 553,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100049",
+      "seconds": 17.116347967996262,
+      "prompt_tokens": 5552,
+      "output_tokens": 576,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100049-d2",
+      "seconds": 17.211511728994083,
+      "prompt_tokens": 5552,
+      "output_tokens": 576,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100050",
+      "seconds": 16.48759835702367,
+      "prompt_tokens": 5552,
+      "output_tokens": 554,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100050-d3",
+      "seconds": 16.61449235602049,
+      "prompt_tokens": 5552,
+      "output_tokens": 554,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100051",
+      "seconds": 15.5407434880035,
+      "prompt_tokens": 5552,
+      "output_tokens": 519,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100051-d1",
+      "seconds": 15.685762829030864,
+      "prompt_tokens": 5552,
+      "output_tokens": 519,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100052",
+      "seconds": 12.298614147992339,
+      "prompt_tokens": 5552,
+      "output_tokens": 399,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100052-d2",
+      "seconds": 12.35029889800353,
+      "prompt_tokens": 5552,
+      "output_tokens": 399,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100053",
+      "seconds": 11.716658593970351,
+      "prompt_tokens": 5552,
+      "output_tokens": 378,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100053-d3",
+      "seconds": 11.739449583983514,
+      "prompt_tokens": 5552,
+      "output_tokens": 378,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100054",
+      "seconds": 14.656450870039407,
+      "prompt_tokens": 5552,
+      "output_tokens": 484,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100054-d1",
+      "seconds": 14.612578202970326,
+      "prompt_tokens": 5552,
+      "output_tokens": 484,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100055",
+      "seconds": 15.374017469002865,
+      "prompt_tokens": 5552,
+      "output_tokens": 511,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100055-d2",
+      "seconds": 15.351717777957674,
+      "prompt_tokens": 5552,
+      "output_tokens": 511,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100056",
+      "seconds": 12.018502503051423,
+      "prompt_tokens": 5552,
+      "output_tokens": 388,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100056-d3",
+      "seconds": 11.97840071999235,
+      "prompt_tokens": 5552,
+      "output_tokens": 388,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100057",
+      "seconds": 13.755884787999094,
+      "prompt_tokens": 5552,
+      "output_tokens": 451,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100057-d1",
+      "seconds": 13.696708924951963,
+      "prompt_tokens": 5552,
+      "output_tokens": 451,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100058",
+      "seconds": 11.942328564997297,
+      "prompt_tokens": 5552,
+      "output_tokens": 383,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100058-d2",
+      "seconds": 11.838094545993954,
+      "prompt_tokens": 5552,
+      "output_tokens": 383,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100059",
+      "seconds": 11.221936458023265,
+      "prompt_tokens": 5552,
+      "output_tokens": 359,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100059-d3",
+      "seconds": 11.262358860985842,
+      "prompt_tokens": 5552,
+      "output_tokens": 359,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100060",
+      "seconds": 10.697291154006962,
+      "prompt_tokens": 5552,
+      "output_tokens": 341,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100060-d1",
+      "seconds": 10.757314410002436,
+      "prompt_tokens": 5552,
+      "output_tokens": 341,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100061",
+      "seconds": 11.107562160002999,
+      "prompt_tokens": 5552,
+      "output_tokens": 354,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100061-d2",
+      "seconds": 11.08043081901269,
+      "prompt_tokens": 5552,
+      "output_tokens": 354,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100062",
+      "seconds": 13.336940945999231,
+      "prompt_tokens": 5552,
+      "output_tokens": 435,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100062-d3",
+      "seconds": 13.254275609971955,
+      "prompt_tokens": 5552,
+      "output_tokens": 435,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100063",
+      "seconds": 17.945843196008354,
+      "prompt_tokens": 5552,
+      "output_tokens": 604,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100063-d1",
+      "seconds": 17.837573123979382,
+      "prompt_tokens": 5552,
+      "output_tokens": 604,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100064",
+      "seconds": 14.112758689036127,
+      "prompt_tokens": 5552,
+      "output_tokens": 463,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100064-d2",
+      "seconds": 14.002156547037885,
+      "prompt_tokens": 5552,
+      "output_tokens": 463,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100065",
+      "seconds": 14.857822549995035,
+      "prompt_tokens": 5552,
+      "output_tokens": 490,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100065-d3",
+      "seconds": 14.732863181037828,
+      "prompt_tokens": 5552,
+      "output_tokens": 490,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100066",
+      "seconds": 22.615891903988086,
+      "prompt_tokens": 5552,
+      "output_tokens": 779,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100066-d1",
+      "seconds": 22.689750142977573,
+      "prompt_tokens": 5552,
+      "output_tokens": 779,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100067",
+      "seconds": 18.74937828205293,
+      "prompt_tokens": 5552,
+      "output_tokens": 636,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100067-d2",
+      "seconds": 18.788843799033202,
+      "prompt_tokens": 5552,
+      "output_tokens": 636,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100068",
+      "seconds": 19.344753027020488,
+      "prompt_tokens": 5552,
+      "output_tokens": 656,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100068-d3",
+      "seconds": 19.243980603001546,
+      "prompt_tokens": 5552,
+      "output_tokens": 656,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100069",
+      "seconds": 15.606439474970102,
+      "prompt_tokens": 5552,
+      "output_tokens": 520,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100069-d1",
+      "seconds": 15.547089580039028,
+      "prompt_tokens": 5552,
+      "output_tokens": 520,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100070",
+      "seconds": 11.501170458970591,
+      "prompt_tokens": 5552,
+      "output_tokens": 366,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100070-d2",
+      "seconds": 11.394923613988794,
+      "prompt_tokens": 5552,
+      "output_tokens": 366,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100071",
+      "seconds": 16.979797014966607,
+      "prompt_tokens": 5552,
+      "output_tokens": 567,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100071-d3",
+      "seconds": 16.855232421017718,
+      "prompt_tokens": 5552,
+      "output_tokens": 567,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100072",
+      "seconds": 16.564274448959623,
+      "prompt_tokens": 5552,
+      "output_tokens": 553,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100072-d1",
+      "seconds": 16.4467845329782,
+      "prompt_tokens": 5552,
+      "output_tokens": 553,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100073",
+      "seconds": 19.41694795602234,
+      "prompt_tokens": 5552,
+      "output_tokens": 660,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100073-d2",
+      "seconds": 19.486566273029894,
+      "prompt_tokens": 5552,
+      "output_tokens": 660,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100074",
+      "seconds": 14.163548807031475,
+      "prompt_tokens": 5552,
+      "output_tokens": 468,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100074-d3",
+      "seconds": 14.157113250985276,
+      "prompt_tokens": 5552,
+      "output_tokens": 468,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100075",
+      "seconds": 14.43811397801619,
+      "prompt_tokens": 5552,
+      "output_tokens": 478,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100075-d1",
+      "seconds": 14.472934566030744,
+      "prompt_tokens": 5552,
+      "output_tokens": 478,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100076",
+      "seconds": 15.098802983993664,
+      "prompt_tokens": 5552,
+      "output_tokens": 502,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100076-d2",
+      "seconds": 15.120068550051656,
+      "prompt_tokens": 5552,
+      "output_tokens": 502,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100077",
+      "seconds": 12.32640060398262,
+      "prompt_tokens": 5552,
+      "output_tokens": 399,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100077-d3",
+      "seconds": 12.269681582052726,
+      "prompt_tokens": 5552,
+      "output_tokens": 399,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100078",
+      "seconds": 12.549329343019053,
+      "prompt_tokens": 5552,
+      "output_tokens": 406,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100078-d1",
+      "seconds": 12.465047713019885,
+      "prompt_tokens": 5552,
+      "output_tokens": 406,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100079",
+      "seconds": 11.915626307018101,
+      "prompt_tokens": 5552,
+      "output_tokens": 385,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100079-d2",
+      "seconds": 11.862192827975377,
+      "prompt_tokens": 5552,
+      "output_tokens": 385,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100080",
+      "seconds": 13.667725828010589,
+      "prompt_tokens": 5552,
+      "output_tokens": 449,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100080-d3",
+      "seconds": 13.637430074973963,
+      "prompt_tokens": 5552,
+      "output_tokens": 449,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100081",
+      "seconds": 16.91603673802456,
+      "prompt_tokens": 5552,
+      "output_tokens": 571,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100081-d1",
+      "seconds": 16.926775926025584,
+      "prompt_tokens": 5552,
+      "output_tokens": 571,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100082",
+      "seconds": 9.112842098984402,
+      "prompt_tokens": 5552,
+      "output_tokens": 282,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100082-d2",
+      "seconds": 9.171935499005485,
+      "prompt_tokens": 5552,
+      "output_tokens": 282,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100083",
+      "seconds": 16.3212120209937,
+      "prompt_tokens": 5552,
+      "output_tokens": 549,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100083-d3",
+      "seconds": 16.42584286199417,
+      "prompt_tokens": 5552,
+      "output_tokens": 549,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100084",
+      "seconds": 12.971724436036311,
+      "prompt_tokens": 5552,
+      "output_tokens": 427,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100084-d1",
+      "seconds": 13.129865942988545,
+      "prompt_tokens": 5552,
+      "output_tokens": 427,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100085",
+      "seconds": 19.8063520550495,
+      "prompt_tokens": 5552,
+      "output_tokens": 677,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100085-d2",
+      "seconds": 19.925882199022453,
+      "prompt_tokens": 5552,
+      "output_tokens": 677,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100086",
+      "seconds": 9.586551331041846,
+      "prompt_tokens": 5552,
+      "output_tokens": 298,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100086-d3",
+      "seconds": 9.616009996971115,
+      "prompt_tokens": 5552,
+      "output_tokens": 298,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100087",
+      "seconds": 14.84588189702481,
+      "prompt_tokens": 5552,
+      "output_tokens": 495,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100087-d1",
+      "seconds": 14.918813533964567,
+      "prompt_tokens": 5552,
+      "output_tokens": 495,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100088",
+      "seconds": 17.53910321003059,
+      "prompt_tokens": 5552,
+      "output_tokens": 595,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100088-d2",
+      "seconds": 17.671416219964158,
+      "prompt_tokens": 5552,
+      "output_tokens": 595,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100089",
+      "seconds": 13.390899139048997,
+      "prompt_tokens": 5552,
+      "output_tokens": 443,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100089-d3",
+      "seconds": 13.533671194978524,
+      "prompt_tokens": 5552,
+      "output_tokens": 443,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100090",
+      "seconds": 10.162532443006057,
+      "prompt_tokens": 5552,
+      "output_tokens": 322,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100090-d1",
+      "seconds": 10.16216698300559,
+      "prompt_tokens": 5552,
+      "output_tokens": 322,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100091",
+      "seconds": 12.712577461032197,
+      "prompt_tokens": 5552,
+      "output_tokens": 412,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100091-d2",
+      "seconds": 12.612323037988972,
+      "prompt_tokens": 5552,
+      "output_tokens": 412,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100092",
+      "seconds": 17.485650065995287,
+      "prompt_tokens": 5552,
+      "output_tokens": 590,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100092-d3",
+      "seconds": 17.40833034896059,
+      "prompt_tokens": 5552,
+      "output_tokens": 590,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100093",
+      "seconds": 19.903771487006452,
+      "prompt_tokens": 5552,
+      "output_tokens": 679,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100093-d1",
+      "seconds": 19.814293089031707,
+      "prompt_tokens": 5552,
+      "output_tokens": 679,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100094",
+      "seconds": 16.327355383022223,
+      "prompt_tokens": 5552,
+      "output_tokens": 550,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100094-d2",
+      "seconds": 16.514272402971983,
+      "prompt_tokens": 5552,
+      "output_tokens": 550,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100095",
+      "seconds": 12.420803368964698,
+      "prompt_tokens": 5552,
+      "output_tokens": 405,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100095-d3",
+      "seconds": 12.443457089015283,
+      "prompt_tokens": 5552,
+      "output_tokens": 405,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100096",
+      "seconds": 12.242504907015245,
+      "prompt_tokens": 5552,
+      "output_tokens": 399,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100096-d1",
+      "seconds": 12.27347324299626,
+      "prompt_tokens": 5552,
+      "output_tokens": 399,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100097",
+      "seconds": 15.17479631403694,
+      "prompt_tokens": 5552,
+      "output_tokens": 505,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100097-d2",
+      "seconds": 16.527260720031336,
+      "prompt_tokens": 5552,
+      "output_tokens": 555,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100098",
+      "seconds": 11.148713912989479,
+      "prompt_tokens": 5552,
+      "output_tokens": 356,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100098-d3",
+      "seconds": 11.112304927024525,
+      "prompt_tokens": 5552,
+      "output_tokens": 356,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100099",
+      "seconds": 15.153657783987,
+      "prompt_tokens": 5552,
+      "output_tokens": 503,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100099-d1",
+      "seconds": 15.102370802953374,
+      "prompt_tokens": 5552,
+      "output_tokens": 503,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100000",
+      "seconds": 12.058145085989963,
+      "prompt_tokens": 5552,
+      "output_tokens": 391,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100000-d1",
+      "seconds": 11.985160299984273,
+      "prompt_tokens": 5552,
+      "output_tokens": 391,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100001",
+      "seconds": 15.311142689955886,
+      "prompt_tokens": 5552,
+      "output_tokens": 512,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100001-d2",
+      "seconds": 15.302850220992696,
+      "prompt_tokens": 5552,
+      "output_tokens": 512,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100002",
+      "seconds": 17.83708031498827,
+      "prompt_tokens": 5552,
+      "output_tokens": 606,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100002-d3",
+      "seconds": 17.7630885100225,
+      "prompt_tokens": 5552,
+      "output_tokens": 606,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100003",
+      "seconds": 17.795788847026415,
+      "prompt_tokens": 5552,
+      "output_tokens": 604,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100003-d1",
+      "seconds": 17.70949036203092,
+      "prompt_tokens": 5552,
+      "output_tokens": 604,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100004",
+      "seconds": 12.852097511989996,
+      "prompt_tokens": 5552,
+      "output_tokens": 421,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100004-d2",
+      "seconds": 12.8287634489825,
+      "prompt_tokens": 5552,
+      "output_tokens": 421,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100005",
+      "seconds": 18.42870466801105,
+      "prompt_tokens": 5552,
+      "output_tokens": 629,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100005-d3",
+      "seconds": 18.39725430199178,
+      "prompt_tokens": 5552,
+      "output_tokens": 629,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100006",
+      "seconds": 13.310111329017673,
+      "prompt_tokens": 5552,
+      "output_tokens": 440,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100006-d1",
+      "seconds": 13.327125816023909,
+      "prompt_tokens": 5552,
+      "output_tokens": 440,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100007",
+      "seconds": 15.330412278999574,
+      "prompt_tokens": 5552,
+      "output_tokens": 515,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100007-d2",
+      "seconds": 15.310511468967889,
+      "prompt_tokens": 5552,
+      "output_tokens": 515,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100008",
+      "seconds": 18.315568174992222,
+      "prompt_tokens": 5552,
+      "output_tokens": 627,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100008-d3",
+      "seconds": 18.35699898196617,
+      "prompt_tokens": 5552,
+      "output_tokens": 627,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100009",
+      "seconds": 14.719217743026093,
+      "prompt_tokens": 5552,
+      "output_tokens": 494,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    },
+    {
+      "phase": "timed",
+      "sheet_id": "iso_a3_v1-0100009-d1",
+      "seconds": 14.796469424967654,
+      "prompt_tokens": 5552,
+      "output_tokens": 494,
+      "truncated": false,
+      "visual_tokens": 4560,
+      "peak_memory_mib": 9846
+    }
+  ]
+}
