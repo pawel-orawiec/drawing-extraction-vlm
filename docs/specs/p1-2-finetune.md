@@ -277,3 +277,9 @@ quantization and engines (`P1.3`).
 - 2026-11-27 decision (owner, brief `p1-2-day`): test merging the LoRA into
   the weights (2B and 4B): accuracy on `p1.2-select-v1` and rule-1 latency
   against the unmerged adapters.
+- 2026-11-27 check (CPU): `--merge-adapter` (`drawing-predict`,
+  `drawing-latency`) folds the LoRA into the BF16 weights after the
+  load check, refuses when LoRA layers remain, and gets its own resume key
+  (`+merged`). On the 2B run-1 adapter, all 150 merged weight matrices
+  match W + (alpha / r) B A computed in FP32 to max abs error 3.0e-4
+  (1.9e-3 of the matrix's largest entry, i.e. BF16 rounding).

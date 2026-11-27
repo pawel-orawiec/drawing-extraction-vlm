@@ -435,6 +435,9 @@ def predict_main(argv: list[str] | None = None) -> int:
     parser.add_argument("--num-ctx", type=int, default=16384)
     parser.add_argument("--limit", type=int, help="first N sheets only (smoke tests)")
     parser.add_argument("--adapter", type=Path, help="PEFT LoRA directory (transformers backend)")
+    parser.add_argument(
+        "--merge-adapter", action="store_true", help="merge the LoRA into the weights first"
+    )
     parser.add_argument("--resume", action="store_true")
     parser.add_argument(
         "--allow-test",
@@ -446,6 +449,9 @@ def predict_main(argv: list[str] | None = None) -> int:
     if args.adapter is not None and args.backend != "transformers":
         print("error: --adapter needs --backend transformers", file=sys.stderr)
         return 2
+    if args.merge_adapter and args.adapter is None:
+        print("error: --merge-adapter needs --adapter", file=sys.stderr)
+        return 2
     if args.backend == "ollama":
         backend = OllamaBackend(
             args.model, max_new_tokens=args.max_new_tokens, num_ctx=args.num_ctx
@@ -456,6 +462,7 @@ def predict_main(argv: list[str] | None = None) -> int:
             revision=args.revision,
             max_new_tokens=args.max_new_tokens,
             adapter=args.adapter,
+            merge_adapter=args.merge_adapter,
         )
     config = RunConfig(
         benchmark=args.benchmark,
@@ -512,12 +519,19 @@ def latency_main(argv: list[str] | None = None) -> int:
     parser.add_argument("--warmup", type=int, default=MIN_WARMUP)
     parser.add_argument("--timed", type=int, default=MIN_TIMED)
     parser.add_argument("--adapter", type=Path, help="PEFT LoRA directory")
+    parser.add_argument(
+        "--merge-adapter", action="store_true", help="merge the LoRA into the weights first"
+    )
     args = parser.parse_args(argv)
+    if args.merge_adapter and args.adapter is None:
+        print("error: --merge-adapter needs --adapter", file=sys.stderr)
+        return 2
     backend = TransformersBackend(
         args.model,
         revision=args.revision,
         max_new_tokens=args.max_new_tokens,
         adapter=args.adapter,
+        merge_adapter=args.merge_adapter,
     )
     config = LatencyConfig(
         benchmark=args.benchmark,

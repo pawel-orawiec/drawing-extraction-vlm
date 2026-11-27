@@ -387,6 +387,19 @@ def test_adapter_changes_the_resume_digest(tmp_path: Path) -> None:
     two = backends._digest_with_adapter("rev", _adapter(tmp_path / "two", b"2"))
     assert backends._digest_with_adapter("rev", None) == "rev"
     assert one is not None and one.startswith("rev+adapter:") and one != two
+    merged = backends._digest_with_adapter("rev", _adapter(tmp_path / "one", b"1"), merged=True)
+    assert merged == f"{one}+merged"
+
+
+def test_merge_adapter_needs_an_adapter(tmp_path: Path) -> None:
+    from drawing_extraction.cli import latency_main, predict_main
+
+    argv = ["--benchmark", str(tmp_path), "--split", "dev", "--backend", "transformers"]
+    argv += ["--model", "m", "--long-side", "2048", "--output", str(tmp_path / "o")]
+    assert predict_main([*argv, "--merge-adapter"]) == 2
+    argv = ["--benchmark", str(tmp_path), "--model", "m", "--revision", "r"]
+    argv += ["--long-side", "2048", "--output", str(tmp_path / "o.json")]
+    assert latency_main([*argv, "--merge-adapter"]) == 2
 
 
 def test_predict_refuses_adapter_with_ollama(tmp_path: Path) -> None:

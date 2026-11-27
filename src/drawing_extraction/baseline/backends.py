@@ -133,7 +133,8 @@ class TransformersBackend:
     revision: str | None = None
     max_new_tokens: int = 4096
     attn_implementation: str = "sdpa"
-    adapter: Path | None = None  # PEFT LoRA directory (P1.2), loaded unmerged
+    adapter: Path | None = None  # PEFT LoRA directory (P1.2), loaded unmerged by default
+    merge_adapter: bool = False  # fold the LoRA into the base weights after the load check
     _model: Any = field(default=None, init=False, repr=False)
     _processor: Any = field(default=None, init=False, repr=False)
 
@@ -169,6 +170,14 @@ class TransformersBackend:
                 raise BackendError(
                     f"adapter {self.adapter} did not load ({len(problems)}): {problems[:3]}"
                 )
+            if self.merge_adapter:
+                # W + B A in BF16; the result is a plain model without LoRA layers.
+                model = model.merge_and_unload()
+                left = [n for n, _ in model.named_parameters() if "lora_" in n]
+                if left:
+                    raise BackendError(f"adapter {self.adapter} did not merge: {left[:3]}")
+        elif self.merge_adapter:
+            raise BackendError("merge_adapter needs an adapter")
         self._model = model.to("cuda").eval()  # type: ignore[no-untyped-call,arg-type,unused-ignore]
 
     def describe(self) -> dict[str, Any]:
@@ -192,9 +201,12 @@ class TransformersBackend:
             },
             "model": self.model_id,
             "model_digest": _digest_with_adapter(
-                getattr(config, "_commit_hash", None) or self.revision, self.adapter
+                getattr(config, "_commit_hash", None) or self.revision,
+                self.adapter,
+                merged=self.merge_adapter,
             ),
             "adapter": adapter_identity(self.adapter) if self.adapter is not None else None,
+            "adapter_merged": self.merge_adapter,
             "architecture": getattr(config, "architectures", None),
             "license_first_line": _hf_license(self.model_id, self.revision),
             "dtype": "bfloat16",
@@ -318,12 +330,17 @@ def adapter_mismatches(loaded: dict[str, Any], saved: dict[str, Any]) -> list[st
     return problems
 
 
-def _digest_with_adapter(base: str | None, adapter: Path | None) -> str | None:
-    """Base revision, plus the adapter weights hash when one is loaded (resume key)."""
+def _digest_with_adapter(
+    base: str | None, adapter: Path | None, *, merged: bool = False
+) -> str | None:
+    """Base revision, plus the adapter weights hash when one is loaded (resume key).
+
+    A merged adapter gives slightly different BF16 weights, so it is a different key.
+    """
     if adapter is None:
         return base
     weights = adapter_identity(adapter)["sha256"]["adapter_model.safetensors"]
-    return f"{base}+adapter:{weights}"
+    return f"{base}+adapter:{weights}" + ("+merged" if merged else "")
 
 
 def _version(distribution: str) -> str | None:
