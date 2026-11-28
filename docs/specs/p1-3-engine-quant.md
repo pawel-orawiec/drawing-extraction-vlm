@@ -415,3 +415,12 @@ multi-GPU, the 0.8B and 9B. The unit-economics calculator (`P1.4`).
   `pixel_values` in BF16. `Qwen3_5VisionPatchEmbed.forward` casts to the
   BF16 weight dtype first, so the model sees bit-identical values. The
   2B W4A16 checkpoint (FP32 cache) is equivalent and not rebuilt.
+- 2026-11-28 result: 4B checkpoints. Merged: `build/p1.3/ckpt/qwen3.5-4b-r1-merged`,
+  738 tensors verified, adapter `build/p1.2/r1/adapter`, base revision
+  `851bf6e8`. W4A16: `…-4b-r1-merged-w4a16`, same recipe and calibration
+  as the 2B (BF16 pixel cache), 1471 s, host RAM peak 22.2 GB.
+- 2026-11-28 decision: E0 4B batch limits. The batch check (dev sheets 1–N,
+  answers equal to P1.2) gave peak 17.0 GiB at batch 8, 21.2 GiB at 12, and
+  OOM at 16. The 2B serving runs peaked ≈ 2.6 GB above their batch-check
+  peak (longer answers, CUDA context), so the 4B runs with max batch 8 at
+  C = 8 and 10 at C = 32. A mid-run OOM retries one smaller.
