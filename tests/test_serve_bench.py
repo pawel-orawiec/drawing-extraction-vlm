@@ -292,3 +292,20 @@ def test_kv_budget_for_the_qwen35_2b_layout() -> None:
     assert kv_cache_bytes(config, 9728, 32) == pytest.approx((kv + state) * 32 * 1.05, abs=1)
     with pytest.raises(ValueError):
         kv_cache_bytes(config, 9728, 0)
+
+
+def test_parity_compare() -> None:
+    from drawing_extraction.engine.parity import compare, first_sheets
+
+    ref = {"a": {"{": -0.01, "[": -5.0, "x": -9.0}, "b": {"{": -0.5, "}": -1.0}}
+    other = {"a": {"{": -0.02, "[": -4.5}, "b": {"}": -0.4, "{": -1.2}}
+    result = compare(ref, other)
+    assert result["max_abs_error"] == pytest.approx(0.7)
+    assert result["missing_tokens"] == 1
+    assert result["top1_agreement"] == 0.5
+    assert result["rows"][0]["max_abs_error"] == pytest.approx(0.5)
+    with pytest.raises(ValueError, match="different sheets"):
+        compare(ref, {"a": other["a"]})
+    assert first_sheets(["x", "y", "z"], 2) == ["x", "y"]
+    with pytest.raises(ValueError):
+        first_sheets(["x"], 2)

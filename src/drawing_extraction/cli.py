@@ -679,6 +679,85 @@ def serve_bench_main(argv: list[str] | None = None) -> int:
     return 0
 
 
+def parity_main(argv: list[str] | None = None) -> int:
+    from drawing_extraction.baseline import load_prompt
+    from drawing_extraction.baseline.backends import TransformersBackend
+    from drawing_extraction.baseline.image import resize_long_side
+    from drawing_extraction.engine import parity
+
+    parser = argparse.ArgumentParser(
+        description="Top-20 log-probabilities of the first answer token (rule 2, spec P1.3)."
+    )
+    parser.add_argument("--engine", choices=["torch", "vllm", "compare"], required=True)
+    parser.add_argument("--checkpoint", type=Path, help="torch: checkpoint directory")
+    parser.add_argument("--url", default="http://127.0.0.1:8013", help="vllm server")
+    parser.add_argument("--benchmark", type=Path, default=Path("build/benchmarks/p1.0-dev"))
+    parser.add_argument("--sheets", type=int, default=50)
+    parser.add_argument("--long-side", type=int, default=2560)
+    parser.add_argument("--reference", type=Path, help="compare: torch JSON")
+    parser.add_argument("--other", type=Path, help="compare: engine JSON")
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args(argv)
+    if args.output.exists():
+        print(f"error: {args.output} exists", file=sys.stderr)
+        return 2
+    provenance = {
+        **_git_provenance(),
+        **_gpu_platform(),
+        "command": ["drawing-parity", *(argv if argv is not None else sys.argv[1:])],
+    }
+    if args.engine == "compare":
+        if args.reference is None or args.other is None:
+            print("error: compare needs --reference and --other", file=sys.stderr)
+            return 2
+        ref = json.loads(args.reference.read_text())
+        other = json.loads(args.other.read_text())
+        result = {
+            "reference": str(args.reference),
+            "other": str(args.other),
+            **parity.compare(ref["top_logprobs"], other["top_logprobs"]),
+            **provenance,
+        }
+        args.output.write_text(json.dumps(result, indent=1) + "\n")
+        print(
+            f"max abs error {result['max_abs_error']}, top-1 agreement "
+            f"{result['top1_agreement']}, missing tokens {result['missing_tokens']}"
+        )
+        return 0
+    prompt = load_prompt("extract-v3")
+    sheet_ids = [s.sheet_id for s in load_benchmark(args.benchmark, split="dev").sheets]
+    chosen = parity.first_sheets(sheet_ids, args.sheets)
+    backend = None
+    if args.engine == "torch":
+        if args.checkpoint is None:
+            print("error: torch needs --checkpoint", file=sys.stderr)
+            return 2
+        backend = TransformersBackend(str(args.checkpoint))
+    tops = {}
+    for sid in chosen:
+        png = resize_long_side(
+            (args.benchmark / "sheets" / sid / "sheet.png").read_bytes(), args.long_side
+        )
+        if backend is not None:
+            tops[sid] = parity.top_logprobs_torch(backend, png, prompt)
+        else:
+            tops[sid] = parity.top_logprobs_vllm(args.url, png, prompt)
+    result = {
+        "engine": args.engine,
+        "checkpoint": str(args.checkpoint) if args.checkpoint else None,
+        "url": args.url if args.engine == "vllm" else None,
+        "benchmark": str(args.benchmark),
+        "long_side_px": args.long_side,
+        "top": parity.TOP,
+        "top_logprobs": tops,
+        **provenance,
+    }
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n")
+    print(f"wrote top-{parity.TOP} log-probabilities for {len(tops)} sheets")
+    return 0
+
+
 def train_data_main(argv: list[str] | None = None) -> int:
     import os
 
