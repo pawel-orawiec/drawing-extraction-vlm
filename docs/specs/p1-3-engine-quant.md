@@ -296,3 +296,20 @@ multi-GPU, the 0.8B and 9B. The unit-economics calculator (`P1.4`).
   taught. Decision for P1.3: E0 stops at `{<|im_end|>, <|endoftext|>}` like
   vLLM, so decoding is like-for-like (rule 5). P1.1/P1.2 numbers are not
   re-run; the effect is ≈ 2 of ≈ 480 output tokens.
+- 2026-11-28 check: E0 batched `generate` (`generate_batch`, left padding,
+  stop at `<|im_end|>`), first N `dev` sheets in one batch
+  (`build/p1.3/smoke/torch_batch_check*.json`). Answers equal the P1.2 run
+  (whitespace stripped) at N = 1, 4, 8, 16, 17, 18, 19 (all N of N). Peak
+  allocated 5.1 / 7.6 / 10.9 / 17.7 / 19.3 / 20.2 GiB at N = 1 / 4 / 8 /
+  16 / 18 / 19. N = 20, 24 and 32 run out of memory. So E0 at C = 32
+  runs batches of at most 19, recorded as "does not fit at 32"; if a long
+  run still runs out of memory (fragmentation), it is rerun at 18 and logged.
+- 2026-11-28 decision: E0's batcher waits up to 20 ms for more requests
+  before it closes a batch. Without the wait, closed-loop clients that
+  resubmit a few microseconds late split every batch in two (seen in the
+  unit test).
+- 2026-11-28 check: smoke run, E1 at C = 8 on `dev` (`build/p1.3/smoke/`,
+  not a result; commit `97e8010`). The KV budget of 8 × 9728 tokens gives
+  vLLM room for 8.29 sequences. 20 warmup + 200 timed, no error or
+  truncation. 0.714 documents/s, p50 10.7 s, p99 17.8 s, peak 6830 MiB.
+  Answers: 197/200 equal to E0 (P1.2 run), critical F1 0.9933 vs 0.9938.
