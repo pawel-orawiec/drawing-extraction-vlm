@@ -74,8 +74,8 @@ run() { # name engine ckpt C [max_batch]
       return 0
     fi
     say "fail $name c$c try $try"
-    # PyTorch at 32: a mid-run OOM at batch 19 is retried at 18 (brief, autonomy)
-    if [ "$engine" = torch ] && [ "$c" = 32 ] && grep -q "out of memory" "$log"; then mb=18; fi
+    # PyTorch: a mid-run OOM is retried one batch smaller (brief, autonomy)
+    if [ "$engine" = torch ] && [ -n "$mb" ] && grep -q "out of memory" "$log"; then mb=$((mb - 1)); fi
   done
   say "giving up on $name c$c"; return 1
 }
@@ -114,8 +114,9 @@ fi
 for c in 1 8 32; do run e1-vllm-bf16 vllm "$bf16" "$c" || status=1; done
 for c in 1 8 32; do run e2-vllm-w4a16 vllm "$w4" "$c" || status=1; done
 run e0-torch-bf16 torch "$bf16" 1 || status=1
-run e0-torch-bf16 torch "$bf16" 8 || status=1
-run e0-torch-bf16 torch "$bf16" 32 19 || status=1
+# Largest batch that fits (measured per model: 19 for the 2B; set for the 4B).
+run e0-torch-bf16 torch "$bf16" 8 "${E0_MAX_BATCH_8:-8}" || status=1
+run e0-torch-bf16 torch "$bf16" 32 "${E0_MAX_BATCH_32:-19}" || status=1
 parity || status=1
 say "end model $model status $status"
 exit $status
