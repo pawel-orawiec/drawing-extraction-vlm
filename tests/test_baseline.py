@@ -482,6 +482,17 @@ def test_checkpoint_tensors_keep_base_names() -> None:
     untied = {**merged, "lm_head.weight": torch.zeros(4, 2, dtype=torch.bfloat16)}
     with pytest.raises(BackendError, match=r"lm_head\.weight: not in the base"):
         checkpoint_tensors(base, untied)
-    wrong = {**merged, "model.language_model.layers.0.q.weight": torch.zeros(2, 2)}
-    with pytest.raises(BackendError, match="float32"):
+    wrong = {**merged, "model.language_model.layers.0.q.weight": torch.zeros(2, 3)}
+    with pytest.raises(BackendError, match="shape"):
         checkpoint_tensors(base, wrong)
+
+    # An FP32 base tensor rounded to BF16 on load and untouched by the merge keeps FP32.
+    a_log = torch.tensor([0.1, 0.2], dtype=torch.float32)
+    base32 = {**base, "model.language_model.layers.0.A_log": a_log}
+    out, changed = checkpoint_tensors(
+        base32, {**merged, "model.language_model.layers.0.A_log": a_log.to(torch.bfloat16)}
+    )
+    assert out["model.language_model.layers.0.A_log"].dtype == torch.float32 and changed == 1
+    moved = {**merged, "model.language_model.layers.0.A_log": torch.zeros(2, dtype=torch.bfloat16)}
+    with pytest.raises(BackendError, match="differs from the base"):
+        checkpoint_tensors(base32, moved)

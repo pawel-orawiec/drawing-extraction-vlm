@@ -61,9 +61,11 @@ def checkpoint_tensors(base: dict[str, Any], merged: dict[str, Any]) -> tuple[di
 
     Every base name is kept. `mtp.*` tensors come from the base unchanged (the
     student never loads them); every other name must exist in the merged model
-    with the same shape and dtype. The only merged name allowed beyond the base
-    is a tied `lm_head.weight` equal to the embedding. Raises BackendError
-    otherwise, so a renamed or missing key can never be saved silently.
+    with the same shape. A base tensor stored in another dtype (FP32) is kept
+    as is when the merged value equals it rounded to that dtype. The only merged
+    name allowed beyond the base is a tied `lm_head.weight` equal to the
+    embedding. Raises BackendError otherwise, so a renamed or missing key can
+    never be saved silently.
     """
     import torch
 
@@ -77,10 +79,16 @@ def checkpoint_tensors(base: dict[str, Any], merged: dict[str, Any]) -> tuple[di
         new = merged.get(key)
         if new is None:
             problems.append(f"{key}: not in the merged model")
-        elif new.dtype != ref.dtype or new.shape != ref.shape:
-            problems.append(
-                f"{key}: {new.dtype}{tuple(new.shape)} != {ref.dtype}{tuple(ref.shape)}"
-            )
+        elif new.shape != ref.shape:
+            problems.append(f"{key}: shape {tuple(new.shape)} != {tuple(ref.shape)}")
+        elif new.dtype != ref.dtype:
+            # Loading with dtype=bfloat16 rounds the base's FP32 tensors (Qwen3.5: the
+            # DeltaNet A_log and norm weights). If the merge did not touch them, the
+            # base value is kept in its own precision; anything else is an error.
+            if torch.equal(new.detach().cpu(), ref.to(new.dtype)):
+                out[key] = ref
+            else:
+                problems.append(f"{key}: {new.dtype} differs from the base {ref.dtype}")
         else:
             out[key] = new.detach().cpu().contiguous()
             changed += not torch.equal(out[key], ref)
