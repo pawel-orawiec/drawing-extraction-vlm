@@ -407,3 +407,11 @@ multi-GPU, the 0.8B and 9B. The unit-economics calculator (`P1.4`).
   MiB). Embeddings (970 MiB), the vision tower (632 MiB), the CUDA
   context and activations stay. Throughput is decided by prefill, not
   weights. Next is phase 4 (the 4B, secondary).
+- 2026-11-28 deviation: the 4B GPTQ run reached 29 GB of host RAM on
+  layer 1 and was stopped before the OOM killer acted. The sequential
+  pipeline keeps every calibration sample's subgraph inputs in CPU RAM,
+  and `pixel_values` is FP32 (107 MiB per sheet, 27 GB for 256), next to
+  the offloaded 4B weights (9.3 GB). The calibration loader now hands over
+  `pixel_values` in BF16. `Qwen3_5VisionPatchEmbed.forward` casts to the
+  BF16 weight dtype first, so the model sees bit-identical values. The
+  2B W4A16 checkpoint (FP32 cache) is equivalent and not rebuilt.

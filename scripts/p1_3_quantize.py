@@ -88,7 +88,12 @@ class CalibrationSet(torch.utils.data.Dataset[dict[str, torch.Tensor]]):
             return_tensors="pt",
             enable_thinking=False,
         )
-        return {k: v for k, v in inputs.items() if isinstance(v, torch.Tensor)}
+        out = {k: v for k, v in inputs.items() if isinstance(v, torch.Tensor)}
+        # The vision patch embedding casts pixels to its BF16 weight dtype first
+        # (Qwen3_5VisionPatchEmbed.forward), so storing them as BF16 is bit-identical
+        # and halves the calibration cache (107 -> 53 MiB per sheet at 2560 px).
+        out["pixel_values"] = out["pixel_values"].to(torch.bfloat16)
+        return out
 
 
 def _sha256(path: Path) -> str:
