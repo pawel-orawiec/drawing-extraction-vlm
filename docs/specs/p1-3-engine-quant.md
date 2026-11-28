@@ -194,8 +194,8 @@ timing is not tuning.
 ## Acceptance
 
 - [x] Spec and ADR 0003 accepted by the owner (Q1–Q3 answered).
-- [ ] Merged 2B saved as a checkpoint; bit-exact against `--merge-adapter`.
-- [ ] Probe: vLLM env locked; it loads the checkpoint, gives the same
+- [x] Merged 2B saved as a checkpoint; bit-exact against `--merge-adapter`.
+- [x] Probe: vLLM env locked; it loads the checkpoint, gives the same
       prompt token count, and answers 10 `dev` sheets; result logged.
 - [ ] Benchmark client (`drawing-serve-bench`) tested without a GPU: fake
       OpenAI server, closed-loop concurrency, rule-1 counts, percentiles,
@@ -276,3 +276,23 @@ multi-GPU, the 0.8B and 9B. The unit-economics calculator (`P1.4`).
   that the merged value equals the base rounded to BF16 (untouched by the
   merge). E0 loads the checkpoint the same way as before, so its behaviour
   is unchanged; vLLM gets the official layout.
+- 2026-11-28 deviation: vLLM's FlashInfer top-k/top-p sampler JIT-compiles
+  and needs `nvcc`, which is not installed. Engine scripts set
+  `VLLM_USE_FLASHINFER_SAMPLER=0` (vLLM's PyTorch sampler). Decoding is
+  greedy, so the sampler does not change any answer. Attention: FLASH_ATTN
+  for the language model and the vision tower (vLLM's choice, recorded).
+- 2026-11-28 result: probe, E1 (vLLM 0.33.0 BF16) with the merged-2B
+  checkpoint (`build/p1.3/ckpt/qwen3.5-2b-r1-merged`, 632 tensors, 150
+  changed by the merge, commit `7dc6f82`), first 10 `dev` sheets at 2560 px
+  (`scripts/p1_3_probe.sh`). The model loads (4.18 GiB weights). The prompt
+  is 5552 tokens on every sheet, the same as E0. All 10 answers are
+  identical to the P1.2 PyTorch run after stripping trailing whitespace;
+  0/10 are byte-identical, and each vLLM answer is 2 tokens shorter.
+- 2026-11-28 finding: the PyTorch harness stops only at `<|endoftext|>`
+  (248044, the config's `eos_token_id`). After the answer it therefore also
+  generates `<|im_end|>` and `\n`: 2 extra decode steps per sheet in P1.1
+  and P1.2, with no effect on any score (the parser strips whitespace).
+  vLLM stops at `<|im_end|>` (248046), the end of turn that training
+  taught. Decision for P1.3: E0 stops at `{<|im_end|>, <|endoftext|>}` like
+  vLLM, so decoding is like-for-like (rule 5). P1.1/P1.2 numbers are not
+  re-run; the effect is ≈ 2 of ≈ 480 output tokens.

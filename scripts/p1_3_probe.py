@@ -68,13 +68,16 @@ def main() -> int:
                 "e0_output_tokens": e0[sid]["output_tokens"],
                 "finish_reason": answer["choices"][0]["finish_reason"],
                 "identical_to_e0": text == ref,
+                "same_after_strip": text.strip() == ref.strip(),
+                "text": text,
             }
         )
-        print(json.dumps(rows[-1]), flush=True)
+        print(json.dumps({k: v for k, v in rows[-1].items() if k != "text"}), flush=True)
     summary = {
         "sheets": len(rows),
         "prompt_tokens_match": all(r["prompt_tokens"] == r["e0_prompt_tokens"] for r in rows),
         "identical_to_e0": sum(r["identical_to_e0"] for r in rows),
+        "same_after_strip": sum(r["same_after_strip"] for r in rows),
     }
     out.write_text(json.dumps({"summary": summary, "rows": rows}, indent=1) + "\n")
     print(json.dumps(summary))

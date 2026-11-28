@@ -5,6 +5,9 @@ set -euo pipefail
 ckpt="$1"; n="$2"; out="$3"
 vllm=/data/drawing-extraction-vlm/envs/vllm/bin/vllm
 port=8013
+# FlashInfer sampling kernels JIT-compile and need nvcc (not installed); greedy
+# decoding does not depend on the sampler, so use vLLM's PyTorch sampler.
+export VLLM_USE_FLASHINFER_SAMPLER=0
 "$vllm" serve "$ckpt" --served-model-name student --port "$port" \
   --dtype bfloat16 --max-model-len 9728 --max-num-seqs 1 \
   --no-enable-prefix-caching --gpu-memory-utilization 0.5 \
