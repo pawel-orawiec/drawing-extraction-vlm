@@ -3,9 +3,11 @@
 vLLM's default reserves 90 % of the card, which would make every memory number
 about 21 GB. Instead the cache is sized to what C sequences of `max_model_len`
 need: K/V of the full-attention layers per token, plus one Gated DeltaNet
-state (recurrent + conv) per sequence for the linear-attention layers. A small
-margin covers vLLM's block rounding; the launcher then checks that vLLM itself
-reports room for at least C such sequences.
+state (recurrent + conv) per sequence for the linear-attention layers. A 5 %
+margin plus a fixed 32 MiB cover vLLM's block rounding and page padding (at
+C = 1 the 5 % alone fell short: vLLM wanted about 10 % more than the formula).
+The launcher then checks that vLLM itself reports room for at least C such
+sequences.
 
 Usage: python -m drawing_extraction.engine.kv_budget CONFIG.json MAX_LEN C
 """
@@ -36,12 +38,19 @@ def per_sequence_bytes(config: dict[str, Any], max_model_len: int) -> int:
     return int(kv + linear * (recurrent + conv))
 
 
+HEADROOM = 32 * 1024 * 1024
+
+
 def kv_cache_bytes(
-    config: dict[str, Any], max_model_len: int, concurrency: int, margin: float = 1.05
+    config: dict[str, Any],
+    max_model_len: int,
+    concurrency: int,
+    margin: float = 1.05,
+    headroom: int = HEADROOM,
 ) -> int:
     if concurrency < 1 or max_model_len < 1:
         raise ValueError("concurrency and max_model_len must be >= 1")
-    return math.ceil(per_sequence_bytes(config, max_model_len) * concurrency * margin)
+    return math.ceil(per_sequence_bytes(config, max_model_len) * concurrency * margin) + headroom
 
 
 def main() -> int:

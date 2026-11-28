@@ -289,7 +289,9 @@ def test_kv_budget_for_the_qwen35_2b_layout() -> None:
     assert per_sequence_bytes(config, 9728) == kv + state
     # vLLM 0.33 reported 5.86 GiB for 44.76 such sequences in the probe: within 2 %
     assert per_sequence_bytes(config, 9728) == pytest.approx(5.86 * 2**30 / 44.76, rel=0.02)
-    assert kv_cache_bytes(config, 9728, 32) == pytest.approx((kv + state) * 32 * 1.05, abs=1)
+    assert kv_cache_bytes(config, 9728, 32) == pytest.approx(
+        (kv + state) * 32 * 1.05 + 32 * 1024 * 1024, abs=1
+    )
     with pytest.raises(ValueError):
         kv_cache_bytes(config, 9728, 0)
 

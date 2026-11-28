@@ -347,3 +347,10 @@ multi-GPU, the 0.8B and 9B. The unit-economics calculator (`P1.4`).
   Since weights shrink by a third and the vision part, activations and KV
   stay the same, the whole-process VRAM cut at C=1 will likely fall short
   of 45 %. The serving runs measure it.
+- 2026-11-28 deviation: the KV budget is formula × 1.05 + 32 MiB (was
+  × 1.05). At C = 1 vLLM 0.33.0 refused to start: it needs about 10 % over
+  the formula, because the attention block is 544 tokens and pages are
+  padded to the DeltaNet state size, a fixed cost per sequence that 5 %
+  does not cover at C = 1. With the 32 MiB it reports room for 1.24
+  sequences at C = 1. It still checks room ≥ C at every launch. This adds
+  ≤ 32 MiB to every vLLM memory number. Measuring runs restarted from zero.
