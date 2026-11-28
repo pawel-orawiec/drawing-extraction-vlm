@@ -336,3 +336,14 @@ multi-GPU, the 0.8B and 9B. The unit-economics calculator (`P1.4`).
   `scripts/p1_3_quantize.py`: GPTQ through llm-compressor's sequential
   pipeline, one decoder layer at a time; calibration samples are fed as a
   DataLoader (image + prompt + answer).
+- 2026-11-28 result: E2 checkpoint `build/p1.3/ckpt/qwen3.5-2b-r1-merged-w4a16`
+  (`scripts/p1_3_quantize.py` at `05f5f1c`, 1025 s, clean tree): 96 linear
+  layers in INT4 (72 MLP, 24 full-attention q/k/v/o), group 128,
+  `pack-quantized`; DeltaNet, vision, embeddings and MTP left BF16 (MTP
+  copied by llm-compressor). 2.9 GB on disk vs 4.3 GB. vLLM 0.33.0 picks
+  `MarlinLinearKernel`; weights take 2.79 GiB vs 4.18 GiB for E1 (−33 %).
+  Probe on 10 dev sheets (`build/p1.3/probe/vllm-w4a16-2b.json`): prompt
+  5552 tokens on all, 10/10 answers equal to E0 after whitespace strip.
+  Since weights shrink by a third and the vision part, activations and KV
+  stay the same, the whole-process VRAM cut at C=1 will likely fall short
+  of 45 %. The serving runs measure it.
