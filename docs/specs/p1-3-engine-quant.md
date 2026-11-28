@@ -260,3 +260,12 @@ multi-GPU, the 0.8B and 9B. The unit-economics calculator (`P1.4`).
   at least two weeks old; 0.34.0 is from 2026-11-16) in `envs/vllm/`, lock
   committed. It brings torch 2.14.0+cu130 and transformers 5.20.2. On this
   machine it sees SM 8.6 and registers `Qwen3_5ForConditionalGeneration`.
+- 2026-11-28 deviation: the first merged checkpoint (`save_pretrained` after
+  PEFT `merge_and_unload`) had mangled tensor names
+  (`model.language_model.language_model.language_model.*`,
+  `model.language_model.visual.*`). transformers read them back, so the
+  reload check passed, but vLLM refused to load the file. The saver now writes
+  the weights under the base checkpoint's own names, checked name by name
+  (`checkpoint_tensors`, unit-tested with the mangled case). It copies the
+  base's other files unchanged and the 15 `mtp.*` tensors as they are. The
+  bad checkpoint was deleted, since it is rebuilt from the adapter.

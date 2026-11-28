@@ -450,3 +450,38 @@ def test_file_hashes_skip_the_card(tmp_path: Path) -> None:
     (tmp_path / "sub" / "a.bin").write_bytes(b"abc")
     (tmp_path / CHECKPOINT_CARD).write_text("{}")
     assert file_hashes(tmp_path) == {"sub/a.bin": hashlib.sha256(b"abc").hexdigest()}
+
+
+def test_checkpoint_tensors_keep_base_names() -> None:
+    torch = pytest.importorskip("torch")
+    from drawing_extraction.baseline.backends import BackendError
+    from drawing_extraction.engine.checkpoint import checkpoint_tensors
+
+    emb = torch.ones(4, 2, dtype=torch.bfloat16)
+    base = {
+        "model.language_model.embed_tokens.weight": emb,
+        "model.language_model.layers.0.q.weight": torch.zeros(2, 2, dtype=torch.bfloat16),
+        "mtp.fc.weight": torch.ones(2, dtype=torch.bfloat16),
+    }
+    merged = {
+        "model.language_model.embed_tokens.weight": emb.clone(),
+        "model.language_model.layers.0.q.weight": torch.full((2, 2), 0.5, dtype=torch.bfloat16),
+        "lm_head.weight": emb.clone(),  # tied
+    }
+    out, changed = checkpoint_tensors(base, merged)
+    assert set(out) == set(base) and changed == 1
+    assert torch.equal(out["mtp.fc.weight"], base["mtp.fc.weight"])
+
+    # The bug this guards against: names mangled by save_pretrained after a PEFT merge.
+    mangled = {
+        k.replace("model.language_model.", "model.language_model.language_model."): v
+        for k, v in merged.items()
+    }
+    with pytest.raises(BackendError, match="do not match"):
+        checkpoint_tensors(base, mangled)
+    untied = {**merged, "lm_head.weight": torch.zeros(4, 2, dtype=torch.bfloat16)}
+    with pytest.raises(BackendError, match=r"lm_head\.weight: not in the base"):
+        checkpoint_tensors(base, untied)
+    wrong = {**merged, "model.language_model.layers.0.q.weight": torch.zeros(2, 2)}
+    with pytest.raises(BackendError, match="float32"):
+        checkpoint_tensors(base, wrong)
