@@ -269,3 +269,10 @@ multi-GPU, the 0.8B and 9B. The unit-economics calculator (`P1.4`).
   (`checkpoint_tensors`, unit-tested with the mangled case). It copies the
   base's other files unchanged and the 15 `mtp.*` tensors as they are. The
   bad checkpoint was deleted, since it is rebuilt from the adapter.
+- 2026-11-28 finding: the base checkpoint stores 36 tensors in FP32 (DeltaNet
+  `A_log` and `linear_attn.norm.weight`). The PyTorch harness loads with
+  `dtype=bfloat16` and so has always run them rounded to BF16 (P1.1, P1.2).
+  The merged checkpoint keeps them in FP32 as in the base, after checking
+  that the merged value equals the base rounded to BF16 (untouched by the
+  merge). E0 loads the checkpoint the same way as before, so its behaviour
+  is unchanged; vLLM gets the official layout.
