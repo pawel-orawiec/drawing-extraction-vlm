@@ -381,3 +381,10 @@ multi-GPU, the 0.8B and 9B. The unit-economics calculator (`P1.4`).
   Each sheet is ≈ 5.5k prompt tokens plus a vision encoder pass, so
   prefill dominates and is compute-bound. W4A16 helps at C = 1 (+28 %)
   and barely at C = 32 (+3 %), as expected before measuring.
+- 2026-11-28 deviation: the official-recipe variant (brief phase 3; the 2B
+  misses the VRAM target) hit CUDA OOM at decoder layer 2. AWQ caches each
+  layer's inputs on the GPU by default, the quant env has no fla-core, and
+  the PyTorch DeltaNet fallback needs a lot of memory at 5.5k tokens.
+  AWQ's `offload_device` is now `cpu`. It only changes where the cache is
+  stored; the recipe, the 256 calibration sheets and the sequence lengths
+  stay the same.
