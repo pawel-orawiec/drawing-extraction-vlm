@@ -1,7 +1,7 @@
 # Spec P1.3 — inference engine and INT4 quantization
 
-**Status:** proposed 2026-11-28, waiting for owner acceptance (questions Q1–Q3).
-No engine work starts before acceptance (AGENTS.md).
+**Status:** accepted 2026-11-28 (owner, Q1–Q3 answered as proposed).
+Unattended GPU runs still need an approved Plan Brief.
 **Parent:** [`docs/roadmap.md`](../roadmap.md) gate `P1.3`; student from
 [`p1-2-finetune.md`](p1-2-finetune.md) (decision log 2026-11-28); engine
 and quantization method in [`ADR 0003`](../adr/0003-engine-and-quantization.md).
@@ -19,9 +19,9 @@ PyTorch, without losing accuracy. The roadmap gate, unchanged:
 This spec states exactly what is measured and how, so the gate is
 checkable before any number exists.
 
-## Model (Q1)
+## Model (Q1, owner 2026-11-28)
 
-**Proposed:** the gate is judged on the frozen student, `Qwen/Qwen3.5-2B`
+**Decided:** the gate is judged on the frozen student, `Qwen/Qwen3.5-2B`
 (rev `15852e8c16360a2fea060d615a32b45270f8a8fc`) with the run-1 LoRA merged
 (`build/p1.2/r1-2B/adapter`, adapter SHA-256 `65f9d0f7…`). The merged 4B
 (run 1) is measured the same way as a secondary result, reported beside
@@ -97,13 +97,13 @@ vLLM.
   rounded up to a block size), `max_num_seqs` = concurrency, CUDA graphs on
   (default), every other flag recorded.
 
-## Concurrency and the PyTorch baseline (Q2)
+## Concurrency and the PyTorch baseline (Q2, owner 2026-11-28)
 
 Closed loop: C clients, C ∈ {1, 8, 32}. Each client sends its next request
 as soon as its previous one is answered. Sheets are cycled in a fixed
 order.
 
-**Proposed:** E0 at C > 1 uses batched `generate`. Requests are collected
+**Decided:** E0 at C > 1 uses batched `generate`. Requests are collected
 into batches of up to C (left padding, same greedy decoding), the best
 plain PyTorch can do without a serving engine. If a batch of 32 runs out
 of memory, the largest batch that fits is used and recorded as "does not
@@ -145,9 +145,9 @@ Per (engine, model, C), following AGENTS.md rules 1, 2, 4 and 5:
   driver, CUDA, engine and library versions, checkpoint and quantized
   model SHA-256, calibration seeds, every engine flag, exact commands.
 
-## The gate, made checkable (Q3)
+## The gate, made checkable (Q3, owner 2026-11-28)
 
-**Proposed**, fixed before any measurement:
+**Decided**, fixed before any measurement:
 
 | Criterion | Compared | Where | Pass |
 |---|---|---|---|
@@ -193,7 +193,7 @@ timing is not tuning.
 
 ## Acceptance
 
-- [ ] Spec and ADR 0003 accepted by the owner (Q1–Q3 answered).
+- [x] Spec and ADR 0003 accepted by the owner (Q1–Q3 answered).
 - [ ] Merged 2B saved as a checkpoint; bit-exact against `--merge-adapter`.
 - [ ] Probe: vLLM env locked; it loads the checkpoint, gives the same
       prompt token count, and answers 10 `dev` sheets; result logged.
@@ -239,7 +239,11 @@ multi-GPU, the 0.8B and 9B. The unit-economics calculator (`P1.4`).
 
 ## Owner decisions
 
-(none yet)
+- 2026-11-28 Q1: gate judged on the merged 2B; merged 4B measured as a
+  secondary result.
+- 2026-11-28 Q2: PyTorch baseline at C > 1 uses batched `generate`.
+- 2026-11-28 Q3: throughput at C = 32, VRAM at C = 1, accuracy on the
+  C = 32 outputs; all numbers reported at C = 1, 8, 32.
 
 ## Decision log
 
@@ -247,3 +251,4 @@ multi-GPU, the 0.8B and 9B. The unit-economics calculator (`P1.4`).
   only engine (no TensorRT-LLM path for dense Qwen3.5 on Ampere, ADR 0002
   support check); vLLM docs list `Qwen3_5ForConditionalGeneration` in
   releases 0.19–0.26 (desk check, not yet run here).
+- 2026-11-28 decision (owner): spec and ADR 0003 accepted; Q1–Q3 as proposed.

@@ -34,8 +34,10 @@ results are in the spec and `artifacts/p1.1/dev/`. `test` runs wait for
 students; the frozen student is Qwen3.5-2B with its LoRA merged (decision
 log 2026-11-28), the 4B is the comparison. `docs/journey.md` is the
 plain-language story of the route; update it when a gate part ends.
-Do not start engine work or kernels before the `P1.3` / `P2.x` specs are
-accepted.
+`P1.3` (spec `docs/specs/p1-3-engine-quant.md`, accepted; engine and
+quantization in `docs/adr/0003-engine-and-quantization.md`): PyTorch BF16
+vs vLLM BF16 vs vLLM W4A16 on the merged 2B (4B secondary); not built yet.
+Do not start kernel work before the `P2.x` specs are accepted.
 
 ## Specification-driven workflow
 

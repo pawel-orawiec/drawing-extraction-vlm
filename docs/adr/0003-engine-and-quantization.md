@@ -1,6 +1,6 @@
 # ADR 0003 — Engine and quantization: vLLM, W4A16 GPTQ (Marlin)
 
-**Status:** proposed 2026-11-28, accepted together with
+**Status:** accepted 2026-11-28 (owner), together with
 [`p1-3-engine-quant.md`](../specs/p1-3-engine-quant.md)
 **Context:** roadmap gate `P1.3`; models in [ADR 0002](0002-model-family.md).
 
