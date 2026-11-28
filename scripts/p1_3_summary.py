@@ -13,7 +13,8 @@ from pathlib import Path
 from typing import Any
 
 ENGINES = {"e0-torch-bf16": "E0 PyTorch BF16", "e1-vllm-bf16": "E1 vLLM BF16",
-           "e2-vllm-w4a16": "E2 vLLM W4A16"}  # fmt: skip
+           "e2-vllm-w4a16": "E2 vLLM W4A16",
+           "e2-vllm-w4a16-official": "E2' W4A16 official recipe"}  # fmt: skip
 CONCURRENCY = (1, 8, 32)
 GATE = {"throughput_x": 3.5, "vram_reduction": 0.45, "accuracy_loss_rel": 0.01}
 
@@ -48,7 +49,7 @@ def load(root: Path, engine: str, model: str, c: int) -> dict[str, Any] | None:
 
 def identical(root: Path, engine: str, model: str, c: int) -> int | None:
     ref, other = (root / e / model / f"c{c}" / "raw" for e in ("e0-torch-bf16", engine))
-    if not (ref.is_dir() and other.is_dir()):
+    if engine == "e0-torch-bf16" or not (ref.is_dir() and other.is_dir()):
         return None
     return sum(
         (other / p.name).is_file() and (other / p.name).read_bytes() == p.read_bytes()
@@ -56,8 +57,8 @@ def identical(root: Path, engine: str, model: str, c: int) -> int | None:
     )
 
 
-def gate(runs: dict[str, dict[int, Any]]) -> dict[str, Any]:
-    e0, e2 = runs["e0-torch-bf16"], runs["e2-vllm-w4a16"]
+def gate(runs: dict[str, dict[int, Any]], e2_name: str = "e2-vllm-w4a16") -> dict[str, Any]:
+    e0, e2 = runs["e0-torch-bf16"], runs[e2_name]
     out: dict[str, Any] = {}
     if e0.get(32) and e2.get(32):
         x = e2[32]["documents_per_second"] / e0[32]["documents_per_second"]
@@ -81,14 +82,16 @@ def main() -> int:
     runs = {e: {c: load(root, e, model, c) for c in CONCURRENCY} for e in ENGINES}
     same = {e: {c: identical(root, e, model, c) for c in CONCURRENCY} for e in ENGINES}
     g = gate(runs)
+    g_official = gate(runs, "e2-vllm-w4a16-official")
     parity = {}
-    for name in ("e1", "e2"):
+    for name in ("e1", "e2", "e2-official"):
         p = root / "parity" / model / f"{name}-vs-e0.json"
         if p.is_file():
             d = json.loads(p.read_text())
             parity[name] = {k: d[k] for k in ("sheets", "max_abs_error", "top1_agreement",
                                               "missing_tokens")}  # fmt: skip
     summary = {"model": model, "split": "dev", "gate_thresholds": GATE, "gate": g,
+               "gate_official_variant": g_official,
                "runs": runs, "identical_raw_to_e0": same, "parity": parity}  # fmt: skip
     (root / f"summary-{model}.json").write_text(json.dumps(summary, indent=1) + "\n")
 
@@ -99,6 +102,8 @@ def main() -> int:
     for e, label in ENGINES.items():
         for c in CONCURRENCY:
             r = runs[e][c] or {}
+            if not r and e == "e2-vllm-w4a16-official":
+                continue
             lines.append(
                 f"| {label} | {c} | {fmt(r.get('documents_per_second'), '.3f')} "
                 f"| {fmt(r.get('p50_s'), '.2f')} | {fmt(r.get('p99_s'), '.2f')} "
@@ -111,12 +116,15 @@ def main() -> int:
         "vram_reduction": ("VRAM 1 - E2 / E0 at C=1", ".1%", ">= 45 %"),
         "accuracy_loss_rel": ("Critical-F1 loss E2 vs E0 at C=32", ".2%", "< 1.0 %"),
     }
-    for k, (label, spec, thr) in names.items():
-        v = g.get(k)
-        lines.append(
-            f"| {label} | {fmt(v and v['value'], spec)} | {thr} "
-            f"| {'-' if v is None else ('yes' if v['pass'] else 'no')} |"
-        )
+    for gate_numbers, suffix in ((g, ""), (g_official, " (official-recipe variant)")):
+        if suffix and not gate_numbers:
+            continue
+        for k, (label, spec, thr) in names.items():
+            v = gate_numbers.get(k)
+            lines.append(
+                f"| {label}{suffix} | {fmt(v and v['value'], spec)} | {thr} "
+                f"| {'-' if v is None else ('yes' if v['pass'] else 'no')} |"
+            )
     if parity:
         lines += ["", "| Parity vs E0 (50 sheets) | max abs error | top-1 agreement "
                   "| missing tokens |", "|---|---|---|---|"]  # fmt: skip

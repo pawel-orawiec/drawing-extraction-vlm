@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
 # P1.3 dev measurements (spec P1.3, brief p1-3-measure): E0/E1/E2 x C in {1, 8, 32},
 # each scored, then first-token parity of E1 and E2 against E0 on 50 sheets.
-# Usage: scripts/p1_3_measure.sh MODEL   (MODEL = 2b or 4b; checkpoints in build/p1.3/ckpt)
+# Usage: scripts/p1_3_measure.sh MODEL [official]
+#   MODEL = 2b or 4b (checkpoints in build/p1.3/ckpt). With `official`: only the
+#   official-recipe W4A16 variant (brief phase 3) at C = 1 and 32, plus its parity.
 # Resumable: a configuration with metrics.json is skipped; a failed one is moved
 # to <dir>.failed-<time> and retried once. Writes artifacts/p1.3/<engine>/<model>/c<C>/.
 set -euo pipefail
-model="$1"
+model="$1"; variant="${2:-}"
 bench=build/benchmarks/p1.0-dev
 bf16=build/p1.3/ckpt/qwen3.5-${model}-r1-merged
 w4=build/p1.3/ckpt/qwen3.5-${model}-r1-merged-w4a16
@@ -83,7 +85,9 @@ parity() {
   mkdir -p "$dir"
   [ -f "$dir/e0.json" ] || { gpu_idle; say "parity e0"; uv run drawing-parity --engine torch \
     --checkpoint "$bf16" --benchmark "$bench" --output "$dir/e0.json" >> "$log" 2>&1; }
-  for pair in "e1:$bf16" "e2:$w4"; do
+  local pairs=("e1:$bf16" "e2:$w4")
+  [ "$variant" = official ] && pairs=("e2-official:$w4-official")
+  for pair in "${pairs[@]}"; do
     local name="${pair%%:*}" ckpt="${pair#*:}"
     if [ ! -f "$dir/$name.json" ]; then
       gpu_idle; say "parity $name"
@@ -99,8 +103,14 @@ parity() {
   done
 }
 
-say "begin model $model"
+say "begin model $model ${variant}"
 status=0
+if [ "$variant" = official ]; then
+  for c in 1 32; do run e2-vllm-w4a16-official vllm "$w4-official" "$c" || status=1; done
+  parity || status=1
+  say "end model $model official status $status"
+  exit $status
+fi
 for c in 1 8 32; do run e1-vllm-bf16 vllm "$bf16" "$c" || status=1; done
 for c in 1 8 32; do run e2-vllm-w4a16 vllm "$w4" "$c" || status=1; done
 run e0-torch-bf16 torch "$bf16" 1 || status=1

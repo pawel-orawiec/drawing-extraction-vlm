@@ -20,6 +20,7 @@
    "pass": false
   }
  },
+ "gate_official_variant": {},
  "runs": {
   "e0-torch-bf16": {
    "1": {
@@ -257,13 +258,18 @@
     "git_commit": "a3592f3d33f03b5d5e3bbb7d3c065a3197c9a788",
     "platform": "rtx3090_server"
    }
+  },
+  "e2-vllm-w4a16-official": {
+   "1": null,
+   "8": null,
+   "32": null
   }
  },
  "identical_raw_to_e0": {
   "e0-torch-bf16": {
-   "1": 200,
-   "8": 200,
-   "32": 200
+   "1": null,
+   "8": null,
+   "32": null
   },
   "e1-vllm-bf16": {
    "1": 196,
@@ -274,6 +280,11 @@
    "1": 189,
    "8": 187,
    "32": 188
+  },
+  "e2-vllm-w4a16-official": {
+   "1": null,
+   "8": null,
+   "32": null
   }
  },
  "parity": {
