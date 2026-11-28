@@ -388,3 +388,11 @@ multi-GPU, the 0.8B and 9B. The unit-economics calculator (`P1.4`).
   AWQ's `offload_device` is now `cpu`. It only changes where the cache is
   stored; the recipe, the 256 calibration sheets and the sequence lengths
   stay the same.
+- 2026-11-28 deviation (follow-up): with the cache offloaded to CPU, the
+  kernel OOM-killed the process at 30 GB RSS (the host has 31 GB). So the
+  cache stays on the GPU, and the quant env gets `fla-core==0.6.0` (the
+  main env's pin) for its DeltaNet kernels, which need much less
+  activation memory than the PyTorch fallback. Calibration data and the
+  recipe are unchanged. If this still does not fit, the next step would be
+  fewer calibration sheets, which changes the calibration data, so the
+  owner decides (brief).

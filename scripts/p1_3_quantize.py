@@ -135,9 +135,9 @@ def main() -> int:
     ignore = IGNORE if recipe_name == "spec" else IGNORE_OFFICIAL
     recipe: Any = GPTQModifier(targets="Linear", scheme="W4A16", ignore=ignore)
     if recipe_name == "official":
-        # offload_device only moves AWQ's cached layer inputs to CPU RAM (the GPU
-        # ran out of memory at layer 2); it does not change the recipe.
-        recipe = [AWQModifier(duo_scaling="both", offload_device=torch.device("cpu")), recipe]
+        # AWQ keeps its layer-input cache on the GPU; offloading it to CPU needed
+        # more than the 31 GB of RAM. Fits with fla-core's DeltaNet kernels.
+        recipe = [AWQModifier(duo_scaling="both"), recipe]
     start = time.time()
     oneshot(
         model=model,

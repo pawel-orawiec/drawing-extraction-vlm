@@ -13,6 +13,9 @@ dependencies = [
     "torch==2.14.0",
     "torchvision==0.29.0",
     "transformers==5.20.2",
+    # DeltaNet Triton kernels (same pin as the main env's `train` extra): the PyTorch
+    # fallback ran the official-recipe AWQ pass out of memory (spec decision log).
+    "fla-core==0.6.0",
     "drawing-extraction-vlm",
 ]
 
