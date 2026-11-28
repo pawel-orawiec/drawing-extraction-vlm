@@ -396,3 +396,14 @@ multi-GPU, the 0.8B and 9B. The unit-economics calculator (`P1.4`).
   recipe are unchanged. If this still does not fit, the next step would be
   fewer calibration sheets, which changes the calibration data, so the
   owner decides (brief).
+- 2026-11-28 decision (owner): phase 3 of the brief (official-recipe
+  variant) is skipped. With all 256 calibration sheets, AWQ's layer-input
+  cache does not fit: on the GPU it filled 23.5 GB at sheet 180 of 256
+  (with fla-core), and offloaded to CPU it was OOM-killed at 30 GB RAM.
+  It could not close the gap anyway. The recipe also quantizes the
+  DeltaNet `in_proj_qkv`, `in_proj_z` and `out_proj` (377.5 M params,
+  720 MiB BF16), saving about 520 MiB. That puts E2 at C = 1 near 3.9
+  GiB, about 34 % below E0's 5958 MiB, against a 45 % target (≤ 3277
+  MiB). Embeddings (970 MiB), the vision tower (632 MiB), the CUDA
+  context and activations stay. Throughput is decided by prefill, not
+  weights. Next is phase 4 (the 4B, secondary).
