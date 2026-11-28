@@ -1,0 +1,82 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "PL-20045",
+    "title": "Adapter plate",
+    "revision": "03",
+    "material": "POM-C",
+    "scale": "1:1",
+    "units": "mm",
+    "general_tolerance": "ISO 2768-mK",
+    "sheet": "1/1",
+    "date": "2025-03-16"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "200",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "110",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.1"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "chamfer",
+      "nominal": "4",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": "45"
+    },
+    {
+      "kind": "linear",
+      "nominal": "5",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "6",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "straightness",
+      "tolerance": "0.05",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": []
+    }
+  ],
+  "datums": [],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "3.2",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "6.3",
+      "count": 1
+    }
+  ],
+  "bom": []
+}

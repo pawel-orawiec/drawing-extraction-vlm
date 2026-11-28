@@ -1,0 +1,138 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "AP-50611-03",
+    "title": "Cover plate",
+    "revision": "E",
+    "material": null,
+    "scale": "1:1",
+    "units": "mm",
+    "general_tolerance": "ISO 2768-m",
+    "sheet": "1/1",
+    "date": "2024-11-14"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "75",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.1"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "55",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.3"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "37.5",
+      "count": 1,
+      "tolerance": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "125",
+      "count": 1,
+      "tolerance": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "62.6",
+      "count": 1,
+      "tolerance": {
+        "type": "limits",
+        "max": "62.6",
+        "min": "62.4"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "62.4",
+      "count": 1,
+      "tolerance": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "45",
+      "count": 1,
+      "tolerance": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "105.05",
+      "count": 1,
+      "tolerance": {
+        "type": "limits",
+        "max": "105.05",
+        "min": "104.95"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "104.95",
+      "count": 1,
+      "tolerance": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "22",
+      "count": 1,
+      "tolerance": null
+    },
+    {
+      "kind": "radius",
+      "nominal": "2",
+      "count": 4,
+      "tolerance": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "4",
+      "count": 2,
+      "tolerance": null,
+      "thread_designation": "M4"
+    },
+    {
+      "kind": "thread",
+      "nominal": "5.5",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": "M5.5"
+    },
+    {
+      "kind": "linear",
+      "nominal": "20",
+      "count": 1,
+      "tolerance": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "straightness",
+      "tolerance": "0.01",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A"
+      ]
+    }
+  ],
+  "datums": [
+    "A"
+  ],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "6.3",
+      "count": 1
+    }
+  ],
+  "bom": []
+}

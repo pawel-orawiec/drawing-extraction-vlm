@@ -1,0 +1,73 @@
+{
+  "title_block": {
+    "drawing_number": "MP-1681",
+    "title": "Guide rail end plate",
+    "revision": "D",
+    "material": "X5CrNi18-10",
+    "scale": "2:1",
+    "units": "mm",
+    "general_tolerance": "Ra 12.5",
+    "sheet": "1/1",
+    "date": "2023-01-03"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "70",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "+0.2",
+        "lower": "0"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "40",
+      "count": 1,
+      "tolerance": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "85",
+      "count": 1,
+      "tolerance": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "115",
+      "count": 1,
+      "tolerance": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "11",
+      "count": 4,
+      "tolerance": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "6",
+      "count": 1,
+      "tolerance": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "straightness",
+      "tolerance": "Ra 12.5",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": []
+    }
+  ],
+  "datums": [],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "12.5",
+      "count": 1
+    }
+  ],
+  "bom": []
+}

@@ -1,0 +1,80 @@
+{
+  "title_block": {
+    "drawing_number": "BP-43382",
+    "title": "Mounting plate",
+    "revision": "E",
+    "material": "EN-GJL-250",
+    "scale": "2:1",
+    "units": "mm",
+    "general_tolerance": "Rz 25",
+    "sheet": "1/1",
+    "date": "2023-12-30"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "55",
+      "count": 1,
+      "tolerance": "0.1",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "130",
+      "count": 1,
+      "tolerance": "+0.020/0",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "chamfer",
+      "nominal": "1",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": "45"
+    },
+    {
+      "kind": "linear",
+      "nominal": "10",
+      "count": 1,
+      "tolerance": "+0.020/0",
+      "thread_designation": null,
+      "angle": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "0.1",
+      "tolerance": "0.1",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": []
+    }
+  ],
+  "datums": [],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "1.6",
+      "count": 1
+    }
+  ],
+  "bom": [
+    {
+      "item": "Socket head cap screw",
+      "part_number": null,
+      "description": null,
+      "quantity": 4,
+      "material": "10.9"
+    },
+    {
+      "item": "Mounting plate",
+      "part_number": "BP-43382",
+      "description": "Mounting plate",
+      "quantity": 1,
+      "material": "EN-GJL-250"
+    }
+  ]
+}

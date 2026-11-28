@@ -335,3 +335,12 @@ quantization and engines (`P1.3`).
   2560 px (`scripts/p1_2_student_dev.sh`) for the dev guidance and the
   P1.1 record; the 500 / 2 000-drawing training sets deleted (owner), they
   rebuild from their seeds.
+- 2026-11-28 result: frozen student on `dev` at 2560 px
+  (`artifacts/p1.2/dev/qwen3.5-2b-r1-merged/2560`, commit `96d1f9c`):
+  critical F1 0.9938 [0.985, 1.000], schema validity 0.995, absent-field
+  FPR 0, tolerance/fit F1 0.992. Raw 2B (`artifacts/p1.1/dev/qwen3.5-2b/2560`,
+  commit `0f2773a`): 0.074 [0.037, 0.119], schema validity 0.070 (5 of 200
+  unparseable), FPR 0.015. Dev guidance met: +92 pp over the raw 2B,
+  +25.6 pp over the raw 4B (0.738), above the teacher (0.964); schema
+  validity and FPR better than both raw students. Gate still judged on
+  `test`.

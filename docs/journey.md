@@ -44,13 +44,13 @@ selection layout. Times are p50 seconds per sheet, batch 1, RTX 3090.
 | Teacher, Qwen3.8 27B (quantized, 3307 px) | 0.964 | — | — | — |
 | Raw 9B | 0.895 | — | — | 34.3 |
 | Raw 4B | 0.738 | 0.651 | 0.635 | 29.4 |
-| Raw 2B | see below | 0.030 | 0.035 | — |
+| Raw 2B | 0.074 | 0.030 | 0.035 | — |
 | **4B fine-tuned** | 0.9995 | 0.9965 | 1.000 | 23.4 |
 | 4B fine-tuned + vision layers | 1.000 | 0.9961 | 1.000 | — |
 | 2B fine-tuned | — | 0.9917 | 0.995 | 17.0 |
 | 0.8B fine-tuned | — | 0.9856 | 0.995 | 16.1 |
 | 4B fine-tuned, **merged** | — | 0.9957 | 1.000 | 14.7 |
-| **2B fine-tuned, merged (frozen student)** | see below | 0.9943 | 1.000 | **10.6** |
+| **2B fine-tuned, merged (frozen student)** | 0.9938 | 0.9943 | 1.000 | **10.6** |
 
 Data size, 2B, unseen layout: 500 drawings 0.9904, 1 000 drawings 0.9917,
 2 000 drawings 0.9939 (all 95 % intervals overlap).
@@ -74,8 +74,10 @@ Data size, 2B, unseen layout: 500 drawings 0.9904, 1 000 drawings 0.9917,
 - **Compact output pays.** Training the model to answer in compact JSON
   halved the output length (≈ 480 tokens instead of ≈ 930), which is most of
   why the fine-tuned 4B is faster than the raw 4B.
-- **The result: a 2B student** at 10.6 s per drawing and 0.994 on an unseen
-  layout, against 29.4 s and 0.651 for the raw 4B baseline.
+- **The result: a 2B student** at 10.6 s per drawing and 0.994 on both the
+  seen and an unseen layout, against 29.4 s and 0.738 / 0.651 for the raw
+  4B. On `dev` it is +92 points over the raw 2B, +26 over the raw 4B and
+  above the teacher (0.964); the gate itself is judged on `test`.
 
 ## What went wrong, and how it was caught
 
