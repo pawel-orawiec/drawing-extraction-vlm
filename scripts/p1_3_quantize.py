@@ -2,7 +2,13 @@
 
 Run in the quant environment (scripts/p1_3_env.sh quant):
   /data/drawing-extraction-vlm/envs/quant/bin/python scripts/p1_3_quantize.py \
-      CKPT_DIR CALIB_DIR OUT_DIR
+      CKPT_DIR CALIB_DIR OUT_DIR [RECIPE]
+
+RECIPE `spec` (default, E2 as accepted): GPTQ only, every `linear_attn`
+projection BF16. RECIPE `official`: the llm-compressor Qwen3.x W4A16 recipe
+(AWQ with duo scaling "both", then GPTQ; only DeltaNet `in_proj_a` /
+`in_proj_b` stay BF16), first logged variant (spec P1.3 decision log),
+same calibration data.
 
 Calibration samples are what the model sees at inference: the calibration
 sheet resized to 2560 px with the harness's own resize, the `extract-v3`
@@ -36,6 +42,15 @@ IGNORE = [
     "re:.*visual.*",  # vision tower stays BF16
     "re:.*embed_tokens$",  # tied with lm_head
     "re:.*linear_attn.*",  # Gated DeltaNet projections stay BF16 (spec P1.3)
+    "re:^mtp.*",
+]
+IGNORE_OFFICIAL = [
+    "re:visual.*",
+    "re:model.visual.*",
+    "re:.*lm_head",
+    "re:.*embed_tokens$",
+    "re:.*linear_attn\\.in_proj_a$",
+    "re:.*linear_attn\\.in_proj_b$",
     "re:^mtp.*",
 ]
 
@@ -98,9 +113,13 @@ def main() -> int:
     import transformers
     from llmcompressor import oneshot
     from llmcompressor.modifiers.quantization import GPTQModifier
+    from llmcompressor.modifiers.transform.awq import AWQModifier
     from transformers import AutoProcessor, Qwen3_5ForConditionalGeneration
 
     ckpt, calib, out = (Path(a) for a in sys.argv[1:4])
+    recipe_name = sys.argv[4] if len(sys.argv) > 4 else "spec"
+    if recipe_name not in ("spec", "official"):
+        raise SystemExit(f"unknown recipe {recipe_name!r}")
     if out.exists():
         raise SystemExit(f"{out} exists; refusing to overwrite")
     card_in = json.loads((ckpt / "checkpoint.json").read_text())
@@ -113,7 +132,10 @@ def main() -> int:
     model = Qwen3_5ForConditionalGeneration.from_pretrained(str(ckpt), dtype=torch.bfloat16)
     data = CalibrationSet(calib, processor, prompt)
     loader = torch.utils.data.DataLoader(data, batch_size=None, shuffle=False)
-    recipe = GPTQModifier(targets="Linear", scheme="W4A16", ignore=IGNORE)
+    ignore = IGNORE if recipe_name == "spec" else IGNORE_OFFICIAL
+    recipe: Any = GPTQModifier(targets="Linear", scheme="W4A16", ignore=ignore)
+    if recipe_name == "official":
+        recipe = [AWQModifier(duo_scaling="both"), recipe]
     start = time.time()
     oneshot(
         model=model,
@@ -135,9 +157,15 @@ def main() -> int:
         "kind": "w4a16_checkpoint",
         "source_checkpoint": str(ckpt),
         "source_model_sha256": card_in["files_sha256"]["model.safetensors"],
-        "method": "llm-compressor oneshot GPTQModifier, scheme W4A16 (INT4 weights, "
-        "symmetric, group 128, BF16 activations), compressed-tensors format",
-        "recipe": {"targets": "Linear", "scheme": "W4A16", "ignore": IGNORE},
+        "method": "llm-compressor oneshot "
+        + (
+            "GPTQModifier"
+            if recipe_name == "spec"
+            else "AWQModifier(duo_scaling=both) + GPTQModifier"
+        )
+        + ", scheme W4A16 (INT4 weights, symmetric, group 128, BF16 activations), "
+        "compressed-tensors format",
+        "recipe": {"name": recipe_name, "targets": "Linear", "scheme": "W4A16", "ignore": ignore},
         "sequential_targets": ["Qwen3_5DecoderLayer"],
         "calibration": {
             "dataset": str(calib),

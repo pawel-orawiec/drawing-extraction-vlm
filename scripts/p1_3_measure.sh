@@ -12,8 +12,11 @@ w4=build/p1.3/ckpt/qwen3.5-${model}-r1-merged-w4a16
 out=artifacts/p1.3
 servers=build/p1.3/servers
 log=build/p1.3/measure-${model}.log
-uv sync --extra gpu -q
-export UV_NO_SYNC=1 # keep the GPU extra installed between steps
+# E0 is PyTorch BF16 with fla-core's DeltaNet kernels (spec P1.3, Engines):
+# fla-core lives in the `train` extra, so both extras are needed.
+uv sync --extra gpu --extra train -q
+export UV_NO_SYNC=1 # keep both extras installed between steps
+uv run python -c "import fla" || { echo "fla-core missing: E0 would use the slow fallback"; exit 1; }
 mkdir -p "$servers"
 
 say() { echo "$(date -u +%FT%TZ) $*" | tee -a "$log"; }

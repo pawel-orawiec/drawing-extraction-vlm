@@ -354,3 +354,12 @@ multi-GPU, the 0.8B and 9B. The unit-economics calculator (`P1.4`).
   does not cover at C = 1. With the 32 MiB it reports room for 1.24
   sequences at C = 1. It still checks room ≥ C at every launch. This adds
   ≤ 32 MiB to every vLLM memory number. Measuring runs restarted from zero.
+- 2026-11-28 deviation: the first three E0 runs went without fla-core: the
+  runner's `uv sync --extra gpu` removed the `train` extra that holds it,
+  and transformers fell back to the slow PyTorch DeltaNet path. That breaks
+  the E0 definition above and makes every E2/E0 ratio look too good.
+  They scored 0.070 / 0.282 / 0.363 docs/s at C = 1 / 8 / 32, peak
+  5966 / 14956 / 23370 MiB. Moved to `build/p1.3/invalid/` and not
+  reported. The runner now syncs `--extra gpu --extra train` and refuses to
+  start without `fla`, and the three E0 runs and E0 parity are rerun. The
+  six vLLM runs are not affected.
