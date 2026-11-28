@@ -1,0 +1,249 @@
+# Spec P1.3 — inference engine and INT4 quantization
+
+**Status:** proposed 2026-11-28, waiting for owner acceptance (questions Q1–Q3).
+No engine work starts before acceptance (AGENTS.md).
+**Parent:** [`docs/roadmap.md`](../roadmap.md) gate `P1.3`; student from
+[`p1-2-finetune.md`](p1-2-finetune.md) (decision log 2026-11-28); engine
+and quantization method in [`ADR 0003`](../adr/0003-engine-and-quantization.md).
+
+## Problem
+
+Serve the frozen `P1.2` student faster and in less memory than plain
+PyTorch, without losing accuracy. The roadmap gate, unchanged:
+
+> PyTorch BF16 vs vLLM BF16 vs vLLM / TensorRT-LLM INT4 W4A16 (Marlin) at
+> 1, 8 and 32 concurrent requests. Criterion: at least 3.5× throughput
+> (documents/s) and at least 45 % lower VRAM, with extraction-accuracy
+> degradation below 1.0 % relative to BF16.
+
+This spec states exactly what is measured and how, so the gate is
+checkable before any number exists.
+
+## Model (Q1)
+
+**Proposed:** the gate is judged on the frozen student, `Qwen/Qwen3.5-2B`
+(rev `15852e8c16360a2fea060d615a32b45270f8a8fc`) with the run-1 LoRA merged
+(`build/p1.2/r1-2B/adapter`, adapter SHA-256 `65f9d0f7…`). The merged 4B
+(run 1) is measured the same way as a secondary result, reported beside
+it but not used to pass the gate.
+
+The merged weights are saved once as a plain Hugging Face checkpoint
+(`build/p1.3/ckpt/qwen3.5-2b-r1-merged/`, file SHA-256 recorded) so all
+three engines load the same bytes. Check: every tensor equals the
+on-the-fly `--merge-adapter` model bit for bit.
+
+**Expectation, stated before measuring:** the 2B may not reach the VRAM
+criterion. Its tied 248k × 2048 embedding (≈ 1.0 GB) and the vision tower
+(≈ 0.6 GB) stay BF16 under W4A16 (ADR 0003), so only ≈ 1.3 B of ≈ 2.1 B
+weights shrink. Rough estimate at concurrency 1: PyTorch BF16 ≈ 5.7 GB
+(5.07 GiB allocated in `P1.2` plus the CUDA context), vLLM W4A16
+≈ 3.5–4 GB, i.e. 30–40 % lower. The 4B (≈ 10.6 GB → ≈ 5.3 GB) is
+expected to pass this part. If the 2B misses, the gate is reported as
+missed for the 2B. It is not changed, and the student is not switched
+after seeing the numbers.
+
+## Engines
+
+| ID | Engine | Weights | Notes |
+|---|---|---|---|
+| E0 | PyTorch BF16 (the existing `TransformersBackend`, transformers 5.5.0, fla-core 0.6.0, SDPA) | merged checkpoint, BF16 | the reference for every ratio |
+| E1 | vLLM BF16 | merged checkpoint, BF16 | engine effect alone |
+| E2 | vLLM W4A16 (GPTQ, Marlin kernels) | quantized from the merged checkpoint | the gate candidate |
+
+TensorRT-LLM is not run. The roadmap allows either engine ("vLLM /
+TensorRT-LLM"), and ADR 0002's support check found no TensorRT-LLM path
+for dense Qwen3.5 on Ampere. This is recorded in ADR 0003.
+
+**Environments.** vLLM and llm-compressor pin their own torch and
+transformers versions, so each gets its own uv project with a committed
+lock: `envs/vllm/` and `envs/quant/`. Each is pinned to the newest release
+that is at least two weeks old and passes the probe below. The main
+package, and therefore the frozen benchmark, keeps its own lock
+unchanged. The benchmark client in the main package talks to the vLLM
+server over HTTP (OpenAI-compatible API, stdlib only) and never imports
+vLLM.
+
+## Quantization (E2)
+
+- **Method:** llm-compressor `oneshot` GPTQ, W4A16, symmetric, group size
+  128, saved in the `compressed-tensors` format that vLLM serves with
+  Marlin on SM 8.6.
+- **Not quantized**, following the official Qwen3.x recipes: the vision
+  tower (`visual`), the embedding / `lm_head` (tied) and the Gated
+  DeltaNet `linear_attn` projections, whose shapes break the 4-bit
+  kernels. Quantized: the full-attention projections and every MLP. A
+  smaller ignore list (for example DeltaNet `out_proj` quantized) is a
+  later ablation, logged.
+- **Calibration data:** 256 sheets from fresh `train` seeds starting at
+  1 500 000. They are disjoint from every training set so far (seeds
+  1 000 000 – 1 002 099) and from the lock, which the contamination guard
+  checks. Each calibration sample is image + `extract-v3` prompt + the
+  generator's answer, so calibration sees the real output format. `dev`,
+  the selection set and `test` are never used to calibrate.
+- If W4A16 fails the accuracy criterion on `dev`, the next step is AWQ
+  (same ignore list), decided in the decision log before any `test` run.
+  Only one configuration reaches `test` (P1.1 rule).
+
+## Requests, decoding, prompt (same for E0–E2)
+
+- **Request set:** the 200 `dev` sheets (`p1.0-synthetic-v1`) resized to
+  2560 px long side with the harness's `resize_long_side`, prompt
+  `extract-v3`, same chat template with `enable_thinking=False`. The probe
+  checks that vLLM builds the same 5552 prompt tokens as E0.
+- **Decoding:** greedy (temperature 0), `max_new_tokens` 4096, no
+  constrained decoding. Prefix caching is off, so every request does its
+  full prefill as in E0.
+- **vLLM settings:** `max_model_len` 9728 (5552 prompt + 4096 output,
+  rounded up to a block size), `max_num_seqs` = concurrency, CUDA graphs on
+  (default), every other flag recorded.
+
+## Concurrency and the PyTorch baseline (Q2)
+
+Closed loop: C clients, C ∈ {1, 8, 32}. Each client sends its next request
+as soon as its previous one is answered. Sheets are cycled in a fixed
+order.
+
+**Proposed:** E0 at C > 1 uses batched `generate`. Requests are collected
+into batches of up to C (left padding, same greedy decoding), the best
+plain PyTorch can do without a serving engine. If a batch of 32 runs out
+of memory, the largest batch that fits is used and recorded as "does not
+fit at 32". The alternative, E0 serving one request at a time at every C,
+would make every vLLM ratio look larger than the engine really earns.
+
+## Measurements
+
+Per (engine, model, C), following AGENTS.md rules 1, 2, 4 and 5:
+
+- **Timing (rule 1):** max(20, 2·C) warmup requests, then
+  max(200, 10·C) timed requests (200 / 200 / 320). The clock starts with
+  the resized PNG bytes in memory and stops when the full answer text has
+  arrived. For vLLM this includes HTTP, image decode and the processor;
+  E0 is timed with the same scope, so the P1.2 latency numbers (which
+  exclude the processor) are not reused. E0 synchronizes CUDA at both
+  boundaries. For E1/E2 the response is only complete after the GPU work,
+  so client-side `perf_counter` is valid.
+- **Throughput:** documents/s = timed completions ÷ time from the first
+  timed request sent to the last timed answer received. Also reported:
+  p50 / p95 / p99 seconds per request, output tokens/s, truncations.
+- **VRAM:** peak GPU memory of the engine process, sampled by
+  `nvidia-smi --query-compute-apps` every 100 ms during the timed phase
+  (CUDA context included, same tool for all engines). vLLM does not run
+  with its default 90 % `gpu_memory_utilization`, which would make every
+  vLLM number ≈ 21 GB. Its KV cache is set to exactly what C sequences of
+  `max_model_len` need (`kv_cache_memory_bytes`, computed from the model
+  config and recorded). The engine-reported split (weights / activations /
+  KV / CUDA graphs) is recorded too.
+- **Accuracy:** each engine's outputs for all 200 `dev` sheets, once at
+  C = 1 and once at C = 32 (batching can change results), scored with
+  evaluator `1.1.0`: critical F1 with intervals, schema validity,
+  absent-field FPR, tolerance/fit F1, byte-identical outputs against E0.
+- **Parity (rule 2):** for E1 and E2 against E0, on 50 `dev` sheets, the
+  max abs error of the top-20 log-probabilities at the first answer
+  position, plus the task-metric change over the complete `dev` (and later
+  `test`) split.
+- **Provenance:** git commit and dirty flag, `rtx3090_server`, GPU,
+  driver, CUDA, engine and library versions, checkpoint and quantized
+  model SHA-256, calibration seeds, every engine flag, exact commands.
+
+## The gate, made checkable (Q3)
+
+**Proposed**, fixed before any measurement:
+
+| Criterion | Compared | Where | Pass |
+|---|---|---|---|
+| Throughput | E2 ÷ E0, documents/s | C = 32 | ≥ 3.5× |
+| VRAM | 1 − E2 ÷ E0, peak process memory | C = 1 | ≥ 45 % lower |
+| Accuracy | (F1(E0) − F1(E2)) ÷ F1(E0), critical F1 | C = 32 outputs | < 1.0 % |
+
+Why these points: throughput matters for batch work, so it is judged
+where batching is used. VRAM at C = 1 is the memory needed to hold one
+working copy of the model. At C = 32 it would mostly measure KV cache and
+activations, which W4A16 does not shrink, and the E0 batch may not fit at
+all. Accuracy is judged on the outputs of the same high-concurrency run
+that delivers the throughput. Every number is still reported at
+C = 1, 8 and 32, for E0, E1 and E2, whatever it shows.
+
+**`dev` vs `test`:** development and the go/no-go before `test` use
+`dev`. The gate is judged on `test` (accuracy criterion), scored once for
+the frozen E2 configuration and E0, after `P1.0` acceptance, as for
+P1.1 / P1.2. Throughput and VRAM come from the `dev` request set, because
+timing is not tuning.
+
+**Expected results, written before measuring** (estimates, not claims):
+
+- vLLM's continuous batching and CUDA graphs should carry most of the
+  throughput gain, and W4A16 little. Prefill of ≈ 5.5k tokens per sheet is
+  compute-bound, and Marlin at large batch is roughly BF16 speed. E1 is
+  reported so this split is visible.
+- 3.5× over a batched E0 at C = 32 is uncertain. A batched `generate`
+  waits for the longest answer in each batch (236–779 output tokens), so
+  E0 may stay well below vLLM, but this is not known yet.
+
+## Failure behaviour
+
+- vLLM fails to load the model, or the prompt-token check fails: stop,
+  record in the decision log, no fallback to another engine without a spec
+  change.
+- Out-of-memory at a concurrency: recorded as "does not fit", no CPU
+  offload.
+- A request error or truncation during timing aborts the run. An existing
+  result file is never overwritten.
+- Non-determinism: 10 sheets at C = 1 run twice per engine. Different text
+  is investigated before any result is reported.
+
+## Acceptance
+
+- [ ] Spec and ADR 0003 accepted by the owner (Q1–Q3 answered).
+- [ ] Merged 2B saved as a checkpoint; bit-exact against `--merge-adapter`.
+- [ ] Probe: vLLM env locked; it loads the checkpoint, gives the same
+      prompt token count, and answers 10 `dev` sheets; result logged.
+- [ ] Benchmark client (`drawing-serve-bench`) tested without a GPU: fake
+      OpenAI server, closed-loop concurrency, rule-1 counts, percentiles,
+      abort on error, refusal of `test` without `--allow-test`.
+- [ ] VRAM sampler and the batched E0 path tested (CPU / fake where
+      possible).
+- [ ] W4A16 checkpoint built with the guarded calibration set; data card.
+- [ ] `dev`: E0, E1, E2 at C = 1, 8, 32, timing, VRAM, accuracy, parity;
+      secondary 4B run; summary table from the artifacts.
+- [ ] Configuration frozen in the decision log before `test`.
+- [ ] After `P1.0` acceptance: E0 and E2 accuracy on `test`; gate met or
+      not, reported either way.
+- [ ] `ruff`, `mypy --strict`, `pytest` pass.
+
+## Outputs
+
+`artifacts/p1.3/<engine>/<model>/c<C>/`: `run.json` (provenance above),
+`requests.jsonl` (per-request timing, tokens, status), `vram.jsonl`
+(samples), `summary.json`, predictions and metrics for the accuracy runs.
+Checkpoints and the quantized model stay in `build/` (outside git),
+identified by SHA-256. Publication is `P1.4`.
+
+## Risks
+
+- **Disk:** 28 GB free. The vLLM and quant environments (each with its own
+  torch, ≈ 5–8 GB), the BF16 checkpoints (2B ≈ 4.3 GB, 4B ≈ 9 GB) and the
+  W4A16 models (≈ 2.5 / 3.5 GB) together come close to that. The 4B
+  secondary run may need space freed first, which is an owner decision.
+- **vLLM numerics differ from PyTorch** (other kernels, batching). E1
+  shows the size of this effect separately from quantization.
+- **Hybrid model in vLLM:** Gated DeltaNet state handling is newer code
+  than plain attention, and the probe is the first real test here.
+- **Runtime:** roughly 6–10 GPU hours for all `dev` runs. Every
+  unattended block over about 1 h needs an approved Plan Brief.
+
+## Out of scope
+
+Custom kernels, nsys profiling and GPU preprocessing (`P2.1`, `P2.2`). FP8
+(not native on SM 8.6). Speculative decoding, constrained decoding,
+multi-GPU, the 0.8B and 9B. The unit-economics calculator (`P1.4`).
+
+## Owner decisions
+
+(none yet)
+
+## Decision log
+
+- 2026-11-28 decision: spec drafted for the frozen merged 2B; vLLM is the
+  only engine (no TensorRT-LLM path for dense Qwen3.5 on Ampere, ADR 0002
+  support check); vLLM docs list `Qwen3_5ForConditionalGeneration` in
+  releases 0.19–0.26 (desk check, not yet run here).
