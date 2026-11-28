@@ -313,3 +313,26 @@ multi-GPU, the 0.8B and 9B. The unit-economics calculator (`P1.4`).
   vLLM room for 8.29 sequences. 20 warmup + 200 timed, no error or
   truncation. 0.714 documents/s, p50 10.7 s, p99 17.8 s, peak 6830 MiB.
   Answers: 197/200 equal to E0 (P1.2 run), critical F1 0.9933 vs 0.9938.
+- 2026-11-28 deviation (correction): the spec and ADR 0003 say the ignore list
+  follows "the official Qwen3.x recipes". That is only partly true. The
+  llm-compressor Qwen3.8-27B W4A16 example runs AWQ, then GPTQ, and leaves
+  out only the vision tower, `lm_head`, `embed_tokens` and DeltaNet
+  `in_proj_a` / `in_proj_b`. So it does quantize the DeltaNet
+  `in_proj_qkv`, `in_proj_z` and `out_proj`, and it calibrates on text
+  only. E2 stays as accepted (GPTQ only, every `linear_attn` projection in
+  BF16, image calibration). The official recipe, with AWQ and the narrower
+  ignore list, becomes the first logged variant: it shrinks more of the 2B,
+  which matters for the VRAM criterion.
+- 2026-11-28 decision: calibration set `build/p1.3/calib-v1`
+  (`drawing-train-data --first-seed 1500000 --drawings 128 --val-drawings
+  1`, guarded against the P1.0 lock, 256 sheets, 0 failed drawings). The
+  minimum `val` slice of 1 drawing is unused. The selection set uses
+  another template (`iso_a3_s1`), so it cannot overlap.
+- 2026-11-28 decision: quantization environment `envs/quant/`:
+  llm-compressor 0.15.0 (2026-10-28, the newest release at least two
+  weeks old), compressed-tensors 0.20.1, torch 2.14.0 and transformers
+  5.20.2 (the vLLM environment's versions). The main package is installed
+  editable for the shared prompt and resize code. Script
+  `scripts/p1_3_quantize.py`: GPTQ through llm-compressor's sequential
+  pipeline, one decoder layer at a time; calibration samples are fed as a
+  DataLoader (image + prompt + answer).

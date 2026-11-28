@@ -1,0 +1,23 @@
+# P1.3 quantization environment (spec docs/specs/p1-3-engine-quant.md, ADR 0003).
+# llm-compressor pins its own torch / transformers; torch and transformers are held
+# at the vLLM environment's versions. The main package is installed for the shared
+# prompt and image-resize code (one source of truth for what the model sees).
+# Install: scripts/p1_3_env.sh quant  (the venv and uv cache live on /data).
+[project]
+name = "p1-3-quant-env"
+version = "0.1.0"
+requires-python = "==3.12.*"
+dependencies = [
+    # 0.15.0 (2026-10-28): newest release at least two weeks old on 2026-11-28.
+    "llmcompressor==0.15.0",
+    "torch==2.14.0",
+    "torchvision==0.29.0",
+    "transformers==5.20.2",
+    "drawing-extraction-vlm",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+drawing-extraction-vlm = { path = "../..", editable = true }
