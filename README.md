@@ -4,8 +4,10 @@ Local, GPU-efficient extraction of structured engineering data (dimensions,
 tolerances, fits, materials, title blocks, BOMs) from 2D technical drawings
 with a distilled vision-language model.
 
-**Status:** skeleton. No results yet. See [`docs/roadmap.md`](docs/roadmap.md)
-for the gates and acceptance criteria.
+**Status:** gates `P1.0`–`P1.2` built and measured on `dev`; `test` runs
+pending. The route so far, with results and what went wrong:
+[`docs/journey.md`](docs/journey.md). Gates and acceptance criteria:
+[`docs/roadmap.md`](docs/roadmap.md).
 
 ## Layout
 

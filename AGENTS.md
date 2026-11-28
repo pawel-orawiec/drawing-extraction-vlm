@@ -30,8 +30,10 @@ slice are owner work and still open.
 (ollama teacher, PyTorch BF16 students via `uv run --extra gpu`) and the
 timing tool `drawing-latency` are built; the `dev` sweep is done and its
 results are in the spec and `artifacts/p1.1/dev/`. `test` runs wait for
-`P1.0` acceptance. `P1.2` (spec `docs/specs/p1-2-finetune.md`, accepted) fine-tunes
-Qwen3.5-4B.
+`P1.0` acceptance. `P1.2` (spec `docs/specs/p1-2-finetune.md`, accepted) fine-tunes the
+students; the frozen student is Qwen3.5-2B with its LoRA merged (decision
+log 2026-11-28), the 4B is the comparison. `docs/journey.md` is the
+plain-language story of the route; update it when a gate part ends.
 Do not start engine work or kernels before the `P1.3` / `P2.x` specs are
 accepted.
 

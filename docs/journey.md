@@ -1,0 +1,121 @@
+# The P1 story so far — from a benchmark to a 2B student
+
+A plain-language account of how the project got where it is: what was
+built, what was measured, what went wrong, and what each decision rested
+on. Every number links back to a decision-log line in a spec and to a
+committed artifact; nothing here is a new claim. Status on 2026-11-28:
+`P1.0`–`P1.2` built and measured on `dev`; the `test` runs wait for the two
+`P1.0` owner tasks.
+
+The research question: **can a small open model, fine-tuned on one RTX 3090,
+read engineering drawings (dimensions, tolerances, fits, title block, parts
+list) as well as a large model, and much faster?**
+
+## The pipeline
+
+1. **A benchmark before any model** (`P1.0`). A synthetic drawing generator
+   produces sheets whose correct answer is known by construction, plus scan
+   damage at four levels. A separate check reads the text back out of the
+   PDF and proves the printed values match the answer key, so the labels do
+   not depend on the code that scores them. Frozen as `p1.0-synthetic-v1`:
+   `dev` 200 sheets of the training layout; `test` 480 sheets, half of them
+   on two layouts no model ever trains on (ISO-style and ASME/inch).
+2. **Baselines** (`P1.1`). A large teacher (Qwen3.8 27B, quantized, via
+   ollama) against raw Qwen3.5 students in plain PyTorch BF16, swept over
+   five image resolutions.
+3. **Fine-tuning** (`P1.2`). 16-bit LoRA on 1 000 synthetic drawings (2 000
+   sheets) of the training layout. Labels come from the generator, not the
+   teacher: the truth is known, so there is nothing to distil.
+4. **A harder yardstick.** `dev` saturated, so a third, never-trained layout
+   (`p1.2-select-v1`, 200 sheets, monospaced CAD lettering, different title
+   block and parts list) was built only for choosing between runs, keeping
+   `test` untouched.
+5. **Smaller students, speed, data size, merging** — measured on that
+   yardstick and with the rule-1 timing method (20 warmup + 200 timed
+   requests, synchronized, p50/p95/p99).
+
+## What actually happened
+
+Critical-field F1, 2560 px long side. `dev` = seen layout, *unseen* = the
+selection layout. Times are p50 seconds per sheet, batch 1, RTX 3090.
+
+| Stage | `dev` | Unseen layout | Valid JSON (unseen) | Seconds / sheet |
+|---|---:|---:|---:|---:|
+| Teacher, Qwen3.8 27B (quantized, 3307 px) | 0.964 | — | — | — |
+| Raw 9B | 0.895 | — | — | 34.3 |
+| Raw 4B | 0.738 | 0.651 | 0.635 | 29.4 |
+| Raw 2B | see below | 0.030 | 0.035 | — |
+| **4B fine-tuned** | 0.9995 | 0.9965 | 1.000 | 23.4 |
+| 4B fine-tuned + vision layers | 1.000 | 0.9961 | 1.000 | — |
+| 2B fine-tuned | — | 0.9917 | 0.995 | 17.0 |
+| 0.8B fine-tuned | — | 0.9856 | 0.995 | 16.1 |
+| 4B fine-tuned, **merged** | — | 0.9957 | 1.000 | 14.7 |
+| **2B fine-tuned, merged (frozen student)** | see below | 0.9943 | 1.000 | **10.6** |
+
+Data size, 2B, unseen layout: 500 drawings 0.9904, 1 000 drawings 0.9917,
+2 000 drawings 0.9939 (all 95 % intervals overlap).
+
+**The takeaways, stated plainly:**
+
+- **Image resolution matters a lot for raw models.** The raw 4B goes from
+  0.456 at 1024 px to 0.738 at 2560 px; small text on an A3 sheet needs
+  pixels.
+- **Fine-tuning solves this task on synthetic drawings.** The 4B goes from
+  0.738 to 0.9995 on the seen layout, and holds 0.9965 on a layout it never
+  saw. Even the 0.8B reaches 0.986. The raw small models fail mostly on
+  format (missing required fields), which training fixes first.
+- **Training the vision encoder adds nothing here.** Same score, more cost.
+- **More data barely helps.** 500 drawings already give the same score
+  within error; the task is learned fast.
+- **Speed at batch 1 is per-token overhead, not model size.** The 0.8B is
+  only 6 % faster than the 2B. The biggest single speed-up was not a smaller
+  model but **merging the LoRA into the weights**: 37 % faster for both 4B
+  and 2B, with 195–197 of 200 answers byte-identical.
+- **Compact output pays.** Training the model to answer in compact JSON
+  halved the output length (≈ 480 tokens instead of ≈ 930), which is most of
+  why the fine-tuned 4B is faster than the raw 4B.
+- **The result: a 2B student** at 10.6 s per drawing and 0.994 on an unseen
+  layout, against 29.4 s and 0.651 for the raw 4B baseline.
+
+## What went wrong, and how it was caught
+
+- **A silently broken adapter load.** transformers' `load_adapter` renamed
+  the Qwen3.5 keys, left every LoRA weight at its initial value and only
+  warned. The first evaluation of run 1 was therefore of the raw model: 161
+  of 200 outputs were byte-identical to the raw `P1.1` run (0.735 against
+  0.738). The loader was replaced by PEFT's, with a hard bit-exact check of
+  every tensor, and the invalid run was moved out of `artifacts/`.
+- **A label check blind to one font.** On the monospaced selection layout,
+  the text-layer check could not join `4× ⌀9` into one string, so a wrong
+  count went undetected in the mutation test. Fixed by printing `4×⌀9`;
+  loosening the check instead broke an existing test, so it was reverted
+  and the limit is documented.
+- **A frame line falling off the page.** Under the ±2° scan rotation the
+  selection layout's trim line left the sheet; the line was removed.
+- **A wrong note in the log.** A "dirty tree" flag was read from the
+  benchmark's build record instead of the run record; corrected in the log
+  the next day.
+
+## What this does not show yet
+
+- **Everything above is synthetic.** The human-drafted slice (≥ 50 sheets)
+  and the 30-sheet spot-check of the labels are the open `P1.0` owner
+  tasks; until then, nothing here says how the student reads a real
+  drawing.
+- **No `test` number yet.** The gate (`P1.2`: +20 points over the raw
+  student and within 3 % of the teacher) is judged on `test`, scored once
+  per frozen configuration.
+- **No engine yet.** All times are plain PyTorch, batch 1. vLLM, INT4 and
+  concurrency are `P1.3`.
+
+## Where to look
+
+| What | Where |
+|---|---|
+| Gates | [`roadmap.md`](roadmap.md) |
+| Benchmark, generator, scan damage, frozen splits | [`specs/p1-0-*.md`](specs/) |
+| Baselines and their decision log | [`specs/p1-1-baseline.md`](specs/p1-1-baseline.md), [`../artifacts/p1.1/dev/summary.md`](../artifacts/p1.1/dev/summary.md) |
+| Fine-tuning, every run and decision | [`specs/p1-2-finetune.md`](specs/p1-2-finetune.md) |
+| Selection layout | [`specs/p1-2a-selection-set.md`](specs/p1-2a-selection-set.md) |
+| Model choice | [`adr/0002-model-family.md`](adr/0002-model-family.md) |
+| Metrics, predictions, timings | [`../artifacts/p1.2/`](../artifacts/p1.2/) |
