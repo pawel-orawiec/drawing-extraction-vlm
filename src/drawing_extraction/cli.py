@@ -557,6 +557,37 @@ def latency_main(argv: list[str] | None = None) -> int:
     return 0
 
 
+def save_checkpoint_main(argv: list[str] | None = None) -> int:
+    from drawing_extraction.baseline.backends import BackendError
+    from drawing_extraction.engine.checkpoint import save_merged_checkpoint
+
+    parser = argparse.ArgumentParser(
+        description="Merge a LoRA into its base and save a verified checkpoint (spec P1.3)."
+    )
+    parser.add_argument("--model", required=True, help="e.g. Qwen/Qwen3.5-2B")
+    parser.add_argument("--revision", required=True)
+    parser.add_argument("--adapter", type=Path, required=True, help="PEFT LoRA directory")
+    parser.add_argument("--output", type=Path, required=True, help="new checkpoint directory")
+    args = parser.parse_args(argv)
+    provenance = {
+        **_git_provenance(),
+        "host": {"machine": platform.machine(), "python": platform.python_version()},
+        "command": ["drawing-save-checkpoint", *(argv if argv is not None else sys.argv[1:])],
+    }
+    try:
+        card = save_merged_checkpoint(
+            args.model, args.revision, args.adapter, args.output, provenance
+        )
+    except BackendError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    print(
+        f"saved {args.output}: {card['tensors']} tensors verified, "
+        f"{len(card['files_sha256'])} files"
+    )
+    return 0
+
+
 def train_data_main(argv: list[str] | None = None) -> int:
     import os
 

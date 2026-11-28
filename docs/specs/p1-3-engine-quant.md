@@ -252,3 +252,11 @@ multi-GPU, the 0.8B and 9B. The unit-economics calculator (`P1.4`).
   support check); vLLM docs list `Qwen3_5ForConditionalGeneration` in
   releases 0.19–0.26 (desk check, not yet run here).
 - 2026-11-28 decision (owner): spec and ADR 0003 accepted; Q1–Q3 as proposed.
+- 2026-11-28 decision: large P1.3 files live on the new `/data` partition
+  (196 GB; the root disk has 28 GB free). `build/p1.3` is a symlink to
+  `/data/drawing-extraction-vlm/p1.3`. The engine venvs and their uv cache
+  are under `/data/drawing-extraction-vlm/` (`scripts/p1_3_env.sh`).
+- 2026-11-28 decision: vLLM pinned to 0.33.0 (2026-11-02, the newest release
+  at least two weeks old; 0.34.0 is from 2026-11-16) in `envs/vllm/`, lock
+  committed. It brings torch 2.14.0+cu130 and transformers 5.20.2. On this
+  machine it sees SM 8.6 and registers `Qwen3_5ForConditionalGeneration`.

@@ -142,7 +142,7 @@ class TransformersBackend:
         if self._model is not None:
             return
         import torch
-        from transformers import AutoModelForImageTextToText, AutoProcessor
+        from transformers import AutoProcessor
 
         if not torch.cuda.is_available():
             raise BackendError("CUDA is not available")
@@ -150,35 +150,14 @@ class TransformersBackend:
         self._processor = AutoProcessor.from_pretrained(  # type: ignore[no-untyped-call,unused-ignore]
             self.model_id, revision=self.revision
         )
-        model: Any = AutoModelForImageTextToText.from_pretrained(
+        model = load_student_model(
             self.model_id,
             revision=self.revision,
-            dtype=torch.bfloat16,
             attn_implementation=self.attn_implementation,
+            adapter=self.adapter,
+            merge_adapter=self.merge_adapter,
         )
-        if self.adapter is not None:
-            # PEFT's own loader: transformers' `load_adapter` renames Qwen3.5 keys
-            # (drops `language_model`) and silently leaves every LoRA weight at init.
-            from peft import PeftModel
-            from safetensors.torch import load_file
-
-            adapter_identity(self.adapter)  # fails early on an incomplete adapter directory
-            model = PeftModel.from_pretrained(model, str(self.adapter), is_trainable=False)
-            saved = load_file(str(self.adapter / "adapter_model.safetensors"))
-            problems = adapter_mismatches(dict(model.named_parameters()), saved)
-            if problems:
-                raise BackendError(
-                    f"adapter {self.adapter} did not load ({len(problems)}): {problems[:3]}"
-                )
-            if self.merge_adapter:
-                # W + B A in BF16; the result is a plain model without LoRA layers.
-                model = model.merge_and_unload()
-                left = [n for n, _ in model.named_parameters() if "lora_" in n]
-                if left:
-                    raise BackendError(f"adapter {self.adapter} did not merge: {left[:3]}")
-        elif self.merge_adapter:
-            raise BackendError("merge_adapter needs an adapter")
-        self._model = model.to("cuda").eval()  # type: ignore[no-untyped-call,arg-type,unused-ignore]
+        self._model = model.to("cuda").eval()
 
     def describe(self) -> dict[str, Any]:
         import torch
@@ -276,6 +255,44 @@ class TransformersBackend:
                 "peak_memory_mib": round(torch.cuda.max_memory_allocated() / 2**20),
             },
         )
+
+
+def load_student_model(
+    model_id: str,
+    *,
+    revision: str | None = None,
+    attn_implementation: str = "sdpa",
+    adapter: Path | None = None,
+    merge_adapter: bool = False,
+) -> Any:
+    """BF16 student on the CPU, its LoRA loaded (checked bit for bit) and optionally merged."""
+    import torch
+    from transformers import AutoModelForImageTextToText
+
+    model: Any = AutoModelForImageTextToText.from_pretrained(
+        model_id, revision=revision, dtype=torch.bfloat16, attn_implementation=attn_implementation
+    )
+    if adapter is not None:
+        # PEFT's own loader: transformers' `load_adapter` renames Qwen3.5 keys
+        # (drops `language_model`) and silently leaves every LoRA weight at init.
+        from peft import PeftModel
+        from safetensors.torch import load_file
+
+        adapter_identity(adapter)  # fails early on an incomplete adapter directory
+        model = PeftModel.from_pretrained(model, str(adapter), is_trainable=False)
+        saved = load_file(str(adapter / "adapter_model.safetensors"))
+        problems = adapter_mismatches(dict(model.named_parameters()), saved)
+        if problems:
+            raise BackendError(f"adapter {adapter} did not load ({len(problems)}): {problems[:3]}")
+        if merge_adapter:
+            # W + B A in BF16; the result is a plain model without LoRA layers.
+            model = model.merge_and_unload()
+            left = [n for n, _ in model.named_parameters() if "lora_" in n]
+            if left:
+                raise BackendError(f"adapter {adapter} did not merge: {left[:3]}")
+    elif merge_adapter:
+        raise BackendError("merge_adapter needs an adapter")
+    return model
 
 
 def _as_list(value: Any) -> list[int]:

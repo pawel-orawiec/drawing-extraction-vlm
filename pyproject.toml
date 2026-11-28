@@ -46,6 +46,7 @@ drawing-predict = "drawing_extraction.cli:predict_main"
 drawing-latency = "drawing_extraction.cli:latency_main"
 drawing-train-data = "drawing_extraction.cli:train_data_main"
 drawing-train = "drawing_extraction.cli:train_main"
+drawing-save-checkpoint = "drawing_extraction.cli:save_checkpoint_main"
 
 [dependency-groups]
 dev = [

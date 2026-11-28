@@ -425,3 +425,28 @@ def test_adapter_mismatches_catches_unloaded_lora() -> None:
     renamed = {"base_model.model.layers.0.q.lora_A.default.weight": a.clone()}
     assert "not in the model" in adapter_mismatches(renamed, saved)[0]
     assert adapter_mismatches(good, {}) == ["adapter holds no tensors"]
+
+
+def test_tensor_mismatches_reports_missing_extra_and_changed() -> None:
+    torch = pytest.importorskip("torch")
+    from drawing_extraction.engine.checkpoint import tensor_mismatches
+
+    a = {"x": torch.ones(2, dtype=torch.bfloat16), "y": torch.zeros(3, dtype=torch.bfloat16)}
+    assert tensor_mismatches(a, {k: v.clone() for k, v in a.items()}) == []
+    changed = {"x": a["x"].clone(), "z": torch.zeros(1)}
+    changed["x"][0] = 1.0078125  # one BF16 step away from 1.0
+    problems = tensor_mismatches(a, changed)
+    assert problems == ["y: missing after reload", "z: unexpected after reload", "x: differs"]
+    assert tensor_mismatches(a, {"x": a["x"].float(), "y": a["y"]}) == ["x: differs"]
+    assert tensor_mismatches({}, {}) == ["model holds no tensors"]
+
+
+def test_file_hashes_skip_the_card(tmp_path: Path) -> None:
+    import hashlib
+
+    from drawing_extraction.engine.checkpoint import CHECKPOINT_CARD, file_hashes
+
+    (tmp_path / "sub").mkdir()
+    (tmp_path / "sub" / "a.bin").write_bytes(b"abc")
+    (tmp_path / CHECKPOINT_CARD).write_text("{}")
+    assert file_hashes(tmp_path) == {"sub/a.bin": hashlib.sha256(b"abc").hexdigest()}
