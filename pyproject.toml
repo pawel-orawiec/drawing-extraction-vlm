@@ -47,6 +47,7 @@ drawing-latency = "drawing_extraction.cli:latency_main"
 drawing-train-data = "drawing_extraction.cli:train_data_main"
 drawing-train = "drawing_extraction.cli:train_main"
 drawing-save-checkpoint = "drawing_extraction.cli:save_checkpoint_main"
+drawing-serve-bench = "drawing_extraction.cli:serve_bench_main"
 
 [dependency-groups]
 dev = [

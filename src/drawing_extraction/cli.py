@@ -588,6 +588,97 @@ def save_checkpoint_main(argv: list[str] | None = None) -> int:
     return 0
 
 
+def serve_bench_main(argv: list[str] | None = None) -> int:
+    import os
+
+    from drawing_extraction.baseline.backends import BackendError, TransformersBackend
+    from drawing_extraction.engine.serve_bench import (
+        BenchConfig,
+        Engine,
+        ServeBenchError,
+        TorchBatchEngine,
+        VllmEngine,
+        run_bench,
+    )
+
+    parser = argparse.ArgumentParser(
+        description="Closed-loop serving benchmark, speed + memory + answers (spec P1.3)."
+    )
+    parser.add_argument("--engine", choices=["torch", "vllm"], required=True)
+    parser.add_argument("--checkpoint", type=Path, required=True, help="checkpoint served")
+    parser.add_argument("--benchmark", type=Path, required=True)
+    parser.add_argument("--split", default="dev")
+    parser.add_argument("--long-side", type=int, default=2560)
+    parser.add_argument("--concurrency", type=int, required=True)
+    parser.add_argument("--output", type=Path, required=True, help="new result directory")
+    parser.add_argument("--prompt", default="extract-v3")
+    parser.add_argument("--max-new-tokens", type=int, default=4096)
+    parser.add_argument("--warmup", type=int, help="default max(20, 2C)")
+    parser.add_argument("--timed", type=int, help="default max(200, 10C)")
+    parser.add_argument("--max-batch", type=int, help="torch: largest batch (default C)")
+    parser.add_argument("--url", default="http://127.0.0.1:8013", help="vllm server")
+    parser.add_argument("--server-info", type=Path, help="vllm: server.json from p1_3_serve.sh")
+    parser.add_argument("--allow-test", action="store_true")
+    args = parser.parse_args(argv)
+
+    card_path = args.checkpoint / "checkpoint.json"
+    checkpoint = json.loads(card_path.read_text()) if card_path.is_file() else None
+    if checkpoint is None:
+        print(f"error: {card_path} missing (checkpoint identity)", file=sys.stderr)
+        return 2
+    engine: Engine
+    if args.engine == "torch":
+        backend = TransformersBackend(str(args.checkpoint), max_new_tokens=args.max_new_tokens)
+        engine = TorchBatchEngine(backend, max_batch=args.max_batch or args.concurrency)
+        vram_pid = os.getpid()
+    else:
+        if args.server_info is None:
+            print("error: --engine vllm needs --server-info", file=sys.stderr)
+            return 2
+        info = json.loads(args.server_info.read_text())
+        if Path(info["checkpoint"]).resolve() != args.checkpoint.resolve():
+            print("error: the server serves another checkpoint", file=sys.stderr)
+            return 2
+        if int(info["max_num_seqs"]) != args.concurrency:
+            print("error: server max_num_seqs differs from --concurrency", file=sys.stderr)
+            return 2
+        engine = VllmEngine(args.url, max_tokens=args.max_new_tokens, server_info=info)
+        vram_pid = int(info["pid"])
+    config = BenchConfig(
+        benchmark=args.benchmark,
+        split=args.split,
+        long_side=args.long_side,
+        concurrency=args.concurrency,
+        output=args.output,
+        prompt=args.prompt,
+        warmup=args.warmup,
+        timed=args.timed,
+        allow_test=args.allow_test,
+    )
+    provenance = {
+        **_git_provenance(),
+        **_gpu_platform(),
+        "host": {"machine": platform.machine(), "python": platform.python_version()},
+        "checkpoint": {
+            "path": str(args.checkpoint),
+            "card": checkpoint,
+        },
+        "command": ["drawing-serve-bench", *(argv if argv is not None else sys.argv[1:])],
+    }
+    try:
+        header = run_bench(config, engine, vram_pid, provenance, progress=print)
+    except (ServeBenchError, BackendError, BenchmarkError, OSError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    s = header["summary"]
+    r = s["seconds_per_request"]
+    print(
+        f"C={args.concurrency}: {s['documents_per_second']:.3f} documents/s, "
+        f"p50 {r['p50']:.2f} s, p99 {r['p99']:.2f} s, peak {s['peak_vram_mib']} MiB"
+    )
+    return 0
+
+
 def train_data_main(argv: list[str] | None = None) -> int:
     import os
 

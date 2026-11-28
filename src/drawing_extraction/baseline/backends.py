@@ -11,6 +11,7 @@ import json
 import time
 import urllib.error
 import urllib.request
+from collections.abc import Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Protocol
@@ -255,6 +256,114 @@ class TransformersBackend:
                 "peak_memory_mib": round(torch.cuda.max_memory_allocated() / 2**20),
             },
         )
+
+    def generate_batch(self, pngs: Sequence[bytes], prompt: str) -> list[Generation]:
+        """P1.3 E0: one static batch (left padding), greedy, stops at `STOP_TOKENS`.
+
+        `seconds` is the whole batch, processor included, synchronized at both ends.
+        """
+        import io
+
+        import torch
+        from PIL import Image
+
+        self._load()
+        tokenizer = self._processor.tokenizer
+        tokenizer.padding_side = "left"
+        stop_ids = [tokenizer.convert_tokens_to_ids(t) for t in STOP_TOKENS]
+        conversations = [
+            [
+                {
+                    "role": "user",
+                    "content": [
+                        {"type": "image", "image": Image.open(io.BytesIO(png)).convert("RGB")},
+                        {"type": "text", "text": prompt},
+                    ],
+                }
+            ]
+            for png in pngs
+        ]
+        torch.cuda.reset_peak_memory_stats()
+        torch.cuda.synchronize()
+        start = time.perf_counter()
+        try:
+            inputs = self._processor.apply_chat_template(
+                conversations,
+                tokenize=True,
+                add_generation_prompt=True,
+                return_dict=True,
+                return_tensors="pt",
+                padding=True,
+                enable_thinking=False,
+            ).to(self._model.device)
+            with torch.inference_mode():
+                output = self._model.generate(
+                    **inputs,
+                    max_new_tokens=self.max_new_tokens,
+                    do_sample=False,
+                    eos_token_id=stop_ids,
+                    pad_token_id=tokenizer.pad_token_id,
+                )
+            torch.cuda.synchronize()
+        except torch.OutOfMemoryError as exc:
+            torch.cuda.empty_cache()
+            raise BackendError(f"out of memory at batch {len(pngs)}: {exc}") from exc
+        seconds = time.perf_counter() - start
+        width = inputs["input_ids"].shape[1]
+        prompt_tokens = [int(n) for n in inputs["attention_mask"].sum(dim=1)]
+        peak = round(torch.cuda.max_memory_allocated() / 2**20)
+        results = []
+        for kept, gen in batch_generations(
+            output[:, width:].tolist(), set(stop_ids), self.max_new_tokens, prompt_tokens, seconds
+        ):
+            results.append(
+                Generation(
+                    text=self._processor.decode(kept, skip_special_tokens=True),
+                    prompt_tokens=gen.prompt_tokens,
+                    output_tokens=gen.output_tokens,
+                    truncated=gen.truncated,
+                    seconds=seconds,
+                    extra={"batch_size": len(pngs), "peak_memory_mib": peak},
+                )
+            )
+        return results
+
+
+STOP_TOKENS = ("<|im_end|>", "<|endoftext|>")  # P1.3: stop like vLLM (end of turn)
+
+
+def batch_generations(
+    rows: Sequence[Sequence[int]],
+    stop_ids: set[int],
+    max_new_tokens: int,
+    prompt_tokens: Sequence[int],
+    seconds: float,
+) -> list[tuple[list[int], Generation]]:
+    """Cut each generated row after its first stop token (kept in the count).
+
+    Rows after a stop are filled with padding by batched `generate`; that tail
+    is dropped. A row with no stop token after `max_new_tokens` is truncated.
+    Returns the kept token ids (for decoding) and a Generation without text.
+    """
+    out = []
+    for row, prompt in zip(rows, prompt_tokens, strict=True):
+        ids = [int(t) for t in row]
+        stop = next((i for i, t in enumerate(ids) if t in stop_ids), None)
+        kept = ids if stop is None else ids[: stop + 1]
+        truncated = stop is None and len(ids) >= max_new_tokens
+        out.append(
+            (
+                kept,
+                Generation(
+                    text="",
+                    prompt_tokens=prompt,
+                    output_tokens=len(kept),
+                    truncated=truncated,
+                    seconds=seconds,
+                ),
+            )
+        )
+    return out
 
 
 def load_student_model(
