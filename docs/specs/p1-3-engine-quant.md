@@ -363,3 +363,21 @@ multi-GPU, the 0.8B and 9B. The unit-economics calculator (`P1.4`).
   reported. The runner now syncs `--extra gpu --extra train` and refuses to
   start without `fla`, and the three E0 runs and E0 parity are rerun. The
   six vLLM runs are not affected.
+- 2026-11-28 result (dev, 2B, `artifacts/p1.3/summary-2b.md`): docs/s at
+  C = 1 / 8 / 32: E0 0.078 / 0.316 / 0.433, E1 0.268 / 0.716 / 0.829, E2
+  0.344 / 0.786 / 0.853. Peak VRAM at C = 1: E0 5958, E1 5860, E2 4422
+  MiB. Critical F1 at C = 32: E0 0.9928, E1 0.9938, E2 0.9880. Gate on
+  dev: throughput 1.97× (needs 3.5×) fails; VRAM −25.8 % (needs 45 %)
+  fails; accuracy loss 0.49 % (needs < 1 %) passes. Parity (50 sheets,
+  first answer token): top-1 agrees on 50/50 for E1 and E2. Max abs
+  error over the top-20 is 0.56 (E1) and 2.81 (E2), only on tail tokens;
+  for the top-1 token it is 9e-6 and 2e-4. The first token is almost
+  certain (log-prob ≥ −7e-5), so this parity point is weak evidence; the
+  full-split task metric above carries the parity claim.
+- 2026-11-28 finding: batching changes E0 outputs a little (critical F1
+  0.9938 at C = 1, 0.9923 at C = 8, 0.9928 at C = 32; left padding in
+  batched `generate`). vLLM E1 stays at 0.9938–0.9943.
+- 2026-11-28 finding: vLLM flattens out after C = 8 (0.72 → 0.83 docs/s).
+  Each sheet is ≈ 5.5k prompt tokens plus a vision encoder pass, so
+  prefill dominates and is compute-bound. W4A16 helps at C = 1 (+28 %)
+  and barely at C = 32 (+3 %), as expected before measuring.
