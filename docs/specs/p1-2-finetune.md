@@ -318,3 +318,20 @@ quantization and engines (`P1.3`).
   2 000 drawings: 0.9904 / 0.9917 / 0.9939, dimensions F1 0.965 / 0.973 /
   0.984. A small upward trend, every CI overlapping: more synthetic data
   of the seen layout gives at most a few thousandths here.
+- 2026-11-28 decision (owner): the P1.2 student is now `Qwen/Qwen3.5-2B`
+  (rev `15852e8c16360a2fea060d615a32b45270f8a8fc`, BF16, 2560 px) with the
+  run-1 adapter (`build/p1.2/r1-2B/adapter`, 1 000 drawings) merged into
+  the weights (`--merge-adapter`). Frozen as the `test` configuration of
+  P1.2. The 4B run 1 (merged) stays as the comparison. Why: same critical F1
+  on `p1.2-select-v1` within CIs (0.9943 vs 0.9957) and 28 % lower p50
+  latency (10.6 vs 14.7 s per sheet). Consequences: the gate's "raw
+  student" is now the raw 2B, which needs its own frozen P1.1 `test`
+  configuration (2560 px, `extract-v3`, as the 4B), and the report states
+  the gain against the raw 4B too, since the raw 2B mostly fails on format
+  (schema validity 0.035 on the selection set). The roadmap's P1.1 text
+  names a "3B/7B class" raw student; the 2B is below it, which is noted
+  here and in the final report rather than changing the roadmap.
+- 2026-11-28 decision: the frozen student and the raw 2B scored on `dev` at
+  2560 px (`scripts/p1_2_student_dev.sh`) for the dev guidance and the
+  P1.1 record; the 500 / 2 000-drawing training sets deleted (owner), they
+  rebuild from their seeds.
