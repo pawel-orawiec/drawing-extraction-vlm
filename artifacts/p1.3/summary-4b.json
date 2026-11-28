@@ -1,0 +1,304 @@
+{
+ "model": "4b",
+ "split": "dev",
+ "gate_thresholds": {
+  "throughput_x": 3.5,
+  "vram_reduction": 0.45,
+  "accuracy_loss_rel": 0.01
+ },
+ "gate": {
+  "throughput_x": {
+   "value": 2.175976485138404,
+   "pass": false
+  },
+  "accuracy_loss_rel": {
+   "value": 0.00047801147227531697,
+   "pass": true
+  },
+  "vram_reduction": {
+   "value": 0.3339676498572788,
+   "pass": false
+  }
+ },
+ "gate_official_variant": {},
+ "runs": {
+  "e0-torch-bf16": {
+   "1": {
+    "dir": "artifacts/p1.3/e0-torch-bf16/4b/c1",
+    "documents_per_second": 0.05810593759881005,
+    "output_tokens_per_second": 28.730480845731627,
+    "p50_s": 16.92479196700151,
+    "p95_s": 24.152662706001138,
+    "p99_s": 25.204655257999548,
+    "timed_requests": 200,
+    "truncated": 0,
+    "peak_vram_mib": 10510,
+    "batch_sizes": {
+     "n": 220,
+     "p50": 1.0,
+     "p95": 1.0,
+     "p99": 1.0,
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "critical_f1": 0.9995217599234816,
+    "critical_f1_ci95": {
+     "low": 0.9985386525022482,
+     "high": 1.0,
+     "defined_resamples": 1000
+    },
+    "schema_validity_rate": 1.0,
+    "absent_field_fpr": 0.0,
+    "tolerance_fit_f1": 0.9991742361684558,
+    "git_commit": "6587b354afeb14e48dcea8fd0da6b2e03b5329f5",
+    "platform": "rtx3090_server"
+   },
+   "8": {
+    "dir": "artifacts/p1.3/e0-torch-bf16/4b/c8",
+    "documents_per_second": 0.2338658647136097,
+    "output_tokens_per_second": 115.63497680764432,
+    "p50_s": 32.70030713699816,
+    "p95_s": 36.69766026100115,
+    "p99_s": 37.69736421400012,
+    "timed_requests": 200,
+    "truncated": 0,
+    "peak_vram_mib": 19904,
+    "batch_sizes": {
+     "n": 29,
+     "p50": 8.0,
+     "p95": 8.0,
+     "p99": 8.0,
+     "mean": 7.896551724137931,
+     "min": 5.0,
+     "max": 8.0
+    },
+    "critical_f1": 0.9995217599234816,
+    "critical_f1_ci95": {
+     "low": 0.9985386525022482,
+     "high": 1.0,
+     "defined_resamples": 1000
+    },
+    "schema_validity_rate": 1.0,
+    "absent_field_fpr": 0.0,
+    "tolerance_fit_f1": 0.9991742361684558,
+    "git_commit": "6587b354afeb14e48dcea8fd0da6b2e03b5329f5",
+    "platform": "rtx3090_server"
+   },
+   "32": {
+    "dir": "artifacts/p1.3/e0-torch-bf16/4b/c32",
+    "documents_per_second": 0.2488764583128931,
+    "output_tokens_per_second": 122.09879044830535,
+    "p50_s": 110.95422071099892,
+    "p95_s": 149.88455763299862,
+    "p99_s": 156.47515420100535,
+    "timed_requests": 320,
+    "truncated": 0,
+    "peak_vram_mib": 22612,
+    "batch_sizes": {
+     "n": 43,
+     "p50": 10.0,
+     "p95": 10.0,
+     "p99": 10.0,
+     "mean": 9.790697674418604,
+     "min": 1.0,
+     "max": 10.0
+    },
+    "critical_f1": 0.9995217599234816,
+    "critical_f1_ci95": {
+     "low": 0.9985386525022482,
+     "high": 1.0,
+     "defined_resamples": 1000
+    },
+    "schema_validity_rate": 1.0,
+    "absent_field_fpr": 0.0,
+    "tolerance_fit_f1": 0.9991742361684558,
+    "git_commit": "6587b354afeb14e48dcea8fd0da6b2e03b5329f5",
+    "platform": "rtx3090_server"
+   }
+  },
+  "e1-vllm-bf16": {
+   "1": {
+    "dir": "artifacts/p1.3/e1-vllm-bf16/4b/c1",
+    "documents_per_second": 0.13318087098581988,
+    "output_tokens_per_second": 65.85128165893865,
+    "p50_s": 7.3706833600008395,
+    "p95_s": 10.265692975001002,
+    "p99_s": 10.663461844000267,
+    "timed_requests": 200,
+    "truncated": 0,
+    "peak_vram_mib": 10500,
+    "batch_sizes": null,
+    "critical_f1": 0.9995217599234816,
+    "critical_f1_ci95": {
+     "low": 0.9985386525022482,
+     "high": 1.0,
+     "defined_resamples": 1000
+    },
+    "schema_validity_rate": 1.0,
+    "absent_field_fpr": 0.0,
+    "tolerance_fit_f1": 0.9991742361684558,
+    "git_commit": "6587b354afeb14e48dcea8fd0da6b2e03b5329f5",
+    "platform": "rtx3090_server"
+   },
+   "8": {
+    "dir": "artifacts/p1.3/e1-vllm-bf16/4b/c8",
+    "documents_per_second": 0.43489711296357275,
+    "output_tokens_per_second": 215.03487750483853,
+    "p50_s": 17.26147949300139,
+    "p95_s": 24.830724773997645,
+    "p99_s": 29.25500919499973,
+    "timed_requests": 200,
+    "truncated": 0,
+    "peak_vram_mib": 13170,
+    "batch_sizes": null,
+    "critical_f1": 0.9995217599234816,
+    "critical_f1_ci95": {
+     "low": 0.9985386525022482,
+     "high": 1.0,
+     "defined_resamples": 1000
+    },
+    "schema_validity_rate": 1.0,
+    "absent_field_fpr": 0.0,
+    "tolerance_fit_f1": 0.9991742361684558,
+    "git_commit": "6587b354afeb14e48dcea8fd0da6b2e03b5329f5",
+    "platform": "rtx3090_server"
+   },
+   "32": {
+    "dir": "artifacts/p1.3/e1-vllm-bf16/4b/c32",
+    "documents_per_second": 0.5255612614350047,
+    "output_tokens_per_second": 257.8403548600133,
+    "p50_s": 54.07328945699919,
+    "p95_s": 77.01561271800165,
+    "p99_s": 91.18418435199783,
+    "timed_requests": 320,
+    "truncated": 0,
+    "peak_vram_mib": 22198,
+    "batch_sizes": null,
+    "critical_f1": 0.9995217599234816,
+    "critical_f1_ci95": {
+     "low": 0.9985386525022482,
+     "high": 1.0,
+     "defined_resamples": 1000
+    },
+    "schema_validity_rate": 1.0,
+    "absent_field_fpr": 0.0,
+    "tolerance_fit_f1": 0.9991742361684558,
+    "git_commit": "6587b354afeb14e48dcea8fd0da6b2e03b5329f5",
+    "platform": "rtx3090_server"
+   }
+  },
+  "e2-vllm-w4a16": {
+   "1": {
+    "dir": "artifacts/p1.3/e2-vllm-w4a16/4b/c1",
+    "documents_per_second": 0.1979428825166737,
+    "output_tokens_per_second": 97.8738479747819,
+    "p50_s": 4.9736370949976845,
+    "p95_s": 6.659276172998943,
+    "p99_s": 6.941986064000957,
+    "timed_requests": 200,
+    "truncated": 0,
+    "peak_vram_mib": 7000,
+    "batch_sizes": null,
+    "critical_f1": 0.9990439770554493,
+    "critical_f1_ci95": {
+     "low": 0.9976602714085167,
+     "high": 1.0,
+     "defined_resamples": 1000
+    },
+    "schema_validity_rate": 1.0,
+    "absent_field_fpr": 0.0,
+    "tolerance_fit_f1": 0.9991742361684558,
+    "git_commit": "6587b354afeb14e48dcea8fd0da6b2e03b5329f5",
+    "platform": "rtx3090_server"
+   },
+   "8": {
+    "dir": "artifacts/p1.3/e2-vllm-w4a16/4b/c8",
+    "documents_per_second": 0.500478663892482,
+    "output_tokens_per_second": 247.46417775495718,
+    "p50_s": 15.004972342998371,
+    "p95_s": 21.392544026995893,
+    "p99_s": 25.27568761799921,
+    "timed_requests": 200,
+    "truncated": 0,
+    "peak_vram_mib": 9646,
+    "batch_sizes": null,
+    "critical_f1": 0.9990439770554493,
+    "critical_f1_ci95": {
+     "low": 0.9976602714085167,
+     "high": 1.0,
+     "defined_resamples": 1000
+    },
+    "schema_validity_rate": 1.0,
+    "absent_field_fpr": 0.0,
+    "tolerance_fit_f1": 0.9991742361684558,
+    "git_commit": "6587b354afeb14e48dcea8fd0da6b2e03b5329f5",
+    "platform": "rtx3090_server"
+   },
+   "32": {
+    "dir": "artifacts/p1.3/e2-vllm-w4a16/4b/c32",
+    "documents_per_second": 0.5415493209933836,
+    "output_tokens_per_second": 265.7382518114533,
+    "p50_s": 51.8498203449999,
+    "p95_s": 74.82151354200323,
+    "p99_s": 87.64147900799435,
+    "timed_requests": 320,
+    "truncated": 0,
+    "peak_vram_mib": 18658,
+    "batch_sizes": null,
+    "critical_f1": 0.9990439770554493,
+    "critical_f1_ci95": {
+     "low": 0.9976602714085167,
+     "high": 1.0,
+     "defined_resamples": 1000
+    },
+    "schema_validity_rate": 1.0,
+    "absent_field_fpr": 0.0,
+    "tolerance_fit_f1": 0.9991742361684558,
+    "git_commit": "6587b354afeb14e48dcea8fd0da6b2e03b5329f5",
+    "platform": "rtx3090_server"
+   }
+  },
+  "e2-vllm-w4a16-official": {
+   "1": null,
+   "8": null,
+   "32": null
+  }
+ },
+ "identical_raw_to_e0": {
+  "e0-torch-bf16": {
+   "1": null,
+   "8": null,
+   "32": null
+  },
+  "e1-vllm-bf16": {
+   "1": 200,
+   "8": 199,
+   "32": 200
+  },
+  "e2-vllm-w4a16": {
+   "1": 196,
+   "8": 195,
+   "32": 196
+  },
+  "e2-vllm-w4a16-official": {
+   "1": null,
+   "8": null,
+   "32": null
+  }
+ },
+ "parity": {
+  "e1": {
+   "sheets": 50,
+   "max_abs_error": 1.0000038146972656,
+   "top1_agreement": 1.0,
+   "missing_tokens": 27
+  },
+  "e2": {
+   "sheets": 50,
+   "max_abs_error": 3.374997138977051,
+   "top1_agreement": 1.0,
+   "missing_tokens": 130
+  }
+ }
+}

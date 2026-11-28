@@ -79,6 +79,34 @@ Data size, 2B, unseen layout: 500 drawings 0.9904, 1 000 drawings 0.9917,
   4B. On `dev` it is +92 points over the raw 2B, +26 over the raw 4B and
   above the teacher (0.964); the gate itself is judged on `test`.
 
+## P1.3: engines and 4-bit, measured on `dev`
+
+The fine-tuned students were served three ways: plain PyTorch (batched),
+vLLM in BF16, and vLLM with 4-bit weights (W4A16 GPTQ on Marlin kernels),
+each at 1, 8 and 32 requests at once on the same 200 `dev` sheets.
+
+- **vLLM gives the same answers.** 196–200 of 200 outputs are byte-identical
+  to PyTorch. Critical F1 is unchanged (2B 0.9938, 4B 0.9995).
+- **4-bit costs little accuracy.** Critical F1 drops 0.49 % (2B) and
+  0.05 % (4B), inside the 1 % limit.
+- **But the speed and memory targets are missed.** At 32 requests, 4-bit
+  vLLM is 1.97× (2B) and 2.18× (4B) faster than batched PyTorch (target
+  3.5×). With one request it needs 26 % and 33 % less GPU memory (target
+  45 %). Each sheet is about 5,500 prompt tokens plus a vision pass, so
+  the GPU's time goes into reading the prompt, which 4-bit weights do not
+  speed up. The embeddings and the vision tower stay 16-bit.
+
+What went wrong on the way: the first PyTorch runs silently lost their
+fast DeltaNet kernels (an environment sync removed them). They were
+caught in the run log, discarded and rerun. vLLM's memory budget needed
+a fixed reserve at one request. The calibration cache was too large for
+host RAM with the 4B until the image tensors were stored in BF16. The
+official llm-compressor recipe (AWQ) did not fit in memory with the full
+calibration set, and by arithmetic could not have reached 45 % anyway,
+so it was skipped. Every step is in the
+[P1.3 decision log](specs/p1-3-engine-quant.md#decision-log); numbers in
+[`../artifacts/p1.3/`](../artifacts/p1.3/).
+
 ## What went wrong, and how it was caught
 
 - **A silently broken adapter load.** transformers' `load_adapter` renamed
@@ -107,8 +135,8 @@ Data size, 2B, unseen layout: 500 drawings 0.9904, 1 000 drawings 0.9917,
 - **No `test` number yet.** The gate (`P1.2`: +20 points over the raw
   student and within 3 % of the teacher) is judged on `test`, scored once
   per frozen configuration.
-- **No engine yet.** All times are plain PyTorch, batch 1. vLLM, INT4 and
-  concurrency are `P1.3`.
+- **The P1.3 gate is not met on `dev`.** Throughput and memory fall short;
+  whether the targets or the approach change is open.
 
 ## Where to look
 
@@ -121,3 +149,4 @@ Data size, 2B, unseen layout: 500 drawings 0.9904, 1 000 drawings 0.9917,
 | Selection layout | [`specs/p1-2a-selection-set.md`](specs/p1-2a-selection-set.md) |
 | Model choice | [`adr/0002-model-family.md`](adr/0002-model-family.md) |
 | Metrics, predictions, timings | [`../artifacts/p1.2/`](../artifacts/p1.2/) |
+| Engines, 4-bit, every serving run | [`specs/p1-3-engine-quant.md`](specs/p1-3-engine-quant.md), [`../artifacts/p1.3/`](../artifacts/p1.3/) |

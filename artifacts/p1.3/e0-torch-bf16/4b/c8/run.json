@@ -1,0 +1,223 @@
+{
+  "harness_version": "0.1.0",
+  "kind": "serve_bench",
+  "scope": "closed loop; clock from resized PNG bytes to full answer text (image decode and processor included); first timed answer per sheet scored",
+  "benchmark": "build/benchmarks/p1.0-dev",
+  "benchmark_version": "p1.0-synthetic-v1",
+  "benchmark_info": {
+    "benchmark_version": "p1.0-synthetic-v1",
+    "split": "dev",
+    "schema_version": "drawing-extraction/v1",
+    "generator_version": "0.3.0",
+    "lock_sha256": "0109b4508abc5c7e6189fe88aab69ab9f74826711bcd5486a3d45dba7326a05f",
+    "libraries": {
+      "reportlab": "5.1.0",
+      "pypdfium2": "5.15.2",
+      "pdfium": "159.0.8149.0@sourcebuild-toolchained",
+      "pillow": "13.0.0",
+      "libjpeg": "6.2",
+      "numpy": "2.5.5"
+    },
+    "fonts": {
+      "DejaVuSans.ttf": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280",
+      "NotoSansSymbols-Regular.ttf": "24b615ceb7d50a2c09060664ca9e24a160c9beb6bfca0563e8359369a4bc0993",
+      "NotoSansSymbols2-Regular.ttf": "876598db5f1e3bef2bc77c4d94c5b0d5d2c1620be4878a06f18fb5434e331688",
+      "NotoSansMath-Regular.ttf": "8242bd1e55368b27e32455260754cf9aa58f3ad7ea80664b66c21f1b09910d6c",
+      "LiberationSans-Regular.ttf": "4659bc0c58c5028dd488ec928d41d9265db43d9b669fc14ca8b0832daca7b144",
+      "NotoSans-Italic.ttf": "5d7618dda819443fd07301c84adcee9fe8960c873ea5e5e1f0f59db384b78082"
+    },
+    "git_commit": "a4dd91a3db72116890f44523eaabfc51c6723eb6",
+    "git_dirty": false,
+    "host": {
+      "machine": "x86_64",
+      "python": "3.12.3"
+    },
+    "command": [
+      "drawing-build-benchmark",
+      "--lock",
+      "benchmarks/frozen/p1.0-synthetic-v1.lock.json",
+      "--split",
+      "dev",
+      "--output",
+      "build/benchmarks/p1.0-dev"
+    ]
+  },
+  "split": "dev",
+  "long_side_px": 2560,
+  "prompt": "extract-v3",
+  "prompt_sha256": "691731e737d743a0949d5dbb5ea935aa4832146191dce640f409ba365c7a124c",
+  "concurrency": 8,
+  "warmup_requests": 20,
+  "timed_requests": 200,
+  "engine": {
+    "engine": "pytorch",
+    "engine_version": {
+      "torch": "2.10.0+cu128",
+      "cuda": "12.8",
+      "transformers": "5.5.0",
+      "flash-linear-attention": null,
+      "fla-core": "0.6.0",
+      "causal-conv1d": null
+    },
+    "model": "build/p1.3/ckpt/qwen3.5-4b-r1-merged",
+    "model_digest": null,
+    "adapter": null,
+    "adapter_merged": false,
+    "architecture": [
+      "Qwen3_5ForConditionalGeneration"
+    ],
+    "license_first_line": null,
+    "dtype": "bfloat16",
+    "attn_implementation": "sdpa",
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "processor_size": {
+      "longest_edge": 16777216,
+      "shortest_edge": 65536
+    },
+    "patch_size": 16,
+    "merge_size": 2,
+    "options": {
+      "do_sample": false,
+      "max_new_tokens": 4096
+    },
+    "precision": "bfloat16",
+    "batching": "static; gather waiting requests up to max_batch, closing after `gather_seconds` without a new one",
+    "max_batch": 8,
+    "gather_seconds": 0.02,
+    "stop_tokens": [
+      "<|im_end|>",
+      "<|endoftext|>"
+    ]
+  },
+  "client_pid": 859419,
+  "git_commit": "6587b354afeb14e48dcea8fd0da6b2e03b5329f5",
+  "git_dirty": false,
+  "platform": "rtx3090_server",
+  "gpus": [
+    "NVIDIA GeForce RTX 3090, 580.178.04"
+  ],
+  "host": {
+    "machine": "x86_64",
+    "python": "3.12.3"
+  },
+  "checkpoint": {
+    "path": "build/p1.3/ckpt/qwen3.5-4b-r1-merged",
+    "card": {
+      "kind": "merged_checkpoint",
+      "base_model": "Qwen/Qwen3.5-4B",
+      "base_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+      "adapter": {
+        "path": "build/p1.2/r1/adapter",
+        "sha256": {
+          "adapter_config.json": "bb8631768dbe85bfbb15599dabcfbe5de0101d66939855a18b5231f955b6a300",
+          "adapter_model.safetensors": "78a751a550de2c74ca5fe9e900a8af7b49e46e4d6e8de24291f2c9e201eb30f8"
+        },
+        "base_model": "Qwen/Qwen3.5-4B",
+        "peft_type": "LORA",
+        "r": 16
+      },
+      "license": "apache-2.0 (base model license file copied as LICENSE)",
+      "dtype": "bfloat16",
+      "layout": "base checkpoint names; non-weight files copied from the base snapshot; mtp.* tensors copied unchanged from the base",
+      "verified": "names, shapes and dtypes equal the base checkpoint; after reload every tensor is bit-identical to the in-memory merged model",
+      "tensors": 738,
+      "tensors_changed_by_merge": 200,
+      "files_sha256": {
+        "LICENSE": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+        "README.md": "1406be1b6b8fd8a6545870da516912804756593628a1d0fb0a7965211e82a7bb",
+        "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+        "config.json": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670",
+        "merges.txt": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+        "model.safetensors": "24b6f7ddf9781dd0f8136a55dbf973824a4813fc1e41f1c3ab5a0a368ac49c62",
+        "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+        "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+        "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8",
+        "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+        "vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+      },
+      "engine_version": {
+        "torch": "2.10.0+cu128",
+        "transformers": "5.5.0"
+      },
+      "git_commit": "15fa3e9ccdf6830e0a85de034add52a38f738a7a",
+      "git_dirty": false,
+      "host": {
+        "machine": "x86_64",
+        "python": "3.12.3"
+      },
+      "command": [
+        "drawing-save-checkpoint",
+        "--model",
+        "Qwen/Qwen3.5-4B",
+        "--revision",
+        "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+        "--adapter",
+        "build/p1.2/r1/adapter",
+        "--output",
+        "build/p1.3/ckpt/qwen3.5-4b-r1-merged"
+      ]
+    }
+  },
+  "command": [
+    "drawing-serve-bench",
+    "--engine",
+    "torch",
+    "--checkpoint",
+    "build/p1.3/ckpt/qwen3.5-4b-r1-merged",
+    "--benchmark",
+    "build/benchmarks/p1.0-dev",
+    "--concurrency",
+    "8",
+    "--max-batch",
+    "8",
+    "--output",
+    "artifacts/p1.3/e0-torch-bf16/4b/c8"
+  ],
+  "summary": {
+    "timed_requests": 200,
+    "window_seconds": 855.1910739300001,
+    "documents_per_second": 0.2338658647136097,
+    "output_tokens_per_second": 115.63497680764432,
+    "seconds_per_request": {
+      "n": 200,
+      "p50": 32.70030713699816,
+      "p95": 36.69766026100115,
+      "p99": 37.69736421400012,
+      "mean": 32.89933008099018,
+      "min": 27.044232981999812,
+      "max": 37.69750431000284
+    },
+    "ms_per_output_token": {
+      "n": 200,
+      "p50": 67.30309827017061,
+      "p95": 102.14419720712695,
+      "p99": 130.9858336196476,
+      "mean": 70.22008037132395,
+      "min": 48.516555745169974,
+      "max": 137.63640806511788
+    },
+    "output_tokens": {
+      "n": 200,
+      "p50": 482.0,
+      "p95": 719.0,
+      "p99": 747.0,
+      "mean": 494.45,
+      "min": 234.0,
+      "max": 777.0
+    },
+    "truncated": 0,
+    "peak_vram_mib": 19904,
+    "vram_scope": "nvidia-smi compute-app memory of the engine process tree, CUDA context included, sampled every 0.1 s inside the timed window",
+    "other_gpu_processes": [],
+    "unparseable_answers": 0,
+    "batch_sizes": {
+      "n": 29,
+      "p50": 8.0,
+      "p95": 8.0,
+      "p99": 8.0,
+      "mean": 7.896551724137931,
+      "min": 5.0,
+      "max": 8.0
+    }
+  }
+}

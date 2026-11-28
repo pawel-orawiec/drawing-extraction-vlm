@@ -197,18 +197,18 @@ timing is not tuning.
 - [x] Merged 2B saved as a checkpoint; bit-exact against `--merge-adapter`.
 - [x] Probe: vLLM env locked; it loads the checkpoint, gives the same
       prompt token count, and answers 10 `dev` sheets; result logged.
-- [ ] Benchmark client (`drawing-serve-bench`) tested without a GPU: fake
+- [x] Benchmark client (`drawing-serve-bench`) tested without a GPU: fake
       OpenAI server, closed-loop concurrency, rule-1 counts, percentiles,
       abort on error, refusal of `test` without `--allow-test`.
-- [ ] VRAM sampler and the batched E0 path tested (CPU / fake where
+- [x] VRAM sampler and the batched E0 path tested (CPU / fake where
       possible).
-- [ ] W4A16 checkpoint built with the guarded calibration set; data card.
-- [ ] `dev`: E0, E1, E2 at C = 1, 8, 32, timing, VRAM, accuracy, parity;
+- [x] W4A16 checkpoint built with the guarded calibration set; data card.
+- [x] `dev`: E0, E1, E2 at C = 1, 8, 32, timing, VRAM, accuracy, parity;
       secondary 4B run; summary table from the artifacts.
 - [ ] Configuration frozen in the decision log before `test`.
 - [ ] After `P1.0` acceptance: E0 and E2 accuracy on `test`; gate met or
       not, reported either way.
-- [ ] `ruff`, `mypy --strict`, `pytest` pass.
+- [x] `ruff`, `mypy --strict`, `pytest` pass.
 
 ## Outputs
 
@@ -424,3 +424,17 @@ multi-GPU, the 0.8B and 9B. The unit-economics calculator (`P1.4`).
   OOM at 16. The 2B serving runs peaked ≈ 2.6 GB above their batch-check
   peak (longer answers, CUDA context), so the 4B runs with max batch 8 at
   C = 8 and 10 at C = 32. A mid-run OOM retries one smaller.
+- 2026-11-29 result (dev, 4B, secondary, `artifacts/p1.3/summary-4b.md`):
+  docs/s at C = 1 / 8 / 32: E0 0.058 / 0.234 / 0.249, E1 0.133 / 0.435 /
+  0.526, E2 0.198 / 0.500 / 0.542. Peak VRAM at C = 1: E0 10510, E1 10500,
+  E2 7000 MiB. Critical F1 at C = 32: E0 0.9995, E1 0.9995, E2 0.9990.
+  Gate numbers: throughput 2.18× (needs 3.5×), VRAM −33.4 % (needs 45 %),
+  accuracy loss 0.05 % (passes). Parity: top-1 agrees on 50/50 for both;
+  for the top-1 token the max abs error is 2e-5 (E1) and 4e-5 (E2).
+- 2026-11-29 finding: neither model meets the throughput or VRAM criterion
+  on dev; both meet the accuracy one. Throughput is capped by prefill
+  (≈ 5.5k prompt tokens plus the vision encoder per sheet), which W4A16
+  does not speed up. VRAM at C = 1 keeps the BF16 embeddings, vision
+  tower, CUDA context and activations. The 45 % / 3.5× targets assumed a
+  decode-heavy, weight-dominated workload; this workload is not that.
+  Whether the gate changes is an owner decision (Milestone Report).

@@ -1,0 +1,35 @@
+{
+ "pid": 618976,
+ "port": 8013,
+ "checkpoint": "build/p1.3/ckpt/qwen3.5-4b-r1-merged",
+ "max_num_seqs": 1,
+ "max_model_len": 9728,
+ "kv_cache_memory_bytes": 422346752,
+ "vllm_reported_max_concurrency": 1.09,
+ "version": {
+  "version": "0.33.0"
+ },
+ "env": {
+  "VLLM_USE_FLASHINFER_SAMPLER": "0"
+ },
+ "argv": [
+  "vllm",
+  "serve",
+  "build/p1.3/ckpt/qwen3.5-4b-r1-merged",
+  "--served-model-name",
+  "student",
+  "--port",
+  "8013",
+  "--dtype",
+  "bfloat16",
+  "--max-model-len",
+  "9728",
+  "--max-num-seqs",
+  "1",
+  "--no-enable-prefix-caching",
+  "--kv-cache-memory-bytes",
+  "422346752",
+  "--limit-mm-per-prompt",
+  "{\"image\": 1}"
+ ]
+}

@@ -311,3 +311,64 @@ def test_parity_compare() -> None:
     assert first_sheets(["x", "y", "z"], 2) == ["x", "y"]
     with pytest.raises(ValueError):
         first_sheets(["x"], 2)
+
+
+def test_vllm_engine_against_a_fake_openai_server() -> None:
+    import http.server
+
+    from drawing_extraction.engine.parity import top_logprobs_vllm
+    from drawing_extraction.engine.serve_bench import VllmEngine
+
+    seen: list[dict[str, Any]] = []
+
+    class Handler(http.server.BaseHTTPRequestHandler):
+        def log_message(self, *args: Any) -> None:
+            pass
+
+        def _reply(self, payload: dict[str, Any]) -> None:
+            data = json.dumps(payload).encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+
+        def do_GET(self) -> None:
+            self._reply({"version": "0.33.0"})
+
+        def do_POST(self) -> None:
+            body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            seen.append(body)
+            finish = "length" if body["max_tokens"] == 7 else "stop"
+            choice: dict[str, Any] = {"message": {"content": "{}"}, "finish_reason": finish}
+            if body.get("logprobs"):
+                top = [{"token": "{", "logprob": -0.01}, {"token": "[", "logprob": -5.0}]
+                choice["logprobs"] = {"content": [{"top_logprobs": top}]}
+            self._reply(
+                {"choices": [choice], "usage": {"prompt_tokens": 11, "completion_tokens": 3}}
+            )
+
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    url = f"http://127.0.0.1:{server.server_address[1]}"
+    try:
+        engine = VllmEngine(url)
+        assert engine.describe()["engine_version"] == {"vllm": "0.33.0"}
+        gen = engine.send(b"\x89PNG", "extract")
+        assert (gen.text, gen.prompt_tokens, gen.output_tokens, gen.truncated) == (
+            "{}",
+            11,
+            3,
+            False,
+        )
+        assert VllmEngine(url, max_tokens=7).send(b"\x89PNG", "x").truncated
+        body = seen[0]
+        assert body["temperature"] == 0 and body["max_tokens"] == 4096
+        assert body["chat_template_kwargs"] == {"enable_thinking": False}
+        content = body["messages"][0]["content"]
+        assert content[0]["image_url"]["url"].startswith("data:image/png;base64,")
+        assert content[1] == {"type": "text", "text": "extract"}
+        assert top_logprobs_vllm(url, b"\x89PNG", "x") == {"{": -0.01, "[": -5.0}
+        assert seen[-1]["max_tokens"] == 1 and seen[-1]["top_logprobs"] == 20
+    finally:
+        server.shutdown()
