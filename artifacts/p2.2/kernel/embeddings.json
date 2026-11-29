@@ -1,0 +1,80 @@
+{
+ "spec": "docs/specs/p2-2-gpu-kernels.md",
+ "brief": "p2-2b-probe",
+ "git_commit": "b2167b5fd5007a79ce3159ff6a96f20e3d6ca371",
+ "git_dirty": false,
+ "platform": "rtx3090_server",
+ "gpus": [
+  "NVIDIA GeForce RTX 3090, 580.178.04"
+ ],
+ "versions": {
+  "torch": "2.14.0+cu130",
+  "cuda": "13.0",
+  "triton": "3.8.0",
+  "vllm": "0.33.0",
+  "transformers": "5.20.2",
+  "sageattention": "absent"
+ },
+ "python": "/data/drawing-extraction-vlm/envs/vllm/bin/python",
+ "command": [
+  "scripts/p2_2_probe.py",
+  "embed",
+  "build/p1.3/ckpt/qwen3.5-2b-r1-merged",
+  "build/benchmarks/p1.0-dev",
+  "artifacts/p2.2/kernel/embeddings.json",
+  "iso_a3_v1-0100010",
+  "iso_a3_v1-0100010-d2"
+ ],
+ "kind": "vision-embeddings",
+ "checkpoint": "build/p1.3/ckpt/qwen3.5-2b-r1-merged",
+ "reference": "PyTorch BF16, SDPA attention",
+ "candidate": "our INT8 kernel",
+ "sheets": {
+  "iso_a3_v1-0100010": {
+   "tokens": 4560,
+   "dim": 2048,
+   "ref_abs_mean": 0.06205129995942116,
+   "bf16_sdpa_vs_fp32": {
+    "max_abs": 2.100177049636841,
+    "mean_abs": 0.007458868436515331,
+    "cosine_mean": 0.9836633801460266,
+    "cosine_p01": 0.7524850964546204,
+    "cosine_worst_token": 0.25135236978530884,
+    "worst_token_norm_over_median": 0.49612340331077576,
+    "tokens_below_0_99": 978
+   },
+   "int8_vs_fp32": {
+    "max_abs": 1.94203782081604,
+    "mean_abs": 0.007701283320784569,
+    "cosine_mean": 0.9830949902534485,
+    "cosine_p01": 0.7115656137466431,
+    "cosine_worst_token": 0.2592982053756714,
+    "worst_token_norm_over_median": 2.545274019241333,
+    "tokens_below_0_99": 1025
+   }
+  },
+  "iso_a3_v1-0100010-d2": {
+   "tokens": 4560,
+   "dim": 2048,
+   "ref_abs_mean": 0.06398511677980423,
+   "bf16_sdpa_vs_fp32": {
+    "max_abs": 2.1089935302734375,
+    "mean_abs": 0.005068846978247166,
+    "cosine_mean": 0.9912891387939453,
+    "cosine_p01": 0.8202657699584961,
+    "cosine_worst_token": 0.44741880893707275,
+    "worst_token_norm_over_median": 1.0248829126358032,
+    "tokens_below_0_99": 619
+   },
+   "int8_vs_fp32": {
+    "max_abs": 2.1246185302734375,
+    "mean_abs": 0.005499177146703005,
+    "cosine_mean": 0.990124523639679,
+    "cosine_p01": 0.8064841032028198,
+    "cosine_worst_token": 0.43027955293655396,
+    "worst_token_norm_over_median": 1.0248829126358032,
+    "tokens_below_0_99": 634
+   }
+  }
+ }
+}

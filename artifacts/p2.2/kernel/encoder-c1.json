@@ -1,0 +1,87 @@
+{
+ "spec": "docs/specs/p2-2-gpu-kernels.md",
+ "brief": "p2-2b-kernel",
+ "git_commit": "788cde75dc1ebcd6b275148f1977ae3efd548d2b",
+ "git_dirty": false,
+ "platform": "rtx3090_server",
+ "command": [
+  "scripts/p2_2_encoder.py",
+  "build/p2.1/traces/a-20261129T092415Z.sqlite",
+  "/data/drawing-extraction-vlm/p2.2/traces/int8-c1-20261129T201046Z.sqlite",
+  "artifacts/p2.2/kernel/encoder-c1.json"
+ ],
+ "attribution": "kernels launched inside EncoderRunner.execute_mm_encoder, summed per call",
+ "baseline": {
+  "trace": "build/p2.1/traces/a-20261129T092415Z.sqlite",
+  "sha256": "d4e8fd706be776c16133a6d432c9fbb0d321422657d927cdfb866cd7b61e19a2",
+  "encoder_calls": 40,
+  "kernels_per_call_mean": 291.1,
+  "ms_per_call_mean": {
+   "attention": 435.274217925,
+   "gemm": 145.3913984,
+   "other": 31.119662424999994,
+   "total": 611.78527875
+  },
+  "ms_per_call_median": {
+   "attention": 445.8940685000001,
+   "gemm": 148.9183885,
+   "other": 31.810305499999988,
+   "total": 626.6582975000001
+  },
+  "top_kernels_ms_per_call": {
+   "flash_fwd_kernel": 435.2742179249996,
+   "ampere_bf16_s16816gemm_bf16_256x128_ldg8_relu_f2f_stages_32x3_tn": 61.32003630000001,
+   "Kernel2": 49.57930329999991,
+   "ampere_bf16_s1688gemm_bf16_128x128_ldg8_relu_f2f_tn": 34.49205879999998,
+   "vectorized_elementwise_kernel": 14.870455150000032,
+   "rotary_kernel": 6.267842099999996,
+   "vectorized_layer_norm_kernel": 5.3205547499999994,
+   "elementwise_kernel": 4.457773774999998,
+   "_fused_mm_input_norm_kernel": 0.10145195,
+   "_bilinear_pos_embed_kernel": 0.05296835,
+   "vectorized_gather_kernel": 0.04861634999999999
+  }
+ },
+ "kernel": {
+  "trace": "/data/drawing-extraction-vlm/p2.2/traces/int8-c1-20261129T201046Z.sqlite",
+  "sha256": "22944ffc92d12d3a4a92690220cd81c3bdf2b5139653142abc6a1634c09b2c45",
+  "encoder_calls": 39,
+  "kernels_per_call_mean": 586.0,
+  "ms_per_call_mean": {
+   "attention": 227.30795974358975,
+   "gemm": 157.090283025641,
+   "int8_preparation": 4.8266348974358975,
+   "other": 35.30757497435896,
+   "total": 424.5324526410259
+  },
+  "ms_per_call_median": {
+   "attention": 227.302131,
+   "gemm": 157.09469200000012,
+   "int8_preparation": 4.826478000000001,
+   "other": 35.28730799999997,
+   "total": 424.5543129999999
+  },
+  "top_kernels_ms_per_call": {
+   "_attn_kernel": 227.30795974358975,
+   "ampere_bf16_s16816gemm_bf16_256x128_ldg8_relu_f2f_stages_32x3_tn": 66.25175261538449,
+   "Kernel2": 53.63251874358972,
+   "ampere_bf16_s1688gemm_bf16_128x128_ldg8_relu_f2f_tn": 37.206011666666654,
+   "vectorized_elementwise_kernel": 15.269720205128365,
+   "elementwise_kernel": 7.654832153846101,
+   "rotary_kernel": 6.416113128205128,
+   "vectorized_layer_norm_kernel": 5.403585871794871,
+   "_quant_kernel": 3.2774960512820552,
+   "_mean_partial_kernel": 1.5491388461538447,
+   "unrolled_elementwise_kernel": 0.14944335897436023,
+   "reduce_kernel": 0.12219535897435788,
+   "_fused_mm_input_norm_kernel": 0.1005981794871795,
+   "_bilinear_pos_embed_kernel": 0.05234628205128205,
+   "vectorized_gather_kernel": 0.04861774358974359
+  }
+ },
+ "speedup_base_over_kernel": {
+  "attention": 1.9149097040684475,
+  "total": 1.4410801222475929
+ },
+ "gate_point_2_attention_at_least_1_5x": true
+}

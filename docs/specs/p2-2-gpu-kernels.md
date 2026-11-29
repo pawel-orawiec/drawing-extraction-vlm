@@ -353,3 +353,32 @@ The `P2.2` section of the roadmap is replaced by two parts:
   exponent: one fused multiply-add per score, exact since scales are
   positive) 10.27 ms, 1.80×; sageattn 9.78-9.86 ms. Tuning stopped at try 3;
   trial outputs in `build/p2.2/kernel-bench-try{1,2,3}.json`.
+- 2026-11-29 result (phase 2, `artifacts/p2.2/kernel/layers.json`, 50216c7,
+  rule 1, layer 0 of the clean sheet as vLLM hands it over): our full call
+  (K mean, Q/K quantization, V conversion, attention) 10.32 ms p50 against
+  FlashAttention-2 as served 18.49 ms: **1.79×**; sageattn 9.86 ms. Error
+  against exact FP32 over all 48 captured layers: mean absolute 1.06e-3
+  (FA2 2.9e-4, sageattn 1.46e-3 in the probe), whole-tensor cosine
+  ≥ 0.99997, worst-token cosine 0.99897, max absolute 0.17.
+- 2026-11-29 deviation (phase 3): the brief named a short 10-drawing trace
+  as in the P2.1 probe; the trace was instead set up exactly like P2.1
+  trace A (rule-1 run, 40 traced requests after 10), so the comparison is
+  like-for-like. The P2.1 encoder figures (445.7 / 626.4 ms) were an ad-hoc
+  10-call query; `drawing_extraction.engine.encoder_kernels` (tested) re-reads
+  trace A over all 40 calls: 435.3 ms attention, 611.8 ms encoder. That is
+  the baseline used.
+- 2026-11-29 result (phase 3, gate point 2, `artifacts/p2.2/kernel/encoder-c1.json`,
+  trace `int8-c1-20261129T201046Z`): attention kernel time per drawing
+  inside the served encoder 435.3 → 227.3 ms (**1.91×**); with our added
+  work (quantization 4.8 ms, V conversion ≈ 4.2 ms in "other") ≈ 236 ms,
+  **≈ 1.84×**: gate point 2 met. Whole encoder 611.8 → 424.5 ms (1.44×);
+  GEMMs 145.4 → 157.1 ms (not touched by the kernel; the card is power
+  limited, so clocks differ between runs). Traced run 0.371 docs/s.
+- 2026-11-29 finding (phase 3, `artifacts/p2.2/kernel/embeddings.json`):
+  final vision embeddings of the 2 probe sheets (PyTorch encoder, merged
+  2B weights) against the same encoder in FP32: BF16 SDPA (as served)
+  mean cosine 0.9837 / 0.9913 (clean / damaged), our INT8 0.9831 / 0.9901;
+  mean absolute error 7.46e-3 → 7.70e-3 and 5.07e-3 → 5.50e-3. Errors grow
+  over the 24 layers for both; INT8 adds a few percent to BF16's own drift.
+  The first version of this check compared INT8 with BF16 only and is kept
+  in `build/p2.2/superseded/embeddings-bf16-only.json`.
