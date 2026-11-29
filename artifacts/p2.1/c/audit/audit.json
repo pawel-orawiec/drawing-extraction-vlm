@@ -1,0 +1,516 @@
+{
+ "spec": "docs/specs/p2-1-nsys-audit.md",
+ "trace": "build/p2.1/traces/c-20261129T094604Z.sqlite",
+ "trace_sha256": "d8691ff0351dba2f555d869053d80fe17bbbf591457107f0c9c9a32edc6c0705",
+ "git_commit": "4d9c01a5b1814b24b75239aaf9668d31454c758e",
+ "git_dirty": false,
+ "command": [
+  "scripts/p2_1_analyze.py",
+  "build/p2.1/traces/c-20261129T094604Z.sqlite",
+  "artifacts/p2.1/c/audit",
+  "--closure",
+  "--config",
+  "scripts/p2_1_audit_torch.json",
+  "--run",
+  "artifacts/p2.1/c/run"
+ ],
+ "traced_run": {
+  "dir": "artifacts/p2.1/c/run",
+  "platform": "rtx3090_server",
+  "git_commit": "a180d7089a91dfb90db6fbae9ac64eab49475240",
+  "engine": {
+   "engine": "pytorch",
+   "engine_version": {
+    "torch": "2.10.0+cu128",
+    "cuda": "12.8",
+    "transformers": "5.5.0",
+    "flash-linear-attention": null,
+    "fla-core": "0.6.0",
+    "causal-conv1d": null
+   },
+   "model": "build/p1.3/ckpt/qwen3.5-2b-r1-merged",
+   "model_digest": null,
+   "adapter": null,
+   "adapter_merged": false,
+   "architecture": [
+    "Qwen3_5ForConditionalGeneration"
+   ],
+   "license_first_line": null,
+   "dtype": "bfloat16",
+   "attn_implementation": "sdpa",
+   "gpu": "NVIDIA GeForce RTX 3090",
+   "processor_size": {
+    "longest_edge": 16777216,
+    "shortest_edge": 65536
+   },
+   "patch_size": 16,
+   "merge_size": 2,
+   "options": {
+    "do_sample": false,
+    "max_new_tokens": 4096
+   },
+   "precision": "bfloat16",
+   "batching": "static; gather waiting requests up to max_batch, closing after `gather_seconds` without a new one",
+   "max_batch": 1,
+   "gather_seconds": 0.02,
+   "stop_tokens": [
+    "<|im_end|>",
+    "<|endoftext|>"
+   ]
+  },
+  "checkpoint": {
+   "path": "build/p1.3/ckpt/qwen3.5-2b-r1-merged",
+   "card": {
+    "kind": "merged_checkpoint",
+    "base_model": "Qwen/Qwen3.5-2B",
+    "base_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+    "adapter": {
+     "path": "build/p1.2/r1-2B/adapter",
+     "sha256": {
+      "adapter_config.json": "6447ccdb8edde05b8d4bd2b465c9a290abe999e1a21cac68fe8234366ac50e19",
+      "adapter_model.safetensors": "65f9d0f75c9faa7657bb05637d0cff3420b6c9916b014002ec38ec555c746904"
+     },
+     "base_model": "Qwen/Qwen3.5-2B",
+     "peft_type": "LORA",
+     "r": 16
+    },
+    "license": "apache-2.0 (base model license file copied as LICENSE)",
+    "dtype": "bfloat16",
+    "layout": "base checkpoint names; non-weight files copied from the base snapshot; mtp.* tensors copied unchanged from the base",
+    "verified": "names, shapes and dtypes equal the base checkpoint; after reload every tensor is bit-identical to the in-memory merged model",
+    "tensors": 632,
+    "tensors_changed_by_merge": 150,
+    "files_sha256": {
+     "LICENSE": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+     "README.md": "c0e83a849c776e6fa843d011f023132d942a0f0140d903205bf1c363adad2275",
+     "chat_template.jinja": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80",
+     "config.json": "ed1c1723241f23f7f4e23430759cbd7dcfb4103cbdfe052bfe7626b57c2615b4",
+     "merges.txt": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+     "model.safetensors": "5ceef1468bf32b0a210f61711ec57a99441be9a372e5918623b5c1871cde2013",
+     "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+     "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+     "tokenizer_config.json": "49e2b6e395f959f077f1e992b338919c0d4a9732fc6e613995e06557f843500c",
+     "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+     "vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+    },
+    "engine_version": {
+     "torch": "2.10.0+cu128",
+     "transformers": "5.5.0"
+    },
+    "git_commit": "7dc6f821b7eb871e1146489aa4b77f95f0612d35",
+    "git_dirty": false,
+    "host": {
+     "machine": "x86_64",
+     "python": "3.12.3"
+    },
+    "command": [
+     "drawing-save-checkpoint",
+     "--model",
+     "Qwen/Qwen3.5-2B",
+     "--revision",
+     "15852e8c16360a2fea060d615a32b45270f8a8fc",
+     "--adapter",
+     "build/p1.2/r1-2B/adapter",
+     "--output",
+     "build/p1.3/ckpt/qwen3.5-2b-r1-merged"
+    ]
+   }
+  },
+  "concurrency": 1,
+  "split": "dev"
+ },
+ "config": {
+  "_note": "E0 (PyTorch BF16, configuration C), in-process: no S0 and no inter-process hand-off. PIL decodes lazily, so S1 is the convert call. One forward call per generated token; the first is the prefill with the vision encoder inside.",
+  "request": [
+   "TorchBatchEngine\\.send$"
+  ],
+  "causes": {
+   "decode (S1)": [
+    "Image\\.convert$"
+   ],
+   "tiling (S2)": [
+    "ProcessorMixin\\.apply_chat_template$"
+   ],
+   "transfer (S3)": [
+    "BatchFeature\\.to$"
+   ],
+   "framework": [
+    "GenerationMixin\\.generate$"
+   ]
+  },
+  "stages": {
+   "decode (S1)": [
+    "Image\\.convert$"
+   ],
+   "tiling (S2)": [
+    "ProcessorMixin\\.apply_chat_template$"
+   ],
+   "transfer (S3)": [
+    "BatchFeature\\.to$"
+   ],
+   "vision (S4)": [
+    "Qwen3_5Model\\.get_image_features$"
+   ],
+   "forward": [
+    "Qwen3_5ForConditionalGeneration\\.forward$"
+   ]
+  },
+  "closure": [
+   {
+    "stage": "S1 decode",
+    "kind": "ranges",
+    "patterns": [
+     "Image\\.convert$"
+    ]
+   },
+   {
+    "stage": "S2 tiling",
+    "kind": "ranges",
+    "patterns": [
+     "ProcessorMixin\\.apply_chat_template$"
+    ]
+   },
+   {
+    "stage": "S3 transfer",
+    "kind": "ranges",
+    "patterns": [
+     "BatchFeature\\.to$"
+    ]
+   },
+   {
+    "stage": "S4 vision",
+    "kind": "kernels",
+    "patterns": [
+     "Qwen3_5Model\\.get_image_features$"
+    ]
+   },
+   {
+    "stage": "S5 prefill",
+    "kind": "kernels",
+    "patterns": [
+     "Qwen3_5ForConditionalGeneration\\.forward$"
+    ],
+    "steps": [
+     0,
+     1
+    ],
+    "minus": [
+     "S4 vision"
+    ]
+   },
+   {
+    "stage": "S6 decode",
+    "kind": "kernels",
+    "patterns": [
+     "Qwen3_5ForConditionalGeneration\\.forward$"
+    ],
+    "steps": [
+     1,
+     null
+    ]
+   },
+   {
+    "stage": "S7 return",
+    "kind": "tail",
+    "patterns": [
+     "Qwen3_5ForConditionalGeneration\\.forward$"
+    ]
+   }
+  ],
+  "fixed_stages": [
+   "S1 decode",
+   "S2 tiling",
+   "S3 transfer",
+   "S4 vision",
+   "S5 prefill"
+  ],
+  "fixed_reference_seconds": 1.22,
+  "min_gap_ms": 1.0
+ },
+ "skip_requests": 0,
+ "concurrency": 1,
+ "audit": {
+  "window_seconds": 499.764411536,
+  "window": {
+   "start_ns": 15750432504,
+   "end_ns": 515514844040,
+   "concurrency": 1
+  },
+  "requests_truncated": 1,
+  "requests_in_window": 29,
+  "gpu_busy_seconds": 142.06091692700002,
+  "gpu_busy_fraction": 0.28425576861382174,
+  "idle_seconds": 357.703494609,
+  "gaps": {
+   "min_gap_seconds": 0.001,
+   "count": 338,
+   "seconds": 6.474379283,
+   "small_gaps_seconds": 351.229115326,
+   "duration": {
+    "n": 338,
+    "p50": 0.002077116,
+    "p95": 0.17840082200000001,
+    "p99": 0.229451861,
+    "mean": 0.019154968292899408,
+    "min": 0.001000014,
+    "max": 0.25510149600000004
+   }
+  },
+  "attribution": {
+   "seconds_by_cause": {
+    "decode (S1)": 0.8039168630000001,
+    "tiling (S2)": 4.687080514000001,
+    "transfer (S3)": 0.224723306,
+    "framework": 0.7357941210000001,
+    "no request in flight": 0.0011715780000000002
+   },
+   "attributed_seconds": 6.452686382,
+   "unattributed_seconds": 0.021692901,
+   "attributed_fraction": 0.9966494238209122,
+   "note": "causes may overlap (several requests at once); their sum can exceed the gaps"
+  },
+  "stages": {
+   "decode (S1)": {
+    "ranges": 30,
+    "seconds": {
+     "n": 30,
+     "p50": 0.015684417000000003,
+     "p95": 0.040378886,
+     "p99": 0.042140420000000005,
+     "mean": 0.02679722876666667,
+     "min": 0.013275776000000001,
+     "max": 0.042140420000000005
+    },
+    "kernel_seconds": {
+     "n": 30,
+     "p50": 0.0,
+     "p95": 0.0,
+     "p99": 0.0,
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "kernel_seconds_total": 0.0
+   },
+   "tiling (S2)": {
+    "ranges": 29,
+    "seconds": {
+     "n": 29,
+     "p50": 0.14944818,
+     "p95": 0.205574161,
+     "p99": 0.216536475,
+     "mean": 0.1595554295172414,
+     "min": 0.116660726,
+     "max": 0.216536475
+    },
+    "kernel_seconds": {
+     "n": 29,
+     "p50": 0.0,
+     "p95": 0.0,
+     "p99": 0.0,
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "kernel_seconds_total": 0.0
+   },
+   "transfer (S3)": {
+    "ranges": 29,
+    "seconds": {
+     "n": 29,
+     "p50": 0.017824844,
+     "p95": 0.01943315,
+     "p99": 0.019628959,
+     "mean": 0.017794134827586208,
+     "min": 0.016200799000000002,
+     "max": 0.019628959
+    },
+    "kernel_seconds": {
+     "n": 29,
+     "p50": 0.0,
+     "p95": 0.0,
+     "p99": 0.0,
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "kernel_seconds_total": 0.0
+   },
+   "vision (S4)": {
+    "ranges": 29,
+    "seconds": {
+     "n": 29,
+     "p50": 0.7034355280000001,
+     "p95": 0.707350043,
+     "p99": 0.7086377150000001,
+     "mean": 0.703348056275862,
+     "min": 0.6986379930000001,
+     "max": 0.7086377150000001
+    },
+    "kernel_seconds": {
+     "n": 29,
+     "p50": 0.6879387020000001,
+     "p95": 0.691451762,
+     "p99": 0.691624749,
+     "mean": 0.6877912730344827,
+     "min": 0.683329614,
+     "max": 0.691624749
+    },
+    "kernel_seconds_total": 19.945946918
+   },
+   "forward": {
+    "ranges": 14682,
+    "seconds": {
+     "n": 14682,
+     "p50": 0.026116133000000003,
+     "p95": 0.044623872,
+     "p99": 0.050121144000000006,
+     "mean": 0.0318918099313445,
+     "min": 0.025331246,
+     "max": 0.818073198
+    },
+    "kernel_seconds": {
+     "n": 14682,
+     "p50": 0.007619621000000001,
+     "p95": 0.007636612,
+     "p99": 0.007650466000000001,
+     "mean": 0.009581708098487945,
+     "min": 0.007428074000000001,
+     "max": 1.013147413
+    },
+    "kernel_seconds_total": 140.678638302
+   }
+  }
+ },
+ "closure": {
+  "requests": 29,
+  "requests_truncated": 1,
+  "latency_seconds": {
+   "n": 29,
+   "p50": 16.359016670000003,
+   "p95": 24.006578519,
+   "p99": 24.202452831000002,
+   "mean": 17.230601715965516,
+   "min": 10.911517136,
+   "max": 24.202452831000002
+  },
+  "stage_sum_seconds": {
+   "n": 29,
+   "p50": 4.843988408,
+   "p95": 6.671664694,
+   "p99": 6.694806545,
+   "mean": 5.056850270448276,
+   "min": 3.499425914,
+   "max": 6.694806545
+  },
+  "stage_sum_ratio": {
+   "n": 29,
+   "p50": 0.2973895182172951,
+   "p95": 0.3207093816912464,
+   "p99": 0.32273686389024037,
+   "mean": 0.29579893332021023,
+   "min": 0.2756606836747769,
+   "max": 0.32273686389024037
+  },
+  "stage_seconds": {
+   "S1 decode": {
+    "n": 29,
+    "p50": 0.037566534000000006,
+    "p95": 0.040378886,
+    "p99": 0.042140420000000005,
+    "mean": 0.027181754068965516,
+    "min": 0.013275776000000001,
+    "max": 0.042140420000000005
+   },
+   "S2 tiling": {
+    "n": 29,
+    "p50": 0.14944818,
+    "p95": 0.205574161,
+    "p99": 0.216536475,
+    "mean": 0.1595554295172414,
+    "min": 0.116660726,
+    "max": 0.216536475
+   },
+   "S3 transfer": {
+    "n": 29,
+    "p50": 0.017824844,
+    "p95": 0.01943315,
+    "p99": 0.019628959,
+    "mean": 0.017794134827586208,
+    "min": 0.016200799000000002,
+    "max": 0.019628959
+   },
+   "S4 vision": {
+    "n": 29,
+    "p50": 0.6879387020000001,
+    "p95": 0.691451762,
+    "p99": 0.691624749,
+    "mean": 0.6877912730344827,
+    "min": 0.683329614,
+    "max": 0.691624749
+   },
+   "S5 prefill": {
+    "n": 29,
+    "p50": 0.321383427,
+    "p95": 0.32195908500000003,
+    "p99": 0.32706450400000003,
+    "mean": 0.3214717154482759,
+    "min": 0.31969425300000004,
+    "max": 0.32706450400000003
+   },
+   "S6 decode": {
+    "n": 29,
+    "p50": 3.617329939,
+    "p95": 5.462933538000001,
+    "p99": 5.464558597,
+    "mean": 3.841724539172414,
+    "min": 2.3378281430000003,
+    "max": 5.464558597
+   },
+   "S7 return": {
+    "n": 29,
+    "p50": 0.001486787,
+    "p95": 0.0018953730000000001,
+    "p99": 0.002323772,
+    "mean": 0.001331424379310345,
+    "min": 0.000639697,
+    "max": 0.002323772
+   }
+  },
+  "range_kernel_seconds": {
+   "S4 vision": {
+    "min": 0.683329614,
+    "max": 0.691624749,
+    "count": 29
+   },
+   "S5 prefill": {
+    "min": 1.005657053,
+    "max": 1.013147413,
+    "count": 29
+   },
+   "S6 decode": {
+    "min": 0.007428074000000001,
+    "max": 0.010191895000000001,
+    "count": 14653
+   }
+  },
+  "fixed_stages": [
+   "S1 decode",
+   "S2 tiling",
+   "S3 transfer",
+   "S4 vision",
+   "S5 prefill"
+  ],
+  "fixed_seconds": {
+   "n": 29,
+   "p50": 1.2087711780000001,
+   "p95": 1.258544004,
+   "p99": 1.279845944,
+   "mean": 1.213794306896552,
+   "min": 1.1587040670000002,
+   "max": 1.279845944
+  },
+  "fixed_reference_seconds": 1.22,
+  "fixed_ratio_p50": 0.9907960475409837
+ }
+}

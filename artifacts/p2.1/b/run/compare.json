@@ -1,0 +1,18 @@
+{
+  "run": "artifacts/p2.1/b/run",
+  "reference": "artifacts/p1.3/e2-vllm-w4a16/2b/c32",
+  "documents_per_second": 0.8490559815472377,
+  "reference_documents_per_second": 0.8530865647454305,
+  "throughput_ratio": 0.99527529401498,
+  "window_requests_compared": 64,
+  "window_latency_ratio_median": 1.002018239534308,
+  "overhead": 0.004747134801226904,
+  "max_overhead": 0.1,
+  "overhead_above_limit": false,
+  "answers_equal": 199,
+  "answers_differ": 1,
+  "differing_sheets": [
+    "iso_a3_v1-0100042-d1"
+  ],
+  "trace_commands_ok": true
+}

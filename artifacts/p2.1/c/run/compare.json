@@ -1,0 +1,16 @@
+{
+  "run": "artifacts/p2.1/c/run",
+  "reference": "artifacts/p1.3/e0-torch-bf16/2b/c1",
+  "documents_per_second": 0.0661850457127819,
+  "reference_documents_per_second": 0.07803993613915797,
+  "throughput_ratio": 0.8480920024686225,
+  "window_requests_compared": 29,
+  "window_latency_ratio_median": 1.3223392315204052,
+  "overhead": 0.3223392315204052,
+  "max_overhead": 0.1,
+  "overhead_above_limit": true,
+  "answers_equal": 200,
+  "answers_differ": 0,
+  "differing_sheets": [],
+  "trace_commands_ok": true
+}

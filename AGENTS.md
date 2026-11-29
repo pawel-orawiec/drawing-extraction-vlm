@@ -39,7 +39,13 @@ quantization in `docs/adr/0003-engine-and-quantization.md`): PyTorch BF16
 vs vLLM BF16 vs vLLM W4A16 on the merged 2B (4B secondary); built and
 measured on `dev` (`artifacts/p1.3/`): accuracy passes, throughput and VRAM
 miss and are recorded as missed (owner, 2026-11-29); configuration frozen. `test` runs wait for `P1.0`.
-Do not start kernel work before the `P2.x` specs are accepted.
+`P2.1` (spec `docs/specs/p2-1-nsys-audit.md`, accepted): Nsight Systems
+traces of E2 at C = 1 and 32 and E0 at C = 1 on `dev`, analysed
+(`artifacts/p2.1/`): all seven gate points met. C = 32 is GPU-bound
+(99.7 % busy), the vision encoder is 59 % of the GPU time; image decode,
+tiling and transfer are not a bottleneck. Whether `P2.2` keeps its target
+is an open owner question.
+Do not start kernel work before the `P2.2` spec is accepted.
 
 ## Specification-driven workflow
 

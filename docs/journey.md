@@ -1,11 +1,11 @@
-# The P1 story so far — from a benchmark to a 2B student
+# The story so far — from a benchmark to a 2B student and its trace
 
 A plain-language account of how the project got where it is: what was
 built, what was measured, what went wrong, and what each decision rested
 on. Every number links back to a decision-log line in a spec and to a
-committed artifact; nothing here is a new claim. Status on 2026-11-28:
-`P1.0`–`P1.2` built and measured on `dev`; the `test` runs wait for the two
-`P1.0` owner tasks.
+committed artifact; nothing here is a new claim. Status on 2026-11-29:
+`P1.0`–`P1.3` built and measured on `dev`, and the `P2.1` trace audit done;
+the `test` runs wait for the two `P1.0` owner tasks.
 
 The research question: **can a small open model, fine-tuned on one RTX 3090,
 read engineering drawings (dimensions, tolerances, fits, title block, parts
@@ -111,6 +111,45 @@ so it was skipped. Every step is in the
 [P1.3 decision log](specs/p1-3-engine-quant.md#decision-log); numbers in
 [`../artifacts/p1.3/`](../artifacts/p1.3/).
 
+## P2.1: where the fixed second goes, traced
+
+P1.3 left a question: every sheet costs about 1 s that 4-bit does not
+touch, and 32 requests at once level off near 1 sheet/s. The suspects
+were the CPU image work (decode, the image processor's "dynamic tiling",
+the copy to the GPU) and the GPU's vision pass and prompt reading.
+Nsight Systems recorded the served 4-bit model at 1 and 32 requests and
+PyTorch at 1, and the image stages were also timed on their own.
+
+- **The second is GPU work.** With one request, the vision encoder takes
+  0.63 s of GPU time per sheet and reading the ≈ 5,500-token prompt
+  0.27 s; image decode, tiling and the hand-off together ≈ 0.09 s. The
+  stages add up to the measured latency (0.988) and to P1.3's fixed part
+  (0.98).
+- **At 32 requests the GPU never waits.** It is busy 99.7 % of the time;
+  the CPU stages leave 20 ms of gaps in 68 s. Each sheet needs ≈ 1.06 s of
+  GPU work, 59 % of it the vision encoder, which handles one image at a
+  time. That is the 1 sheet/s ceiling.
+- **So the image preparation is not the bottleneck.** Making it 3-5×
+  faster, as `P2.2` plans, would save ≈ 60-70 ms of a 2.9 s request and
+  nothing at 32 requests. The baseline for `P2.2` is fixed anyway
+  (622 ms for 8 sheets); whether `P2.2` should aim at the vision encoder
+  instead is an owner decision.
+
+What went wrong on the way: the first list of traced functions named the
+old vLLM model runner, so the probe saw nothing inside the engine; it was
+corrected to the V2 runner. The first analysis compared every kernel
+with every range and hung on 1.85 million kernels; it now uses binary
+search. A summed CPU-time closure came out at 0.59, because the engine
+works ahead of the GPU; stages are now counted in GPU kernel time.
+`nsys stop` closes the ranges still open, which made the last request of
+each trace look 0.1 s long; such ranges are now left out of durations
+but still bound the window. Tracing slowed PyTorch by 32 % (its decode
+loop is many small Python calls), so its CPU stage times come from the
+untraced timing. The "every second request is slower" pattern in the
+probe turned out to be the benchmark's order: clean and scan-damaged
+sheets alternate, and damaged PNGs take twice as long to decode. Every
+step is in the [P2.1 decision log](specs/p2-1-nsys-audit.md#decision-log).
+
 ## What went wrong, and how it was caught
 
 - **A silently broken adapter load.** transformers' `load_adapter` renamed
@@ -154,3 +193,4 @@ so it was skipped. Every step is in the
 | Model choice | [`adr/0002-model-family.md`](adr/0002-model-family.md) |
 | Metrics, predictions, timings | [`../artifacts/p1.2/`](../artifacts/p1.2/) |
 | Engines, 4-bit, every serving run | [`specs/p1-3-engine-quant.md`](specs/p1-3-engine-quant.md), [`../artifacts/p1.3/`](../artifacts/p1.3/) |
+| Traces, stage times, the audit | [`specs/p2-1-nsys-audit.md`](specs/p2-1-nsys-audit.md), [`../artifacts/p2.1/`](../artifacts/p2.1/) |

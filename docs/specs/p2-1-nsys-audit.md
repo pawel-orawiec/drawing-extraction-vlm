@@ -205,11 +205,11 @@ Two facts for `P2.2`, recorded here so they are not discovered late:
 - [x] `drawing-prep-bench` and `scripts/p2_1_analyze.py` tested without a
       GPU (synthetic SQLite with known gaps, fake processor); rule-1
       counts enforced; `test` refused.
-- [ ] Probe done and logged: capture mode, stage marking, overhead.
-- [ ] Traces and analysis for the configurations; the seven gate points
-      above, reported met or not.
-- [ ] `docs/journey.md` chapter; Milestone Report.
-- [ ] `ruff`, `mypy --strict`, `pytest` pass.
+- [x] Probe done and logged: capture mode, stage marking, overhead.
+- [x] Traces and analysis for the configurations; the seven gate points
+      above, reported met or not (Results).
+- [x] `docs/journey.md` chapter; Milestone Report (HQ `docs/briefing/p2-1-audit/report.md`).
+- [x] `ruff`, `mypy --strict`, `pytest` pass.
 
 ## Risks
 
@@ -236,6 +236,64 @@ Two facts for `P2.2`, recorded here so they are not discovered late:
   only a small C = 1 trace.
 - **Q3 `P2.2` baseline:** S1 + S2 + S3 for 8 sheets at 2560 px, as served?
   (Recommended.)
+
+## Results (`dev`, 2B, `rtx3090_server`)
+
+Traced runs `artifacts/p2.1/{a,b,c}/run/` (commit a180d70, clean),
+analysis `artifacts/p2.1/{a,b,c}/audit/` (commit 4d9c01a, clean), offline
+timing `artifacts/p2.1/prep-bench/`. Trace files on `/data` with their
+SHA-256 in `artifacts/p2.1/trace-sha256.txt`.
+
+| Gate point | A: E2, C = 1 | B: E2, C = 32 | C: E0, C = 1 | Met |
+|---|---|---|---|---|
+| 1. Traces with provenance | 39 timed requests, overhead +1.0 % | 65 requests (33 complete), +0.5 % | 29 requests, overhead **+32 %** (flagged) | yes |
+| 2. GPU busy | 96.1 % of 117.2 s | 99.7 % of 68.0 s | 28.4 % of 499.8 s | yes |
+| 3. Idle in gaps ≥ 1 ms attributed | 97.1 % of 3.64 s | 100 % of 0.020 s | 99.7 % of 6.47 s | yes |
+| 4. S1 / S2 / S3 per sheet, p50 / p95 / p99 | below | below | from offline timing | yes |
+| 5. Closure | S0-S7 / latency 0.988 (min 0.987); S0-S5 1.002 s = 0.982 of 1.02 s | n/a | kernel definition 0.297 (launch-bound); wall variant 0.949; S0-S5 1.209 s = 0.991 of 1.22 s | yes (on A) |
+| 6. P1.3 hypothesis | | decided: below | | yes |
+| 7. `P2.2` baseline | 621.9 ms p50 for 8 sheets (S1 + S2 + S3, vLLM path) | | | yes |
+
+**Gate point 4, the roadmap's three causes** (ms per sheet, p50 / p95 / p99;
+share = their idle-gap seconds ÷ all idle time in gaps ≥ 1 ms):
+
+| Cause | A trace (C = 1) | share of idle, C = 1 | B trace (C = 32) | share of idle, C = 32 | offline, vLLM B = 1 |
+|---|---|---|---|---|---|
+| S1 image decode | 39 / 44 / 45 | 31 % (1.13 s of 3.64 s) | 39 / 50 / 62 | 0 % | 17.8 / 39.9 / 41.2 |
+| S2 dynamic tiling | 36 / 39 / 40 | 39 % (1.43 s) | 38 / 46 / 76 | ≈ 0 (0.020 s, overlapping framework) | 46.2 / 49.2 / 53.2 |
+| S3 transfer (hand-off + copy) | 14 / 16 / 16 | 15 % (0.53 s) | not staged | 0 % | IPC encode 0.2, H2D 4.1 |
+
+S1 is two groups, not one spread: the 100 clean `dev` sheets decode in
+≈ 18 ms, the 100 scan-damaged ones (levels 1-3) in ≈ 40 ms (larger PNGs);
+the `dev` order alternates them, which is the probe's "every second
+request is slower". Idle time is small at C = 1 (3.9 % of the window) and
+nil at C = 32, so these three causes cost at most ≈ 3 % of C = 1 latency
+and nothing measurable at C = 32. "Not a bottleneck" is the result. The
+trace's S3 (14 ms) includes the ZMQ socket transfer of `pixel_values`
+between the API server and the engine core; the offline IPC number times
+the encode only.
+
+**Gate point 6, the hypothesis.** *Confirmed for the GPU, refuted for the
+CPU stages.* At C = 32 the GPU is busy 99.7 % of the window; the CPU
+stages leave 0.020 s of gaps in 68 s. The GPU does 67.9 s of work for 64
+vision passes, ≈ 1.06 s per sheet, which caps throughput near 0.94
+sheets/s. The client log agrees: completions 32-288 of the timed phase
+run at 0.954 sheets/s (P1.3's untraced run: 0.967); the run's 0.849 docs/s
+is over a window from the first timed send to the last answer, which
+holds about one request latency at each end with few completions. Of that
+GPU time the vision encoder is 40.2 s (**59 %**, 0.628 s per sheet, the
+same as at C = 1: one image per encoder call, eager, not batched across
+requests); prefill and decode share the other 41 %. At C = 1 the
+per-sheet GPU work is S4 0.627 s and S5 0.274 s (prefill in 3 chunks of
+≤ 2048 tokens), together 90 % of the 1.00 s fixed part. The stage that
+limits C = 32 throughput is the vision encoder (S4), then prefill (S5).
+
+**For `P2.2`:** its target, image batch preparation (S1 + S2 + S3), is
+CPU work that already overlaps GPU work at C = 32. A 3-5× faster
+preparation would shorten C = 1 latency by ≈ 60-70 ms of 2.87 s and
+would not raise C = 32 throughput. The gate as written stays measurable
+(baseline above); whether it is still the right target is an owner
+question (Milestone Report).
 
 ## Decision log
 
@@ -388,3 +446,16 @@ Two facts for `P2.2`, recorded here so they are not discovered late:
   command and the traced run's platform (`--run`). The first analysis
   outputs were moved to `build/p2.1/invalid/audit-first-pass/` and the
   analysis rerun.
+- 2026-11-29 finding: the bimodal S1 decode time is the sheet's scan
+  damage: all 100 clean `dev` sheets ≈ 18 ms, all 100 damaged ones
+  ≈ 40 ms (offline, per sheet); `dev` alternates them.
+- 2026-11-29 result (phase 4): all seven gate points met on `dev` (Results).
+  Gate point 5 judged on A (decision above); C's kernel-time closure is
+  0.297 by construction of the launch-bound E0 decode, its wall variant
+  0.949. Hypothesis: C = 32 throughput is capped by GPU work per sheet,
+  59 % of it the vision encoder (0.628 s per sheet); the CPU stages
+  S0-S3 are not a bottleneck (0.020 s of gaps in 68 s at C = 32).
+- 2026-11-29 question (owner, P2.2): the `P2.2` target (S1 + S2 + S3) is
+  ≈ 3 % of C = 1 latency and invisible in C = 32 throughput. Keep `P2.2`
+  as written, or re-aim it (for example at the vision encoder)? A spec
+  change for `P2.2` is the owner's decision; nothing is changed here.

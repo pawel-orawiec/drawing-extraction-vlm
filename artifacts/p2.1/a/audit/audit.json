@@ -1,0 +1,600 @@
+{
+ "spec": "docs/specs/p2-1-nsys-audit.md",
+ "trace": "build/p2.1/traces/a-20261129T092415Z.sqlite",
+ "trace_sha256": "d4e8fd706be776c16133a6d432c9fbb0d321422657d927cdfb866cd7b61e19a2",
+ "git_commit": "4d9c01a5b1814b24b75239aaf9668d31454c758e",
+ "git_dirty": false,
+ "command": [
+  "scripts/p2_1_analyze.py",
+  "build/p2.1/traces/a-20261129T092415Z.sqlite",
+  "artifacts/p2.1/a/audit",
+  "--closure",
+  "--run",
+  "artifacts/p2.1/a/run"
+ ],
+ "traced_run": {
+  "dir": "artifacts/p2.1/a/run",
+  "platform": "rtx3090_server",
+  "git_commit": "a180d7089a91dfb90db6fbae9ac64eab49475240",
+  "engine": {
+   "engine": "vllm",
+   "engine_version": {
+    "vllm": "0.33.0"
+   },
+   "served_model": "student",
+   "options": {
+    "temperature": 0,
+    "max_tokens": 4096
+   },
+   "chat_template_kwargs": {
+    "enable_thinking": false
+   },
+   "server": {
+    "pid": 1376275,
+    "port": 8013,
+    "checkpoint": "build/p1.3/ckpt/qwen3.5-2b-r1-merged-w4a16",
+    "max_num_seqs": 1,
+    "max_model_len": 9728,
+    "kv_cache_memory_bytes": 179583796,
+    "vllm_reported_max_concurrency": 1.24,
+    "version": {
+     "version": "0.33.0"
+    },
+    "env": {
+     "VLLM_USE_FLASHINFER_SAMPLER": "0"
+    },
+    "argv": [
+     "vllm",
+     "serve",
+     "build/p1.3/ckpt/qwen3.5-2b-r1-merged-w4a16",
+     "--served-model-name",
+     "student",
+     "--port",
+     "8013",
+     "--dtype",
+     "bfloat16",
+     "--max-model-len",
+     "9728",
+     "--max-num-seqs",
+     "1",
+     "--no-enable-prefix-caching",
+     "--kv-cache-memory-bytes",
+     "179583796",
+     "--limit-mm-per-prompt",
+     "{\"image\": 1}"
+    ]
+   }
+  },
+  "checkpoint": {
+   "path": "build/p1.3/ckpt/qwen3.5-2b-r1-merged-w4a16",
+   "card": {
+    "kind": "w4a16_checkpoint",
+    "source_checkpoint": "build/p1.3/ckpt/qwen3.5-2b-r1-merged",
+    "source_model_sha256": "5ceef1468bf32b0a210f61711ec57a99441be9a372e5918623b5c1871cde2013",
+    "method": "llm-compressor oneshot GPTQModifier, scheme W4A16 (INT4 weights, symmetric, group 128, BF16 activations), compressed-tensors format",
+    "recipe": {
+     "targets": "Linear",
+     "scheme": "W4A16",
+     "ignore": [
+      "lm_head",
+      "re:.*visual.*",
+      "re:.*embed_tokens$",
+      "re:.*linear_attn.*",
+      "re:^mtp.*"
+     ]
+    },
+    "sequential_targets": [
+     "Qwen3_5DecoderLayer"
+    ],
+    "calibration": {
+     "dataset": "build/p1.3/calib-v1",
+     "samples": 256,
+     "seeds": {
+      "train": [
+       1500000,
+       1500128
+      ],
+      "val": [
+       1500128,
+       1500129
+      ]
+     },
+     "contamination_guard": {
+      "lock": "benchmarks/frozen/p1.0-synthetic-v1.lock.json",
+      "lock_benchmark_version": "p1.0-synthetic-v1",
+      "seed_overlap": 0,
+      "hash_overlap": 0
+     },
+     "long_side_px": 2560,
+     "prompt": "extract-v3",
+     "prompt_sha256": "691731e737d743a0949d5dbb5ea935aa4832146191dce640f409ba365c7a124c",
+     "content": "image + prompt + generator answer (assistant turn)"
+    },
+    "seconds": 1025.3,
+    "versions": {
+     "llmcompressor": "0.15.0",
+     "compressed-tensors": "0.20.1",
+     "torch": "2.14.0+cu130",
+     "transformers": "5.20.2"
+    },
+    "files_sha256": {
+     "LICENSE": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+     "chat_template.jinja": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80",
+     "config.json": "d1f679d32d2878aa3db0ba80326eaaea4c70214d1398606c5067b213498ba95a",
+     "generation_config.json": "e1b6129cc934dbc0a6e8f5fbc279e69cbc50d116a92ceb843db9caa68d40ffd0",
+     "model.safetensors.index.json": "68f21647079b4bc4fdc9e67f9b7243df0ae034c00590dbcad3478de96f261a80",
+     "model_backbone.safetensors": "3289bd772204854fcbf77d7d8aad0fa766964b1fd8310943cd598f186ff91a5d",
+     "model_mtp.safetensors": "ce434a6f56d1d0566f1b7275b3c1f4ef3060fa422d0ff053943a9cfa609e317b",
+     "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+     "processor_config.json": "bfbc24af59a3e73a9cd0653b8d4ae758dfaec4e3e6c15dfb1c6c8ee8d5683c85",
+     "recipe.yaml": "01dc9b80a4acd0a32abe9d09269b4ce5b7157a2b078b302f5fd81d8b09456305",
+     "tokenizer.json": "a5cd9732badce41de57e6efce8302930ded1c1188c5f81feb2bd6c24c4a1941f",
+     "tokenizer_config.json": "44d30b6b485384681a21b3de5073e58439aab66cb650f30f2d3d1073da429af0"
+    },
+    "git_commit": "3b285b315d67e4bd2cbf61dab82de54f483deec7",
+    "git_dirty": false,
+    "host": {
+     "machine": "x86_64",
+     "python": "3.12.3"
+    },
+    "command": [
+     "scripts/p1_3_quantize.py",
+     "build/p1.3/ckpt/qwen3.5-2b-r1-merged",
+     "build/p1.3/calib-v1",
+     "build/p1.3/ckpt/qwen3.5-2b-r1-merged-w4a16"
+    ]
+   }
+  },
+  "concurrency": 1,
+  "split": "dev"
+ },
+ "config": {
+  "_note": "Range names as nsys Python function tracing writes them, corrected after the probe (spec P2.1, Method 1): vLLM 0.33.0 serves with the V2 model runner (vllm.v1.worker.gpu) and async scheduling (step_with_batch_queue). MsgpackDecoder.decode also runs once per output step in the API server, so 'transfer (S3)' includes output hand-off. Stages must not nest for the C = 1 closure. Derived intervals: S0 includes the HTTP body arriving (client send start to the server's json.loads); S3 includes the inter-process hand-off (API server msgpack encode end to engine core preprocess_add_request start: ZMQ copy, no Python function).",
+  "request": [
+   "VllmEngine\\.send$"
+  ],
+  "causes": {
+   "request parse (S0)": [
+    "^json\\.loads$",
+    {
+     "from": "VllmEngine\\.send$",
+     "from_edge": "start",
+     "to": "^json\\.loads$"
+    }
+   ],
+   "decode (S1)": [
+    "MediaConnector\\._load_data_url$",
+    "ImageMediaIO\\.load_base64$"
+   ],
+   "chat template (S2)": [
+    "safe_apply_chat_template$"
+   ],
+   "tiling (S2)": [
+    "BaseRenderer\\._process_multimodal$"
+   ],
+   "transfer (S3)": [
+    "MsgpackEncoder\\.encode$",
+    "MsgpackDecoder\\.decode$",
+    {
+     "from": "MsgpackEncoder\\.encode$",
+     "to": "EngineCore\\.preprocess_add_request$"
+    }
+   ],
+   "framework": [
+    "EngineCore\\.(step|step_with_batch_queue|add_request|preprocess_add_request)$",
+    "OutputProcessor\\.process_outputs$",
+    "InputProcessor\\.process_inputs$"
+   ]
+  },
+  "stages": {
+   "decode (S1)": [
+    "ImageMediaIO\\.load_base64$"
+   ],
+   "tiling (S2)": [
+    "BaseRenderer\\._process_multimodal$"
+   ],
+   "vision (S4)": [
+    "EncoderRunner\\.execute_mm_encoder$"
+   ],
+   "model step": [
+    "GPUModelRunner\\.execute_model$"
+   ],
+   "sample": [
+    "GPUModelRunner\\.sample_tokens$"
+   ]
+  },
+  "min_gap_ms": 1.0,
+  "closure": [
+   {
+    "stage": "S0 request",
+    "kind": "ranges",
+    "patterns": [
+     "^json\\.loads$",
+     {
+      "from": "VllmEngine\\.send$",
+      "from_edge": "start",
+      "to": "^json\\.loads$"
+     }
+    ]
+   },
+   {
+    "stage": "S1 decode",
+    "kind": "ranges",
+    "patterns": [
+     "MediaConnector\\._load_data_url$"
+    ]
+   },
+   {
+    "stage": "S2 tiling",
+    "kind": "ranges",
+    "patterns": [
+     "safe_apply_chat_template$",
+     "BaseRenderer\\._process_multimodal$"
+    ]
+   },
+   {
+    "stage": "S3 transfer",
+    "kind": "ranges",
+    "patterns": [
+     "InputProcessor\\.process_inputs$",
+     "MsgpackEncoder\\.encode$",
+     {
+      "from": "MsgpackEncoder\\.encode$",
+      "to": "EngineCore\\.preprocess_add_request$"
+     },
+     "EngineCore\\.preprocess_add_request$"
+    ]
+   },
+   {
+    "stage": "S4 vision",
+    "kind": "kernels",
+    "patterns": [
+     "EncoderRunner\\.execute_mm_encoder$"
+    ]
+   },
+   {
+    "stage": "S5 prefill",
+    "kind": "kernels",
+    "patterns": [
+     "GPUModelRunner\\.execute_model$",
+     "GPUModelRunner\\.sample_tokens$"
+    ],
+    "steps": [
+     0,
+     3
+    ],
+    "minus": [
+     "S4 vision"
+    ]
+   },
+   {
+    "stage": "S6 decode",
+    "kind": "kernels",
+    "patterns": [
+     "GPUModelRunner\\.execute_model$",
+     "GPUModelRunner\\.sample_tokens$"
+    ],
+    "steps": [
+     3,
+     null
+    ]
+   },
+   {
+    "stage": "S7 return",
+    "kind": "tail",
+    "patterns": [
+     "GPUModelRunner\\.execute_model$",
+     "GPUModelRunner\\.sample_tokens$"
+    ]
+   }
+  ],
+  "fixed_stages": [
+   "S0 request",
+   "S1 decode",
+   "S2 tiling",
+   "S3 transfer",
+   "S4 vision",
+   "S5 prefill"
+  ],
+  "fixed_reference_seconds": 1.02,
+  "_closure_note": "S5 = the first 3 model steps of each request: vLLM 0.33.0 on a 24 GB GPU uses a 2048-token chunk (arg_utils default for the API server), so 5552 prompt tokens prefill in 3 steps; range_kernel_seconds shows the split. GPU stages count kernel time (spec Definitions); memcpy time is not in a stage. Reference 1.02 s = P1.3 E2 2B fixed part."
+ },
+ "skip_requests": 0,
+ "concurrency": 1,
+ "audit": {
+  "window_seconds": 117.19131523,
+  "window": {
+   "start_ns": 2445011110,
+   "end_ns": 119636326340,
+   "concurrency": 1
+  },
+  "requests_truncated": 1,
+  "requests_in_window": 39,
+  "gpu_busy_seconds": 112.60084906,
+  "gpu_busy_fraction": 0.9608292972820491,
+  "idle_seconds": 4.59046617,
+  "gaps": {
+   "min_gap_seconds": 0.001,
+   "count": 93,
+   "seconds": 3.6365523970000004,
+   "small_gaps_seconds": 0.953913773,
+   "duration": {
+    "n": 93,
+    "p50": 0.003348025,
+    "p95": 0.107178967,
+    "p99": 0.11151664100000001,
+    "mean": 0.039102713946236566,
+    "min": 0.0010000710000000002,
+    "max": 0.11151664100000001
+   }
+  },
+  "attribution": {
+   "seconds_by_cause": {
+    "request parse (S0)": 0.22216807400000002,
+    "decode (S1)": 1.128186512,
+    "chat template (S2)": 0.009840145,
+    "tiling (S2)": 1.4284814860000001,
+    "transfer (S3)": 0.533898948,
+    "framework": 0.213952783,
+    "no request in flight": 0.0
+   },
+   "attributed_seconds": 3.53053294,
+   "unattributed_seconds": 0.10601945700000001,
+   "attributed_fraction": 0.9708461626766436,
+   "note": "causes may overlap (several requests at once); their sum can exceed the gaps"
+  },
+  "stages": {
+   "decode (S1)": {
+    "ranges": 40,
+    "seconds": {
+     "n": 40,
+     "p50": 0.018000190000000003,
+     "p95": 0.042162571,
+     "p99": 0.044581596,
+     "mean": 0.0282466367,
+     "min": 0.014715974000000001,
+     "max": 0.044581596
+    },
+    "kernel_seconds": {
+     "n": 40,
+     "p50": 0.0,
+     "p95": 0.0,
+     "p99": 0.0,
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "kernel_seconds_total": 0.0
+   },
+   "tiling (S2)": {
+    "ranges": 40,
+    "seconds": {
+     "n": 40,
+     "p50": 0.035392461,
+     "p95": 0.038455783,
+     "p99": 0.039301108,
+     "mean": 0.03571203715,
+     "min": 0.033817650000000005,
+     "max": 0.039301108
+    },
+    "kernel_seconds": {
+     "n": 40,
+     "p50": 0.0,
+     "p95": 0.0,
+     "p99": 0.0,
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "kernel_seconds_total": 0.0
+   },
+   "vision (S4)": {
+    "ranges": 40,
+    "seconds": {
+     "n": 40,
+     "p50": 0.01726927,
+     "p95": 0.018720089000000002,
+     "p99": 0.021427384,
+     "mean": 0.01759786565,
+     "min": 0.016686558,
+     "max": 0.021427384
+    },
+    "kernel_seconds": {
+     "n": 40,
+     "p50": 0.6266465440000001,
+     "p95": 0.6272870660000001,
+     "p99": 0.6312290340000001,
+     "mean": 0.61178527875,
+     "min": 0.028922565,
+     "max": 0.6312290340000001
+    },
+    "kernel_seconds_total": 24.47141115
+   },
+   "model step": {
+    "ranges": 20297,
+    "seconds": {
+     "n": 20297,
+     "p50": 0.001470025,
+     "p95": 0.0017117290000000002,
+     "p99": 0.00306746,
+     "mean": 0.002844229100704538,
+     "min": 0.00011578700000000001,
+     "max": 0.61436327
+    },
+    "kernel_seconds": {
+     "n": 20297,
+     "p50": 0.0026481440000000003,
+     "p95": 0.002657233,
+     "p99": 0.002676499,
+     "mean": 0.00435208011661822,
+     "min": 0.0,
+     "max": 0.727152793
+    },
+    "kernel_seconds_total": 88.33417012700001
+   },
+   "sample": {
+    "ranges": 20258,
+    "seconds": {
+     "n": 20258,
+     "p50": 0.0004964710000000001,
+     "p95": 0.000625262,
+     "p99": 0.0007256000000000001,
+     "mean": 0.000530196222282555,
+     "min": 0.00046925000000000005,
+     "max": 0.0029777410000000003
+    },
+    "kernel_seconds": {
+     "n": 20258,
+     "p50": 0.001184233,
+     "p95": 0.001186217,
+     "p99": 0.0012032730000000001,
+     "mean": 0.0011848938257478527,
+     "min": 0.001182184,
+     "max": 0.004036125000000001
+    },
+    "kernel_seconds_total": 24.003579122
+   }
+  }
+ },
+ "closure": {
+  "requests": 39,
+  "requests_truncated": 1,
+  "latency_seconds": {
+   "n": 39,
+   "p50": 2.8652124800000003,
+   "p95": 3.8754486420000003,
+   "p99": 3.9101408810000002,
+   "mean": 3.001896874564103,
+   "min": 2.176275437,
+   "max": 3.9101408810000002
+  },
+  "stage_sum_seconds": {
+   "n": 39,
+   "p50": 2.8328602870000004,
+   "p95": 3.8295297080000004,
+   "p99": 3.866139747,
+   "mean": 2.966335620692308,
+   "min": 2.1517180230000004,
+   "max": 3.866139747
+  },
+  "stage_sum_ratio": {
+   "n": 39,
+   "p50": 0.988277396834452,
+   "p95": 0.9887469185026533,
+   "p99": 0.9889114801322355,
+   "mean": 0.9881660975112505,
+   "min": 0.9866476972286945,
+   "max": 0.9889114801322355
+  },
+  "stage_seconds": {
+   "S0 request": {
+    "n": 39,
+    "p50": 0.012311658000000001,
+    "p95": 0.015136372,
+    "p99": 0.016279815,
+    "mean": 0.007455988358974359,
+    "min": 0.000749636,
+    "max": 0.016279815
+   },
+   "S1 decode": {
+    "n": 39,
+    "p50": 0.038957594000000005,
+    "p95": 0.044270973000000005,
+    "p99": 0.045115547000000006,
+    "mean": 0.02884211548717949,
+    "min": 0.014736883000000001,
+    "max": 0.045115547000000006
+   },
+   "S2 tiling": {
+    "n": 39,
+    "p50": 0.035702353,
+    "p95": 0.038840153,
+    "p99": 0.039543251,
+    "mean": 0.035974038205128206,
+    "min": 0.03404167,
+    "max": 0.039543251
+   },
+   "S3 transfer": {
+    "n": 39,
+    "p50": 0.013583241000000001,
+    "p95": 0.015531043000000001,
+    "p99": 0.015750953,
+    "mean": 0.013608369692307692,
+    "min": 0.011949469,
+    "max": 0.015750953
+   },
+   "S4 vision": {
+    "n": 39,
+    "p50": 0.6266700510000001,
+    "p95": 0.627683034,
+    "p99": 0.6312290340000001,
+    "mean": 0.6267304765384616,
+    "min": 0.625850429,
+    "max": 0.6312290340000001
+   },
+   "S5 prefill": {
+    "n": 39,
+    "p50": 0.273929662,
+    "p95": 0.27432580900000003,
+    "p99": 0.274345436,
+    "mean": 0.27398952156410256,
+    "min": 0.273814546,
+    "max": 0.274345436
+   },
+   "S6 decode": {
+    "n": 39,
+    "p50": 1.8386758220000001,
+    "p95": 2.862154922,
+    "p99": 2.862724171,
+    "mean": 1.9797351108461538,
+    "min": 1.1840668730000001,
+    "max": 2.862724171
+   },
+   "S7 return": {
+    "n": 39,
+    "p50": 0.0,
+    "p95": 0.0,
+    "p99": 0.0,
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   }
+  },
+  "range_kernel_seconds": {
+   "S4 vision": {
+    "min": 0.625850429,
+    "max": 0.6312290340000001,
+    "count": 39
+   },
+   "S5 prefill": {
+    "min": 0.0011868240000000002,
+    "max": 0.727152793,
+    "count": 234
+   },
+   "S6 decode": {
+    "min": 0.0,
+    "max": 0.004574845,
+    "count": 40321
+   }
+  },
+  "fixed_stages": [
+   "S0 request",
+   "S1 decode",
+   "S2 tiling",
+   "S3 transfer",
+   "S4 vision",
+   "S5 prefill"
+  ],
+  "fixed_seconds": {
+   "n": 39,
+   "p50": 1.001869223,
+   "p95": 1.0077674730000001,
+   "p99": 1.0133741550000002,
+   "mean": 0.9866005098461539,
+   "min": 0.964031975,
+   "max": 1.0133741550000002
+  },
+  "fixed_reference_seconds": 1.02,
+  "fixed_ratio_p50": 0.9822247284313724
+ }
+}
