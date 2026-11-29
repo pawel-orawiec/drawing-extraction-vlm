@@ -1,6 +1,6 @@
 # Spec P2.1 — Nsight Systems bottleneck audit
 
-**Status:** proposed 2026-11-29 (draft for the owner; Q1–Q3 open).
+**Status:** accepted 2026-11-29 (owner, Q1–Q3 answered as proposed).
 Unattended GPU runs still need an approved Plan Brief.
 **Parent:** [`docs/roadmap.md`](../roadmap.md) gate `P2.1`; the served
 configuration is the one frozen in [`p1-3-engine-quant.md`](p1-3-engine-quant.md)
@@ -201,7 +201,7 @@ Two facts for `P2.2`, recorded here so they are not discovered late:
 
 ## Acceptance
 
-- [ ] Spec accepted by the owner (Q1–Q3).
+- [x] Spec accepted by the owner (Q1–Q3).
 - [ ] `drawing-prep-bench` and `scripts/p2_1_analyze.py` tested without a
       GPU (synthetic SQLite with known gaps, fake processor); rule-1
       counts enforced; `test` refused.
@@ -241,3 +241,6 @@ Two facts for `P2.2`, recorded here so they are not discovered late:
 
 - 2026-11-29 decision: P2.1 starts as a spec while `P1.0` owner tasks are
   open (owner, in session). It uses `dev` only.
+- 2026-11-29 decision (owner): spec accepted; Q1 configurations A + B + C;
+  Q2 traces on `/data` with SHA-256, attached to the release at `P1.4`;
+  Q3 `P2.2` baseline = S1 + S2 + S3 for 8 sheets at 2560 px, as served.
