@@ -36,7 +36,9 @@ log 2026-11-28), the 4B is the comparison. `docs/journey.md` is the
 plain-language story of the route; update it when a gate part ends.
 `P1.3` (spec `docs/specs/p1-3-engine-quant.md`, accepted; engine and
 quantization in `docs/adr/0003-engine-and-quantization.md`): PyTorch BF16
-vs vLLM BF16 vs vLLM W4A16 on the merged 2B (4B secondary); not built yet.
+vs vLLM BF16 vs vLLM W4A16 on the merged 2B (4B secondary); built and
+measured on `dev` (`artifacts/p1.3/`): accuracy passes, throughput and VRAM
+miss; the owner decides how the gate proceeds. `test` runs wait for `P1.0`.
 Do not start kernel work before the `P2.x` specs are accepted.
 
 ## Specification-driven workflow
