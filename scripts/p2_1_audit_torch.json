@@ -1,5 +1,5 @@
 {
-  "_note": "E0 (PyTorch, configuration C). PIL decodes lazily, so S1 is the convert call. Confirmed or corrected in the probe.",
+  "_note": "E0 (PyTorch BF16, configuration C), in-process: no S0 and no inter-process hand-off. PIL decodes lazily, so S1 is the convert call. One forward call per generated token; the first is the prefill with the vision encoder inside.",
   "request": ["TorchBatchEngine\\.send$"],
   "causes": {
     "decode (S1)": ["Image\\.convert$"],
@@ -11,8 +11,19 @@
     "decode (S1)": ["Image\\.convert$"],
     "tiling (S2)": ["ProcessorMixin\\.apply_chat_template$"],
     "transfer (S3)": ["BatchFeature\\.to$"],
-    "generate": ["GenerationMixin\\.generate$"]
+    "vision (S4)": ["Qwen3_5Model\\.get_image_features$"],
+    "forward": ["Qwen3_5ForConditionalGeneration\\.forward$"]
   },
-  "closure_stages": ["decode (S1)", "tiling (S2)", "transfer (S3)", "generate"],
+  "closure": [
+    {"stage": "S1 decode", "kind": "ranges", "patterns": ["Image\\.convert$"]},
+    {"stage": "S2 tiling", "kind": "ranges", "patterns": ["ProcessorMixin\\.apply_chat_template$"]},
+    {"stage": "S3 transfer", "kind": "ranges", "patterns": ["BatchFeature\\.to$"]},
+    {"stage": "S4 vision", "kind": "kernels", "patterns": ["Qwen3_5Model\\.get_image_features$"]},
+    {"stage": "S5 prefill", "kind": "kernels", "patterns": ["Qwen3_5ForConditionalGeneration\\.forward$"], "steps": [0, 1], "minus": ["S4 vision"]},
+    {"stage": "S6 decode", "kind": "kernels", "patterns": ["Qwen3_5ForConditionalGeneration\\.forward$"], "steps": [1, null]},
+    {"stage": "S7 return", "kind": "tail", "patterns": ["Qwen3_5ForConditionalGeneration\\.forward$"]}
+  ],
+  "fixed_stages": ["S1 decode", "S2 tiling", "S3 transfer", "S4 vision", "S5 prefill"],
+  "fixed_reference_seconds": 1.22,
   "min_gap_ms": 1.0
 }

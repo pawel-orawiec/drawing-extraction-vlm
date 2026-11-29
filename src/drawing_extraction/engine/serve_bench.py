@@ -433,14 +433,16 @@ class TraceWindow:
     clock: Callable[[], float] = time.perf_counter
     events: list[dict[str, Any]] = field(default_factory=list)
     _threads: list[threading.Thread] = field(default_factory=list)
+    _started: threading.Event = field(default_factory=threading.Event)
+    _lock: threading.Lock = field(default_factory=threading.Lock)
 
     def __post_init__(self) -> None:
         if self.after < 1 or self.count < 1:
             raise ServeBenchError("trace window needs after >= 1 and count >= 1")
 
-    def _run(self, which: str, cmd: Sequence[str], wait: threading.Thread | None) -> None:
-        if wait is not None:
-            wait.join()  # stop never overtakes a slow start
+    def _run(self, which: str, cmd: Sequence[str]) -> None:
+        if which == "stop":
+            self._started.wait()  # the stop never overtakes the start
         t0 = self.clock()
         proc = subprocess.run(list(cmd), capture_output=True, text=True, check=False)
         self.events.append(
@@ -453,6 +455,8 @@ class TraceWindow:
                 "stderr": proc.stderr[-500:],
             }
         )
+        if which == "start":
+            self._started.set()
 
     def __call__(self, done: int) -> None:
         if done == self.after:
@@ -461,13 +465,15 @@ class TraceWindow:
             which, cmd = "stop", self.stop
         else:
             return
-        wait = self._threads[0] if which == "stop" and self._threads else None
-        t = threading.Thread(target=self._run, args=(which, cmd, wait))
+        t = threading.Thread(target=self._run, args=(which, cmd))
+        with self._lock:
+            self._threads.append(t)
         t.start()
-        self._threads.append(t)
 
     def join(self) -> None:
-        for t in self._threads:
+        with self._lock:
+            threads = list(self._threads)
+        for t in threads:
             t.join()
 
     def check(self, timed: int) -> None:

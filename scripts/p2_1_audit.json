@@ -1,22 +1,39 @@
 {
-  "_note": "Range names as nsys Python function tracing writes them; confirmed or corrected in the probe (spec P2.1, Method 1). Stages must not nest for the C = 1 closure.",
+  "_note": "Range names as nsys Python function tracing writes them, corrected after the probe (spec P2.1, Method 1): vLLM 0.33.0 serves with the V2 model runner (vllm.v1.worker.gpu) and async scheduling (step_with_batch_queue). MsgpackDecoder.decode also runs once per output step in the API server, so 'transfer (S3)' includes output hand-off. Stages must not nest for the C = 1 closure. Derived intervals: S0 includes the HTTP body arriving (client send start to the server's json.loads); S3 includes the inter-process hand-off (API server msgpack encode end to engine core preprocess_add_request start: ZMQ copy, no Python function).",
   "request": [
     "VllmEngine\\.send$"
   ],
   "causes": {
+    "request parse (S0)": [
+      "^json\\.loads$",
+      {
+        "from": "VllmEngine\\.send$",
+        "from_edge": "start",
+        "to": "^json\\.loads$"
+      }
+    ],
     "decode (S1)": [
+      "MediaConnector\\._load_data_url$",
       "ImageMediaIO\\.load_base64$"
+    ],
+    "chat template (S2)": [
+      "safe_apply_chat_template$"
     ],
     "tiling (S2)": [
       "BaseRenderer\\._process_multimodal$"
     ],
     "transfer (S3)": [
       "MsgpackEncoder\\.encode$",
-      "MsgpackDecoder\\.decode$"
+      "MsgpackDecoder\\.decode$",
+      {
+        "from": "MsgpackEncoder\\.encode$",
+        "to": "EngineCore\\.preprocess_add_request$"
+      }
     ],
     "framework": [
-      "EngineCore\\.(step|add_request|preprocess_add_request)$",
-      "OutputProcessor\\.process_outputs$"
+      "EngineCore\\.(step|step_with_batch_queue|add_request|preprocess_add_request)$",
+      "OutputProcessor\\.process_outputs$",
+      "InputProcessor\\.process_inputs$"
     ]
   },
   "stages": {
@@ -27,16 +44,108 @@
       "BaseRenderer\\._process_multimodal$"
     ],
     "vision (S4)": [
-      "GPUModelRunner\\._execute_mm_encoder$"
+      "EncoderRunner\\.execute_mm_encoder$"
     ],
     "model step": [
       "GPUModelRunner\\.execute_model$"
+    ],
+    "sample": [
+      "GPUModelRunner\\.sample_tokens$"
     ]
   },
   "min_gap_ms": 1.0,
-  "closure_stages": [
-    "decode (S1)",
-    "tiling (S2)",
-    "model step"
-  ]
+  "closure": [
+    {
+      "stage": "S0 request",
+      "kind": "ranges",
+      "patterns": [
+        "^json\\.loads$",
+        {
+          "from": "VllmEngine\\.send$",
+          "from_edge": "start",
+          "to": "^json\\.loads$"
+        }
+      ]
+    },
+    {
+      "stage": "S1 decode",
+      "kind": "ranges",
+      "patterns": [
+        "MediaConnector\\._load_data_url$"
+      ]
+    },
+    {
+      "stage": "S2 tiling",
+      "kind": "ranges",
+      "patterns": [
+        "safe_apply_chat_template$",
+        "BaseRenderer\\._process_multimodal$"
+      ]
+    },
+    {
+      "stage": "S3 transfer",
+      "kind": "ranges",
+      "patterns": [
+        "InputProcessor\\.process_inputs$",
+        "MsgpackEncoder\\.encode$",
+        {
+          "from": "MsgpackEncoder\\.encode$",
+          "to": "EngineCore\\.preprocess_add_request$"
+        },
+        "EngineCore\\.preprocess_add_request$"
+      ]
+    },
+    {
+      "stage": "S4 vision",
+      "kind": "kernels",
+      "patterns": [
+        "EncoderRunner\\.execute_mm_encoder$"
+      ]
+    },
+    {
+      "stage": "S5 prefill",
+      "kind": "kernels",
+      "patterns": [
+        "GPUModelRunner\\.execute_model$",
+        "GPUModelRunner\\.sample_tokens$"
+      ],
+      "steps": [
+        0,
+        3
+      ],
+      "minus": [
+        "S4 vision"
+      ]
+    },
+    {
+      "stage": "S6 decode",
+      "kind": "kernels",
+      "patterns": [
+        "GPUModelRunner\\.execute_model$",
+        "GPUModelRunner\\.sample_tokens$"
+      ],
+      "steps": [
+        3,
+        null
+      ]
+    },
+    {
+      "stage": "S7 return",
+      "kind": "tail",
+      "patterns": [
+        "GPUModelRunner\\.execute_model$",
+        "GPUModelRunner\\.sample_tokens$"
+      ]
+    }
+  ],
+  "fixed_stages": [
+    "S0 request",
+    "S1 decode",
+    "S2 tiling",
+    "S3 transfer",
+    "S4 vision",
+    "S5 prefill"
+  ],
+  "fixed_reference_seconds": 1.02,
+  "_closure_note": "S5 = the first 3 model steps of each request: vLLM 0.33.0 on a 24 GB GPU uses a 2048-token chunk (arg_utils default for the API server), so 5552 prompt tokens prefill in 3 steps; range_kernel_seconds shows the split. GPU stages count kernel time (spec Definitions); memcpy time is not in a stage. Reference 1.02 s = P1.3 E2 2B fixed part."
 }

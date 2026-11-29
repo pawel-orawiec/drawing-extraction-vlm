@@ -85,8 +85,29 @@ def main(argv: list[str] | None = None) -> int:
         )
     if "closure" in result and result["closure"].get("requests"):
         c = result["closure"]
-        lines += ["", f"Closure (C = 1): stage sum / latency p50 {c['stage_sum_ratio']['p50']:.3f} "
-                  f"over {c['requests']} requests."]  # fmt: skip
+        lines += [
+            "",
+            f"Closure (C = 1), {c['requests']} requests: latency p50 "
+            f"{c['latency_seconds']['p50']:.3f} s; stage sum / latency p50 "
+            f"{c['stage_sum_ratio']['p50']:.3f} (p5..p95 not shown; see audit.json).",
+            "",
+            "| Closure stage | p50 s | p95 s | p99 s |",
+            "|---|---|---|---|",
+        ]
+        for name, v in c["stage_seconds"].items():
+            lines.append(f"| {name} | {fmt(v['p50'])} | {fmt(v['p95'])} | {fmt(v['p99'])} |")
+        if "fixed_seconds" in c:
+            ratio = c.get("fixed_ratio_p50")
+            lines += [
+                "",
+                f"Fixed part ({' + '.join(c['fixed_stages'])}): p50 "
+                f"{c['fixed_seconds']['p50']:.3f} s"
+                + (
+                    f", {ratio:.3f} of the P1.3 reference {c['fixed_reference_seconds']} s."
+                    if ratio is not None
+                    else "."
+                ),
+            ]
     (args.output / "audit.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
     return 0

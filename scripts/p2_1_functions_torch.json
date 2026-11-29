@@ -3,5 +3,6 @@
   {"domain": "p2.1", "module": "PIL.Image", "functions": ["Image.convert"]},
   {"domain": "p2.1", "module": "transformers.processing_utils", "functions": ["ProcessorMixin.apply_chat_template"]},
   {"domain": "p2.1", "module": "transformers.feature_extraction_utils", "functions": ["BatchFeature.to"]},
-  {"domain": "p2.1", "module": "transformers.generation.utils", "functions": ["GenerationMixin.generate"]}
+  {"domain": "p2.1", "module": "transformers.generation.utils", "functions": ["GenerationMixin.generate"]},
+  {"domain": "p2.1", "module": "transformers.models.qwen3_5.modeling_qwen3_5", "functions": ["Qwen3_5Model.get_image_features", "Qwen3_5ForConditionalGeneration.forward"]}
 ]

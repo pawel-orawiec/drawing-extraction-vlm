@@ -3,7 +3,12 @@
   {"domain": "p2.1", "module": "vllm.multimodal.media.image", "functions": ["ImageMediaIO.load_base64"]},
   {"domain": "p2.1", "module": "vllm.renderers.base", "functions": ["BaseRenderer._process_multimodal"]},
   {"domain": "p2.1", "module": "vllm.v1.serial_utils", "functions": ["MsgpackEncoder.encode", "MsgpackDecoder.decode"]},
-  {"domain": "p2.1", "module": "vllm.v1.engine.core", "functions": ["EngineCore.step", "EngineCore.add_request", "EngineCore.preprocess_add_request"]},
-  {"domain": "p2.1", "module": "vllm.v1.worker.gpu_model_runner", "functions": ["GPUModelRunner.execute_model", "GPUModelRunner._execute_mm_encoder", "GPUModelRunner.sample_tokens"]},
-  {"domain": "p2.1", "module": "vllm.v1.engine.output_processor", "functions": ["OutputProcessor.process_outputs"]}
+  {"domain": "p2.1", "module": "vllm.v1.engine.core", "functions": ["EngineCore.step", "EngineCore.step_with_batch_queue", "EngineCore.add_request", "EngineCore.preprocess_add_request"]},
+  {"domain": "p2.1", "module": "vllm.v1.engine.output_processor", "functions": ["OutputProcessor.process_outputs"]},
+  {"domain": "p2.1", "module": "vllm.v1.worker.gpu.model_runner", "functions": ["GPUModelRunner.execute_model", "GPUModelRunner.sample_tokens", "GPUModelRunner.prepare_inputs"]},
+  {"domain": "p2.1", "module": "vllm.v1.worker.gpu.mm.encoder_runner", "functions": ["EncoderRunner.prepare_mm_inputs", "EncoderRunner.execute_mm_encoder"]},
+  {"domain": "p2.1", "module": "vllm.renderers.hf", "functions": ["safe_apply_chat_template"]},
+  {"domain": "p2.1", "module": "vllm.multimodal.media.connector", "functions": ["MediaConnector._load_data_url"]},
+  {"domain": "p2.1", "module": "vllm.v1.engine.input_processor", "functions": ["InputProcessor.process_inputs"]},
+  {"domain": "p2.1", "module": "json", "functions": ["loads"]}
 ]

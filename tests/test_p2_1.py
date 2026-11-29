@@ -286,3 +286,59 @@ def test_shipped_torch_config_parses() -> None:
     root = Path(__file__).parents[1] / "scripts"
     config = na.AuditConfig.from_json(json.loads((root / "p2_1_audit_torch.json").read_text()))
     assert set(config.closure_stages or []) <= set(config.stages)
+
+
+def test_derived_interval_pairs_each_source_with_the_next_target() -> None:
+    rs = [
+        na.Range("encode", 0, 10, 1),
+        na.Range("add", 30, 31, 2),
+        na.Range("encode", 100, 110, 1),
+        na.Range("encode", 200, 210, 1),  # its target comes after the next source: none
+        na.Range("encode", 300, 305, 1),
+        na.Range("add", 320, 321, 2),
+    ]
+    got = na.derived(rs, {"from": "^encode$", "to": "^add$"})
+    assert [(r.start, r.end) for r in got] == [(10, 30), (305, 320)]
+    starts = na.derived(rs, {"from": "^encode$", "to": "^add$", "from_edge": "start"})
+    assert [(r.start, r.end) for r in starts] == [(0, 30), (300, 320)]
+    with pytest.raises(ValueError, match="from_edge"):
+        na.derived(rs, {"from": "^encode$", "to": "^add$", "from_edge": "middle"})
+    mixed = na.cause_ranges(rs, ["^add$", {"from": "^encode$", "to": "^add$"}])
+    assert len(mixed) == 4
+
+
+def test_closure_stage_kinds(tmp_path: Path) -> None:
+    """Request 2 of the hand-built trace: step 150-200 launches kernels 160-180 and 185-195."""
+    trace = na.load_trace(_trace_db(tmp_path / "t.sqlite"))
+    config = dict(
+        CONFIG,
+        closure=[
+            {"stage": "cpu", "kind": "ranges", "patterns": ["load_base64$", "process_multimodal$"]},
+            {"stage": "gpu", "kind": "kernels", "patterns": ["execute_model$"]},
+            {"stage": "first", "kind": "kernels", "patterns": ["execute_model$"], "steps": [0, 1]},
+            {
+                "stage": "rest",
+                "kind": "kernels",
+                "patterns": ["execute_model$"],
+                "steps": [1, None],
+            },
+            {"stage": "tail", "kind": "tail", "patterns": ["execute_model$"]},
+        ],
+        fixed_stages=["cpu", "first"],
+        fixed_reference_seconds=0.08,
+    )
+    c = na.closure(trace, na.AuditConfig.from_json(config), skip_requests=1)
+    st = {k: v["p50"] for k, v in c["stage_seconds"].items()}
+    assert st == pytest.approx(
+        {"cpu": 0.05, "gpu": 0.03, "first": 0.03, "rest": 0.0, "tail": 0.005}
+    )
+    assert c["stage_sum_ratio"]["p50"] == pytest.approx(0.115 / 0.1)
+    assert c["fixed_ratio_p50"] == pytest.approx(0.08 / 0.08)
+    assert c["range_kernel_seconds"]["first"] == pytest.approx(
+        {"min": 0.03, "max": 0.03, "count": 1}
+    )
+    minus = dict(config, closure=[*config["closure"], {"stage": "x", "kind": "kernels",
+                 "patterns": ["execute_model$"], "minus": ["gpu"]}])  # fmt: skip
+    assert na.closure(trace, na.AuditConfig.from_json(minus), 1)["stage_seconds"]["x"]["p50"] == 0
+    with pytest.raises(ValueError, match="kind"):
+        na.ClosureStage.from_json({"stage": "y", "kind": "other", "patterns": []})

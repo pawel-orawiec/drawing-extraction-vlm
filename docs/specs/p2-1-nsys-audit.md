@@ -299,3 +299,53 @@ Two facts for `P2.2`, recorded here so they are not discovered late:
 - 2026-11-29 deviation: the first B = 8 run had a dirty tree (trace tooling
   being edited, not the timed code path). It was moved to
   `build/p2.1/invalid/` and rerun clean; the two agree within 1 %.
+- 2026-11-29 result (probe, phase 1; traces in `build/p2.1/traces/probe-*`,
+  not artifacts): one `nsys launch` session with `--trace-fork-before-exec`
+  captures all three processes: client, vLLM API server and engine core
+  (all kernels in the engine core). The trace window is opened and closed
+  by the client with `nsys start/stop` after N timed requests (`TraceWindow`
+  in `serve_bench.py`). Size: ≈ 29 MB per request at C = 1 for E2
+  (`.nsys-rep` + SQLite, with `--cuda-graph-trace=node`), ≈ 110 MB for E0.
+  Tracing overhead in the probe: E2 latency p50 2.98 s, at the P1.3 fit for
+  these answers; E0 ≈ 13 % slower than the P1.3 fit (to be measured in run C).
+- 2026-11-29 correction (probe): vLLM 0.33.0 serves with the **V2 model
+  runner** (`vllm.v1.worker.gpu.model_runner`, log "Using V2 Model Runner")
+  and async scheduling (`EngineCore.step_with_batch_queue`), so the first
+  function list traced nothing in the engine. Corrected in
+  `scripts/p2_1_functions.json`: `EngineCore.step_with_batch_queue`,
+  `GPUModelRunner.execute_model / sample_tokens / prepare_inputs`,
+  `EncoderRunner.execute_mm_encoder / prepare_mm_inputs`; added
+  `MediaConnector._load_data_url`, `safe_apply_chat_template`,
+  `InputProcessor.process_inputs` and `json.loads` after the second probe
+  left 20 % of the gap time uncovered.
+- 2026-11-29 decision (probe): two hand-offs run no Python function and
+  are named as **derived intervals** (`nsys_audit.derived`): S0 includes the
+  HTTP body arriving (client send start → server `json.loads`), and S3
+  includes the inter-process hand-off of `pixel_values` (API server msgpack
+  encode end → engine core `preprocess_add_request`, ≈ 11.5 ms: the ZMQ
+  copy). With them the probe attributes 97 % of the ≥ 1 ms gap time.
+- 2026-11-29 decision (probe): the closure follows the Definitions: CPU
+  stages S0-S3 as range time, GPU stages as kernel time. S4 = kernels
+  launched in `execute_mm_encoder`; S5 = kernels of each request's first
+  3 model steps minus S4 (vLLM's API-server default chunk on a 24 GB GPU
+  is 2048 tokens, so 5552 prompt tokens prefill in 3 steps; the probe's
+  steps: ≈ 711, 98, 74 ms, then ≤ 4.7 ms per decode step); S6 = the
+  remaining steps; S7 = from the last kernel to the response. S7 comes out
+  ≈ 0 because async scheduling runs one step past the last token, which
+  overlaps the return. Probe (10 requests, not a measurement): stage sum /
+  latency 0.988; S0-S5 0.964 s against the 1.02 s reference.
+- 2026-11-29 finding (probe, to be confirmed by the runs): at C = 1 the
+  E2 GPU is busy ≈ 96 % of the window. Per request, the vision encoder
+  takes ≈ 621 ms of kernel time and the prefill ≈ 272 ms; image decode +
+  tiling ≈ 52-75 ms. The fixed ≈ 1 s is mostly GPU work, not CPU image
+  preparation.
+- 2026-11-29 decision: gate point 5 (closure) is judged on configuration
+  A: its reference, the 1.02 s fixed part, is E2's. In E0 (configuration C)
+  decode is launch-bound (probe: `forward` 25 ms wall, 8 ms of kernels; GPU
+  busy 33 %), so kernel time cannot add up to latency; C is reported with
+  the spec definition and, beside it, a wall-time variant
+  (`scripts/p2_1_audit_torch_wall.json`), informative only. The owner can
+  overrule this reading.
+- 2026-11-29 decision: trace windows: A 40 timed requests after 10; B 96
+  after 64; C 30 after 10 (E0 ≈ 80 MB of SQLite per request; the brief
+  allows ≥ 30).

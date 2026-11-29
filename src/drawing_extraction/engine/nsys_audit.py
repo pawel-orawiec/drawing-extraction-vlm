@@ -10,7 +10,11 @@ our NVTX marks and nsys Python function tracing), StringIds.
 - Idle gap: a maximal interval inside the window with no GPU work, >= min_gap.
 - Attribution: the part of each gap covered by a cause's ranges; "no request
   in flight" is the part outside every request range. A cause config maps
-  range names (regular expressions, `re.search`) to causes and stages.
+  range names (regular expressions, `re.search`) to causes and stages. A
+  cause entry can also be a derived interval, `{"from": A, "to": B,
+  "from_edge": "end"}`: from each A range's end (or start) to the start of
+  the next B range, for hand-offs that run no Python function (a socket
+  copy between processes, an HTTP body arriving).
 - Stage kernel time: a kernel belongs to a stage when its launch call starts
   inside a range of that stage on the same thread.
 
@@ -19,6 +23,7 @@ Times in the export are integer nanoseconds; results are in seconds.
 
 from __future__ import annotations
 
+import bisect
 import re
 import sqlite3
 from collections.abc import Iterable, Mapping, Sequence
@@ -171,6 +176,39 @@ def matching(ranges: Iterable[Range], patterns: Sequence[str]) -> list[Range]:
     return [r for r in ranges if any(c.search(r.name) for c in compiled)]
 
 
+Pattern = str | Mapping[str, str]
+
+
+def derived(ranges: Sequence[Range], spec: Mapping[str, str]) -> list[Range]:
+    """Intervals from each `from` range's edge to the start of the next `to` range.
+
+    The next `to` range must start before the next `from` range does;
+    otherwise that `from` range has no interval.
+    """
+    edge = spec.get("from_edge", "end")
+    if edge not in ("start", "end"):
+        raise ValueError(f"from_edge must be start or end, got {edge!r}")
+    sources = sorted(matching(ranges, [spec["from"]]), key=lambda r: r.start)
+    targets = sorted(r.start for r in matching(ranges, [spec["to"]]))
+    out: list[Range] = []
+    for i, src in enumerate(sources):
+        t0 = src.end if edge == "end" else src.start
+        j = bisect.bisect_left(targets, t0)
+        nxt = sources[i + 1].start if i + 1 < len(sources) else None
+        if j < len(targets) and (nxt is None or targets[j] <= nxt):
+            out.append(Range(f"{spec['from']} -> {spec['to']}", t0, targets[j], src.tid))
+    return out
+
+
+def cause_ranges(ranges: Sequence[Range], patterns: Sequence[Pattern]) -> list[Range]:
+    names = [p for p in patterns if isinstance(p, str)]
+    out = matching(ranges, names) if names else []
+    for p in patterns:
+        if not isinstance(p, str):
+            out += derived(ranges, p)
+    return out
+
+
 def request_window(requests: Sequence[Range], skip: int, concurrency: int = 1) -> Interval:
     """The part of the trace where every request in flight has its range.
 
@@ -192,23 +230,69 @@ def request_window(requests: Sequence[Range], skip: int, concurrency: int = 1) -
 
 
 @dataclass(frozen=True)
+class ClosureStage:
+    """One stage of the per-request closure (spec P2.1, Definitions and gate point 5).
+
+    kind `ranges`: the CPU time covered by the matching ranges in the request.
+    kind `kernels`: GPU time of the kernels launched inside the matching ranges;
+    `steps = (lo, hi)` keeps, per pattern, only the request's lo-th to hi-th
+    matching range (for example the prefill steps). kind `tail`: from the end
+    of the last kernel launched in the matching ranges to the request end.
+    `minus` subtracts other stages' values (a nested stage counted once).
+    """
+
+    name: str
+    kind: str
+    patterns: Sequence[Pattern]
+    steps: tuple[int, int | None] | None = None
+    minus: Sequence[str] = ()
+
+    @classmethod
+    def from_json(cls, data: Mapping[str, Any]) -> ClosureStage:
+        kind = str(data["kind"])
+        if kind not in ("ranges", "kernels", "tail"):
+            raise ValueError(f"closure stage kind must be ranges, kernels or tail: {kind!r}")
+        steps = data.get("steps")
+        return cls(
+            name=str(data["stage"]),
+            kind=kind,
+            patterns=[p if isinstance(p, str) else dict(p) for p in data["patterns"]],
+            steps=None
+            if steps is None
+            else (int(steps[0]), None if steps[1] is None else int(steps[1])),
+            minus=list(data.get("minus", [])),
+        )
+
+
+@dataclass(frozen=True)
 class AuditConfig:
     """Range names (regular expressions) per role; from the probe (spec P2.1, Method 1)."""
 
     request: Sequence[str]
-    causes: Mapping[str, Sequence[str]]  # idle-gap causes, e.g. decode, tiling, framework
+    causes: Mapping[str, Sequence[Pattern]]  # idle-gap causes; a pattern or a derived interval
     stages: Mapping[str, Sequence[str]]  # stages whose kernels and durations are reported
     min_gap_ns: int = 1_000_000  # 1 ms
     closure_stages: Sequence[str] | None = None  # non-nesting stages summed for closure (all)
+    closure: Sequence[ClosureStage] | None = None  # replaces closure_stages when given
+    fixed_stages: Sequence[str] = ()  # closure stages forming the fixed part (S0-S5)
+    fixed_reference_seconds: float | None = None  # P1.3 fixed part, for gate point 5
 
     @classmethod
     def from_json(cls, data: Mapping[str, Any]) -> AuditConfig:
         return cls(
             request=list(data["request"]),
-            causes={k: list(v) for k, v in data["causes"].items()},
+            causes={
+                k: [p if isinstance(p, str) else dict(p) for p in v]
+                for k, v in data["causes"].items()
+            },
             stages={k: list(v) for k, v in data["stages"].items()},
             min_gap_ns=int(float(data.get("min_gap_ms", 1.0)) * 1_000_000),
             closure_stages=data.get("closure_stages"),
+            closure=[ClosureStage.from_json(c) for c in data["closure"]]
+            if "closure" in data
+            else None,
+            fixed_stages=list(data.get("fixed_stages", [])),
+            fixed_reference_seconds=data.get("fixed_reference_seconds"),
         )
 
 
@@ -226,7 +310,7 @@ def audit(
 
     in_flight = union(clip([(r.start, r.end) for r in requests], window))
     causes: dict[str, list[Interval]] = {
-        name: union(clip([(r.start, r.end) for r in matching(trace.ranges, pats)], window))
+        name: union(clip([(r.start, r.end) for r in cause_ranges(trace.ranges, pats)], window))
         for name, pats in config.causes.items()
     }
     no_request = gaps(in_flight, window)
@@ -236,10 +320,11 @@ def audit(
     attributed = overlap(big, covered)
 
     stage_ranges = {name: matching(trace.ranges, pats) for name, pats in config.stages.items()}
+    index = KernelIndex(trace.kernels)
     stages: dict[str, Any] = {}
     for name, ranges in stage_ranges.items():
         inside = [r for r in ranges if r.start >= window[0] and r.end <= window[1]]
-        kernel_ns = [_kernel_time(trace.kernels, r) for r in inside]
+        kernel_ns = [index.time(r) for r in inside]
         stages[name] = {
             "ranges": len(inside),
             "seconds": summarize([(r.end - r.start) * NS for r in inside]) if inside else None,
@@ -274,40 +359,118 @@ def audit(
     }
 
 
-def _kernel_time(kernels: Sequence[Kernel], r: Range) -> int:
-    return sum(
-        k.end - k.start
-        for k in kernels
-        if k.launch_tid == r.tid
-        and k.launch_start is not None
-        and r.start <= k.launch_start < r.end
-    )
+class KernelIndex:
+    """Kernel GPU time by launching thread and launch time, for range lookups.
+
+    Per thread, kernels sorted by launch start with a prefix sum of their
+    durations: the time of the kernels launched inside a range is two binary
+    searches.
+    """
+
+    def __init__(self, kernels: Iterable[Kernel]) -> None:
+        by_tid: dict[int, list[tuple[int, int, int]]] = {}
+        for k in kernels:
+            if k.launch_tid is not None and k.launch_start is not None:
+                by_tid.setdefault(k.launch_tid, []).append((k.launch_start, k.start, k.end))
+        self._starts: dict[int, list[int]] = {}
+        self._ends: dict[int, list[int]] = {}
+        self._prefix: dict[int, list[int]] = {}
+        for tid, rows in by_tid.items():
+            rows.sort()
+            self._starts[tid] = [r[0] for r in rows]
+            self._ends[tid] = [r[2] for r in rows]
+            prefix = [0]
+            for _, start, end in rows:
+                prefix.append(prefix[-1] + end - start)
+            self._prefix[tid] = prefix
+
+    def _slice(self, r: Range) -> tuple[int, int]:
+        starts = self._starts.get(r.tid, [])
+        return bisect.bisect_left(starts, r.start), bisect.bisect_left(starts, r.end)
+
+    def last_end(self, r: Range) -> int | None:
+        """Latest end of the kernels launched inside `r`, or None."""
+        lo, hi = self._slice(r)
+        return max(self._ends[r.tid][lo:hi]) if hi > lo else None
+
+    def time(self, r: Range) -> int:
+        """GPU ns of the kernels launched on `r.tid` with `r.start <= launch < r.end`."""
+        if r.tid not in self._starts:
+            return 0
+        lo, hi = self._slice(r)
+        return self._prefix[r.tid][hi] - self._prefix[r.tid][lo]
+
+
+def _stage_ns(stage: ClosureStage, ranges: Sequence[Sequence[Range]], req: Range,
+              index: KernelIndex) -> tuple[int, list[int]]:  # fmt: skip
+    """Value of one closure stage in one request, and the kernel ns of each kept range."""
+    kept: list[Range] = []
+    for per_pattern in ranges:
+        inside = [r for r in per_pattern if req.start <= r.start < req.end]
+        if stage.steps is not None:
+            inside = inside[stage.steps[0] : stage.steps[1]]
+        kept += inside
+    if stage.kind == "ranges":
+        return length(clip([(r.start, r.end) for r in kept], (req.start, req.end))), []
+    if stage.kind == "kernels":
+        per_range = [index.time(r) for r in kept]
+        return sum(per_range), per_range
+    ends = [e for e in (index.last_end(r) for r in kept) if e is not None]
+    return (max(0, req.end - max(ends)) if ends else 0), []
 
 
 def closure(trace: Trace, config: AuditConfig, skip_requests: int = 0) -> dict[str, Any]:
-    """C = 1 only: per request, the stage ranges inside it against its latency (gate point 5)."""
+    """C = 1 only: per request, the stage times against its latency (gate point 5)."""
     requests = sorted(matching(trace.ranges, config.request), key=lambda r: r.start)[skip_requests:]
-    names = list(config.closure_stages or config.stages)
-    stage_ranges = {name: matching(trace.ranges, config.stages[name]) for name in names}
+    stages = list(config.closure or [])
+    if not stages:
+        names = list(config.closure_stages or config.stages)
+        stages = [ClosureStage(n, "ranges", list(config.stages[n])) for n in names]
+    known = {st.name for st in stages}
+    for st in stages:
+        if set(st.minus) - known:
+            raise ValueError(f"closure stage {st.name!r} subtracts unknown stages {st.minus}")
+    per_pattern = {
+        st.name: [
+            sorted(cause_ranges(trace.ranges, [p]), key=lambda r: r.start) for p in st.patterns
+        ]
+        for st in stages
+    }
+    index = KernelIndex(trace.kernels)
+    rows: list[dict[str, float]] = []
+    step_ns: dict[str, list[int]] = {st.name: [] for st in stages if st.kind == "kernels"}
     latencies: list[float] = []
-    ratios: list[float] = []
-    per_stage_rows: list[dict[str, float]] = []
     for req in requests:
-        per_stage = {
-            name: sum(r.end - r.start for r in ranges if req.start <= r.start < req.end) * NS
-            for name, ranges in stage_ranges.items()
-        }
-        latency = (req.end - req.start) * NS
-        latencies.append(latency)
-        ratios.append(sum(per_stage.values()) / latency)
-        per_stage_rows.append(per_stage)
-    if not latencies:
+        raw: dict[str, int] = {}
+        for st in stages:
+            raw[st.name], per_range = _stage_ns(st, per_pattern[st.name], req, index)
+            if st.kind == "kernels":
+                step_ns[st.name] += per_range
+        row = {st.name: max(0, raw[st.name] - sum(raw[m] for m in st.minus)) * NS for st in stages}
+        rows.append(row)
+        latencies.append((req.end - req.start) * NS)
+    if not rows:
         return {"requests": 0}
-    return {
-        "requests": len(latencies),
+    sums = [sum(row.values()) for row in rows]
+    result: dict[str, Any] = {
+        "requests": len(rows),
         "latency_seconds": summarize(latencies),
-        "stage_sum_ratio": summarize(ratios),
-        "stage_seconds": {
-            name: summarize([row[name] for row in per_stage_rows]) for name in stage_ranges
+        "stage_sum_seconds": summarize(sums),
+        "stage_sum_ratio": summarize([s / lat for s, lat in zip(sums, latencies, strict=True)]),
+        "stage_seconds": {st.name: summarize([row[st.name] for row in rows]) for st in stages},
+        # evidence for the step split: each kept range's kernel time (before `minus`)
+        "range_kernel_seconds": {
+            name: {"min": min(v) * NS, "max": max(v) * NS, "count": len(v)}
+            for name, v in step_ns.items()
+            if v
         },
     }
+    if config.fixed_stages:
+        fixed = [sum(row[n] for n in config.fixed_stages) for row in rows]
+        result["fixed_stages"] = list(config.fixed_stages)
+        result["fixed_seconds"] = summarize(fixed)
+        ref = config.fixed_reference_seconds
+        if ref:
+            result["fixed_reference_seconds"] = ref
+            result["fixed_ratio_p50"] = result["fixed_seconds"]["p50"] / ref
+    return result
