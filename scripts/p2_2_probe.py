@@ -12,6 +12,7 @@ Commands:
                                       INT8 (torch._int_mm and Triton)
   capture CKPT BENCH OUT_DIR SHEET..  Q, K, V of every vision-encoder attention
                                       call (PyTorch BF16 model, served processor)
+  embed CKPT BENCH OUT.json SHEET..   final vision embeddings, BF16 SDPA vs our INT8
   kernel CAPTURE_DIR OUT.json         our INT8 kernel (P2.2b) vs FlashAttention-2 as
                                       served and sageattn, same inputs as vLLM's
   attn CAPTURE_DIR OUT.json           FlashAttention-2 as served vs sageattn
@@ -608,6 +609,71 @@ def kernel(cap: Path, out: Path, argv: list[str]) -> None:
     )
 
 
+# ------------------------------------------------------------------ embed
+def embed(ckpt: Path, bench: Path, out: Path, sheets: list[str], argv: list[str]) -> None:
+    """Final vision embeddings with BF16 SDPA attention vs our INT8 kernel (same weights)."""
+    import io
+
+    import torch
+    from PIL import Image
+    from transformers import AttentionInterface, AutoProcessor, Qwen3_5ForConditionalGeneration
+
+    from drawing_extraction.baseline.image import resize_long_side
+    from drawing_extraction.kernels.int8_attention import int8_attention
+
+    def ours(module: Any, q: Any, k: Any, v: Any, *args: Any, **kw: Any) -> Any:
+        # (1, heads, seq, dim) -> (seq, heads, dim) views; output (1, seq, heads, dim) like SDPA's
+        qt, kt, vt = (x[0].transpose(0, 1) for x in (q, k, v))
+        n = qt.shape[0]
+        cu = torch.tensor([0, n], dtype=torch.int32, device=q.device)
+        o = int8_attention(qt.contiguous(), kt.contiguous(), vt, cu, n, kw.get("scaling"))
+        return o[None], None
+
+    AttentionInterface.register("p22_int8", ours)
+    model = Qwen3_5ForConditionalGeneration.from_pretrained(
+        ckpt, dtype=torch.bfloat16, attn_implementation="sdpa"
+    ).to("cuda")
+    model.eval()
+    visual = model.model.visual
+    processor = AutoProcessor.from_pretrained(ckpt)
+    rows: dict[str, Any] = {}
+    for sid in sheets:
+        png = resize_long_side((bench / "sheets" / sid / "sheet.png").read_bytes(), 2560)
+        image = Image.open(io.BytesIO(png)).convert("RGB")
+        feats = processor.image_processor(images=[image], return_tensors="pt")
+        pv = feats["pixel_values"].to("cuda", torch.bfloat16)
+        grid = feats["image_grid_thw"].to("cuda")
+        outs = {}
+        for impl in ("sdpa", "p22_int8"):
+            visual.config._attn_implementation = impl
+            with torch.no_grad():
+                o = visual(pv, grid_thw=grid)
+            outs[impl] = (o.pooler_output if hasattr(o, "pooler_output") else o).float()
+        a, b = outs["sdpa"], outs["p22_int8"]
+        tok = torch.nn.functional.cosine_similarity(a, b, dim=-1)
+        rows[sid] = {
+            "tokens": a.shape[0],
+            "dim": a.shape[-1],
+            "max_abs": (a - b).abs().max().item(),
+            "mean_abs": (a - b).abs().mean().item(),
+            "ref_abs_mean": a.abs().mean().item(),
+            "cosine_mean": tok.mean().item(),
+            "cosine_worst_token": tok.min().item(),
+        }
+        print(sid, rows[sid], flush=True)
+    write_new(
+        out,
+        {
+            **provenance(argv),
+            "kind": "vision-embeddings",
+            "checkpoint": str(ckpt),
+            "reference": "PyTorch BF16, SDPA attention",
+            "candidate": "our INT8 kernel",
+            "sheets": rows,
+        },
+    )
+
+
 def main(argv: list[str] | None = None) -> int:
     argv = list(argv if argv is not None else sys.argv[1:])
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -622,6 +688,11 @@ def main(argv: list[str] | None = None) -> int:
     sa = sub.add_parser("attn")
     sa.add_argument("capture", type=Path)
     sa.add_argument("out", type=Path)
+    se = sub.add_parser("embed")
+    se.add_argument("ckpt", type=Path)
+    se.add_argument("bench", type=Path)
+    se.add_argument("out", type=Path)
+    se.add_argument("sheets", nargs="+")
     sk = sub.add_parser("kernel")
     sk.add_argument("capture", type=Path)
     sk.add_argument("out", type=Path)
@@ -630,6 +701,8 @@ def main(argv: list[str] | None = None) -> int:
         peak(args.out, argv)
     elif args.cmd == "capture":
         capture(args.ckpt, args.bench, args.out_dir, args.sheets, argv)
+    elif args.cmd == "embed":
+        embed(args.ckpt, args.bench, args.out, args.sheets, argv)
     elif args.cmd == "kernel":
         kernel(args.capture, args.out, argv)
     else:
