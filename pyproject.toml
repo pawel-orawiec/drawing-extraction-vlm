@@ -88,6 +88,14 @@ ignore_missing_imports = true
 module = ["vllm", "vllm.*"]
 ignore_missing_imports = true
 
+[[tool.mypy.overrides]]
+# Triton's @triton.jit kernels take untyped pointer/constexpr arguments by design.
+module = ["drawing_extraction.kernels.int8_attention"]
+disallow_untyped_defs = false
+disallow_untyped_decorators = false
+disallow_untyped_calls = false
+disallow_incomplete_defs = false
+
 [tool.pytest.ini_options]
 addopts = "--strict-config --strict-markers -ra"
 testpaths = ["tests"]
@@ -103,5 +111,5 @@ explicit = true
 
 # The `gpu` extra is optional; the default quality gates run without it.
 [[tool.mypy.overrides]]
-module = ["torch", "torch.*", "transformers", "transformers.*", "huggingface_hub", "huggingface_hub.*", "peft", "peft.*"]
+module = ["torch", "torch.*", "triton", "triton.*", "safetensors", "safetensors.*", "transformers", "transformers.*", "huggingface_hub", "huggingface_hub.*", "peft", "peft.*"]
 ignore_missing_imports = true

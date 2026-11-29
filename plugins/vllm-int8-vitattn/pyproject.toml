@@ -1,0 +1,21 @@
+# vLLM plugin entry point for the P2.2b INT8 vision-encoder attention (spec P2.2, part B).
+# Installed only into its own folder, never into the frozen vLLM environment:
+#   uv pip install --python /data/drawing-extraction-vlm/envs/vllm/bin/python --no-deps \
+#     --target /data/drawing-extraction-vlm/p2.2/plugin plugins/vllm-int8-vitattn
+# and enabled per run with PYTHONPATH=src:/data/drawing-extraction-vlm/p2.2/plugin,
+# VLLM_PLUGINS=dx_int8_vitattn and DX_VIT_ATTN=fa|int8.
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dx-int8-vitattn"
+version = "0.1.0"
+description = "vLLM plugin entry point: INT8 vision-encoder attention (drawing-extraction-vlm P2.2b)"
+requires-python = ">=3.12"
+
+[project.entry-points."vllm.general_plugins"]
+dx_int8_vitattn = "dx_int8_vitattn:register"
+
+[tool.hatch.build.targets.wheel]
+packages = ["dx_int8_vitattn"]
