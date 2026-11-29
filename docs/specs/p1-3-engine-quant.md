@@ -449,3 +449,17 @@ multi-GPU, the 0.8B and 9B. The unit-economics calculator (`P1.4`).
   W4A16 built for the gate model, phase 3 skipped), vLLM 0.33.0 Marlin,
   KV budget with the 32 MiB headroom; extract-v3, 2560 px, greedy. Same
   as measured on `dev`.
+- 2026-11-29 correction: the "prefill dominates" findings above (2026-11-28
+  and 2026-11-29) were an inference, not a measurement, and are wrong at
+  C = 1. A least-squares fit of the C = 1 timed requests, latency =
+  fixed + per-token × output tokens (R² ≥ 0.95), gives for the 2B: fixed
+  1.22 / 1.00 / 1.02 s and 23.5 / 5.5 / 3.8 ms per output token (E0 / E1 /
+  E2); for the 4B: fixed 1.65 / 1.39 / 1.38 s and 31.5 / 12.4 / 7.4 ms.
+  At C = 1, writing the ≈ 495-token answer is 65–90 % of the time; W4A16
+  speeds it up (1.45× per token on the 2B) and leaves the fixed part
+  unchanged. The fixed part (client and server image handling, vision
+  encoder, prefill) is about 1 s per sheet, and 1 / 1.0 s is close to
+  where vLLM levels off at C = 32 (0.83–0.85 docs/s). Hypothesis, not yet
+  measured: a per-sheet stage that does not overlap across requests caps
+  throughput. P2.1 measures it. The owner decision to record P1.3 as
+  missed does not depend on the explanation; the numbers are unchanged.

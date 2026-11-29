@@ -92,9 +92,13 @@ each at 1, 8 and 32 requests at once on the same 200 `dev` sheets.
 - **But the speed and memory targets are missed.** At 32 requests, 4-bit
   vLLM is 1.97× (2B) and 2.18× (4B) faster than batched PyTorch (target
   3.5×). With one request it needs 26 % and 33 % less GPU memory (target
-  45 %). Each sheet is about 5,500 prompt tokens plus a vision pass, so
-  the GPU's time goes into reading the prompt, which 4-bit weights do not
-  speed up. The embeddings and the vision tower stay 16-bit.
+  45 %). With one request, writing the ≈ 495-token answer takes most of
+  the time, and 4-bit speeds that up (1.45× per token). But every sheet
+  also costs about 1 s that 4-bit does not touch (image handling, the
+  vision pass, reading the ≈ 5,500-token prompt), and throughput at 32
+  requests levels off near 1 sheet/s. Which stage sets that limit is the
+  question for `P2.1`. The embeddings and the vision tower stay 16-bit,
+  which limits the memory saving.
 
 What went wrong on the way: the first PyTorch runs silently lost their
 fast DeltaNet kernels (an environment sync removed them). They were
