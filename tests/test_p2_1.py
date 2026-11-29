@@ -342,3 +342,45 @@ def test_closure_stage_kinds(tmp_path: Path) -> None:
     assert na.closure(trace, na.AuditConfig.from_json(minus), 1)["stage_seconds"]["x"]["p50"] == 0
     with pytest.raises(ValueError, match="kind"):
         na.ClosureStage.from_json({"stage": "y", "kind": "other", "patterns": []})
+
+
+def _bench_dir(path: Path, dps: float, seconds: float, answer: str, window: bool) -> Path:
+    path.mkdir()
+    head: dict[str, Any] = {"concurrency": 1, "split": "dev", "long_side_px": 2560,
+                            "prompt_sha256": "x", "warmup_requests": 1,
+                            "summary": {"documents_per_second": dps}}  # fmt: skip
+    if window:
+        head["trace_window"] = {"events": [
+            {"event": "start", "start": 0.5, "end": 1.0, "returncode": 0},
+            {"event": "stop", "start": 9.0, "end": 9.5, "returncode": 0}]}  # fmt: skip
+    (path / "run.json").write_text(json.dumps(head))
+    rows = [{"phase": "warmup", "sheet_id": "a", "start": 0.0, "end": 1.0, "seconds": 1.0}]
+    rows += [{"phase": "timed", "sheet_id": s, "start": t, "end": t + seconds, "seconds": seconds}
+             for s, t in (("a", 2.0), ("b", 4.0), ("a", 9.2))]  # fmt: skip
+    (path / "requests.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    (path / "raw").mkdir()
+    (path / "raw" / "a.txt").write_text("{}")
+    (path / "raw" / "b.txt").write_text(answer)
+    return path
+
+
+def test_compare_with_untraced_run(tmp_path: Path) -> None:
+    spec = importlib.util.spec_from_file_location(
+        "p2_1_compare", Path(__file__).parents[1] / "scripts" / "p2_1_compare.py"
+    )
+    assert spec and spec.loader
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    ref = _bench_dir(tmp_path / "ref", 0.50, 1.0, "{}", window=False)
+    run = _bench_dir(tmp_path / "run", 0.45, 1.2, "{ }", window=True)
+    c = module.compare(run, ref)
+    assert c["throughput_ratio"] == pytest.approx(0.9)
+    assert c["window_requests_compared"] == 2  # the third ends after the stop command
+    assert c["window_latency_ratio_median"] == pytest.approx(1.2)
+    assert c["overhead"] == pytest.approx(0.2) and c["overhead_above_limit"]
+    assert (c["answers_equal"], c["answers_differ"], c["differing_sheets"]) == (1, 1, ["b"])
+    assert c["trace_commands_ok"]
+    other = json.loads((ref / "run.json").read_text())
+    (ref / "run.json").write_text(json.dumps(dict(other, concurrency=32)))
+    with pytest.raises(ValueError, match="like-for-like"):
+        module.compare(run, ref)
