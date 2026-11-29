@@ -46,8 +46,12 @@ traces of E2 at C = 1 and 32 and E0 at C = 1 on `dev`, analysed
 tiling and transfer are not a bottleneck.
 `P2.2` (spec `docs/specs/p2-2-gpu-kernels.md`, accepted 2026-11-29; roadmap
 amended): P2.2a fused image-preparation kernel (PNG decode on CPU threads),
-P2.2b INT8 vision-encoder attention served through a vLLM plugin. Not
-started; it needs an approved Plan Brief before GPU runs.
+P2.2b INT8 vision-encoder attention served through a vLLM plugin. P2.2b is
+built and measured on `dev` (`artifacts/p2.2/`, kernel in
+`src/drawing_extraction/kernels/`, plugin entry point in
+`plugins/vllm-int8-vitattn/`): all four gate points met; it is opt-in
+(`DX_VIT_ATTN=int8`), not part of the frozen configuration; `test` waits
+for `P1.0`. P2.2a is not started; it needs an approved Plan Brief.
 
 ## Specification-driven workflow
 

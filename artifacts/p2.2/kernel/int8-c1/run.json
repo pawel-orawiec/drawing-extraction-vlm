@@ -1,0 +1,245 @@
+{
+  "harness_version": "0.1.0",
+  "kind": "serve_bench",
+  "scope": "closed loop; clock from resized PNG bytes to full answer text (image decode and processor included); first timed answer per sheet scored",
+  "benchmark": "build/benchmarks/p1.0-dev",
+  "benchmark_version": "p1.0-synthetic-v1",
+  "benchmark_info": {
+    "benchmark_version": "p1.0-synthetic-v1",
+    "split": "dev",
+    "schema_version": "drawing-extraction/v1",
+    "generator_version": "0.3.0",
+    "lock_sha256": "0109b4508abc5c7e6189fe88aab69ab9f74826711bcd5486a3d45dba7326a05f",
+    "libraries": {
+      "reportlab": "5.1.0",
+      "pypdfium2": "5.15.2",
+      "pdfium": "159.0.8149.0@sourcebuild-toolchained",
+      "pillow": "13.0.0",
+      "libjpeg": "6.2",
+      "numpy": "2.5.5"
+    },
+    "fonts": {
+      "DejaVuSans.ttf": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280",
+      "NotoSansSymbols-Regular.ttf": "24b615ceb7d50a2c09060664ca9e24a160c9beb6bfca0563e8359369a4bc0993",
+      "NotoSansSymbols2-Regular.ttf": "876598db5f1e3bef2bc77c4d94c5b0d5d2c1620be4878a06f18fb5434e331688",
+      "NotoSansMath-Regular.ttf": "8242bd1e55368b27e32455260754cf9aa58f3ad7ea80664b66c21f1b09910d6c",
+      "LiberationSans-Regular.ttf": "4659bc0c58c5028dd488ec928d41d9265db43d9b669fc14ca8b0832daca7b144",
+      "NotoSans-Italic.ttf": "5d7618dda819443fd07301c84adcee9fe8960c873ea5e5e1f0f59db384b78082"
+    },
+    "git_commit": "a4dd91a3db72116890f44523eaabfc51c6723eb6",
+    "git_dirty": false,
+    "host": {
+      "machine": "x86_64",
+      "python": "3.12.3"
+    },
+    "command": [
+      "drawing-build-benchmark",
+      "--lock",
+      "benchmarks/frozen/p1.0-synthetic-v1.lock.json",
+      "--split",
+      "dev",
+      "--output",
+      "build/benchmarks/p1.0-dev"
+    ]
+  },
+  "split": "dev",
+  "long_side_px": 2560,
+  "prompt": "extract-v3",
+  "prompt_sha256": "691731e737d743a0949d5dbb5ea935aa4832146191dce640f409ba365c7a124c",
+  "concurrency": 1,
+  "warmup_requests": 20,
+  "timed_requests": 200,
+  "engine": {
+    "engine": "vllm",
+    "engine_version": {
+      "vllm": "0.33.0"
+    },
+    "served_model": "student",
+    "options": {
+      "temperature": 0,
+      "max_tokens": 4096
+    },
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "server": {
+      "pid": 1997803,
+      "port": 8013,
+      "checkpoint": "build/p1.3/ckpt/qwen3.5-2b-r1-merged-w4a16",
+      "max_num_seqs": 1,
+      "max_model_len": 9728,
+      "kv_cache_memory_bytes": 179583796,
+      "vllm_reported_max_concurrency": 1.24,
+      "version": {
+        "version": "0.33.0"
+      },
+      "env": {
+        "VLLM_USE_FLASHINFER_SAMPLER": "0"
+      },
+      "argv": [
+        "vllm",
+        "serve",
+        "build/p1.3/ckpt/qwen3.5-2b-r1-merged-w4a16",
+        "--served-model-name",
+        "student",
+        "--port",
+        "8013",
+        "--dtype",
+        "bfloat16",
+        "--max-model-len",
+        "9728",
+        "--max-num-seqs",
+        "1",
+        "--no-enable-prefix-caching",
+        "--kv-cache-memory-bytes",
+        "179583796",
+        "--limit-mm-per-prompt",
+        "{\"image\": 1}"
+      ]
+    }
+  },
+  "client_pid": 1999289,
+  "git_commit": "5d125c72ee37ed123d2e747558da30dc4346c7b7",
+  "git_dirty": false,
+  "platform": "rtx3090_server",
+  "gpus": [
+    "NVIDIA GeForce RTX 3090, 580.178.04"
+  ],
+  "host": {
+    "machine": "x86_64",
+    "python": "3.12.3"
+  },
+  "checkpoint": {
+    "path": "build/p1.3/ckpt/qwen3.5-2b-r1-merged-w4a16",
+    "card": {
+      "kind": "w4a16_checkpoint",
+      "source_checkpoint": "build/p1.3/ckpt/qwen3.5-2b-r1-merged",
+      "source_model_sha256": "5ceef1468bf32b0a210f61711ec57a99441be9a372e5918623b5c1871cde2013",
+      "method": "llm-compressor oneshot GPTQModifier, scheme W4A16 (INT4 weights, symmetric, group 128, BF16 activations), compressed-tensors format",
+      "recipe": {
+        "targets": "Linear",
+        "scheme": "W4A16",
+        "ignore": [
+          "lm_head",
+          "re:.*visual.*",
+          "re:.*embed_tokens$",
+          "re:.*linear_attn.*",
+          "re:^mtp.*"
+        ]
+      },
+      "sequential_targets": [
+        "Qwen3_5DecoderLayer"
+      ],
+      "calibration": {
+        "dataset": "build/p1.3/calib-v1",
+        "samples": 256,
+        "seeds": {
+          "train": [
+            1500000,
+            1500128
+          ],
+          "val": [
+            1500128,
+            1500129
+          ]
+        },
+        "contamination_guard": {
+          "lock": "benchmarks/frozen/p1.0-synthetic-v1.lock.json",
+          "lock_benchmark_version": "p1.0-synthetic-v1",
+          "seed_overlap": 0,
+          "hash_overlap": 0
+        },
+        "long_side_px": 2560,
+        "prompt": "extract-v3",
+        "prompt_sha256": "691731e737d743a0949d5dbb5ea935aa4832146191dce640f409ba365c7a124c",
+        "content": "image + prompt + generator answer (assistant turn)"
+      },
+      "seconds": 1025.3,
+      "versions": {
+        "llmcompressor": "0.15.0",
+        "compressed-tensors": "0.20.1",
+        "torch": "2.14.0+cu130",
+        "transformers": "5.20.2"
+      },
+      "files_sha256": {
+        "LICENSE": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+        "chat_template.jinja": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80",
+        "config.json": "d1f679d32d2878aa3db0ba80326eaaea4c70214d1398606c5067b213498ba95a",
+        "generation_config.json": "e1b6129cc934dbc0a6e8f5fbc279e69cbc50d116a92ceb843db9caa68d40ffd0",
+        "model.safetensors.index.json": "68f21647079b4bc4fdc9e67f9b7243df0ae034c00590dbcad3478de96f261a80",
+        "model_backbone.safetensors": "3289bd772204854fcbf77d7d8aad0fa766964b1fd8310943cd598f186ff91a5d",
+        "model_mtp.safetensors": "ce434a6f56d1d0566f1b7275b3c1f4ef3060fa422d0ff053943a9cfa609e317b",
+        "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+        "processor_config.json": "bfbc24af59a3e73a9cd0653b8d4ae758dfaec4e3e6c15dfb1c6c8ee8d5683c85",
+        "recipe.yaml": "01dc9b80a4acd0a32abe9d09269b4ce5b7157a2b078b302f5fd81d8b09456305",
+        "tokenizer.json": "a5cd9732badce41de57e6efce8302930ded1c1188c5f81feb2bd6c24c4a1941f",
+        "tokenizer_config.json": "44d30b6b485384681a21b3de5073e58439aab66cb650f30f2d3d1073da429af0"
+      },
+      "git_commit": "3b285b315d67e4bd2cbf61dab82de54f483deec7",
+      "git_dirty": false,
+      "host": {
+        "machine": "x86_64",
+        "python": "3.12.3"
+      },
+      "command": [
+        "scripts/p1_3_quantize.py",
+        "build/p1.3/ckpt/qwen3.5-2b-r1-merged",
+        "build/p1.3/calib-v1",
+        "build/p1.3/ckpt/qwen3.5-2b-r1-merged-w4a16"
+      ]
+    }
+  },
+  "command": [
+    "drawing-serve-bench",
+    "--engine",
+    "vllm",
+    "--checkpoint",
+    "build/p1.3/ckpt/qwen3.5-2b-r1-merged-w4a16",
+    "--benchmark",
+    "build/benchmarks/p1.0-dev",
+    "--concurrency",
+    "1",
+    "--server-info",
+    "build/p2.2/servers/int8-c1-1795983941/server.json",
+    "--output",
+    "artifacts/p2.2/kernel/int8-c1"
+  ],
+  "summary": {
+    "timed_requests": 200,
+    "window_seconds": 537.0905123010016,
+    "documents_per_second": 0.37237671383015236,
+    "output_tokens_per_second": 184.2743406059892,
+    "seconds_per_request": {
+      "n": 200,
+      "p50": 2.6424773759936215,
+      "p95": 3.522268877000897,
+      "p99": 3.6652029090037104,
+      "mean": 2.6854420037302043,
+      "min": 1.6631231999926968,
+      "max": 3.7787340840004617
+    },
+    "ms_per_output_token": {
+      "n": 200,
+      "p50": 5.455555139525684,
+      "p95": 6.308794093847992,
+      "p99": 6.905754260556911,
+      "mean": 5.525780775551559,
+      "min": 4.817780653789982,
+      "max": 7.29830486751679
+    },
+    "output_tokens": {
+      "n": 200,
+      "p50": 482.0,
+      "p95": 709.0,
+      "p99": 747.0,
+      "mean": 494.86,
+      "min": 234.0,
+      "max": 777.0
+    },
+    "truncated": 0,
+    "peak_vram_mib": 4440,
+    "vram_scope": "nvidia-smi compute-app memory of the engine process tree, CUDA context included, sampled every 0.1 s inside the timed window",
+    "other_gpu_processes": [],
+    "unparseable_answers": 0
+  }
+}

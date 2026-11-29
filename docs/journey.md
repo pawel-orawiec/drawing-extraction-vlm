@@ -4,7 +4,8 @@ A plain-language account of how the project got where it is: what was
 built, what was measured, what went wrong, and what each decision rested
 on. Every number links back to a decision-log line in a spec and to a
 committed artifact; nothing here is a new claim. Status on 2026-11-29:
-`P1.0`–`P1.3` built and measured on `dev`, and the `P2.1` trace audit done;
+`P1.0`–`P1.3` built and measured on `dev`, the `P2.1` trace audit done, and
+the `P2.2b` 8-bit vision attention served and scored on `dev`;
 the `test` runs wait for the two `P1.0` owner tasks.
 
 The research question: **can a small open model, fine-tuned on one RTX 3090,
@@ -150,6 +151,44 @@ probe turned out to be the benchmark's order: clean and scan-damaged
 sheets alternate, and damaged PNGs take twice as long to decode. Every
 step is in the [P2.1 decision log](specs/p2-1-nsys-audit.md#decision-log).
 
+## P2.2b: 8-bit attention in the vision encoder
+
+P2.1 showed where the GPU time goes at 32 requests: the vision encoder
+takes 59 % of it, and 71 % of the encoder is one attention kernel already
+running near the card's 16-bit limit. The only big lever left was cheaper
+arithmetic: the RTX 3090 multiplies 8-bit integers about 2.3× faster than
+16-bit numbers with 32-bit sums (178 against 77-79 trillion operations
+per second, measured).
+
+- **A probe first.** A published 8-bit attention (SageAttention) was
+  timed on the encoder's real data, captured from two `dev` sheets: 9.8 ms
+  per layer against FlashAttention's 18.3 ms. That cleared the 1.5× bar
+  set before the run, so a kernel was worth writing.
+- **Our own kernel.** Written in Triton, following SageAttention's
+  method: K's mean is subtracted (exact under softmax), Q and K are
+  rounded to 8-bit with one scale per token, Q·Kᵀ runs on the integer
+  tensor cores, and P·V in 16-bit. Three rounds of tuning took it from
+  1.59× to 1.79× faster than FlashAttention per layer, and it is a little
+  more exact than the published one.
+- **Served without touching vLLM.** A plugin replaces vLLM's
+  vision-attention class by name. With the plugin passing through to
+  FlashAttention, all 200 answers were byte-identical to P1.3, so any
+  later change is the kernel's.
+- **The result.** Inside the served encoder, attention went from 446 ms to
+  227 ms per sheet (1.96×) and the whole encoder from 627 to 425 ms. On
+  all 200 `dev` sheets the critical-field F1 stayed exactly at 0.988, at
+  1 and at 32 requests; throughput rose 8 % at 1 request and 24 % at 32
+  (0.85 → 1.05 sheets/s).
+
+What went wrong on the way: the first 8-bit peak test read memory in a
+poor order and understated the card (133 instead of 178); the first
+plugin run printed nothing, because its logger sat outside vLLM's, so it
+could not prove the plugin was active and was set aside; and the first
+embedding check compared 8-bit with 16-bit only, which made small drifts
+look large. Against an exact 32-bit encoder, 16-bit drifts almost as much
+(mean similarity 0.984 against 0.983 for 8-bit). Every step is in the
+[P2.2 decision log](specs/p2-2-gpu-kernels.md#decision-log).
+
 ## What went wrong, and how it was caught
 
 - **A silently broken adapter load.** transformers' `load_adapter` renamed
@@ -194,3 +233,4 @@ step is in the [P2.1 decision log](specs/p2-1-nsys-audit.md#decision-log).
 | Metrics, predictions, timings | [`../artifacts/p1.2/`](../artifacts/p1.2/) |
 | Engines, 4-bit, every serving run | [`specs/p1-3-engine-quant.md`](specs/p1-3-engine-quant.md), [`../artifacts/p1.3/`](../artifacts/p1.3/) |
 | Traces, stage times, the audit | [`specs/p2-1-nsys-audit.md`](specs/p2-1-nsys-audit.md), [`../artifacts/p2.1/`](../artifacts/p2.1/) |
+| 8-bit attention: probe, kernel, served runs | [`specs/p2-2-gpu-kernels.md`](specs/p2-2-gpu-kernels.md), [`../artifacts/p2.2/`](../artifacts/p2.2/) |

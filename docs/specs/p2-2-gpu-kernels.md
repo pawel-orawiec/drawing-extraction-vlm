@@ -197,10 +197,34 @@ The `P2.2` section of the roadmap is replaced by two parts:
       comparison; the three gate points reported.
 - [ ] Part B: probe; kernel with unit parity tests; vLLM plugin;
       `dev` runs scored; the four gate points reported; `test` after
-      `P1.0`.
+      `P1.0`. (2026-11-29: all done on `dev`, four gate points met;
+      `test` open.)
 - [ ] `docs/journey.md` chapter per part; Milestone Report per part.
 - [ ] `ruff`, `mypy --strict`, `pytest` pass; GPU tests marked and run on
       the 3090.
+
+## Results — P2.2b on `dev` (2026-11-29)
+
+All four gate points are met on `dev`; the accuracy part waits for `test`
+after `P1.0` acceptance. Platform `rtx3090_server`; E2 = vLLM 0.33.0,
+merged 2B W4A16, everything as frozen in P1.3; the kernel served through
+the plugin with `DX_VIT_ATTN=int8`.
+
+| Gate point | Result | Evidence |
+|---|---|---|
+| 1. Unit parity per layer | reported: 48 captured layers, mean abs error 1.06e-3 vs exact FP32 (FA2 2.9e-4), worst-token cosine 0.99897; vision embeddings vs an FP32 encoder: mean cosine 0.9831 / 0.9901 (BF16 as served: 0.9837 / 0.9913) | `artifacts/p2.2/kernel/layers.json`, `embeddings.json` |
+| 2. Attention ≥ 1.5× faster, same session | **met**: 445.9 → 227.3 ms per sheet (1.96×); with quantization and V conversion ≈ 235.5 ms (≈ 1.89×) | `artifacts/p2.2/kernel/encoder-c1-same-session.json` |
+| 3. Critical F1 loss < 1.0 % at C = 1, 32 | **met**: 0.9880 → 0.9880 at both (± 0.00 %) | `artifacts/p2.2/kernel/summary/summary.md` |
+| 4. docs/s vs P1.3 E2 | C = 1: 0.344 → 0.372 (+8.1 %); C = 32: 0.853 → 1.054 (+23.5 %) | same |
+
+- Whole encoder kernel time per sheet 626.7 → 424.5 ms (1.48×); GEMMs
+  are untouched (148.9 → 157.1 ms; the card is power-limited, clocks vary).
+- Answers byte-equal to P1.3: 197/200 at C = 1, 199/200 at C = 32. The
+  differences: one BOM part number left empty, one dimension read as 105
+  instead of 10, one extra chamfer. Other metrics: C = 32 all identical;
+  C = 1 dimensions F1 0.9879 → 0.9876, BOM F1 0.9739 → 0.9797.
+- The plugin alone (FlashAttention inherited) gives 200/200 answers equal
+  to P1.3 (`artifacts/p2.2/kernel/fa-c1`).
 
 ## Risks
 
@@ -382,3 +406,29 @@ The `P2.2` section of the roadmap is replaced by two parts:
   over the 24 layers for both; INT8 adds a few percent to BF16's own drift.
   The first version of this check compared INT8 with BF16 only and is kept
   in `build/p2.2/superseded/embeddings-bf16-only.json`.
+- 2026-11-29 deviation (phase 2 vs Part B method step 3): unit parity used
+  the probe's captures of 2 `dev` sheets (clean and scan-damaged, all 24
+  layers each), as the approved brief set, not 20 sheets; the task metric
+  over all 200 `dev` sheets is the deciding check. Parity is reported
+  against exact FP32 with FlashAttention-2 BF16 alongside, rather than
+  against FA2 alone.
+- 2026-11-29 deviation (kernel design vs method step 2): Q and K scales are
+  per token instead of per block (finer, allowed by the brief and by the
+  failure behaviour), so no block alignment across packed images is needed.
+- 2026-11-29 result (gate point 2, same session,
+  `artifacts/p2.2/kernel/encoder-c1-same-session.json`): FlashAttention-2
+  re-traced through the plugin passthrough with the same settings
+  (`trace-fa-c1`, 39 encoder calls): 445.9 ms attention, 626.7 ms encoder
+  per sheet (P2.1's 445.7 / 626.4). INT8: 227.3 ms (1.96×); with
+  quantization 4.8 ms and V conversion ≈ 3.4 ms extra in "other",
+  ≈ 235.5 ms (≈ 1.89×). Whole encoder 1.48×. **Met.** The trace-A
+  comparison (`encoder-c1.json`, 1.91× / 1.44×) is kept as a second view.
+- 2026-11-29 result (gate points 3-4, `artifacts/p2.2/kernel/summary/`):
+  E2 with the INT8 kernel on all 200 `dev` sheets: critical F1 0.9880 at
+  C = 1 and C = 32, equal to P1.3 (± 0.00 %, gate point 3 **met**);
+  documents/s 0.372 (P1.3 0.344, +8.1 %) and 1.054 (P1.3 0.853, +23.5 %),
+  p99 latency 3.67 s / 46.1 s (3.95 / 58.3). 197/200 and 199/200 answers
+  byte-equal to P1.3.
+- 2026-11-29 question (owner): make the INT8 kernel part of the frozen
+  serving configuration, or keep it opt-in until the `test` run? The
+  brief puts this out of scope for the agent.

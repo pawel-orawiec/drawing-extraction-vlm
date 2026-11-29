@@ -1,0 +1,44 @@
+{
+ "pid": 2015867,
+ "port": 8013,
+ "checkpoint": "build/p1.3/ckpt/qwen3.5-2b-r1-merged-w4a16",
+ "max_num_seqs": 32,
+ "max_model_len": 9728,
+ "kv_cache_memory_bytes": 4706494055,
+ "vllm_reported_max_concurrency": 33.52,
+ "version": {
+  "version": "0.33.0"
+ },
+ "env": {
+  "VLLM_USE_FLASHINFER_SAMPLER": "0",
+  "PYTHONPATH": "src:/data/drawing-extraction-vlm/p2.2/plugin",
+  "VLLM_PLUGINS": "dx_int8_vitattn",
+  "DX_VIT_ATTN": "int8"
+ },
+ "argv": [
+  "vllm",
+  "serve",
+  "build/p1.3/ckpt/qwen3.5-2b-r1-merged-w4a16",
+  "--served-model-name",
+  "student",
+  "--port",
+  "8013",
+  "--dtype",
+  "bfloat16",
+  "--max-model-len",
+  "9728",
+  "--max-num-seqs",
+  "32",
+  "--no-enable-prefix-caching",
+  "--kv-cache-memory-bytes",
+  "4706494055",
+  "--limit-mm-per-prompt",
+  "{\"image\": 1}"
+ ],
+ "plugin": {
+  "package": "plugins/vllm-int8-vitattn",
+  "installed_to": "/data/drawing-extraction-vlm/p2.2/plugin",
+  "module": "drawing_extraction.kernels.vllm_plugin",
+  "git_commit": "5d125c72ee37ed123d2e747558da30dc4346c7b7"
+ }
+}

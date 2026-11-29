@@ -1,0 +1,12 @@
+{
+  "run": "artifacts/p2.2/kernel/int8-c1",
+  "reference": "artifacts/p1.3/e2-vllm-w4a16/2b/c1",
+  "answers_equal": 197,
+  "answers_differ": 3,
+  "missing_in_reference": [],
+  "differing_sheets": [
+    "iso_a3_v1-0100010",
+    "iso_a3_v1-0100025",
+    "iso_a3_v1-0100085"
+  ]
+}

@@ -1,0 +1,116 @@
+{
+ "spec": "docs/specs/p2-2-gpu-kernels.md",
+ "brief": "p2-2b-kernel",
+ "git_commit": "5d125c72ee37ed123d2e747558da30dc4346c7b7",
+ "platform": "rtx3090_server",
+ "command": [
+  "scripts/p2_2_summary.py",
+  "artifacts/p2.2/kernel/summary"
+ ],
+ "split": "dev",
+ "limit_relative_f1_loss": 0.01,
+ "runs": {
+  "c1": {
+   "e2_p1_3": {
+    "dir": "artifacts/p1.3/e2-vllm-w4a16/2b/c1",
+    "documents_per_second": 0.34445618186741545,
+    "p50_s": 2.8647829569999885,
+    "p99_s": 3.94750200299859,
+    "peak_vram_mib": 4422,
+    "critical_f1": 0.9879518072289156,
+    "critical_f1_ci95": {
+     "low": 0.9754187412095489,
+     "high": 0.9980807977011409,
+     "defined_resamples": 1000
+    },
+    "schema_validity_rate": 0.985,
+    "absent_field_fpr": 0.0,
+    "tolerance_fit_f1": 0.9867109634551495,
+    "git_commit": "a3592f3d33f03b5d5e3bbb7d3c065a3197c9a788",
+    "platform": "rtx3090_server"
+   },
+   "e2_int8": {
+    "dir": "artifacts/p2.2/kernel/int8-c1",
+    "documents_per_second": 0.37237671383015236,
+    "p50_s": 2.6424773759936215,
+    "p99_s": 3.6652029090037104,
+    "peak_vram_mib": 4440,
+    "critical_f1": 0.9879518072289156,
+    "critical_f1_ci95": {
+     "low": 0.9754187412095489,
+     "high": 0.9980807977011409,
+     "defined_resamples": 1000
+    },
+    "schema_validity_rate": 0.985,
+    "absent_field_fpr": 0.0,
+    "tolerance_fit_f1": 0.9867109634551495,
+    "git_commit": "5d125c72ee37ed123d2e747558da30dc4346c7b7",
+    "platform": "rtx3090_server"
+   },
+   "critical_f1_relative_change": 0.0,
+   "gate_point_3_met": true,
+   "documents_per_second_ratio": 1.0810568467994104,
+   "answers_equal_to_p1_3": 197
+  },
+  "c32": {
+   "e2_p1_3": {
+    "dir": "artifacts/p1.3/e2-vllm-w4a16/2b/c32",
+    "documents_per_second": 0.8530865647454305,
+    "p50_s": 33.426861590000044,
+    "p99_s": 58.26015468100013,
+    "peak_vram_mib": 8890,
+    "critical_f1": 0.9879518072289156,
+    "critical_f1_ci95": {
+     "low": 0.9754187412095489,
+     "high": 0.9980807977011409,
+     "defined_resamples": 1000
+    },
+    "schema_validity_rate": 0.985,
+    "absent_field_fpr": 0.0,
+    "tolerance_fit_f1": 0.9867109634551495,
+    "git_commit": "a3592f3d33f03b5d5e3bbb7d3c065a3197c9a788",
+    "platform": "rtx3090_server"
+   },
+   "e2_int8": {
+    "dir": "artifacts/p2.2/kernel/int8-c32",
+    "documents_per_second": 1.0539321931436565,
+    "p50_s": 26.730031293991487,
+    "p99_s": 46.1166121349961,
+    "peak_vram_mib": 9022,
+    "critical_f1": 0.9879518072289156,
+    "critical_f1_ci95": {
+     "low": 0.9754187412095489,
+     "high": 0.9980807977011409,
+     "defined_resamples": 1000
+    },
+    "schema_validity_rate": 0.985,
+    "absent_field_fpr": 0.0,
+    "tolerance_fit_f1": 0.9867109634551495,
+    "git_commit": "5d125c72ee37ed123d2e747558da30dc4346c7b7",
+    "platform": "rtx3090_server"
+   },
+   "critical_f1_relative_change": 0.0,
+   "gate_point_3_met": true,
+   "documents_per_second_ratio": 1.2354340540554174,
+   "answers_equal_to_p1_3": 199
+  }
+ },
+ "plugin_passthrough_c1": {
+  "dir": "artifacts/p2.2/kernel/fa-c1",
+  "documents_per_second": 0.3463652966135293,
+  "p50_s": 2.8449451869964832,
+  "p99_s": 3.8687778179883026,
+  "peak_vram_mib": 4422,
+  "critical_f1": 0.9879518072289156,
+  "critical_f1_ci95": {
+   "low": 0.9754187412095489,
+   "high": 0.9980807977011409,
+   "defined_resamples": 1000
+  },
+  "schema_validity_rate": 0.985,
+  "absent_field_fpr": 0.0,
+  "tolerance_fit_f1": 0.9867109634551495,
+  "git_commit": "e2d07ea7f252b3fd52f242182abc1f4204416ec3",
+  "platform": "rtx3090_server"
+ }
+}
