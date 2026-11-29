@@ -135,8 +135,8 @@ so it was skipped. Every step is in the
 - **No `test` number yet.** The gate (`P1.2`: +20 points over the raw
   student and within 3 % of the teacher) is judged on `test`, scored once
   per frozen configuration.
-- **The P1.3 gate is not met on `dev`.** Throughput and memory fall short;
-  whether the targets or the approach change is open.
+- **The P1.3 gate is missed on throughput and memory.** The targets stay
+  as written (owner decision); the accuracy part is still judged on `test`.
 
 ## Where to look
 

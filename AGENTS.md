@@ -38,7 +38,7 @@ plain-language story of the route; update it when a gate part ends.
 quantization in `docs/adr/0003-engine-and-quantization.md`): PyTorch BF16
 vs vLLM BF16 vs vLLM W4A16 on the merged 2B (4B secondary); built and
 measured on `dev` (`artifacts/p1.3/`): accuracy passes, throughput and VRAM
-miss; the owner decides how the gate proceeds. `test` runs wait for `P1.0`.
+miss and are recorded as missed (owner, 2026-11-29); configuration frozen. `test` runs wait for `P1.0`.
 Do not start kernel work before the `P2.x` specs are accepted.
 
 ## Specification-driven workflow

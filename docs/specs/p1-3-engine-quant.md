@@ -205,7 +205,7 @@ timing is not tuning.
 - [x] W4A16 checkpoint built with the guarded calibration set; data card.
 - [x] `dev`: E0, E1, E2 at C = 1, 8, 32, timing, VRAM, accuracy, parity;
       secondary 4B run; summary table from the artifacts.
-- [ ] Configuration frozen in the decision log before `test`.
+- [x] Configuration frozen in the decision log before `test`.
 - [ ] After `P1.0` acceptance: E0 and E2 accuracy on `test`; gate met or
       not, reported either way.
 - [x] `ruff`, `mypy --strict`, `pytest` pass.
@@ -438,3 +438,14 @@ multi-GPU, the 0.8B and 9B. The unit-economics calculator (`P1.4`).
   tower, CUDA context and activations. The 45 % / 3.5× targets assumed a
   decode-heavy, weight-dominated workload; this workload is not that.
   Whether the gate changes is an owner decision (Milestone Report).
+- 2026-11-29 decision (owner): the gate targets stay as written. P1.3 is
+  recorded as **missed** on throughput (2B 1.97×, needs 3.5×) and VRAM (2B
+  −25.8 %, needs 45 %) for this workload; no gate change and no
+  prompt-shrinking variant. Accuracy (< 1 % loss) is still judged on
+  `test` after `P1.0` acceptance.
+- 2026-11-29 decision: frozen configuration for `test`: E0 = merged 2B,
+  PyTorch BF16 with fla-core 0.6.0, batched (max batch 19 at C = 32); E2 =
+  `build/p1.3/ckpt/qwen3.5-2b-r1-merged-w4a16` (spec recipe, the only
+  W4A16 built for the gate model, phase 3 skipped), vLLM 0.33.0 Marlin,
+  KV budget with the 32 MiB headroom; extract-v3, 2560 px, greedy. Same
+  as measured on `dev`.
