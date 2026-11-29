@@ -270,3 +270,17 @@ The `P2.2` section of the roadmap is replaced by two parts:
   served. Q3: part B is served through a vLLM plugin, vLLM 0.33.0
   unpatched; ask again before any patch. Q4: roadmap amended to P2.2a /
   P2.2b as written above.
+- 2026-11-29 decision (brief `p2-2b-probe`, approved by the owner): the
+  probe runs before P2.2a. Verdict rule fixed before the run: INT8
+  attention ≥ 1.5× faster than FlashAttention-2 on the encoder's real
+  shapes → go; 1.0-1.5× → owner decides; not faster → stop. The accuracy
+  glimpse does not decide.
+- 2026-11-29 deviation (probe, method step 1): Nsight Compute counters
+  need admin rights on this machine (`RmProfilingAdminOnly: 1`), which is
+  a system change. The probe measures the attainable tensor-core rate
+  with matrix-multiply microbenchmarks instead; Nsight Compute is asked
+  for when P2.2a needs it.
+- 2026-11-29 finding: vLLM 0.33.0's `MMEncoderAttention` is a `CustomOp`
+  that consults out-of-tree overrides (`maybe_get_oot_by_class`), so a
+  plugin can replace the vision attention without patching vLLM (Q3);
+  to be confirmed when the kernel is served.
