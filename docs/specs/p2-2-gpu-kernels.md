@@ -321,3 +321,28 @@ The `P2.2` section of the roadmap is replaced by two parts:
   decide; the full-benchmark F1 in the kernel phase does. The isolated
   timing does not yet show the in-encoder gain (quantization of Q and K
   and the layout around the call count there too).
+- 2026-11-29 decision (P2.2b kernel, brief p2-2b-kernel approved): our
+  kernel `src/drawing_extraction/kernels/int8_attention.py` uses one INT8
+  scale per token and head for Q and K (finer than per block, and it needs
+  no block alignment across packed images), K smoothed by a fixed-order
+  per-image mean (deterministic), P·V in FP16 with FP16 sums per key block.
+  The plugin (`plugins/vllm-int8-vitattn`, entry point only; logic in
+  `drawing_extraction.kernels.vllm_plugin`) is installed into
+  `/data/drawing-extraction-vlm/p2.2/plugin` and enabled per server by
+  `PYTHONPATH`, `VLLM_PLUGINS=dx_int8_vitattn` and `DX_VIT_ATTN=fa|int8`; it
+  registers an out-of-tree `MMEncoderAttention` subclass (vLLM's CustomOp
+  `register_oot`), so vLLM stays unpatched.
+- 2026-11-29 deviation (phase 1): the brief's identity check named 10
+  drawings; `drawing-serve-bench` enforces rule 1 (≥ 20 warm-up, ≥ 200
+  timed), so all 200 `dev` drawings were compared (stronger).
+- 2026-11-29 correction (phase 1): the first passthrough run logged
+  nothing from the plugin (its logger was outside `vllm.*`, so it had no
+  handler); without proof the plugin was active the run is set aside in
+  `build/p2.2/invalid/fa-c1-silent-plugin` (it also had 200/200 equal
+  answers). Logger fixed in e2d07ea and the run repeated.
+- 2026-11-29 result (phase 1, `artifacts/p2.2/kernel/fa-c1`, e2d07ea): the
+  plugin registered in the engine process and served the encoder's
+  attention through the inherited FlashAttention path
+  (`DX vision attention: mode=fa backend=FLASH_ATTN path=inherited`); all
+  200 first timed answers byte-equal to P1.3 E2 C = 1; 0.346 docs/s
+  (P1.3 0.345).
