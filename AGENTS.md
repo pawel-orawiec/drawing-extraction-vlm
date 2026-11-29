@@ -43,9 +43,11 @@ miss and are recorded as missed (owner, 2026-11-29); configuration frozen. `test
 traces of E2 at C = 1 and 32 and E0 at C = 1 on `dev`, analysed
 (`artifacts/p2.1/`): all seven gate points met. C = 32 is GPU-bound
 (99.7 % busy), the vision encoder is 59 % of the GPU time; image decode,
-tiling and transfer are not a bottleneck. Whether `P2.2` keeps its target
-is an open owner question.
-Do not start kernel work before the `P2.2` spec is accepted.
+tiling and transfer are not a bottleneck.
+`P2.2` (spec `docs/specs/p2-2-gpu-kernels.md`, accepted 2026-11-29; roadmap
+amended): P2.2a fused image-preparation kernel (PNG decode on CPU threads),
+P2.2b INT8 vision-encoder attention served through a vLLM plugin. Not
+started; it needs an approved Plan Brief before GPU runs.
 
 ## Specification-driven workflow
 

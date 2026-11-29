@@ -50,10 +50,24 @@ Public repository, weights on Hugging Face, and a unit-economics calculator
 `.nsys-rep` trace of the complete pipeline; GPU idle gaps caused by image
 decoding, dynamic tiling and host-to-device transfer identified and documented.
 
-### P2.2 — Fused GPU preprocessing kernel
+### P2.2 — GPU kernels: image preparation and vision-encoder attention
 
-GPU decode (nvJPEG / torchvision GPU) plus a custom OpenAI Triton kernel fusing
-resize/pad, dynamic patch slicing, normalization and FP16 cast in one pass.
-Criterion: agreement with the CPU/PyTorch reference (`atol=1e-3`), reduced
-global memory traffic shown in Nsight Compute, and a 3–5× reduction in image
-batch preparation time.
+Amended 2026-11-29 after the `P2.1` audit (owner decision; spec
+`docs/specs/p2-2-gpu-kernels.md`). The audit showed image preparation is
+≈ 3 % of a request and the vision encoder 59 % of GPU time at 32
+concurrent requests, so `P2.2` has two parts.
+
+**P2.2a — Fused GPU image preparation.** A custom OpenAI Triton kernel
+fusing resize/pad, dynamic patch slicing, normalization and the cast in one
+pass, with PNG decode on the CPU in parallel threads (the sheets are PNG,
+which nvJPEG does not decode). Criterion: agreement with the CPU/PyTorch
+reference (`atol=1e-3`), reduced global memory traffic shown in Nsight
+Compute, and a 3–5× reduction in image batch preparation time (baseline
+fixed in `P2.1`).
+
+**P2.2b — Low-precision vision-encoder attention.** A custom Triton
+attention kernel for the vision encoder (INT8 `Q·Kᵀ`, FP16 `P·V`) served in
+vLLM. Criterion: encoder attention at least 1.5× faster than the served
+FlashAttention-2, critical-field F1 degradation below 1.0 % on the full
+benchmark, and the end-to-end effect at 1 and 32 concurrent requests
+reported.

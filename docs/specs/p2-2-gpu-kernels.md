@@ -1,8 +1,7 @@
 # Spec P2.2 — GPU kernels: image preparation, then the vision encoder
 
-**Status:** draft 2026-11-29, for owner acceptance (questions Q1–Q4).
-No kernel work starts before acceptance; unattended GPU runs also need an
-approved Plan Brief.
+**Status:** accepted 2026-11-29 (owner, Q1–Q4 answered as proposed).
+Unattended GPU runs still need an approved Plan Brief.
 **Parent:** [`docs/roadmap.md`](../roadmap.md) gate `P2.2`, amended as
 proposed below. Measurements and baseline from
 [`p2-1-nsys-audit.md`](p2-1-nsys-audit.md) (Results; owner decision
@@ -79,13 +78,14 @@ p50, `artifacts/p2.1/prep-bench/vllm-b8`):**
   ≈ 223 ms saved per sheet, the GPU time per sheet at C = 32 from ≈ 1.06 s
   to ≈ 0.84 s, i.e. throughput ≈ +27 %. Arithmetic, not a measurement.
 
-## Proposed roadmap amendment (Q4)
+## Roadmap amendment (Q4, accepted 2026-11-29)
 
-Replace the `P2.2` section with two parts:
+The `P2.2` section of the roadmap is replaced by two parts:
 
 > **P2.2a — Fused GPU image preparation.** A custom OpenAI Triton kernel
 > fusing resize/pad, dynamic patch slicing, normalization and the cast in
-> one pass, with PNG decode as decided in the spec. Criterion: agreement
+> one pass, with PNG decode as decided in the spec (multi-threaded CPU
+> decode; the sheets are PNG, which nvJPEG does not decode). Criterion: agreement
 > with the CPU/PyTorch reference (`atol=1e-3`), reduced global memory
 > traffic shown in Nsight Compute, and a 3–5× reduction in image batch
 > preparation time (baseline fixed in `P2.1`).
@@ -107,7 +107,12 @@ Replace the `P2.2` section with two parts:
    pass is not possible; logged) produces `pixel_values` in the dtype the
    encoder consumes. The resize must match the reference's interpolation;
    a mismatch is a parity failure, not a tolerance to widen.
-3. **Decode (Q1).** As decided.
+3. **Decode (Q1: CPU, many threads).** PNG decode stays on the CPU,
+   one sheet per worker thread (Pillow releases the GIL while decoding),
+   with the thread count recorded in the run header; the decoded 8-bit
+   pixels are copied to the GPU, and everything after that runs on the
+   GPU. The decode is part of the measured S1 + S2 + S3, as in the
+   baseline.
 4. **Timing.** A new `drawing-prep-bench` backend, same harness and rule
    1 (20 warmup, ≥ 200 timed, synchronized, p50 / p95 / p99), B = 8 and
    B = 32, same sheets and order as the baseline.
@@ -187,7 +192,7 @@ Replace the `P2.2` section with two parts:
 
 ## Acceptance
 
-- [ ] Spec and roadmap amendment accepted by the owner (Q1–Q4).
+- [x] Spec and roadmap amendment accepted by the owner (Q1–Q4).
 - [ ] Part A: kernel, parity test, prep-bench backend, Nsight Compute
       comparison; the three gate points reported.
 - [ ] Part B: probe; kernel with unit parity tests; vLLM plugin;
@@ -258,3 +263,10 @@ Replace the `P2.2` section with two parts:
   until Nsight Compute confirms it.
 - 2026-11-29 finding: with PNG decode on one CPU thread, part A's 3× is
   out of reach (≤ 621.9 / 217.2 ≈ 2.9×); hence Q1.
+- 2026-11-29 decision (owner): spec accepted with Q1–Q4 as proposed.
+  Q1: PNG decode on the CPU in parallel threads, everything after it on
+  the GPU. Q2: an existing INT8 attention package may be installed into
+  the project environment (pip) for timing in the probe only, never
+  served. Q3: part B is served through a vLLM plugin, vLLM 0.33.0
+  unpatched; ask again before any patch. Q4: roadmap amended to P2.2a /
+  P2.2b as written above.
