@@ -243,3 +243,46 @@ def test_shipped_audit_config_parses() -> None:
     assert config.min_gap_ns == MS and set(config.closure_stages or []) <= set(config.stages)
     functions = json.loads((root / "p2_1_functions.json").read_text())
     assert all({"module", "functions"} <= set(entry) for entry in functions)
+
+
+# ---------------------------------------------------------------- trace window
+
+
+def test_trace_window_runs_start_and_stop_once(tmp_path: Path) -> None:
+    from drawing_extraction.engine.serve_bench import ServeBenchError, TraceWindow, closed_loop
+
+    marks = tmp_path / "marks"
+    start = ["sh", "-c", f"echo start >> {marks}"]
+    stop = ["sh", "-c", f"echo stop >> {marks}"]
+    window = TraceWindow(3, 4, start, stop)
+    items = [("a", b"a"), ("b", b"b")]
+    from drawing_extraction.baseline.backends import Generation
+
+    def send(png: bytes) -> Generation:
+        return Generation(text="{}", prompt_tokens=1, output_tokens=1, truncated=False, seconds=0)
+
+    closed_loop(send, items, concurrency=2, warmup=2, timed=10, on_timed_done=window)
+    window.join()
+    assert marks.read_text().split() == ["start", "stop"]
+    assert [e["event"] for e in window.events] == ["start", "stop"]
+    assert all(e["returncode"] == 0 for e in window.events)
+    with pytest.raises(ServeBenchError):
+        TraceWindow(0, 4, start, stop)
+    with pytest.raises(ServeBenchError, match="ends after"):
+        TraceWindow(150, 60, start, stop).check(200)
+
+
+def test_window_at_concurrency_skips_the_capture_edges() -> None:
+    reqs = [na.Range("send", s, e, 1) for s, e in [(0, 10), (2, 12), (10, 20), (12, 22), (20, 30)]]
+    assert na.request_window(reqs, 0, 1) == (0, 30)
+    assert na.request_window(reqs, 0, 2) == (2, 22)  # 2nd start, 2nd-last end
+    with pytest.raises(ValueError, match="empty"):
+        na.request_window([na.Range("send", 0, 3, 1), na.Range("send", 5, 10, 1)], 0, 2)
+    with pytest.raises(ValueError, match="none left"):
+        na.request_window(reqs, 4, 2)
+
+
+def test_shipped_torch_config_parses() -> None:
+    root = Path(__file__).parents[1] / "scripts"
+    config = na.AuditConfig.from_json(json.loads((root / "p2_1_audit_torch.json").read_text()))
+    assert set(config.closure_stages or []) <= set(config.stages)

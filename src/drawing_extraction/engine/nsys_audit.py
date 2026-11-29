@@ -171,13 +171,24 @@ def matching(ranges: Iterable[Range], patterns: Sequence[str]) -> list[Range]:
     return [r for r in ranges if any(c.search(r.name) for c in compiled)]
 
 
-def request_window(requests: Sequence[Range], skip: int) -> Interval:
-    """From the first request after `skip` (warmup) to the end of the last one."""
-    ordered = sorted(requests, key=lambda r: r.start)
-    kept = ordered[skip:]
-    if not kept:
-        raise ValueError(f"{len(ordered)} request ranges, none left after skipping {skip}")
-    return (kept[0].start, max(r.end for r in kept))
+def request_window(requests: Sequence[Range], skip: int, concurrency: int = 1) -> Interval:
+    """The part of the trace where every request in flight has its range.
+
+    After skipping `skip` ranges (warmup), a closed loop at concurrency C has
+    only captured requests in flight from the C-th captured start, and until
+    the C-th last captured end (requests cut by the capture edges have no
+    range). For C = 1: from the first start to the last end.
+    """
+    kept = sorted(requests, key=lambda r: r.start)[skip:]
+    if len(kept) < concurrency:
+        raise ValueError(
+            f"{len(requests)} request ranges, none left after skipping {skip} at C={concurrency}"
+        )
+    ends = sorted(r.end for r in kept)
+    start, end = kept[concurrency - 1].start, ends[-concurrency]
+    if end <= start:
+        raise ValueError("the trace window is empty; capture more requests")
+    return (start, end)
 
 
 @dataclass(frozen=True)
@@ -201,9 +212,11 @@ class AuditConfig:
         )
 
 
-def audit(trace: Trace, config: AuditConfig, skip_requests: int = 0) -> dict[str, Any]:
+def audit(
+    trace: Trace, config: AuditConfig, skip_requests: int = 0, concurrency: int = 1
+) -> dict[str, Any]:
     requests = matching(trace.ranges, config.request)
-    window = request_window(requests, skip_requests)
+    window = request_window(requests, skip_requests, concurrency)
     span = window[1] - window[0]
     gpu = [(k.start, k.end) for k in trace.kernels] + trace.copies
     busy = union(clip(gpu, window))
@@ -236,7 +249,10 @@ def audit(trace: Trace, config: AuditConfig, skip_requests: int = 0) -> dict[str
 
     return {
         "window_seconds": span * NS,
-        "requests_in_window": sum(1 for r in requests if r.start >= window[0]),
+        "window": {"start_ns": window[0], "end_ns": window[1], "concurrency": concurrency},
+        "requests_in_window": sum(
+            1 for r in requests if window[0] <= r.start and r.end <= window[1]
+        ),
         "gpu_busy_seconds": length(busy) * NS,
         "gpu_busy_fraction": length(busy) / span if span else None,
         "idle_seconds": (span - length(busy)) * NS,

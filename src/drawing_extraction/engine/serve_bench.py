@@ -93,8 +93,13 @@ def closed_loop(
     timed: int,
     clock: Callable[[], float] = time.perf_counter,
     progress: Callable[[str], None] | None = None,
+    on_timed_done: Callable[[int], None] | None = None,
 ) -> list[Request]:
-    """Run the closed loop; returns every finished request sorted by index."""
+    """Run the closed loop; returns every finished request sorted by index.
+
+    `on_timed_done(n)` is called (outside the lock) each time the n-th timed
+    request finishes; P2.1 uses it to start and stop a trace window.
+    """
     if concurrency < 1 or not items or timed < 1 or warmup < 0:
         raise ServeBenchError("need concurrency >= 1, items, timed >= 1 and warmup >= 0")
     lock = threading.Lock()
@@ -134,6 +139,8 @@ def closed_loop(
                     done = -1
             if progress and done > 0 and done % 10 == 0:
                 progress(f"timed {done}/{timed}")
+            if on_timed_done and done > 0:
+                on_timed_done(done)
 
     threads = [threading.Thread(target=worker, daemon=True) for _ in range(concurrency)]
     for t in threads:
@@ -408,6 +415,64 @@ class BenchConfig:
     warmup: int | None = None  # default from the spec
     timed: int | None = None
     allow_test: bool = False
+    trace: TraceWindow | None = None
+
+
+@dataclass
+class TraceWindow:
+    """P2.1: run `start` after `after` timed requests and `stop` after `after + count`.
+
+    The commands (for example `nsys start/stop --session ...`) run in their own
+    thread, so no request waits for them; their times are recorded.
+    """
+
+    after: int
+    count: int
+    start: Sequence[str]
+    stop: Sequence[str]
+    clock: Callable[[], float] = time.perf_counter
+    events: list[dict[str, Any]] = field(default_factory=list)
+    _threads: list[threading.Thread] = field(default_factory=list)
+
+    def __post_init__(self) -> None:
+        if self.after < 1 or self.count < 1:
+            raise ServeBenchError("trace window needs after >= 1 and count >= 1")
+
+    def _run(self, which: str, cmd: Sequence[str], wait: threading.Thread | None) -> None:
+        if wait is not None:
+            wait.join()  # stop never overtakes a slow start
+        t0 = self.clock()
+        proc = subprocess.run(list(cmd), capture_output=True, text=True, check=False)
+        self.events.append(
+            {
+                "event": which,
+                "start": t0,
+                "end": self.clock(),
+                "returncode": proc.returncode,
+                "command": list(cmd),
+                "stderr": proc.stderr[-500:],
+            }
+        )
+
+    def __call__(self, done: int) -> None:
+        if done == self.after:
+            which, cmd = "start", self.start
+        elif done == self.after + self.count:
+            which, cmd = "stop", self.stop
+        else:
+            return
+        wait = self._threads[0] if which == "stop" and self._threads else None
+        t = threading.Thread(target=self._run, args=(which, cmd, wait))
+        t.start()
+        self._threads.append(t)
+
+    def join(self) -> None:
+        for t in self._threads:
+            t.join()
+
+    def check(self, timed: int) -> None:
+        if self.after + self.count > timed:
+            raise ServeBenchError("the trace window ends after the timed phase")
 
 
 def run_bench(
@@ -423,6 +488,8 @@ def run_bench(
     default_warmup, default_timed = default_counts(config.concurrency)
     warmup = default_warmup if config.warmup is None else config.warmup
     timed = default_timed if config.timed is None else config.timed
+    if config.trace:
+        config.trace.check(timed)
     if warmup < MIN_WARMUP or timed < MIN_TIMED:
         raise ServeBenchError(
             f"rule 1 needs >= {MIN_WARMUP} warmup and >= {MIN_TIMED} timed requests"
@@ -456,9 +523,12 @@ def run_bench(
             warmup=warmup,
             timed=timed,
             progress=progress,
+            on_timed_done=config.trace,
         )
     finally:
         sampler.stop()
+        if config.trace:
+            config.trace.join()
     summary = summarize_run(records)
     timed_records = [r for r in records if r.phase == "timed"]
     start = min(r.start for r in timed_records)
@@ -507,6 +577,14 @@ def run_bench(
         **(provenance or {}),
         "summary": summary,
     }
+    if config.trace:
+        header["trace_window"] = {
+            "after_timed": config.trace.after,
+            "timed_requests": config.trace.count,
+            "events": config.trace.events,
+        }
+        if any(e["returncode"] != 0 for e in config.trace.events):
+            summary["trace_command_failed"] = True
     (out / "run.json").write_text(json.dumps(header, indent=2, ensure_ascii=False) + "\n")
     with (out / "requests.jsonl").open("w") as f:
         for r in records:

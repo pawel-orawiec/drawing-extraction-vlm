@@ -36,6 +36,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("output", type=Path)
     p.add_argument("--config", type=Path, default=Path("scripts/p2_1_audit.json"))
     p.add_argument("--skip-requests", type=int, default=0, help="request ranges before the window")
+    p.add_argument("--concurrency", type=int, default=1, help="C of the traced run")
     p.add_argument("--closure", action="store_true", help="C = 1: stage sum vs latency")
     args = p.parse_args(argv)
     if args.output.exists():
@@ -50,7 +51,8 @@ def main(argv: list[str] | None = None) -> int:
         "trace_sha256": sha256(args.trace),
         "config": raw,
         "skip_requests": args.skip_requests,
-        "audit": audit(trace, config, args.skip_requests),
+        "concurrency": args.concurrency,
+        "audit": audit(trace, config, args.skip_requests, args.concurrency),
     }
     if args.closure:
         result["closure"] = closure(trace, config, args.skip_requests)

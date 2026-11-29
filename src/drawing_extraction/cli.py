@@ -6,6 +6,7 @@ import argparse
 import json
 import os
 import platform
+import shlex
 import subprocess
 import sys
 from pathlib import Path
@@ -598,6 +599,7 @@ def serve_bench_main(argv: list[str] | None = None) -> int:
         Engine,
         ServeBenchError,
         TorchBatchEngine,
+        TraceWindow,
         VllmEngine,
         run_bench,
     )
@@ -620,7 +622,15 @@ def serve_bench_main(argv: list[str] | None = None) -> int:
     parser.add_argument("--url", default="http://127.0.0.1:8013", help="vllm server")
     parser.add_argument("--server-info", type=Path, help="vllm: server.json from p1_3_serve.sh")
     parser.add_argument("--allow-test", action="store_true")
+    parser.add_argument("--trace-after", type=int, help="P2.1: start the trace after N timed")
+    parser.add_argument("--trace-requests", type=int, help="P2.1: stop it after M more")
+    parser.add_argument("--trace-start", help="P2.1: command run at the window start")
+    parser.add_argument("--trace-stop", help="P2.1: command run at the window end")
     args = parser.parse_args(argv)
+    trace_args = (args.trace_after, args.trace_requests, args.trace_start, args.trace_stop)
+    if any(a is not None for a in trace_args) and None in trace_args:
+        print("error: the four --trace-* options go together", file=sys.stderr)
+        return 2
 
     card_path = args.checkpoint / "checkpoint.json"
     checkpoint = json.loads(card_path.read_text()) if card_path.is_file() else None
@@ -655,6 +665,14 @@ def serve_bench_main(argv: list[str] | None = None) -> int:
         warmup=args.warmup,
         timed=args.timed,
         allow_test=args.allow_test,
+        trace=None
+        if args.trace_after is None
+        else TraceWindow(
+            args.trace_after,
+            args.trace_requests,
+            shlex.split(args.trace_start),
+            shlex.split(args.trace_stop),
+        ),
     )
     provenance = {
         **_git_provenance(),
