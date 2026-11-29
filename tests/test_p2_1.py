@@ -143,6 +143,7 @@ def _trace_db(path: Path) -> Path:
         (100, 110, "ImageMediaIO.load_base64", None),
         (110, 150, "BaseRenderer._process_multimodal", None),
         (150, 200, "GPUModelRunner.execute_model", None),
+        (300, 310, "Tracer.last", None),  # the trace goes on after request 2: it is complete
     ]
     con.executemany(
         "INSERT INTO NVTX_EVENTS VALUES (?, ?, ?, ?, ?)",
@@ -211,6 +212,29 @@ def test_closure_at_c1(tmp_path: Path) -> None:
     assert c2["stage_sum_ratio"]["p50"] == pytest.approx(0.5)
 
 
+def test_ranges_cut_by_the_trace_stop_are_dropped(tmp_path: Path) -> None:
+    """nsys closes the ranges still open at `nsys stop`: request 3 ends where the trace ends."""
+    db = _trace_db(tmp_path / "t.sqlite")
+    con = sqlite3.connect(db)
+    tid = (7 << 24) | 1
+    con.executemany(
+        "INSERT INTO NVTX_EVENTS VALUES (?, ?, ?, ?, ?)",
+        [
+            (200 * MS, 310 * MS, "VllmEngine.send", None, tid),
+            (200 * MS, 310 * MS, "ImageMediaIO.load_base64", None, tid),
+        ],
+    )
+    con.commit()
+    con.close()
+    trace = na.load_trace(db)
+    config = na.AuditConfig.from_json(CONFIG)
+    a = na.audit(trace, config, skip_requests=1)
+    assert a["requests_truncated"] == 1 and a["window_seconds"] == pytest.approx(0.1)
+    assert a["stages"]["decode"]["ranges"] == 1
+    c = na.closure(trace, config, skip_requests=1)
+    assert c["requests"] == 1 and c["requests_truncated"] == 1
+
+
 def test_no_window_left_after_warmup(tmp_path: Path) -> None:
     trace = na.load_trace(_trace_db(tmp_path / "t.sqlite"))
     with pytest.raises(ValueError, match="none left"):
@@ -228,9 +252,14 @@ def test_analyze_script_writes_audit(tmp_path: Path) -> None:
     cfg.write_text(json.dumps(CONFIG))
     out = tmp_path / "out"
     db = _trace_db(tmp_path / "t.sqlite")
+    run = tmp_path / "run"
+    run.mkdir()
+    (run / "run.json").write_text(json.dumps({"platform": "rtx3090_server", "concurrency": 1}))
     args = [str(db), str(out), "--config", str(cfg), "--skip-requests", "1", "--closure"]
-    assert module.main(args) == 0
+    assert module.main([*args, "--run", str(run)]) == 0
     saved = json.loads((out / "audit.json").read_text())
+    assert saved["traced_run"]["platform"] == "rtx3090_server"
+    assert saved["command"][-1] == str(run) and "git_commit" in saved
     assert saved["audit"]["gpu_busy_fraction"] == pytest.approx(0.32)
     assert saved["closure"]["requests"] == 1 and len(saved["trace_sha256"]) == 64
     assert "GPU busy 32.0%" in (out / "audit.md").read_text()

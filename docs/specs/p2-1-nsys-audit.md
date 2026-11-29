@@ -349,3 +349,40 @@ Two facts for `P2.2`, recorded here so they are not discovered late:
 - 2026-11-29 decision: trace windows: A 40 timed requests after 10; B 96
   after 64; C 30 after 10 (E0 ≈ 80 MB of SQLite per request; the brief
   allows ≥ 30).
+- 2026-11-29 result (phase 3): the three traced runs ran at a180d70 with a
+  clean tree (`git_dirty: false`), every nsys start/stop command returned
+  0. Against P1.3 (`scripts/p2_1_compare.py`, `artifacts/p2.1/<cfg>/run/compare.json`):
+  A (E2, C = 1) 0.3456 vs 0.3445 docs/s, in-window latency per sheet
+  +1.0 % (39 requests), 200/200 answers byte-equal; B (E2, C = 32) 0.8491
+  vs 0.8531 docs/s, in-window +0.2 % (64 requests), 199/200 byte-equal;
+  C (E0, C = 1) 0.0662 vs 0.0780 docs/s, in-window **+32 %** (29 requests),
+  200/200 byte-equal.
+- 2026-11-29 deviation (Failure behaviour, overhead): C's tracing overhead
+  is 32 %, above the 10 % limit (the probe's 3 requests suggested ≈ 13 %;
+  Python function tracing of the launch-bound E0 decode loop costs more
+  than in vLLM, whose decode runs as CUDA graphs). As the spec says, E0's
+  CPU stage times are taken from the offline timing
+  (`artifacts/p2.1/prep-bench/torch-b1`), and C's trace is used for the
+  GPU busy fraction, the gaps and the GPU kernel times only. Wall times
+  in C's trace are inflated and are not used as stage times.
+- 2026-11-29 finding (phase 3): B's one differing answer
+  (`iso_a3_v1-0100042-d1`) has the same items in another order (a chamfer
+  entry moved); batched decoding at C = 32 is not bit-reproducible (P1.3
+  spec, non-determinism). Flagged, kept; the audit did not change
+  behaviour.
+- 2026-11-29 deviation (Outputs): trace checksums are written to
+  `artifacts/p2.1/trace-sha256.txt` (both `.nsys-rep` and SQLite per run)
+  and the SQLite hash also to each `audit.json`, not into `run.json`,
+  which is the harness's own evidence and is not edited by hand. Gaps
+  and stage times are in `audit.json` / `audit.md` (as the brief names
+  them) rather than separate `gaps.json` / `stages.json`.
+- 2026-11-29 correction (analysis): `nsys stop` closes the ranges still
+  open, so the last request of each trace was counted as a request of
+  0.1 s (A) or without its vision step (C). The analysis now leaves out
+  any range that ends within 1 ms of the trace's last range end
+  (`requests_truncated` in `audit.json`), in the request window, the stage
+  tables and the closure; gap attribution still sees those ranges (they
+  were active). `audit.json` now also records the analysis commit, its
+  command and the traced run's platform (`--run`). The first analysis
+  outputs were moved to `build/p2.1/invalid/audit-first-pass/` and the
+  analysis rerun.

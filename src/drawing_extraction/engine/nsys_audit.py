@@ -209,6 +209,19 @@ def cause_ranges(ranges: Sequence[Range], patterns: Sequence[Pattern]) -> list[R
     return out
 
 
+TRUNCATION_NS = 1_000_000  # a range ending this close to the trace's last range end
+
+
+def trace_end(trace: Trace) -> int:
+    """End of the last range in the trace: where `nsys stop` closed the ranges still open."""
+    return max((r.end for r in trace.ranges), default=0)
+
+
+def complete(ranges: Iterable[Range], end: int) -> list[Range]:
+    """The ranges not cut by the trace stop (nsys closes open ranges at the stop)."""
+    return [r for r in ranges if r.end < end - TRUNCATION_NS]
+
+
 def request_window(requests: Sequence[Range], skip: int, concurrency: int = 1) -> Interval:
     """The part of the trace where every request in flight has its range.
 
@@ -299,7 +312,9 @@ class AuditConfig:
 def audit(
     trace: Trace, config: AuditConfig, skip_requests: int = 0, concurrency: int = 1
 ) -> dict[str, Any]:
-    requests = matching(trace.ranges, config.request)
+    end = trace_end(trace)
+    seen = matching(trace.ranges, config.request)
+    requests = complete(seen, end)
     window = request_window(requests, skip_requests, concurrency)
     span = window[1] - window[0]
     gpu = [(k.start, k.end) for k in trace.kernels] + trace.copies
@@ -319,7 +334,9 @@ def audit(
     covered = union([iv for ivs in causes.values() for iv in ivs] + no_request)
     attributed = overlap(big, covered)
 
-    stage_ranges = {name: matching(trace.ranges, pats) for name, pats in config.stages.items()}
+    stage_ranges = {
+        name: complete(matching(trace.ranges, pats), end) for name, pats in config.stages.items()
+    }
     index = KernelIndex(trace.kernels)
     stages: dict[str, Any] = {}
     for name, ranges in stage_ranges.items():
@@ -335,6 +352,7 @@ def audit(
     return {
         "window_seconds": span * NS,
         "window": {"start_ns": window[0], "end_ns": window[1], "concurrency": concurrency},
+        "requests_truncated": len(seen) - len(requests),
         "requests_in_window": sum(
             1 for r in requests if window[0] <= r.start and r.end <= window[1]
         ),
@@ -421,7 +439,8 @@ def _stage_ns(stage: ClosureStage, ranges: Sequence[Sequence[Range]], req: Range
 
 def closure(trace: Trace, config: AuditConfig, skip_requests: int = 0) -> dict[str, Any]:
     """C = 1 only: per request, the stage times against its latency (gate point 5)."""
-    requests = sorted(matching(trace.ranges, config.request), key=lambda r: r.start)[skip_requests:]
+    seen = matching(trace.ranges, config.request)
+    requests = sorted(complete(seen, trace_end(trace)), key=lambda r: r.start)[skip_requests:]
     stages = list(config.closure or [])
     if not stages:
         names = list(config.closure_stages or config.stages)
@@ -454,6 +473,7 @@ def closure(trace: Trace, config: AuditConfig, skip_requests: int = 0) -> dict[s
     sums = [sum(row.values()) for row in rows]
     result: dict[str, Any] = {
         "requests": len(rows),
+        "requests_truncated": len(seen) - len(complete(seen, trace_end(trace))),
         "latency_seconds": summarize(latencies),
         "stage_sum_seconds": summarize(sums),
         "stage_sum_ratio": summarize([s / lat for s, lat in zip(sums, latencies, strict=True)]),
