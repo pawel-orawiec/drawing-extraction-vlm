@@ -35,7 +35,7 @@ def register() -> None:
     if "MMEncoderAttention" in op_registry_oot:  # vLLM may load plugins more than once
         return
     selected = mode()
-    logger = init_logger("drawing_extraction.kernels.vllm_plugin")
+    logger = init_logger("vllm.dx_int8_vitattn")  # under "vllm" so its handlers print it
 
     @MMEncoderAttention.register_oot(name="MMEncoderAttention")
     class DxMMEncoderAttention(MMEncoderAttention):  # type: ignore[misc]

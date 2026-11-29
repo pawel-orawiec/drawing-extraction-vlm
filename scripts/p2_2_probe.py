@@ -12,6 +12,8 @@ Commands:
                                       INT8 (torch._int_mm and Triton)
   capture CKPT BENCH OUT_DIR SHEET..  Q, K, V of every vision-encoder attention
                                       call (PyTorch BF16 model, served processor)
+  kernel CAPTURE_DIR OUT.json         our INT8 kernel (P2.2b) vs FlashAttention-2 as
+                                      served and sageattn, same inputs as vLLM's
   attn CAPTURE_DIR OUT.json           FlashAttention-2 as served vs sageattn
                                       (INT8 Q.K^T, FP16 P.V): time on the real
                                       shapes, error per layer against an FP32
@@ -467,6 +469,143 @@ def attn(cap: Path, out: Path, argv: list[str]) -> None:
     )
 
 
+# ------------------------------------------------------------------ kernel
+def kernel(cap: Path, out: Path, argv: list[str]) -> None:
+    """Our INT8 kernel (P2.2b phase 2) against FlashAttention-2 as served and sageattn."""
+    import torch
+    from safetensors.torch import load_file
+    from sageattention import sageattn
+    from vllm.v1.attention.backends.fa_utils import flash_attn_varlen_func, get_flash_attn_version
+
+    from drawing_extraction.kernels import int8_attention as ka
+
+    fa_version = get_flash_attn_version(head_size=64)
+    meta = json.loads((cap / "capture.json").read_text())
+    sheets = list(meta["sheets"])
+
+    def load(sid: str, layer: int) -> tuple[Any, Any, Any]:
+        """As vLLM hands them over: q, k contiguous (tokens, heads, dim), v a view of fused qkv."""
+        t = load_file(str(cap / sid / f"layer{layer:02d}.safetensors"), device="cuda")
+        fused = torch.stack([t[n].transpose(0, 1) for n in ("q", "k", "v")], dim=1)
+        return fused[:, 0].contiguous(), fused[:, 1].contiguous(), fused[:, 2]
+
+    def fa(q: Any, k: Any, v: Any, cu: Any, n: int, o: Any) -> Any:
+        return flash_attn_varlen_func(
+            q,
+            k,
+            v,
+            cu_seqlens_q=cu,
+            cu_seqlens_k=cu,
+            max_seqlen_q=n,
+            max_seqlen_k=n,
+            dropout_p=0.0,
+            causal=False,
+            softmax_scale=64**-0.5,
+            fa_version=fa_version,
+            out=o,
+        )
+
+    q, k, v = load(sheets[0], 0)
+    n, heads, dim = q.shape
+    cu = torch.tensor([0, n], dtype=torch.int32, device="cuda")
+    o_fa, o_ours = torch.empty_like(q), torch.empty_like(q)
+    q8, qs = ka.quantize(q, dim**-0.5 * ka.LOG2E)
+    k8, ks = ka.quantize(k, 1.0, ka.k_means(k, cu), ka.seq_ids(cu, n))
+    qh, kh, vh = (x.transpose(0, 1)[None].contiguous() for x in (q, k, v))
+    k_work = torch.empty_like(kh)
+
+    def attn_only() -> None:
+        def grid(m: dict[str, int]) -> tuple[int, int, int]:
+            return (-(-n // m["BM"]), heads, 1)
+
+        ka._attn_kernel[grid](
+            q8,
+            qs,
+            k8,
+            ks,
+            v,
+            o_ours,
+            cu,
+            n,
+            v.stride(0),
+            v.stride(1),
+            o_ours.stride(0),
+            o_ours.stride(1),
+            1 << (n - 1).bit_length(),
+            H=heads,
+            D=dim,
+        )
+
+    def sage() -> None:
+        k_work.copy_(kh)
+        sageattn(qh, k_work, vh, tensor_layout="HND", is_causal=False, smooth_k=True)
+
+    cases: dict[str, Callable[[], Any]] = {
+        "flash_attn_served": lambda: fa(q, k, v, cu, n, o_fa),
+        "ours_int8_full": lambda: ka.int8_attention(q, k, v, cu, n, out=o_ours),
+        "ours_attention_kernel_only": attn_only,
+        "ours_k_mean": lambda: ka.k_means(k, cu),
+        "ours_quantize_q": lambda: ka.quantize(q, dim**-0.5 * ka.LOG2E),
+        "sageattn_1_0_6": sage,
+    }
+    flop = 4 * n * n * heads * dim
+    timing: dict[str, Any] = {}
+    for name, fn in cases.items():
+        t = time_cuda(fn)
+        timing[name] = {
+            "seconds": t,
+            "tflops_p50": flop / t["p50"] / 1e12,
+            "sm_clock_mhz_after": sm_clock_mhz(),
+        }
+        print(
+            f"{name:28s} p50 {t['p50'] * 1000:7.3f} ms  p99 {t['p99'] * 1000:7.3f} ms", flush=True
+        )
+    best = {k: v for k, v in ka._attn_kernel.best_config.all_kwargs().items()}
+    p50 = {k: v["seconds"]["p50"] for k, v in timing.items()}
+    ratio = p50["flash_attn_served"] / p50["ours_int8_full"]
+    print(f"FA2 / ours (full call, p50): {ratio:.2f}; best config {best}")
+
+    acc: dict[str, list[dict[str, Any]]] = {}
+    for sid in sheets:
+        rows = []
+        for layer in range(meta["sheets"][sid]["layers"]):
+            q, k, v = load(sid, layer)
+            ref = reference_fp32(*(x.transpose(0, 1) for x in (q, k, v)), dim**-0.5)
+            mine = ka.int8_attention(q, k, v, cu, n).transpose(0, 1)
+            theirs = fa(q, k, v, cu, n, torch.empty_like(q)).transpose(0, 1)
+            rows.append(
+                {
+                    "layer": layer,
+                    "flash_attn_bf16": errors(theirs, ref),
+                    "ours_int8": errors(mine, ref),
+                }
+            )
+            del ref
+        acc[sid] = rows
+        print(
+            f"{sid}: ours worst-token cosine "
+            f"{min(r['ours_int8']['cosine_worst_token'] for r in rows):.5f}",
+            flush=True,
+        )
+    write_new(
+        out,
+        {
+            **provenance(argv),
+            "kind": "kernel-bench",
+            "capture": str(cap),
+            "fa_version": fa_version,
+            "shape_tokens_heads_dim": [n, heads, dim],
+            "flop_per_call": flop,
+            "timing_sheet_layer": [sheets[0], 0],
+            "timing": timing,
+            "best_config": best,
+            "speed_ratio_fa_over_ours_p50": ratio,
+            "accuracy_vs_fp32": acc,
+            "kernel": "src/drawing_extraction/kernels/int8_attention.py",
+        },
+    )
+
+
 def main(argv: list[str] | None = None) -> int:
     argv = list(argv if argv is not None else sys.argv[1:])
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -481,11 +620,16 @@ def main(argv: list[str] | None = None) -> int:
     sa = sub.add_parser("attn")
     sa.add_argument("capture", type=Path)
     sa.add_argument("out", type=Path)
+    sk = sub.add_parser("kernel")
+    sk.add_argument("capture", type=Path)
+    sk.add_argument("out", type=Path)
     args = p.parse_args(argv)
     if args.cmd == "peak":
         peak(args.out, argv)
     elif args.cmd == "capture":
         capture(args.ckpt, args.bench, args.out_dir, args.sheets, argv)
+    elif args.cmd == "kernel":
+        kernel(args.capture, args.out, argv)
     else:
         attn(args.capture, args.out, argv)
     return 0
