@@ -229,7 +229,9 @@ def test_ranges_cut_by_the_trace_stop_are_dropped(tmp_path: Path) -> None:
     trace = na.load_trace(db)
     config = na.AuditConfig.from_json(CONFIG)
     a = na.audit(trace, config, skip_requests=1)
-    assert a["requests_truncated"] == 1 and a["window_seconds"] == pytest.approx(0.1)
+    # request 3 was in flight until the stop: it bounds the window, its duration is not used
+    assert a["requests_truncated"] == 1 and a["window_seconds"] == pytest.approx(0.21)
+    assert a["requests_in_window"] == 1
     assert a["stages"]["decode"]["ranges"] == 1
     c = na.closure(trace, config, skip_requests=1)
     assert c["requests"] == 1 and c["requests_truncated"] == 1

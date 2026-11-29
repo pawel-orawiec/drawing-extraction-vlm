@@ -315,7 +315,8 @@ def audit(
     end = trace_end(trace)
     seen = matching(trace.ranges, config.request)
     requests = complete(seen, end)
-    window = request_window(requests, skip_requests, concurrency)
+    # requests cut by the stop were still in flight: they bound the window, but have no duration
+    window = request_window(seen, skip_requests, concurrency)
     span = window[1] - window[0]
     gpu = [(k.start, k.end) for k in trace.kernels] + trace.copies
     busy = union(clip(gpu, window))
@@ -323,7 +324,7 @@ def audit(
     big = [g for g in idle if g[1] - g[0] >= config.min_gap_ns]
     big_total = sum(e - s for s, e in big)
 
-    in_flight = union(clip([(r.start, r.end) for r in requests], window))
+    in_flight = union(clip([(r.start, r.end) for r in seen], window))
     causes: dict[str, list[Interval]] = {
         name: union(clip([(r.start, r.end) for r in cause_ranges(trace.ranges, pats)], window))
         for name, pats in config.causes.items()

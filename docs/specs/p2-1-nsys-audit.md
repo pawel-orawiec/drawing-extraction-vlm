@@ -380,9 +380,11 @@ Two facts for `P2.2`, recorded here so they are not discovered late:
   open, so the last request of each trace was counted as a request of
   0.1 s (A) or without its vision step (C). The analysis now leaves out
   any range that ends within 1 ms of the trace's last range end
-  (`requests_truncated` in `audit.json`), in the request window, the stage
-  tables and the closure; gap attribution still sees those ranges (they
-  were active). `audit.json` now also records the analysis commit, its
+  (`requests_truncated` in `audit.json`) from the stage tables, the
+  closure and the request count; they still bound the window and count
+  as in flight and as gap causes, because they were running (a first
+  version also dropped them from the window, which cut B's window from
+  68 s to 35 s; corrected before any number was kept). `audit.json` now also records the analysis commit, its
   command and the traced run's platform (`--run`). The first analysis
   outputs were moved to `build/p2.1/invalid/audit-first-pass/` and the
   analysis rerun.
