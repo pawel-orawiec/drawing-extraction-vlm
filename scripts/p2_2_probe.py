@@ -647,18 +647,33 @@ def embed(ckpt: Path, bench: Path, out: Path, sheets: list[str], argv: list[str]
         for impl in ("sdpa", "p22_int8"):
             visual.config._attn_implementation = impl
             with torch.no_grad():
-                o = visual(pv, grid_thw=grid)
-            outs[impl] = (o.pooler_output if hasattr(o, "pooler_output") else o).float()
-        a, b = outs["sdpa"], outs["p22_int8"]
-        tok = torch.nn.functional.cosine_similarity(a, b, dim=-1)
+                outs[impl] = visual(pv, grid_thw=grid).pooler_output.float()
+        visual.config._attn_implementation = "sdpa"
+        visual.float()  # exact reference: the same weights and attention in FP32
+        with torch.no_grad():
+            ref = visual(pv.float(), grid_thw=grid).pooler_output.float()
+        visual.to(torch.bfloat16)
+        norms = ref.norm(dim=-1)
+
+        def diff(x: Any, ref: Any = ref, norms: Any = norms) -> dict[str, float]:
+            tok = torch.nn.functional.cosine_similarity(x, ref, dim=-1)
+            w = int(tok.argmin())
+            return {
+                "max_abs": (x - ref).abs().max().item(),
+                "mean_abs": (x - ref).abs().mean().item(),
+                "cosine_mean": tok.mean().item(),
+                "cosine_p01": tok.quantile(0.01).item(),
+                "cosine_worst_token": tok[w].item(),
+                "worst_token_norm_over_median": (norms[w] / norms.median()).item(),
+                "tokens_below_0_99": int((tok < 0.99).sum()),
+            }
+
         rows[sid] = {
-            "tokens": a.shape[0],
-            "dim": a.shape[-1],
-            "max_abs": (a - b).abs().max().item(),
-            "mean_abs": (a - b).abs().mean().item(),
-            "ref_abs_mean": a.abs().mean().item(),
-            "cosine_mean": tok.mean().item(),
-            "cosine_worst_token": tok.min().item(),
+            "tokens": ref.shape[0],
+            "dim": ref.shape[-1],
+            "ref_abs_mean": ref.abs().mean().item(),
+            "bf16_sdpa_vs_fp32": diff(outs["sdpa"]),
+            "int8_vs_fp32": diff(outs["p22_int8"]),
         }
         print(sid, rows[sid], flush=True)
     write_new(
