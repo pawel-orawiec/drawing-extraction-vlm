@@ -1,0 +1,52 @@
+{
+ "kind": "p2.2a-kernel-time",
+ "spec": "docs/specs/p2-2-gpu-kernels.md",
+ "sheet_id": "iso_a3_v1-0100000",
+ "input_shape": [
+  1810,
+  2560
+ ],
+ "output_shape": [
+  18240,
+  1536
+ ],
+ "timing": {
+  "ours_bf16": {
+   "p50_ms": 0.11264000087976456,
+   "p95_ms": 0.11980800330638885,
+   "p99_ms": 0.12187647655606268,
+   "warmup": 20,
+   "timed": 200
+  },
+  "ours_uint8": {
+   "p50_ms": 0.08294399827718735,
+   "p95_ms": 0.08806400001049042,
+   "p99_ms": 0.09113600105047226,
+   "warmup": 20,
+   "timed": 200
+  },
+  "vllm_input_norm_bf16": {
+   "p50_ms": 0.12390399724245071,
+   "p95_ms": 0.12902399897575378,
+   "p99_ms": 0.13186336547136304,
+   "warmup": 20,
+   "timed": 200
+  }
+ },
+ "versions": {
+  "torch": "2.14.0+cu130",
+  "triton": "3.8.0"
+ },
+ "git_commit": "e2f7803b04ee90646f7d4786e0bafee70944e020",
+ "git_dirty": false,
+ "platform": "rtx3090_server",
+ "gpus": [
+  "NVIDIA GeForce RTX 3090, 580.178.04"
+ ],
+ "cuda": "13.0",
+ "command": [
+  "scripts/p2_2a_kernel_time.py",
+  "/data/drawing-extraction-vlm/p2.2/prep-ref",
+  "artifacts/p2.2/prep/kernel-time.json"
+ ]
+}

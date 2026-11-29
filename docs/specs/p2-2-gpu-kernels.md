@@ -194,7 +194,8 @@ The `P2.2` section of the roadmap is replaced by two parts:
 
 - [x] Spec and roadmap amendment accepted by the owner (Q1–Q4).
 - [ ] Part A: kernel, parity test, prep-bench backend, Nsight Compute
-      comparison; the three gate points reported.
+      comparison; the three gate points reported. (2026-11-29: all but
+      the Nsight Compute run; gate points 1-2 met, 3 open.)
 - [ ] Part B: probe; kernel with unit parity tests; vLLM plugin;
       `dev` runs scored; the four gate points reported; `test` after
       `P1.0`. (2026-11-29: all done on `dev`, four gate points met;
@@ -202,6 +203,29 @@ The `P2.2` section of the roadmap is replaced by two parts:
 - [ ] `docs/journey.md` chapter per part; Milestone Report per part.
 - [ ] `ruff`, `mypy --strict`, `pytest` pass; GPU tests marked and run on
       the 3090.
+
+## Results — P2.2a on `dev` (2026-11-29)
+
+Gate points 1 and 2 are met on `dev`; gate point 3 (Nsight Compute) is open
+until the owner enables the driver's GPU-counter setting. Platform
+`rtx3090_server`; vLLM 0.33.0 environment; kernel in
+`src/drawing_extraction/kernels/image_prep.py`, bench backend `GpuPrep`.
+
+| Gate point | Result | Evidence |
+|---|---|---|
+| 1. Parity, 200 sheets, `atol=1e-3` | **met**: bit-identical; max abs 0 and 0 differing elements in all three outputs (uint8 = the served `pixel_values`; BF16 and FP32 = vLLM's input norm applied to them); grid 200/200, prompt tokens 200/200 (5552) | `artifacts/p2.2/prep/parity.json` |
+| 2. B = 8, S1 + S2 + S3 p50 ≤ 207.3 ms | **met**: 80.8 ms (p95 85.5, p99 92.0), 7.7× under P2.1's 621.9 ms; same-session reference 613.1 ms (7.6×). B = 32: 235.8 ms vs 2478.1 ms (10.5×) | `artifacts/p2.2/prep/summary.md`, `gpu-b8/`, `vllm-b8/` |
+| 3. DRAM traffic (ncu) | **open**: counters admin-only (`RmProfilingAdminOnly: 1`). Counted from tensor sizes, minimum, 8 sheets: 522 MB (ours) vs 897 MB (reference: H2D 224 MB + input norm); H2D alone 37 MB vs 224 MB | `summary.json` → `gate_point_3`; `scripts/p2_2a_ncu.sh` ready |
+
+- Where the 80.8 ms goes (B = 8, p50): PNG decode on 8 threads 64.8 ms
+  (one thread: 216 ms), kernel launches + prompt tokens 11.8 ms, copy of
+  the 8-bit images 3.9 ms, hand-off 0.2 ms. The kernel alone takes
+  0.113 ms per sheet in BF16 (0.083 ms uint8), less than vLLM's own input
+  norm on the served tensor (0.124 ms), which the fused BF16 output makes
+  unnecessary.
+- uint8 and BF16 output time the same at B = 8 and 32; decode limits both.
+- Not served: the kernel is measured in the prep bench only (the spec does
+  not require serving; P2.1 showed preparation is ≈ 3 % of a request).
 
 ## Results — P2.2b on `dev` (2026-11-29)
 
@@ -465,3 +489,21 @@ the plugin with `DX_VIT_ATTN=int8`.
   kernel emitting the normalized BF16 tensor (it does the served path's
   S1-S3 plus the GPU input norm, so it is the conservative comparison);
   uint8 mode is reported alongside.
+- 2026-11-29 result (gate point 1, `artifacts/p2.2/prep/parity.json`,
+  af3d208): all 200 `dev` sheets bit-identical to the served path in uint8,
+  BF16 and FP32 (0 differing elements); grid and prompt tokens equal.
+  **Met.** The served uint8 tensors are kept compressed with their sha256
+  in `/data/drawing-extraction-vlm/p2.2/prep-ref` (299 MB).
+- 2026-11-29 decision (P2.2a decode): the GPU path decodes the grayscale PNG
+  without the RGB conversion (`decode_gray`); the kernel writes the three
+  equal channels. Same pixels (gate point 1), less CPU work. Decode threads
+  16 (B = 8 uses 8).
+- 2026-11-29 result (gate point 2, `artifacts/p2.2/prep/summary.md`):
+  B = 8 S1 + S2 + S3 p50 80.8 ms ≤ 207.3 ms, **met** (7.7× vs P2.1,
+  7.6× vs the same-session 613.1 ms); B = 32 235.8 vs 2478.1 ms (10.5×).
+  PNG decode is 80 % of the new time; the kernel 0.113 ms per sheet.
+- 2026-11-29 finding (gate point 3): `ncu` fails with ERR_NVGPUCTRPERM;
+  `scripts/p2_2a_ncu.sh` refuses to run while `RmProfilingAdminOnly` is 1.
+  Counted minimum GPU-side bytes for 8 sheets 522 MB vs 897 MB are
+  reported as counted, not as the gate measurement. **Open**, for the
+  owner.

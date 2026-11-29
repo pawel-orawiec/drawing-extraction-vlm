@@ -5,7 +5,8 @@ built, what was measured, what went wrong, and what each decision rested
 on. Every number links back to a decision-log line in a spec and to a
 committed artifact; nothing here is a new claim. Status on 2026-11-29:
 `P1.0`–`P1.3` built and measured on `dev`, the `P2.1` trace audit done, and
-the `P2.2b` 8-bit vision attention served and scored on `dev`;
+the `P2.2b` 8-bit vision attention served and scored on `dev`, and the
+`P2.2a` image-preparation kernel measured on `dev`;
 the `test` runs wait for the two `P1.0` owner tasks.
 
 The research question: **can a small open model, fine-tuned on one RTX 3090,
@@ -151,6 +152,36 @@ probe turned out to be the benchmark's order: clean and scan-damaged
 sheets alternate, and damaged PNGs take twice as long to decode. Every
 step is in the [P2.1 decision log](specs/p2-1-nsys-audit.md#decision-log).
 
+## P2.2a: preparing the drawing on the GPU
+
+Before the model sees a drawing, the server decodes the PNG, resizes it
+slightly (1810 → 1824 rows) and cuts it into 18,240 small patches. P2.1
+measured 622 ms for 8 drawings, almost all on one CPU core. The roadmap
+asked for 3-5× faster with the same pixels.
+
+- **The pixels had to be exactly the same.** The resize is done in 8-bit
+  integer steps with fixed rounding, so "close" would be off by a whole
+  grey level (0.008, eight times the allowed 0.001). The kernel copies
+  that integer recipe exactly; a Python copy of it was first checked
+  against the library on all 200 drawings.
+- **The reference was not what we thought.** vLLM does not normalize the
+  pixels on the CPU; it sends 8-bit patches (28 MB per drawing) and
+  normalizes on the GPU. The plan had assumed 32-bit tensors (110 MB).
+  The kernel was matched to the real path and the correction logged.
+- **The result.** On all 200 `dev` drawings, the kernel's output is
+  bit-identical to what the server produces: the 8-bit patches and the
+  normalized 16-bit input of the encoder alike. Preparing 8 drawings
+  went from 613-622 ms to 81 ms (7.6-7.7×), 32 drawings from 2.48 s to
+  0.24 s. The kernel itself takes 0.11 ms per drawing; the PNG decode,
+  now on 8 threads, is 80 % of what is left.
+- **Still open:** the memory-traffic measurement needs GPU counters that
+  only an admin can enable. The script is ready.
+
+As P2.1 predicted, this hardly changes a full request (≈ 3 % of it); it
+was built because the roadmap asks for the kernel and the method of
+proving it exact. Every step is in the
+[P2.2 decision log](specs/p2-2-gpu-kernels.md#decision-log).
+
 ## P2.2b: 8-bit attention in the vision encoder
 
 P2.1 showed where the GPU time goes at 32 requests: the vision encoder
@@ -233,4 +264,5 @@ look large. Against an exact 32-bit encoder, 16-bit drifts almost as much
 | Metrics, predictions, timings | [`../artifacts/p1.2/`](../artifacts/p1.2/) |
 | Engines, 4-bit, every serving run | [`specs/p1-3-engine-quant.md`](specs/p1-3-engine-quant.md), [`../artifacts/p1.3/`](../artifacts/p1.3/) |
 | Traces, stage times, the audit | [`specs/p2-1-nsys-audit.md`](specs/p2-1-nsys-audit.md), [`../artifacts/p2.1/`](../artifacts/p2.1/) |
+| Image-preparation kernel, parity, timing | [`specs/p2-2-gpu-kernels.md`](specs/p2-2-gpu-kernels.md), [`../artifacts/p2.2/prep/`](../artifacts/p2.2/prep/) |
 | 8-bit attention: probe, kernel, served runs | [`specs/p2-2-gpu-kernels.md`](specs/p2-2-gpu-kernels.md), [`../artifacts/p2.2/`](../artifacts/p2.2/) |

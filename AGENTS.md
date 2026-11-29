@@ -51,7 +51,11 @@ built and measured on `dev` (`artifacts/p2.2/`, kernel in
 `src/drawing_extraction/kernels/`, plugin entry point in
 `plugins/vllm-int8-vitattn/`): all four gate points met; it is opt-in
 (`DX_VIT_ATTN=int8`), not part of the frozen configuration; `test` waits
-for `P1.0`. P2.2a is not started; it needs an approved Plan Brief.
+for `P1.0`. P2.2a (kernel `src/drawing_extraction/kernels/image_prep.py`,
+bench backend `--engine gpu`) is built and measured on `dev`
+(`artifacts/p2.2/prep/`): gate points 1-2 met (bit-exact, 80.8 ms for 8
+sheets); gate point 3 (Nsight Compute) waits for the owner to enable GPU
+counters, then `scripts/p2_2a_ncu.sh`.
 
 ## Specification-driven workflow
 

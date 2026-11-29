@@ -1,0 +1,184 @@
+{
+ "kind": "p2.2a-summary",
+ "spec": "docs/specs/p2-2-gpu-kernels.md",
+ "split": "dev",
+ "gate_point_1": {
+  "met": true,
+  "sheets": 200,
+  "max_abs": {
+   "uint8": 0.0,
+   "bfloat16": 0.0,
+   "float32": 0.0
+  },
+  "differing_elements": {
+   "uint8": 0,
+   "bfloat16": 0,
+   "float32": 0
+  },
+  "grid_equal": 200,
+  "tokens_equal": 200
+ },
+ "gate_point_2": {
+  "met": true,
+  "target_p50_ms": 207.3,
+  "p2_1_baseline_p50_ms": 621.9,
+  "b8_p50_ms": 80.8,
+  "speedup_vs_p2_1": 7.7
+ },
+ "gate_point_3": {
+  "met": null,
+  "status": "open: GPU counters are admin-only",
+  "note": "counted from tensor sizes (minimum traffic), not measured; gate point 3 needs Nsight Compute (scripts/p2_2a_ncu.sh)",
+  "per_sheet": {
+   "reference": {
+    "h2d": 28016640,
+    "input_norm_read": 28016640,
+    "input_norm_write": 56033280
+   },
+   "ours": {
+    "h2d": 4633600,
+    "kernel_read_min": 4633600,
+    "kernel_write": 56033280
+   }
+  },
+  "batch_8_total": {
+   "reference": 896532480,
+   "ours": 522403840
+  }
+ },
+ "kernel_time_ms": {
+  "ours_bf16": 0.113,
+  "ours_uint8": 0.083,
+  "vllm_input_norm_bf16": 0.124
+ },
+ "runs": [
+  {
+   "run": "gpu-b8",
+   "batch": 8,
+   "output_dtype": "bfloat16",
+   "decode_threads": 16,
+   "s1_s3_ms": {
+    "p50": 80.8,
+    "p95": 85.5,
+    "p99": 92.0
+   },
+   "stages_p50_ms": {
+    "client": 29.0,
+    "decode": 64.8,
+    "tiling": 11.8,
+    "ipc": 0.2,
+    "h2d": 3.9
+   },
+   "same_session_reference": "vllm-b8",
+   "reference_s1_s3_p50_ms": 613.1,
+   "reference_stages_p50_ms": {
+    "client": 30.8,
+    "decode": 216.0,
+    "tiling": 362.8,
+    "ipc": 1.4,
+    "h2d": 32.9
+   },
+   "speedup_vs_same_session": 7.59,
+   "git_commit": "af3d208d3bb6d57d00f39c1bf9455aa806d9d9e2",
+   "git_dirty": false,
+   "platform": "rtx3090_server"
+  },
+  {
+   "run": "gpu-b8-uint8",
+   "batch": 8,
+   "output_dtype": "uint8",
+   "decode_threads": 16,
+   "s1_s3_ms": {
+    "p50": 80.7,
+    "p95": 86.2,
+    "p99": 89.7
+   },
+   "stages_p50_ms": {
+    "client": 29.2,
+    "decode": 64.5,
+    "tiling": 11.9,
+    "ipc": 0.2,
+    "h2d": 4.0
+   },
+   "same_session_reference": "vllm-b8",
+   "reference_s1_s3_p50_ms": 613.1,
+   "reference_stages_p50_ms": {
+    "client": 30.8,
+    "decode": 216.0,
+    "tiling": 362.8,
+    "ipc": 1.4,
+    "h2d": 32.9
+   },
+   "speedup_vs_same_session": 7.6,
+   "git_commit": "af3d208d3bb6d57d00f39c1bf9455aa806d9d9e2",
+   "git_dirty": false,
+   "platform": "rtx3090_server"
+  },
+  {
+   "run": "gpu-b32",
+   "batch": 32,
+   "output_dtype": "bfloat16",
+   "decode_threads": 16,
+   "s1_s3_ms": {
+    "p50": 235.8,
+    "p95": 248.1,
+    "p99": 252.0
+   },
+   "stages_p50_ms": {
+    "client": 115.5,
+    "decode": 179.3,
+    "tiling": 41.7,
+    "ipc": 0.5,
+    "h2d": 14.1
+   },
+   "same_session_reference": "vllm-b32",
+   "reference_s1_s3_p50_ms": 2478.1,
+   "reference_stages_p50_ms": {
+    "client": 124.1,
+    "decode": 864.9,
+    "tiling": 1474.4,
+    "ipc": 5.8,
+    "h2d": 132.1
+   },
+   "speedup_vs_same_session": 10.51,
+   "git_commit": "af3d208d3bb6d57d00f39c1bf9455aa806d9d9e2",
+   "git_dirty": false,
+   "platform": "rtx3090_server"
+  },
+  {
+   "run": "gpu-b32-uint8",
+   "batch": 32,
+   "output_dtype": "uint8",
+   "decode_threads": 16,
+   "s1_s3_ms": {
+    "p50": 236.5,
+    "p95": 245.6,
+    "p99": 261.3
+   },
+   "stages_p50_ms": {
+    "client": 115.2,
+    "decode": 180.1,
+    "tiling": 41.1,
+    "ipc": 0.5,
+    "h2d": 14.0
+   },
+   "same_session_reference": "vllm-b32",
+   "reference_s1_s3_p50_ms": 2478.1,
+   "reference_stages_p50_ms": {
+    "client": 124.1,
+    "decode": 864.9,
+    "tiling": 1474.4,
+    "ipc": 5.8,
+    "h2d": 132.1
+   },
+   "speedup_vs_same_session": 10.48,
+   "git_commit": "af3d208d3bb6d57d00f39c1bf9455aa806d9d9e2",
+   "git_dirty": false,
+   "platform": "rtx3090_server"
+  }
+ ],
+ "git_commit": "acadcb847ae64bb33ca907647d137547323e1498",
+ "command": [
+  "scripts/p2_2a_summary.py"
+ ]
+}

@@ -1,0 +1,129 @@
+{
+ "harness_version": 1,
+ "kind": "prep-bench",
+ "spec": "docs/specs/p2-1-nsys-audit.md",
+ "benchmark": "build/benchmarks/p1.0-dev",
+ "split": "dev",
+ "long_side_px": 2560,
+ "prompt": "extract-v3",
+ "prompt_sha256": "691731e737d743a0949d5dbb5ea935aa4832146191dce640f409ba365c7a124c",
+ "batch": 8,
+ "warmup_iterations": 20,
+ "timed_iterations": 200,
+ "backend": {
+  "engine": "gpu-fused",
+  "checkpoint": "build/p1.3/ckpt/qwen3.5-2b-r1-merged-w4a16",
+  "kernel": "drawing_extraction.kernels.image_prep.prepare_pixels",
+  "output_dtype": "uint8",
+  "decode_threads": 16,
+  "omp_num_threads": null,
+  "versions": {
+   "vllm": "0.33.0",
+   "torch": "2.14.0",
+   "transformers": "5.20.2",
+   "pillow": "13.0.0",
+   "triton": "3.8.0"
+  }
+ },
+ "git_commit": "af3d208d3bb6d57d00f39c1bf9455aa806d9d9e2",
+ "git_dirty": false,
+ "platform": "rtx3090_server",
+ "gpus": [
+  "NVIDIA GeForce RTX 3090, 580.178.04"
+ ],
+ "host": {
+  "machine": "x86_64",
+  "python": "3.12.3",
+  "cpu": "AMD Ryzen 7 5700X 8-Core Processor",
+  "cpus": 16
+ },
+ "command": [
+  "drawing-prep-bench",
+  "--engine",
+  "gpu",
+  "--checkpoint",
+  "build/p1.3/ckpt/qwen3.5-2b-r1-merged-w4a16",
+  "--benchmark",
+  "build/benchmarks/p1.0-dev",
+  "--output",
+  "artifacts/p2.2/prep/gpu-b8-uint8",
+  "--batch",
+  "8",
+  "--dtype",
+  "uint8"
+ ],
+ "summary": {
+  "timed_iterations": 200,
+  "sheets_per_iteration": 8,
+  "seconds_per_iteration": {
+   "n": 200,
+   "p50": 0.11020882600860205,
+   "p95": 0.11697581301268656,
+   "p99": 0.12138374800269958,
+   "mean": 0.11046020446461625,
+   "min": 0.10474002199771348,
+   "max": 0.1239323810004862
+  },
+  "stages": {
+   "client": {
+    "n": 200,
+    "p50": 0.029169834990170784,
+    "p95": 0.030625446001067758,
+    "p99": 0.0343996790033998,
+    "mean": 0.029295198835243355,
+    "min": 0.02764364999893587,
+    "max": 0.03541203899658285
+   },
+   "decode": {
+    "n": 200,
+    "p50": 0.06446402201254386,
+    "p95": 0.06964123900979757,
+    "p99": 0.07423998000740539,
+    "mean": 0.06499787926019053,
+    "min": 0.060705288997269236,
+    "max": 0.0762225510115968
+   },
+   "tiling": {
+    "n": 200,
+    "p50": 0.0119048729975475,
+    "p95": 0.012786167004378513,
+    "p99": 0.013491659992723726,
+    "mean": 0.011921584979718318,
+    "min": 0.01127489999635145,
+    "max": 0.014199539000401273
+   },
+   "ipc": {
+    "n": 200,
+    "p50": 0.00022804799664299935,
+    "p95": 0.0002742849901551381,
+    "p99": 0.00029359100153669715,
+    "mean": 0.00023298226558836178,
+    "min": 0.00020516500808298588,
+    "max": 0.0003025879996130243
+   },
+   "h2d": {
+    "n": 200,
+    "p50": 0.003963057999499142,
+    "p95": 0.00409616700198967,
+    "p99": 0.004351235998910852,
+    "mean": 0.003940031314486987,
+    "min": 0.003370145001099445,
+    "max": 0.004368509005871601
+   }
+  },
+  "baseline_s1_s3": {
+   "n": 200,
+   "p50": 0.08067878399742767,
+   "p95": 0.08620607700140681,
+   "p99": 0.08972095300850924,
+   "mean": 0.0810924778199842,
+   "min": 0.07660758499696385,
+   "max": 0.09245965399895795
+  },
+  "unstaged_fraction_mean": 0.0006565967330970368,
+  "cache_hits": 0,
+  "prompt_tokens": [
+   5552
+  ]
+ }
+}
