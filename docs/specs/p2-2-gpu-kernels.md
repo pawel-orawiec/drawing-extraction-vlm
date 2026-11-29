@@ -432,3 +432,36 @@ the plugin with `DX_VIT_ATTN=int8`.
 - 2026-11-29 question (owner): make the INT8 kernel part of the frozen
   serving configuration, or keep it opt-in until the `test` run? The
   brief puts this out of scope for the agent.
+- 2026-11-29 decision (P2.2a start): Plan Brief `p2-2a-prep` approved by
+  the owner; Nsight Compute (gate point 3) is deferred until the owner
+  enables the driver's profiling setting; gate points 1-2 run now.
+- 2026-11-29 finding (P2.2a reference): the reference resize is
+  torchvision's uint8 antialiased bicubic on the CPU (torch 2.14.0), i.e.
+  fixed-point int16 weights (here 14 bits, ≤ 4 taps, a = -0.5) with uint8
+  rounding and clamping; only the vertical pass runs (1810 → 1824, width
+  2560 kept). A Python mirror of that arithmetic is bit-identical to
+  `tvF.resize` on all 200 `dev` sheets. The normalization is
+  `(x - 127.5) / 127.5` in FP32 (`tvF.normalize`), output FP32.
+  Consequence: a one-level uint8 difference is 2/255 = 0.0078 > 1e-3, so
+  parity at `atol=1e-3` means a bit-exact resize.
+- 2026-11-29 decision (P2.2a output dtype, brief clarification): the
+  kernel writes FP32 (the tensor the reference hands to the GPU; gate
+  point 1 and the gate-point-2 timing) or BF16 (what the encoder consumes);
+  BF16 is compared with the reference rounded to BF16 and reported. The
+  `atol` is unchanged.
+- 2026-11-29 correction (P2.2a reference, supersedes the normalization and
+  output-dtype parts of the two lines above): vLLM 0.33.0 serves Qwen3.5 with
+  `mm_device_do_normalize` on (its default), so the processor runs with
+  rescale and normalize off and the served `pixel_values` are **uint8**
+  patches (18,240 × 1,536, 28 MB per sheet); P2.1's S3 moved uint8. The GPU
+  then applies `FusedMMInputNorm` (`x · weight + bias` in FP32, weight =
+  fl32(1/255) / 0.5, bias = -1, emitted in the encoder's BF16). The
+  reference for gate point 1 is therefore the served uint8 tensor (kernel
+  mode uint8) and vLLM's own input-norm kernel applied to it, in BF16 and
+  FP32 (kernel modes fusing the normalization). The brief's estimate of a
+  ≈ 110 MB FP32 tensor per sheet was wrong; the H2D reduction is 28 MB →
+  4.6 MB. `atol` and the gate are unchanged.
+- 2026-11-29 decision (P2.2a timing mode): gate point 2 is timed with the
+  kernel emitting the normalized BF16 tensor (it does the served path's
+  S1-S3 plus the GPU input norm, so it is the conservative comparison);
+  uint8 mode is reported alongside.

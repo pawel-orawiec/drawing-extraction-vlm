@@ -15,7 +15,11 @@ those.
 `generate_batch` for more): PIL decode (S1), the processor's
 `apply_chat_template` (S2), `.to("cuda")`, synchronized (S3b).
 
-Both import their libraries lazily, so this module imports without them.
+`GpuPrep` is the P2.2a path (spec P2.2 part A): PNG decode on CPU threads,
+the 8-bit image through the same hand-off and to the GPU, then one fused
+Triton kernel (resize, patch layout, optionally vLLM's normalization).
+
+All import their libraries lazily, so this module imports without them.
 """
 
 from __future__ import annotations
@@ -198,4 +202,130 @@ class TorchPrep:
         t3 = time.perf_counter()
         tokens = [int(n) for n in inputs["attention_mask"].sum(dim=1).tolist()]
         stages = {"client": 0.0, "decode": t1 - t0, "tiling": t2 - t1, "ipc": 0.0, "h2d": t3 - t2}
+        return BatchTimes(stages, tokens, 0)
+
+
+def decode_gray(data: str) -> Any:
+    """S1 of the GPU path: base64 + PNG decode to uint8, without the RGB copy.
+
+    A grayscale sheet stays (H, W); its RGB conversion would be three equal
+    channels, which the kernel writes itself. Any other mode is converted to
+    RGB and returned (H, W, 3), as the server's `ImageMediaIO` would.
+    """
+    import numpy as np
+    from PIL import Image
+
+    image: Image.Image = Image.open(io.BytesIO(base64.b64decode(data)))
+    image.load()
+    if image.mode != "L":
+        image = image.convert("RGB")
+    return np.asarray(image)
+
+
+@dataclass
+class GpuPrep:
+    """The P2.2a path (spec P2.2 part A): PNG decode on CPU threads (S1), the
+    8-bit pixels through the same msgpack hand-off (S3a) and to the GPU
+    (S3b), then the fused Triton kernel and the prompt expansion (S2), all
+    synchronized. Runs in the vLLM environment for the served tokenizer.
+
+    `dtype` uint8 gives the served `pixel_values`; bfloat16 or float32 also
+    applies vLLM's input normalization inside the kernel (the tensor the
+    encoder consumes).
+    """
+
+    checkpoint: Path
+    threads: int = 16
+    dtype: str = "bfloat16"
+    _tokens: VllmPrep | None = field(default=None, init=False, repr=False)
+    _pool: Any = field(default=None, init=False, repr=False)
+    _pad: int = field(default=-1, init=False, repr=False)
+
+    def _load(self) -> None:
+        if self._tokens is not None:
+            return
+        from concurrent.futures import ThreadPoolExecutor
+
+        if self.dtype not in ("uint8", "bfloat16", "float32"):
+            raise ValueError(f"dtype must be uint8, bfloat16 or float32, got {self.dtype}")
+        if not 1 <= self.threads <= (os.cpu_count() or 1):
+            raise ValueError(f"threads must be 1..{os.cpu_count()}, got {self.threads}")
+        self._tokens = VllmPrep(self.checkpoint)
+        self._tokens._load()
+        self._pad = int(self._tokens._renderer.tokenizer.convert_tokens_to_ids("<|image_pad|>"))
+        self._pool = ThreadPoolExecutor(max_workers=self.threads, thread_name_prefix="dx-decode")
+
+    def describe(self) -> dict[str, Any]:
+        self._load()
+        return {
+            "engine": "gpu-fused",
+            "checkpoint": str(self.checkpoint),
+            "kernel": "drawing_extraction.kernels.image_prep.prepare_pixels",
+            "output_dtype": self.dtype,
+            "decode_threads": self.threads,
+            "omp_num_threads": os.environ.get("OMP_NUM_THREADS"),
+            "versions": _versions("vllm", "torch", "transformers", "pillow", "triton"),
+        }
+
+    def prompt_ids(self, prompt: str, grid: tuple[int, int, int]) -> list[int]:
+        """The served chat-template tokens with the image placeholder expanded
+        to one token per merged 2 x 2 patch block (checked against vLLM's
+        expansion by the parity script)."""
+        assert self._tokens is not None
+        ids = self._tokens._prompt_ids(prompt)
+        i = ids.index(self._pad)
+        n = grid[0] * grid[1] * grid[2] // 4
+        return ids[:i] + [self._pad] * n + ids[i + 1 :]
+
+    def prepare_one(
+        self, png: bytes, prompt: str, dtype: str | None = None
+    ) -> tuple[Any, tuple[int, int, int], list[int]]:
+        """One sheet through the GPU path, untimed (parity); `dtype` overrides."""
+        import torch
+
+        from drawing_extraction.kernels.image_prep import prepare_pixels
+
+        self._load()
+        pixels = torch.from_numpy(decode_gray(base64.b64encode(png).decode())).cuda()
+        if pixels.dim() == 3:
+            pixels = pixels.permute(2, 0, 1)
+        out, grid = prepare_pixels(pixels, getattr(torch, dtype or self.dtype))
+        return out, grid, self.prompt_ids(prompt, grid)
+
+    def prepare(self, pngs: Sequence[bytes], prompt: str) -> BatchTimes:
+        import torch
+        from vllm.v1.serial_utils import MsgpackDecoder, MsgpackEncoder
+
+        from drawing_extraction.kernels.image_prep import prepare_pixels
+
+        self._load()
+        dtype = getattr(torch, self.dtype)
+        encoder, decoder = MsgpackEncoder(), MsgpackDecoder(torch.Tensor)
+        torch.cuda.synchronize()
+        t0 = time.perf_counter()
+        datas = []
+        for png in pngs:
+            chat_body(png, prompt)
+            datas.append(base64.b64encode(png).decode())
+        t1 = time.perf_counter()
+        arrays = list(self._pool.map(decode_gray, datas))
+        t2 = time.perf_counter()
+        moved = [decoder.decode(encoder.encode(torch.from_numpy(a))) for a in arrays]
+        t3 = time.perf_counter()
+        on_gpu = [t.to("cuda") for t in moved]
+        torch.cuda.synchronize()
+        t4 = time.perf_counter()
+        tokens = []
+        for t in on_gpu:
+            _, grid = prepare_pixels(t if t.dim() == 2 else t.permute(2, 0, 1), dtype)
+            tokens.append(len(self.prompt_ids(prompt, grid)))
+        torch.cuda.synchronize()
+        t5 = time.perf_counter()
+        stages = {
+            "client": t1 - t0,
+            "decode": t2 - t1,
+            "tiling": t5 - t4,
+            "ipc": t3 - t2,
+            "h2d": t4 - t3,
+        }
         return BatchTimes(stages, tokens, 0)

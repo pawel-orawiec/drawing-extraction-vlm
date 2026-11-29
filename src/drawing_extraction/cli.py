@@ -699,7 +699,7 @@ def serve_bench_main(argv: list[str] | None = None) -> int:
 
 
 def prep_bench_main(argv: list[str] | None = None) -> int:
-    from drawing_extraction.engine.prep_backends import TorchPrep, VllmPrep
+    from drawing_extraction.engine.prep_backends import GpuPrep, TorchPrep, VllmPrep
     from drawing_extraction.engine.prep_bench import (
         PrepBackend,
         PrepBenchError,
@@ -712,9 +712,16 @@ def prep_bench_main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument(
         "--engine",
-        choices=["vllm", "torch"],
+        choices=["vllm", "torch", "gpu"],
         required=True,
-        help="vllm: run with the vLLM env Python (scripts/p2_1_prep_bench.sh)",
+        help="vllm, gpu: run with the vLLM env Python (scripts/p2_1_prep_bench.sh)",
+    )
+    parser.add_argument("--threads", type=int, default=16, help="gpu: PNG decode threads")
+    parser.add_argument(
+        "--dtype",
+        choices=["uint8", "bfloat16", "float32"],
+        default="bfloat16",
+        help="gpu: kernel output (uint8 = served pixel_values; else normalized as vLLM does)",
     )
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--benchmark", type=Path, required=True)
@@ -729,9 +736,13 @@ def prep_bench_main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
 
-    backend: PrepBackend = (
-        VllmPrep(args.checkpoint) if args.engine == "vllm" else TorchPrep(args.checkpoint)
-    )
+    backend: PrepBackend
+    if args.engine == "vllm":
+        backend = VllmPrep(args.checkpoint)
+    elif args.engine == "gpu":
+        backend = GpuPrep(args.checkpoint, threads=args.threads, dtype=args.dtype)
+    else:
+        backend = TorchPrep(args.checkpoint)
     config = PrepConfig(
         benchmark=args.benchmark,
         output=args.output,
