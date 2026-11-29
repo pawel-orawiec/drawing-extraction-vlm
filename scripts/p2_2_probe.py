@@ -142,6 +142,9 @@ def _triton_matmul() -> Callable[..., Any]:
             (128, 128, 64, 4, 4),
             (128, 256, 64, 8, 3),
             (64, 128, 64, 4, 4),
+            (128, 128, 128, 8, 3),
+            (128, 256, 128, 8, 3),
+            (256, 128, 128, 8, 3),
         ]
     ]
 
@@ -155,7 +158,8 @@ def _triton_matmul() -> Callable[..., Any]:
         rn = pid_n * BN + tl.arange(0, BN)
         rk = tl.arange(0, BK)
         pa = a + rm[:, None] * K + rk[None, :]
-        pb = b + rk[:, None] * N + rn[None, :]
+        # b is stored N x K (K contiguous), as K is in Q.K^T; INT8 needs this layout to be fast
+        pb = b + rk[:, None] + rn[None, :] * K
         if ACC == 0:
             acc = tl.zeros((BM, BN), dtype=tl.float32)
         elif ACC == 1:
@@ -171,12 +175,13 @@ def _triton_matmul() -> Callable[..., Any]:
             else:
                 acc += tl.dot(x, y, out_dtype=tl.int32)
             pa += BK
-            pb += BK * N
+            pb += BK
         tl.store(c + rm[:, None] * N + rn[None, :], acc.to(c.dtype.element_ty))
 
     def run(a: torch.Tensor, b: torch.Tensor, c: torch.Tensor, acc: int) -> None:
+        """c = a @ b.T for a (M x K) and b (N x K)."""
         m, k = a.shape
-        n = b.shape[1]
+        n = b.shape[0]
 
         def grid(meta: dict[str, int]) -> tuple[int, int]:
             return (m // meta["BM"], n // meta["BN"])

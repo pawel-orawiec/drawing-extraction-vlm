@@ -284,3 +284,9 @@ The `P2.2` section of the roadmap is replaced by two parts:
   that consults out-of-tree overrides (`maybe_get_oot_by_class`), so a
   plugin can replace the vision attention without patching vLLM (Q3);
   to be confirmed when the kernel is served.
+- 2026-11-29 correction (probe, peak): the first matmul peak run
+  (10f1264) read B row-major with 32-wide K tiles, which understates INT8
+  (133 TOPS); an ad-hoc check with K-contiguous B and 128-wide K tiles
+  reached 174. The Triton peak kernel now stores B as N × K (as K is in
+  `Q·Kᵀ`) with 128-wide K tiles added; the first result is kept in
+  `build/p2.2/superseded/peak-10f1264.json` and the peak rerun.
