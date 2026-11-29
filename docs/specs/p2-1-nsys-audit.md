@@ -459,3 +459,8 @@ question (Milestone Report).
   ≈ 3 % of C = 1 latency and invisible in C = 32 throughput. Keep `P2.2`
   as written, or re-aim it (for example at the vision encoder)? A spec
   change for `P2.2` is the owner's decision; nothing is changed here.
+- 2026-11-29 decision (owner, answers the P2.2 question above): do both.
+  `P2.2` keeps the image-preparation kernel as written (first part) and
+  adds a second part aimed at the vision encoder. The roadmap change is
+  made through the `P2.2` spec, which the owner accepts before any kernel
+  work.
