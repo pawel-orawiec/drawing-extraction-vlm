@@ -346,3 +346,10 @@ The `P2.2` section of the roadmap is replaced by two parts:
   (`DX vision attention: mode=fa backend=FLASH_ATTN path=inherited`); all
   200 first timed answers byte-equal to P1.3 E2 C = 1; 0.346 docs/s
   (P1.3 0.345).
+- 2026-11-29 decision (phase 2 tuning, timing on layer 0 of the clean
+  sheet, not the gate measurement): try 1 (V read in place as BF16 and
+  converted in every query block) 11.59 ms, 1.59×; try 2 (V converted to
+  FP16 once per call) 10.55 ms, 1.74×; try 3 (Q scale folded into the
+  exponent: one fused multiply-add per score, exact since scales are
+  positive) 10.27 ms, 1.80×; sageattn 9.78-9.86 ms. Tuning stopped at try 3;
+  trial outputs in `build/p2.2/kernel-bench-try{1,2,3}.json`.

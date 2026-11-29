@@ -511,6 +511,7 @@ def kernel(cap: Path, out: Path, argv: list[str]) -> None:
     o_fa, o_ours = torch.empty_like(q), torch.empty_like(q)
     q8, qs = ka.quantize(q, dim**-0.5 * ka.LOG2E)
     k8, ks = ka.quantize(k, 1.0, ka.k_means(k, cu), ka.seq_ids(cu, n))
+    v16 = ka.prepare_v(v)
     qh, kh, vh = (x.transpose(0, 1)[None].contiguous() for x in (q, k, v))
     k_work = torch.empty_like(kh)
 
@@ -523,12 +524,12 @@ def kernel(cap: Path, out: Path, argv: list[str]) -> None:
             qs,
             k8,
             ks,
-            v,
+            v16,
             o_ours,
             cu,
             n,
-            v.stride(0),
-            v.stride(1),
+            v16.stride(1),
+            v16.stride(0),
             o_ours.stride(0),
             o_ours.stride(1),
             1 << (n - 1).bit_length(),
@@ -546,6 +547,7 @@ def kernel(cap: Path, out: Path, argv: list[str]) -> None:
         "ours_attention_kernel_only": attn_only,
         "ours_k_mean": lambda: ka.k_means(k, cu),
         "ours_quantize_q": lambda: ka.quantize(q, dim**-0.5 * ka.LOG2E),
+        "ours_prepare_v": lambda: ka.prepare_v(v),
         "sageattn_1_0_6": sage,
     }
     flop = 4 * n * n * heads * dim

@@ -10,7 +10,8 @@ attention for plug-and-play inference acceleration", 2024); the code is ours:
    (symmetric, round half away from zero). Q's scale also carries the
    softmax scale and log2(e), so the softmax runs in base 2.
 3. Q·Kᵀ is an INT8 tensor-core product with INT32 sums, rescaled to FP32.
-4. P·V runs in FP16 with FP16 sums inside one key block, accumulated in FP32
+4. V is converted to FP16 once per call (heads-major); P·V runs in FP16
+   with FP16 sums inside one key block, accumulated in FP32
    across blocks (online softmax, as in FlashAttention).
 
 Inputs are vLLM's views: ``(tokens, heads, head_dim)`` with the images packed
@@ -127,11 +128,13 @@ def _attn_kernel(
         col_ok = cols < n
         k = tl.load(k_ptr + (base + cols[:, None]) * D + rd[None, :], mask=col_ok[:, None], other=0)
         ks = tl.load(ks_ptr + base + cols, mask=col_ok, other=0.0)
-        s = tl.dot(q, tl.trans(k), out_dtype=tl.int32).to(tl.float32) * qs[:, None] * ks[None, :]
-        s = tl.where(col_ok[None, :], s, float("-inf"))
-        m_new = tl.maximum(m_i, tl.max(s, axis=1))
+        # score = qs * x with x = (q8 . k8) * ks; qs > 0, so the row max is qs * max(x)
+        # and the exponent is one fused multiply-add per score
+        x = tl.dot(q, tl.trans(k), out_dtype=tl.int32).to(tl.float32) * ks[None, :]
+        x = tl.where(col_ok[None, :], x, float("-inf"))
+        m_new = tl.maximum(m_i, qs * tl.max(x, axis=1))
         alpha = tl.math.exp2(m_i - m_new)
-        p = tl.math.exp2(s - m_new[:, None])
+        p = tl.math.exp2(x * qs[:, None] - m_new[:, None])
         l_i = l_i * alpha + tl.sum(p, axis=1)
         v = tl.load(
             v_ptr + (start + cols[:, None]) * stride_vt + h * stride_vh + rd[None, :],
@@ -250,6 +253,11 @@ def quantize(
     return out, scale
 
 
+def prepare_v(v: torch.Tensor) -> torch.Tensor:
+    """(tokens, heads, dim) → FP16 (heads, tokens, dim), once per call, not per query block."""
+    return v.transpose(0, 1).to(torch.float16, memory_format=torch.contiguous_format)
+
+
 def int8_attention(
     q: torch.Tensor,
     k: torch.Tensor,
@@ -274,6 +282,7 @@ def int8_attention(
     mean = k_means(k, cu) if smooth_k else None
     q8, qs = quantize(q, sm_scale * LOG2E)
     k8, ks = quantize(k, 1.0, mean, ids)
+    v16 = prepare_v(v)
     if out is None:
         out = torch.empty_like(q, memory_format=torch.contiguous_format)
     _check(out, "out")
@@ -287,12 +296,12 @@ def int8_attention(
         qs,
         k8,
         ks,
-        v,
+        v16,
         out,
         cu,
         total,
-        v.stride(0),
-        v.stride(1),
+        v16.stride(1),
+        v16.stride(0),
         out.stride(0),
         out.stride(1),
         1 << max(0, max_seqlen - 1).bit_length(),  # autotune once per power of two
