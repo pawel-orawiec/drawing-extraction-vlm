@@ -44,7 +44,7 @@ BENCH = Path("build/benchmarks/p1.0-dev")
 ATOL = 1e-3
 
 
-def provenance(argv: list[str]) -> dict[str, Any]:
+def provenance(argv: list[str], script: str = "scripts/p2_2a_parity.py") -> dict[str, Any]:
     def run(*cmd: str) -> str:
         return subprocess.run(cmd, capture_output=True, text=True, check=False).stdout.strip()
 
@@ -62,7 +62,7 @@ def provenance(argv: list[str]) -> dict[str, Any]:
         "platform": "rtx3090_server" if on_3090 else "unknown",
         "gpus": gpus,
         "cuda": torch.version.cuda,
-        "command": ["scripts/p2_2a_parity.py", *argv],
+        "command": [script, *argv],
     }
 
 
