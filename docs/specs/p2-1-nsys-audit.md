@@ -286,3 +286,16 @@ Two facts for `P2.2`, recorded here so they are not discovered late:
   `Qwen2VLImageProcessor`. vLLM (transformers 5.20.2) uses
   `Qwen2VLImageProcessorFast`. The `P2.2` reference path ("as served") is
   vLLM's; the spec text about the fast processor holds for vLLM only.
+- 2026-11-29 result (phase 2, `artifacts/p2.1/prep-bench/`, rule-1 counts,
+  `rtx3090_server`): vLLM S1 + S2 + S3 at p50 / p95 / p99: B = 1 86.4 /
+  92.2 / 95.7 ms; B = 8 621.9 / 639.5 / 652.7 ms; B = 32 2459 / 2509 /
+  2518 ms. E0 at B = 1: 171.3 / 194.8 / 197.2 ms. No cache hits; every
+  sheet expanded to 5552 tokens. Per sheet, decode and tiling cost more in
+  batches (B = 8: decode 27, tiling 46 ms per sheet; B = 1: 18 and 46).
+- 2026-11-29 decision: **`P2.2` baseline** (spec Q3): image batch
+  preparation for 8 sheets at 2560 px, as served by vLLM 0.33.0 (S1 + S2 +
+  S3), is **621.9 ms at p50** (p95 639.5, p99 652.7;
+  `artifacts/p2.1/prep-bench/vllm-b8`, commit 0ed3a82).
+- 2026-11-29 deviation: the first B = 8 run had a dirty tree (trace tooling
+  being edited, not the timed code path). It was moved to
+  `build/p2.1/invalid/` and rerun clean; the two agree within 1 %.
