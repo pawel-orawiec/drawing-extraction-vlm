@@ -1,0 +1,260 @@
+# Spec P2.2 — GPU kernels: image preparation, then the vision encoder
+
+**Status:** draft 2026-11-29, for owner acceptance (questions Q1–Q4).
+No kernel work starts before acceptance; unattended GPU runs also need an
+approved Plan Brief.
+**Parent:** [`docs/roadmap.md`](../roadmap.md) gate `P2.2`, amended as
+proposed below. Measurements and baseline from
+[`p2-1-nsys-audit.md`](p2-1-nsys-audit.md) (Results; owner decision
+2026-11-29: "do both"). Served configuration as frozen in
+[`p1-3-engine-quant.md`](p1-3-engine-quant.md).
+
+## Problem
+
+The roadmap's `P2.2`, unchanged so far:
+
+> GPU decode (nvJPEG / torchvision GPU) plus a custom OpenAI Triton kernel
+> fusing resize/pad, dynamic patch slicing, normalization and FP16 cast in
+> one pass. Criterion: agreement with the CPU/PyTorch reference
+> (`atol=1e-3`), reduced global memory traffic shown in Nsight Compute,
+> and a 3–5× reduction in image batch preparation time.
+
+`P2.1` measured that this image preparation is ≈ 90 ms of a 2.87 s
+request at C = 1 and does not limit C = 32 throughput: the GPU is busy
+99.7 %, and 59 % of its time is the vision encoder (0.628 s per sheet).
+The owner decided to do both: part A is the preparation kernel as
+written; part B targets the vision encoder.
+
+## What the `P2.1` data says about each part
+
+**Part A, preparation (baseline: S1 + S2 + S3 for 8 sheets, 621.9 ms
+p50, `artifacts/p2.1/prep-bench/vllm-b8`):**
+
+| Stage, B = 8 | p50 ms | Where it runs today |
+|---|---|---|
+| S1 PNG decode | 217.2 | CPU, Pillow, one thread |
+| S2 tiling (`Qwen2VLImageProcessorFast`) | 370.6 | CPU, torch ops |
+| S3 IPC encode + host-to-device | 1.4 + 32.7 | CPU, then PCIe |
+
+- The benchmark sheets are **PNG**. nvJPEG and `torchvision.io.decode_jpeg`
+  decode JPEG only; `torchvision.io.decode_png` runs on the CPU. If S1
+  stays as it is, the best reachable reduction is 621.9 / 217.2 ≈ 2.9×,
+  even with S2 + S3 at zero, which is **below the 3× minimum**. The
+  decode is therefore a decision (Q1), not a detail.
+- S2 + S3 move to the GPU naturally: upload the decoded 8-bit grayscale
+  image (≈ 4.7 MB per sheet) instead of the prepared tensor, and let one
+  Triton kernel do resize, normalize, patch layout and cast. That also
+  cuts the host-to-device bytes (the roadmap's memory-traffic criterion
+  is measured on the GPU side with Nsight Compute).
+
+**Part B, vision encoder (trace A, 10 encoder calls, kernel time):**
+
+| Kernel group | ms per sheet | share |
+|---|---|---|
+| `flash_fwd_kernel` (FlashAttention-2 forward, 24 layers) | 445.7 | 71.2 % |
+| GEMMs (QKV, projection, MLP) | ≈ 150 | ≈ 24 % |
+| element-wise, rotary, layer norm | ≈ 31 | ≈ 5 % |
+| total | 626.4 | |
+
+- Each image is 18,240 patches of 16 px (2560 × 1824 after rounding to
+  32 px); every layer runs **full attention** over all of them (hidden
+  1024, 16 heads of 64). That is ≈ 4 · n² · d = 1.36 TFLOP per layer,
+  32.7 TFLOP per sheet, done at ≈ 73 TFLOP/s. **Estimate, to be checked
+  with Nsight Compute in the probe:** this is about the RTX 3090's BF16
+  tensor-core rate with FP32 accumulation (≈ 71 TFLOP/s dense at the rated
+  boost clock). A faster BF16 attention kernel has little room left.
+- Batching several images per encoder call does not reduce work: one
+  image already fills the GPU (C = 32 shows the same 0.628 s per call as
+  C = 1).
+- What does change the cost on Ampere is **cheaper arithmetic**: INT8
+  tensor-core throughput is 4× that of BF16 with FP32 accumulation, and
+  FP16 with FP16 accumulation 2×. Quantizing Q and K to INT8 for
+  `Q·Kᵀ` (with K smoothed) and computing `P·V` in FP16 is the
+  SageAttention approach (Zhang et al., 2024; its first version is
+  written in Triton). Its published speedups are on other GPUs; on this
+  3090 it is a hypothesis to measure in the probe. FP8 variants
+  (SageAttention 2 and later) need Ada or Hopper and are **out of
+  scope**: the 3090 has no FP8 tensor cores.
+- Upper bound, if attention became 2× faster and nothing else changed:
+  ≈ 223 ms saved per sheet, the GPU time per sheet at C = 32 from ≈ 1.06 s
+  to ≈ 0.84 s, i.e. throughput ≈ +27 %. Arithmetic, not a measurement.
+
+## Proposed roadmap amendment (Q4)
+
+Replace the `P2.2` section with two parts:
+
+> **P2.2a — Fused GPU image preparation.** A custom OpenAI Triton kernel
+> fusing resize/pad, dynamic patch slicing, normalization and the cast in
+> one pass, with PNG decode as decided in the spec. Criterion: agreement
+> with the CPU/PyTorch reference (`atol=1e-3`), reduced global memory
+> traffic shown in Nsight Compute, and a 3–5× reduction in image batch
+> preparation time (baseline fixed in `P2.1`).
+>
+> **P2.2b — Low-precision vision-encoder attention.** A custom Triton
+> attention kernel for the vision encoder (INT8 `Q·Kᵀ`, FP16 `P·V`) served
+> in vLLM. Criterion: encoder attention at least 1.5× faster than the
+> served FlashAttention-2, critical-field F1 degradation below 1.0 % on
+> the full benchmark, and the end-to-end C = 1 / C = 32 effect reported.
+
+## Part A — method
+
+1. **Reference.** The served path, bit-for-bit: `drawing-prep-bench`'s
+   vLLM backend (`HfRenderer`, `Qwen2VLImageProcessorFast`, vLLM 0.33.0,
+   transformers 5.20.2). The reference output is `pixel_values` and
+   `image_grid_thw` per sheet; the prompt-token count must stay 5552.
+2. **Kernel.** Input: decoded 8-bit grayscale pixels on the GPU, one
+   tensor per sheet. One Triton kernel (or a small fixed sequence, if one
+   pass is not possible; logged) produces `pixel_values` in the dtype the
+   encoder consumes. The resize must match the reference's interpolation;
+   a mismatch is a parity failure, not a tolerance to widen.
+3. **Decode (Q1).** As decided.
+4. **Timing.** A new `drawing-prep-bench` backend, same harness and rule
+   1 (20 warmup, ≥ 200 timed, synchronized, p50 / p95 / p99), B = 8 and
+   B = 32, same sheets and order as the baseline.
+5. **Parity.** On all 200 `dev` sheets: max absolute error of
+   `pixel_values` against the reference (`atol=1e-3`, as the roadmap
+   says), and equal `image_grid_thw`. The task metric is not needed for
+   part A if parity holds at `atol=1e-3`; if the kernel is also served
+   (not required), rule 2 applies in full.
+6. **Memory traffic.** Nsight Compute on the GPU kernels of both paths for
+   one batch of 8: DRAM bytes read + written, reported side by side.
+   The CPU path's GPU side is the host-to-device copy plus anything the
+   encoder's input layer re-reads.
+
+## Part B — method
+
+1. **Probe (no new kernel).** Nsight Compute on one encoder call of the
+   served model: the attention kernel's tensor-pipe utilization and
+   achieved FLOP/s, to confirm or correct the estimate above. Then an
+   existing INT8 attention implementation, if one installs without system
+   changes (Q2), timed on the encoder's real shapes. This bounds what a
+   kernel can reach before one is written.
+2. **Kernel.** Triton, forward only, non-causal, variable length (one
+   image = one sequence), head dim 64, 16 heads. Q and K per-block INT8
+   with K mean-smoothing; P and V in FP16 with FP16 accumulation for
+   `P·V`; output BF16.
+3. **Unit parity.** On the encoder's real activations (captured Q, K, V
+   from 20 `dev` sheets): max absolute error and cosine similarity of the
+   attention output against FlashAttention-2 in BF16, per layer; and of
+   the encoder output (the vision embeddings) against the served encoder.
+4. **Serving.** The kernel replaces the vision attention through a vLLM
+   plugin (Q3); vLLM itself stays 0.33.0 and unpatched. Everything else
+   as frozen in P1.3.
+5. **Task metric (rule 2, rule 3 spirit).** The P1.3 `dev` runs repeated
+   with the kernel: E2 at C = 1 and C = 32, scored with the same
+   evaluator; critical-field F1 change against the E2 runs in
+   `artifacts/p1.3/`. Then once on `test`, after `P1.0` acceptance, with
+   no tuning on `test`.
+6. **Timing.** Encoder attention kernel time per sheet (Nsight Systems,
+   the `P2.1` analysis, kernel time in `execute_mm_encoder`), and the
+   end-to-end documents/s at C = 1 and 32 against P1.3's E2.
+
+## The gate, made checkable
+
+**P2.2a** passes when, on `dev`:
+
+1. `pixel_values` max absolute error ≤ 1e-3 on all 200 sheets, grid equal.
+2. Image batch preparation (S1 + S2 + S3 as defined in `P2.1`) for B = 8
+   is at most 621.9 / 3 = 207.3 ms p50 (rule-1 counts); B = 32 reported.
+3. Nsight Compute DRAM traffic of the GPU path is lower than the
+   reference's GPU side for the same batch, with numbers.
+
+**P2.2b** passes when, on `dev` (then `test` for the accuracy part):
+
+1. Unit parity reported per layer (max absolute error, cosine); no
+   threshold of its own, the task metric decides.
+2. Encoder attention kernel time per sheet at least 1.5× lower than the
+   served FlashAttention-2 (445.7 ms in `P2.1`; re-measured in the same
+   session).
+3. Critical-field F1 degradation below 1.0 % relative to E2 at C = 1 and
+   C = 32.
+4. End-to-end documents/s at C = 1 and 32 reported against P1.3 (no
+   threshold: it shows what the kernel is worth).
+
+## Failure behaviour
+
+- Part A parity fails because of interpolation details → fix the kernel;
+  never widen `atol`. If exact agreement with the reference's resize is
+  impossible in one pass, a two-pass kernel is allowed (logged).
+- Part A reaches parity but not 3× → reported as missed with the stage
+  times; the target is not changed silently.
+- Part B probe shows INT8 attention on this GPU is not faster than
+  FlashAttention-2 → reported, and part B stops there for the owner to
+  decide; no kernel is written against a disproved premise.
+- Part B F1 drops by 1 % or more → reported; finer quantization (smaller
+  blocks, per-token scales) may be tried on `dev` only, each try logged.
+  Never tuned on `test`.
+
+## Acceptance
+
+- [ ] Spec and roadmap amendment accepted by the owner (Q1–Q4).
+- [ ] Part A: kernel, parity test, prep-bench backend, Nsight Compute
+      comparison; the three gate points reported.
+- [ ] Part B: probe; kernel with unit parity tests; vLLM plugin;
+      `dev` runs scored; the four gate points reported; `test` after
+      `P1.0`.
+- [ ] `docs/journey.md` chapter per part; Milestone Report per part.
+- [ ] `ruff`, `mypy --strict`, `pytest` pass; GPU tests marked and run on
+      the 3090.
+
+## Risks
+
+- **Resize parity.** The reference resizes with torchvision's
+  antialiased **bicubic** interpolation (`Qwen2VLImageProcessor.resample`
+  = BICUBIC, `antialias=True`, transformers 5.20.2), here a small
+  vertical change (1810 → 1824 rows, width 2560 unchanged); matching it at
+  `atol=1e-3` in a fused kernel needs the same filter weights. Mitigation: unit tests on
+  synthetic images with known output before real sheets.
+- **INT8 attention accuracy on drawings.** Thin lines and small text are
+  exactly what attention quantization could blur. The task metric over
+  the full benchmark is the only judge.
+- **vLLM plugin surface.** The vision attention call in vLLM 0.33.0 may
+  not be replaceable by a plugin without touching private code.
+  Mitigation: the probe checks this first; if it needs a patch to vLLM, it
+  is a question for the owner.
+- **Nsight Compute permissions.** GPU performance counters may need
+  admin rights (`sudo` or the driver's profiling setting). That is a
+  system change: the owner's decision, asked when it happens.
+
+## Out of scope
+
+- FP8 anything (no FP8 tensor cores on the RTX 3090).
+- Changing the image resolution, the vision architecture (for example
+  windowed attention) or retraining: those change the model, not the
+  kernel.
+- Quantizing the vision MLP (≈ 24 % of the encoder); possible later work.
+- The `test` split for development.
+
+## Owner decisions
+
+- **Q1, PNG decode in part A.** (a) **CPU decode in parallel threads**,
+  everything after it on the GPU; simple and honest, but the roadmap's
+  "GPU decode" clause is replaced by "PNG decode as decided"
+  (recommended: the 3× target becomes reachable, and nothing is
+  installed). (b) GPU decode: inflate with NVIDIA nvCOMP (a pip package)
+  plus a Triton kernel for PNG's row filters; fully on the GPU, more
+  work, and a new dependency. (c) Keep the single-threaded decode;
+  the 3× target is then out of reach (≤ 2.9×), reported as missed.
+- **Q2, existing INT8 attention for the probe.** Allow installing a
+  published INT8 attention package into the project environment (pip,
+  no system change) only to time it in the probe, never served?
+  (Recommended: it tells us whether the kernel is worth writing before
+  writing it.)
+- **Q3, serving integration of part B.** Through a vLLM plugin with vLLM
+  unpatched (recommended); if that proves impossible, ask again before
+  patching vLLM.
+- **Q4, roadmap amendment.** Accept the P2.2a / P2.2b text above,
+  including the 1.5× attention and < 1.0 % F1 criteria for P2.2b?
+  (Recommended; the F1 limit is the one P1.3 uses for quantization.)
+
+## Decision log
+
+- 2026-11-29 decision (owner): P2.2 does both, the image-preparation
+  kernel as written and a second part aimed at the vision encoder
+  (P2.1 decision log).
+- 2026-11-29 finding (trace A, 10 encoder calls): FlashAttention-2 is
+  71.2 % of the encoder's 626.4 ms kernel time; the estimate of
+  ≈ 73 TFLOP/s for full attention over 18,240 patches is provisional
+  until Nsight Compute confirms it.
+- 2026-11-29 finding: with PNG decode on one CPU thread, part A's 3× is
+  out of reach (≤ 621.9 / 217.2 ≈ 2.9×); hence Q1.
