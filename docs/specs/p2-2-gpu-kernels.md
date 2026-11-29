@@ -290,3 +290,34 @@ The `P2.2` section of the roadmap is replaced by two parts:
   reached 174. The Triton peak kernel now stores B as N × K (as K is in
   `Q·Kᵀ`) with 128-wide K tiles added; the first result is kept in
   `build/p2.2/superseded/peak-10f1264.json` and the peak rerun.
+- 2026-11-29 result (probe, peak; `artifacts/p2.2/probe/peak.json`,
+  53ff4b1, 8192³, rule 1): BF16 with FP32 accumulation 77-79 TFLOP/s
+  (cuBLAS, Triton); FP16 with FP16 accumulation 137 TFLOP/s (Triton);
+  INT8 178 TOPS (Triton; `torch._int_mm` only 63). The card is
+  power-limited under load (SM clock 1.55-1.9 GHz). The encoder's
+  FlashAttention-2 at ≈ 74 TFLOP/s is ≈ 93 % of the attainable BF16 rate:
+  the P2.1 estimate is confirmed. Attainable ceiling for INT8 `Q·Kᵀ` +
+  FP16 `P·V` attention ≈ 2× FlashAttention-2.
+- 2026-11-29 result (probe, capture; `artifacts/p2.2/probe/capture.json`):
+  Q, K, V of all 24 encoder attention calls for `iso_a3_v1-0100010`
+  (clean) and `iso_a3_v1-0100010-d2` (scan-damaged), PyTorch BF16 model
+  with the served processor; shape 16 × 18,240 × 64 per tensor; 5.1 GB in
+  `/data/drawing-extraction-vlm/p2.2/capture/`, SHA-256 per layer file in
+  `capture.json`.
+- 2026-11-29 result (probe, attention; `artifacts/p2.2/probe/attn.json`):
+  on the real shape (layer 0 of the clean sheet, rule 1) FlashAttention-2
+  as served (vLLM 0.33.0, `fa_version` 2) 18.34 ms p50 (74.3 TFLOP/s;
+  the P2.1 trace gives 18.6 ms per layer), `sageattn` 1.0.6 (INT8 `Q·Kᵀ`
+  with K smoothing, FP16 `P·V`) 9.78 ms p50 including a 0.10 ms K copy:
+  **1.88× faster**. Error against an exact FP32 attention, all 24 layers
+  of both sheets: FlashAttention-2 mean absolute 2.9e-4, worst-token
+  cosine 1.00000; sageattn mean absolute 1.5e-3 (1.6-7.2× FA2's, by
+  layer), whole-tensor cosine ≥ 0.99994, worst-token cosine 0.99829
+  (layers 12, 16, 18 worst), max absolute 0.24 (outputs average 0.065 in
+  magnitude). No difference between the clean and the damaged sheet.
+- 2026-11-29 decision (verdict, rule fixed in the brief): **go**. INT8
+  attention is ≥ 1.5× faster than FlashAttention-2 on the encoder's real
+  shapes, so the P2.2b kernel is written. The accuracy glimpse does not
+  decide; the full-benchmark F1 in the kernel phase does. The isolated
+  timing does not yet show the in-encoder gain (quantization of Q and K
+  and the layout around the call count there too).

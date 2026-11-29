@@ -1,0 +1,119 @@
+{
+ "spec": "docs/specs/p2-2-gpu-kernels.md",
+ "brief": "p2-2b-probe",
+ "git_commit": "53ff4b18dc9017576078391d7ce3a2cb53f25006",
+ "git_dirty": false,
+ "platform": "rtx3090_server",
+ "gpus": [
+  "NVIDIA GeForce RTX 3090, 580.178.04"
+ ],
+ "versions": {
+  "torch": "2.14.0+cu130",
+  "cuda": "13.0",
+  "triton": "3.8.0",
+  "vllm": "0.33.0",
+  "transformers": "5.20.2",
+  "sageattention": "1.0.6"
+ },
+ "python": "/data/drawing-extraction-vlm/envs/vllm/bin/python",
+ "command": [
+  "scripts/p2_2_probe.py",
+  "capture",
+  "build/p1.3/ckpt/qwen3.5-2b-r1-merged",
+  "build/benchmarks/p1.0-dev",
+  "/data/drawing-extraction-vlm/p2.2/capture",
+  "iso_a3_v1-0100010",
+  "iso_a3_v1-0100010-d2"
+ ],
+ "kind": "attention-capture",
+ "checkpoint": "build/p1.3/ckpt/qwen3.5-2b-r1-merged",
+ "benchmark": "build/benchmarks/p1.0-dev",
+ "sheets": {
+  "iso_a3_v1-0100010": {
+   "image_size": [
+    2560,
+    1810
+   ],
+   "grid_thw": [
+    1,
+    114,
+    160
+   ],
+   "layers": 24,
+   "qkv_shape": [
+    16,
+    18240,
+    64
+   ],
+   "sha256": {
+    "layer00.safetensors": "2a499d1587e1ebd19033f2874d666e3a03de4f42709925dcc7824f696bdd0e6c",
+    "layer01.safetensors": "fc1386fceb4fbba9455adcf382f1f737a81d174c775539179a74cd7a4260d1b0",
+    "layer02.safetensors": "3a6bf7de22c8225a3e5de04b025662f509055d3728e3e6e3e889a6b4f98f57f4",
+    "layer03.safetensors": "848680824901297571f19130c96392878d4945290fdee02b8861864fb86ad3e0",
+    "layer04.safetensors": "ec84ea0e57fb3e4d1c78acd9cbd70db3470cf6b5258294d9b741c18dcda840de",
+    "layer05.safetensors": "6993eed54a7f3ae7f03b8d2480e761f20d831f921356ccabd96224bfa3ea3743",
+    "layer06.safetensors": "ec198d3db627bbf55f7e0f943d9d76e25b25d9047340f9a3966e9104c06937f8",
+    "layer07.safetensors": "444146407e02718e1c976dda5838fda94f352a3e8837c1248f2696a20623bb27",
+    "layer08.safetensors": "ece58772e31ac0f0ff0abba42e58a7ec187866c1ad8b8bea7f0678445ee10e1a",
+    "layer09.safetensors": "c23663e15a15ec873b8830ee30338387b6aa61c63cc0115cd34185284f7a52e8",
+    "layer10.safetensors": "028d105441f426ab8b09d919919befa7195272f360e87d1a569260c0b1e23066",
+    "layer11.safetensors": "1da7d6f96a338ef6fcba63467eac3d3a285cd70dfcf965a18ad5d0ebe460cdff",
+    "layer12.safetensors": "ccc432ef7da4cd768f46d3800a9e44663029f57f51c3c73dc0106377baf19f09",
+    "layer13.safetensors": "68e93bb0317540115f841c7c363a79350e0eb15e2340ea58e76feb30fc8ee670",
+    "layer14.safetensors": "2d8ffeffb8fbb470b82220eb96f1d8c7d4f7446c535e5f5368e54c3f57bb58de",
+    "layer15.safetensors": "ef2110e71674db540b400d51869f20b5a7971637f9ca782d73dc210c8255d910",
+    "layer16.safetensors": "f08015091bcf819aef6ecdc90ed2de549f963130ce4660adbd10e16b2b5b970f",
+    "layer17.safetensors": "703836b7ae811bab6c13c215396ba144d021c3a2c5a0ecacb2098d1fc994769d",
+    "layer18.safetensors": "c9f068300418408bc91a3f5c98a7851ffd8b6cd117713b20742372632bddf5f6",
+    "layer19.safetensors": "fe569fa5f4af1c26f6a02883a0f349e8e7ce0278b540da2d8eef8cc8b341d9eb",
+    "layer20.safetensors": "be186be8356e9441043228bdf2b66a7f1d600bb2873bdd2394a63707677247a9",
+    "layer21.safetensors": "688e734d8ec72dafcdfefd2c89c99c32d5338c0858a1610fb599e622057e3adb",
+    "layer22.safetensors": "f2607c270f70ac82fb307efa73236aff43d25fe64c1ff633710bd32245fab023",
+    "layer23.safetensors": "805ddfe68270bb70be78f6fb7168840e36c1d77beabf94fe128de9caa756a7ee"
+   }
+  },
+  "iso_a3_v1-0100010-d2": {
+   "image_size": [
+    2560,
+    1810
+   ],
+   "grid_thw": [
+    1,
+    114,
+    160
+   ],
+   "layers": 24,
+   "qkv_shape": [
+    16,
+    18240,
+    64
+   ],
+   "sha256": {
+    "layer00.safetensors": "1a994064b119940267efb8348baa5f57d43f369524c305cfc031c883b2479fe5",
+    "layer01.safetensors": "70df61ef0ee0c2269c17dd65cd685c64b777bf2be9b694eb0b98436ac463c95d",
+    "layer02.safetensors": "7e276eef423e89bb5dad075c696cd79273dbc0467e2345858d941829a07bcdd5",
+    "layer03.safetensors": "7dd7f7024059e221c95eb4250db2fe52df57a215e43b50b60432dcacb84a98f8",
+    "layer04.safetensors": "f93fdfb6feb2ad393deadca3a1fb178cb12380c427e05fef5f971827bd815a92",
+    "layer05.safetensors": "9bd65010df930813d50470f01a1ccdbd81b72e8a579f7870ea876603f2dd5c23",
+    "layer06.safetensors": "7071ffcea494b9385da2f05f8d4fc09e0d53439c8ae816bed0079caca08bb883",
+    "layer07.safetensors": "663e0e726abfc5e2f2c9aceff16babd1e8719c7ec41a91ae0d0c517e32a258ee",
+    "layer08.safetensors": "3287e9605c89cfb2a3ddf4c4720d8aae1c6aefb856a4aa278373a77cc1a8b9c4",
+    "layer09.safetensors": "51bacad02eafd86b4da4cdf17141b9a43c1cb18eef79ad133839c8c9d2e66f9e",
+    "layer10.safetensors": "100639cd2253101de223e23d8004fda4d3cbc84b03c043e164413feadd82042d",
+    "layer11.safetensors": "ba8e2829b13737fc3fa2db775c3f898902008d35c5cc72fe6ea357e319ca2bdd",
+    "layer12.safetensors": "72337a467572572bc0649078ac14a0dab83b6d9296befb9751b333fe85888d1d",
+    "layer13.safetensors": "88e56586b9db2b0d6c34c7a109bc0b60abad9193842f022b1fd8520464c0fa2a",
+    "layer14.safetensors": "69c4710a216d93c7401381b5cf5617448233a2d3bc58eb75fd84799b68064862",
+    "layer15.safetensors": "76593cee1502f8f9ee2fb12bcc050186a9c9bbe6ca67d90bde2927a042c505cd",
+    "layer16.safetensors": "51735b4a88d7e86526a1d209509da46befa3a2213bd6aed764976af622947359",
+    "layer17.safetensors": "58fc9c2ecfa0cfeae4b86bcf042e8bd5a27dd3b8721af5f18ec3205d7acddace",
+    "layer18.safetensors": "dea3408f9b38f345d1e4bb39be9163e9e7ec9e349a1973e8381e8322ce432628",
+    "layer19.safetensors": "581d13e5c8c847bbe7980c597a96409528202f93de0b94754ecca22182e41b45",
+    "layer20.safetensors": "2daa86f5ea149b814c1c392ee6fec1ed7249ee54ee96b58f25ad98ffdb5ae2d2",
+    "layer21.safetensors": "e0071b25f6a9afdc7b54704c9c0abed866b1a05017a402de9039849a844a2f41",
+    "layer22.safetensors": "f570a4aaa4ccbd10fbe882390f38c810be9d09501265d0658d62d80e8edcafdc",
+    "layer23.safetensors": "1547779b81e9de75a7661557738fd57b20f456604d551d94b73f9dab0f274f93"
+   }
+  }
+ }
+}
