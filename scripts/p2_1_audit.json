@@ -1,0 +1,42 @@
+{
+  "_note": "Range names as nsys Python function tracing writes them; confirmed or corrected in the probe (spec P2.1, Method 1). Stages must not nest for the C = 1 closure.",
+  "request": [
+    "VllmEngine\\.send$"
+  ],
+  "causes": {
+    "decode (S1)": [
+      "ImageMediaIO\\.load_base64$"
+    ],
+    "tiling (S2)": [
+      "BaseRenderer\\._process_multimodal$"
+    ],
+    "transfer (S3)": [
+      "MsgpackEncoder\\.encode$",
+      "MsgpackDecoder\\.decode$"
+    ],
+    "framework": [
+      "EngineCore\\.(step|add_request|preprocess_add_request)$",
+      "OutputProcessor\\.process_outputs$"
+    ]
+  },
+  "stages": {
+    "decode (S1)": [
+      "ImageMediaIO\\.load_base64$"
+    ],
+    "tiling (S2)": [
+      "BaseRenderer\\._process_multimodal$"
+    ],
+    "vision (S4)": [
+      "GPUModelRunner\\._execute_mm_encoder$"
+    ],
+    "model step": [
+      "GPUModelRunner\\.execute_model$"
+    ]
+  },
+  "min_gap_ms": 1.0,
+  "closure_stages": [
+    "decode (S1)",
+    "tiling (S2)",
+    "model step"
+  ]
+}

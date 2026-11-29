@@ -172,9 +172,9 @@ Two facts for `P2.2`, recorded here so they are not discovered late:
   `torchvision.io.decode_png` runs on the CPU. GPU PNG decode needs
   another library (for example nvImageCodec), or the `P2.2` kernel starts
   from decoded pixels. Which one is a `P2.2` spec question.
-- The processor in use is already a "fast" torch-based processor
-  (`Qwen2VLImageProcessorFast`). The `P2.2` reference is this path, as
-  served.
+- vLLM's processor is already the "fast" torch-based one
+  (`Qwen2VLImageProcessorFast`); E0's transformers 5.5.0 loads the slow
+  one (decision log). The `P2.2` reference is vLLM's path, as served.
 
 ## Outputs (Q2)
 
@@ -202,7 +202,7 @@ Two facts for `P2.2`, recorded here so they are not discovered late:
 ## Acceptance
 
 - [x] Spec accepted by the owner (Q1–Q3).
-- [ ] `drawing-prep-bench` and `scripts/p2_1_analyze.py` tested without a
+- [x] `drawing-prep-bench` and `scripts/p2_1_analyze.py` tested without a
       GPU (synthetic SQLite with known gaps, fake processor); rule-1
       counts enforced; `test` refused.
 - [ ] Probe done and logged: capture mode, stage marking, overhead.
@@ -244,3 +244,45 @@ Two facts for `P2.2`, recorded here so they are not discovered late:
 - 2026-11-29 decision (owner): spec accepted; Q1 configurations A + B + C;
   Q2 traces on `/data` with SHA-256, attached to the release at `P1.4`;
   Q3 `P2.2` baseline = S1 + S2 + S3 for 8 sheets at 2560 px, as served.
+- 2026-11-29 finding: vLLM 0.33.0 runs the image processor inside
+  `set_default_torch_num_threads()`, which sets torch to `OMP_NUM_THREADS`
+  threads, or **1** when it is unset. `scripts/p1_3_serve.sh` does not
+  set it, so every P1.3 vLLM run tiled images with one torch thread
+  (E0 used the default, 8). This is a candidate cause for the ≈ 1 s fixed
+  cost, to be measured, not assumed. The audit keeps the served setting.
+- 2026-11-29 finding: the API server's multimodal cache is vLLM's
+  key-replicated LRU sender cache (4 GiB). A repeated image comes back as
+  an empty item and is not processed again. P1.3 had a 0.0 % hit rate (each
+  2560 px sheet's `pixel_values` is large, so the 200-sheet cycle evicts).
+  The offline benchmark counts hits per iteration, and its summary reports
+  them.
+- 2026-11-29 decision: the offline stage benchmark (`drawing-prep-bench`,
+  `src/drawing_extraction/engine/prep_bench.py`, backends in
+  `prep_backends.py`, wrapper `scripts/p2_1_prep_bench.sh`) runs vLLM's
+  own code for S1–S3 (`ImageMediaIO.load_base64`, the renderer's
+  `_process_multimodal` with the served cache and thread settings, msgpack
+  encode/decode of the item, `group_and_batch_mm_kwargs` to the GPU with
+  vLLM's pin-memory setting). S2 includes the per-request chat-template
+  tokenization (≈ 1k text tokens). Not covered offline: HTTP transport, the
+  server's JSON parse and the ZMQ socket copy; the trace covers those.
+  Each sheet's prompt must expand to the 5552 tokens P1.3 served, or the
+  run stops.
+- 2026-11-29 decision: the trace analysis (`src/drawing_extraction/engine/nsys_audit.py`,
+  `scripts/p2_1_analyze.py`) takes range names from a config
+  (`scripts/p2_1_audit.json`) and the Python functions to trace from
+  `scripts/p2_1_functions.json`. Both are first guesses that the probe
+  confirms or corrects. The closure sums only non-nesting stages
+  (`closure_stages`).
+- 2026-11-29 finding (smoke run, `build/p2.1/smoke/`, not an artifact; the
+  measured run follows the Plan Brief): with rule-1 counts (20 + 200, B = 1),
+  vLLM's S1–S3 take 86 ms per sheet at p50 (decode 16, tiling 46, msgpack
+  0.2, host-to-device 4 ms; client body 0.4 ms), and E0's take 170 ms
+  (decode 17, tiling 117, copy 17 ms). Every sheet expanded to the 5552
+  tokens that were served; there were no cache hits. If the trace agrees,
+  image preparation is about 9 % of the ≈ 1.0 s fixed cost per sheet, and
+  the rest is on the GPU (vision encoder, prefill). This bears on `P2.2`:
+  a 3–5× faster preparation would save ≈ 60–70 ms per sheet.
+- 2026-11-29 finding: E0 (transformers 5.5.0) loads the **slow**
+  `Qwen2VLImageProcessor`. vLLM (transformers 5.20.2) uses
+  `Qwen2VLImageProcessorFast`. The `P2.2` reference path ("as served") is
+  vLLM's; the spec text about the fast processor holds for vLLM only.

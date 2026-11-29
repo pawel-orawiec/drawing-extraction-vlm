@@ -1,0 +1,9 @@
+[
+  {"domain": "p2.1", "module": "drawing_extraction.engine.serve_bench", "functions": ["VllmEngine.send"]},
+  {"domain": "p2.1", "module": "vllm.multimodal.media.image", "functions": ["ImageMediaIO.load_base64"]},
+  {"domain": "p2.1", "module": "vllm.renderers.base", "functions": ["BaseRenderer._process_multimodal"]},
+  {"domain": "p2.1", "module": "vllm.v1.serial_utils", "functions": ["MsgpackEncoder.encode", "MsgpackDecoder.decode"]},
+  {"domain": "p2.1", "module": "vllm.v1.engine.core", "functions": ["EngineCore.step", "EngineCore.add_request", "EngineCore.preprocess_add_request"]},
+  {"domain": "p2.1", "module": "vllm.v1.worker.gpu_model_runner", "functions": ["GPUModelRunner.execute_model", "GPUModelRunner._execute_mm_encoder", "GPUModelRunner.sample_tokens"]},
+  {"domain": "p2.1", "module": "vllm.v1.engine.output_processor", "functions": ["OutputProcessor.process_outputs"]}
+]

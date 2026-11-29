@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import platform
 import subprocess
 import sys
@@ -677,6 +678,86 @@ def serve_bench_main(argv: list[str] | None = None) -> int:
         f"p50 {r['p50']:.2f} s, p99 {r['p99']:.2f} s, peak {s['peak_vram_mib']} MiB"
     )
     return 0
+
+
+def prep_bench_main(argv: list[str] | None = None) -> int:
+    from drawing_extraction.engine.prep_backends import TorchPrep, VllmPrep
+    from drawing_extraction.engine.prep_bench import (
+        PrepBackend,
+        PrepBenchError,
+        PrepConfig,
+        run_prep_bench,
+    )
+
+    parser = argparse.ArgumentParser(
+        description="Offline timing of the image stages S0-S3 (spec P2.1, Method 3)."
+    )
+    parser.add_argument(
+        "--engine",
+        choices=["vllm", "torch"],
+        required=True,
+        help="vllm: run with the vLLM env Python (scripts/p2_1_prep_bench.sh)",
+    )
+    parser.add_argument("--checkpoint", type=Path, required=True)
+    parser.add_argument("--benchmark", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True, help="new result directory")
+    parser.add_argument("--batch", type=int, default=1)
+    parser.add_argument("--long-side", type=int, default=2560)
+    parser.add_argument("--prompt", default="extract-v3")
+    parser.add_argument("--warmup", type=int, default=20)
+    parser.add_argument("--timed", type=int, default=200)
+    parser.add_argument(
+        "--expect-prompt-tokens", type=int, default=5552, help="0 disables the check"
+    )
+    args = parser.parse_args(argv)
+
+    backend: PrepBackend = (
+        VllmPrep(args.checkpoint) if args.engine == "vllm" else TorchPrep(args.checkpoint)
+    )
+    config = PrepConfig(
+        benchmark=args.benchmark,
+        output=args.output,
+        batch=args.batch,
+        long_side=args.long_side,
+        prompt=args.prompt,
+        warmup=args.warmup,
+        timed=args.timed,
+        expect_prompt_tokens=args.expect_prompt_tokens or None,
+    )
+    provenance = {
+        **_git_provenance(),
+        **_gpu_platform(),
+        "host": {
+            "machine": platform.machine(),
+            "python": platform.python_version(),
+            "cpu": _cpu_model(),
+            "cpus": os.cpu_count(),
+        },
+        "command": ["drawing-prep-bench", *(argv if argv is not None else sys.argv[1:])],
+    }
+    try:
+        header = run_prep_bench(config, backend, provenance, progress=print)
+    except (PrepBenchError, BenchmarkError, OSError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    s = header["summary"]
+    parts = ", ".join(f"{k} {v['p50'] * 1000:.1f}" for k, v in s["stages"].items())
+    print(
+        f"B={args.batch}: p50 ms per iteration {s['seconds_per_iteration']['p50'] * 1000:.1f} "
+        f"({parts}); S1-S3 p50 {s['baseline_s1_s3']['p50'] * 1000:.1f} ms; "
+        f"cache hits {s['cache_hits']}"
+    )
+    return 0
+
+
+def _cpu_model() -> str | None:
+    try:
+        for line in Path("/proc/cpuinfo").read_text().splitlines():
+            if line.startswith("model name"):
+                return line.split(":", 1)[1].strip()
+    except OSError:
+        return None
+    return None
 
 
 def parity_main(argv: list[str] | None = None) -> int:

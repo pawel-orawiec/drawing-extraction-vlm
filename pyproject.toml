@@ -49,6 +49,7 @@ drawing-train = "drawing_extraction.cli:train_main"
 drawing-save-checkpoint = "drawing_extraction.cli:save_checkpoint_main"
 drawing-serve-bench = "drawing_extraction.cli:serve_bench_main"
 drawing-parity = "drawing_extraction.cli:parity_main"
+drawing-prep-bench = "drawing_extraction.cli:prep_bench_main"
 
 [dependency-groups]
 dev = [
@@ -80,6 +81,11 @@ files = ["src", "tests"]
 [[tool.mypy.overrides]]
 # pypdfium2 ships no type information.
 module = ["pypdfium2", "pypdfium2.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+# vLLM lives in its own environment (envs/vllm); prep_backends imports it lazily.
+module = ["vllm", "vllm.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]

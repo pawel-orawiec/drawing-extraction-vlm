@@ -269,6 +269,27 @@ class VramSampler:
 # --- engines -----------------------------------------------------------------
 
 
+def chat_body(png: bytes, prompt: str, model: str = "student", max_tokens: int = 4096) -> bytes:
+    """The OpenAI chat request the benchmark sends (also timed as stage S0 in P2.1)."""
+    image = "data:image/png;base64," + base64.b64encode(png).decode()
+    body = {
+        "model": model,
+        "messages": [
+            {
+                "role": "user",
+                "content": [
+                    {"type": "image_url", "image_url": {"url": image}},
+                    {"type": "text", "text": prompt},
+                ],
+            }
+        ],
+        "temperature": 0,
+        "max_tokens": max_tokens,
+        "chat_template_kwargs": {"enable_thinking": False},
+    }
+    return json.dumps(body).encode()
+
+
 @dataclass
 class VllmEngine:
     """A running vLLM OpenAI-compatible server (started by scripts/p1_3_serve.sh)."""
@@ -292,25 +313,9 @@ class VllmEngine:
         }
 
     def send(self, png: bytes, prompt: str) -> Generation:
-        image = "data:image/png;base64," + base64.b64encode(png).decode()
-        body = {
-            "model": self.model,
-            "messages": [
-                {
-                    "role": "user",
-                    "content": [
-                        {"type": "image_url", "image_url": {"url": image}},
-                        {"type": "text", "text": prompt},
-                    ],
-                }
-            ],
-            "temperature": 0,
-            "max_tokens": self.max_tokens,
-            "chat_template_kwargs": {"enable_thinking": False},
-        }
         request = urllib.request.Request(
             self.url + "/v1/chat/completions",
-            data=json.dumps(body).encode(),
+            data=chat_body(png, prompt, self.model, self.max_tokens),
             headers={"Content-Type": "application/json"},
         )
         with urllib.request.urlopen(request, timeout=self.timeout) as resp:

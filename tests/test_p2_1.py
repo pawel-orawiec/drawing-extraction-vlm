@@ -1,0 +1,245 @@
+"""Spec P2.1 tools without a GPU: the offline stage benchmark and the trace analysis."""
+
+from __future__ import annotations
+
+import importlib.util
+import json
+import sqlite3
+from collections.abc import Iterator
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+from drawing_extraction.cli import generate_main
+from drawing_extraction.engine import nsys_audit as na
+from drawing_extraction.engine.prep_bench import (
+    FakePrep,
+    PrepBenchError,
+    PrepConfig,
+    batches,
+    run_prep_bench,
+)
+from drawing_extraction.engine.serve_bench import chat_body
+
+MS = 1_000_000  # ns
+
+
+@pytest.fixture(scope="module")
+def bench(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    root = tmp_path_factory.mktemp("bench")
+    assert generate_main(["--output", str(root), "--split", "dev", "--seeds", "100000:100003"]) == 0
+    return root
+
+
+def _clock(step: float) -> Iterator[float]:
+    t = 0.0
+    while True:
+        yield t
+        t += step
+
+
+# ---------------------------------------------------------------- prep bench
+
+
+def test_batches_cycle_through_the_sheets_in_order() -> None:
+    assert batches(["a", "b", "c"], 2, 3) == [[0, 1], [2, 0], [1, 2]]
+    with pytest.raises(PrepBenchError):
+        batches(["a"], 0, 1)
+
+
+def test_prep_bench_rules(bench: Path, tmp_path: Path) -> None:
+    fake = FakePrep({"decode": 0.01})
+    with pytest.raises(PrepBenchError, match="rule 1"):
+        run_prep_bench(PrepConfig(bench, tmp_path / "a", warmup=19), fake)
+    with pytest.raises(PrepBenchError, match="rule 1"):
+        run_prep_bench(PrepConfig(bench, tmp_path / "b", timed=199), fake)
+    with pytest.raises(PrepBenchError, match="dev only"):
+        run_prep_bench(PrepConfig(bench, tmp_path / "c", split="test"), fake)
+    (tmp_path / "d").mkdir()
+    with pytest.raises(PrepBenchError, match="exists"):
+        run_prep_bench(PrepConfig(bench, tmp_path / "d"), fake)
+
+
+def test_prep_bench_refuses_a_different_prompt(bench: Path, tmp_path: Path) -> None:
+    fake = FakePrep({"decode": 0.01}, prompt_tokens=5000)
+    config = PrepConfig(bench, tmp_path / "out", expect_prompt_tokens=5552)
+    with pytest.raises(PrepBenchError, match=r"not the one P1\.3 served"):
+        run_prep_bench(config, fake)
+
+
+def test_prep_bench_summary_and_files(bench: Path, tmp_path: Path) -> None:
+    per_sheet = {"client": 0.001, "decode": 0.01, "tiling": 0.1, "ipc": 0.002, "h2d": 0.003}
+    fake = FakePrep(per_sheet, hits_every=50)
+    clock = _clock(0.125)  # every iteration: 0.125 s by the harness clock
+    out = tmp_path / "out"
+    header = run_prep_bench(
+        PrepConfig(bench, out, batch=8, expect_prompt_tokens=5552),
+        fake,
+        provenance={"platform": "test"},
+        clock=lambda: next(clock),
+    )
+    s = header["summary"]
+    assert s["timed_iterations"] == 200 and s["sheets_per_iteration"] == 8
+    assert s["stages"]["tiling"]["p50"] == pytest.approx(0.8)
+    assert s["baseline_s1_s3"]["p50"] == pytest.approx(8 * 0.115)  # S1 + S2 + S3, no client
+    assert s["seconds_per_iteration"]["p50"] == pytest.approx(0.125)
+    assert s["unstaged_fraction_mean"] == pytest.approx(1 - 8 * 0.116 / 0.125)
+    assert s["cache_hits"] == 200 * 8 // 50
+    assert s["prompt_tokens"] == [5552]
+    rows = [json.loads(line) for line in (out / "iterations.jsonl").read_text().splitlines()]
+    assert len(rows) == 220 and rows[0]["phase"] == "warmup" and rows[20]["phase"] == "timed"
+    saved = json.loads((out / "run.json").read_text())
+    assert saved["platform"] == "test" and saved["batch"] == 8 and saved["split"] == "dev"
+
+
+def test_chat_body_is_the_request_the_client_sends() -> None:
+    body = json.loads(chat_body(b"\x89PNG", "extract", max_tokens=7))
+    assert body["max_tokens"] == 7 and body["temperature"] == 0
+    assert body["messages"][0]["content"][0]["image_url"]["url"] == "data:image/png;base64,iVBORw=="
+
+
+# ---------------------------------------------------------------- trace analysis
+
+
+def _trace_db(path: Path) -> Path:
+    """A hand-built export: one thread (pid 7), two requests, known GPU work and ranges.
+
+    Request 1: 0-100 ms (warmup), request 2: 100-200 ms. Ranges in request 2:
+    decode 100-110, tiling 110-150, step 150-200 (kernels launched inside it).
+    GPU: kernel 20-60 (request 1); kernels 160-180 and 185-195; a copy 150-152.
+    Window = request 2: busy 2 + 20 + 10 = 32 ms; gaps 100-150 (50 ms),
+    152-160 (8), 180-185 (5), 195-200 (5).
+    """
+    tid = (7 << 24) | 1
+    con = sqlite3.connect(path)
+    con.executescript(
+        """
+        CREATE TABLE StringIds (id INTEGER, value TEXT);
+        CREATE TABLE CUPTI_ACTIVITY_KIND_KERNEL (start INT, end INT, shortName INT,
+            globalPid INT, correlationId INT);
+        CREATE TABLE CUPTI_ACTIVITY_KIND_RUNTIME (start INT, end INT, globalTid INT,
+            correlationId INT);
+        CREATE TABLE CUPTI_ACTIVITY_KIND_MEMCPY (start INT, end INT);
+        CREATE TABLE NVTX_EVENTS (start INT, end INT, text TEXT, textId INT, globalTid INT);
+        """
+    )
+    con.executemany("INSERT INTO StringIds VALUES (?, ?)", [(1, "gemm"), (2, "VllmEngine.send")])
+    pid = 7 << 24
+    kernels = [(20, 60, 1, pid, 10), (160, 180, 1, pid, 11), (185, 195, 1, pid, 12)]
+    con.executemany(
+        "INSERT INTO CUPTI_ACTIVITY_KIND_KERNEL VALUES (?, ?, ?, ?, ?)",
+        [(s * MS, e * MS, n, p, c) for s, e, n, p, c in kernels],
+    )
+    launches = [(15, 10), (155, 11), (182, 12)]
+    con.executemany(
+        "INSERT INTO CUPTI_ACTIVITY_KIND_RUNTIME VALUES (?, ?, ?, ?)",
+        [(s * MS, s * MS + 1000, tid, c) for s, c in launches],
+    )
+    con.execute("INSERT INTO CUPTI_ACTIVITY_KIND_MEMCPY VALUES (?, ?)", (150 * MS, 152 * MS))
+    ranges: list[tuple[int, int, Any, Any]] = [
+        (0, 100, None, 2),  # name through StringIds
+        (100, 200, "VllmEngine.send", None),
+        (100, 110, "ImageMediaIO.load_base64", None),
+        (110, 150, "BaseRenderer._process_multimodal", None),
+        (150, 200, "GPUModelRunner.execute_model", None),
+    ]
+    con.executemany(
+        "INSERT INTO NVTX_EVENTS VALUES (?, ?, ?, ?, ?)",
+        [(s * MS, e * MS, t, i, tid) for s, e, t, i in ranges],
+    )
+    con.commit()
+    con.close()
+    return path
+
+
+CONFIG: dict[str, Any] = {
+    "request": ["VllmEngine\\.send$"],
+    "causes": {
+        "decode": ["load_base64$"],
+        "tiling": ["_process_multimodal$"],
+        "framework": ["execute_model$"],
+    },
+    "stages": {
+        "decode": ["load_base64$"],
+        "tiling": ["_process_multimodal$"],
+        "step": ["execute_model$"],
+    },
+    "min_gap_ms": 6,
+}
+
+
+def test_interval_helpers() -> None:
+    assert na.union([(5, 6), (0, 2), (1, 3), (4, 4)]) == [(0, 3), (5, 6)]
+    assert na.gaps([(2, 3), (5, 8)], (0, 7)) == [(0, 2), (3, 5)]
+    assert na.overlap([(0, 10)], [(2, 3), (8, 12)]) == 3
+    assert na.pid_of((7 << 24) | 5) == 7
+
+
+def test_audit_busy_gaps_attribution_and_stage_kernels(tmp_path: Path) -> None:
+    trace = na.load_trace(_trace_db(tmp_path / "t.sqlite"))
+    assert len(trace.kernels) == 3 and trace.kernels[1].launch_start == 155 * MS
+    a = na.audit(trace, na.AuditConfig.from_json(CONFIG), skip_requests=1)
+    assert a["window_seconds"] == pytest.approx(0.1)
+    assert a["gpu_busy_fraction"] == pytest.approx(0.32)
+    g = a["gaps"]
+    assert g["count"] == 2 and g["seconds"] == pytest.approx(0.058)  # 50 + 8 ms (>= 6 ms)
+    assert g["small_gaps_seconds"] == pytest.approx(0.010)
+    by = a["attribution"]["seconds_by_cause"]
+    assert by["decode"] == pytest.approx(0.010) and by["tiling"] == pytest.approx(0.040)
+    assert by["framework"] == pytest.approx(0.008) and by["no request in flight"] == 0
+    assert a["attribution"]["attributed_fraction"] == pytest.approx(1.0)
+    step = a["stages"]["step"]
+    assert step["ranges"] == 1 and step["kernel_seconds_total"] == pytest.approx(0.030)
+    assert a["stages"]["decode"]["kernel_seconds_total"] == 0
+
+
+def test_unattributed_gap_time(tmp_path: Path) -> None:
+    trace = na.load_trace(_trace_db(tmp_path / "t.sqlite"))
+    config = dict(CONFIG, causes={"decode": ["load_base64$"]})
+    att = na.audit(trace, na.AuditConfig.from_json(config), skip_requests=1)["attribution"]
+    assert att["unattributed_seconds"] == pytest.approx(0.048)  # tiling 40 + step gap 8
+    assert att["attributed_fraction"] == pytest.approx(10 / 58)
+
+
+def test_closure_at_c1(tmp_path: Path) -> None:
+    trace = na.load_trace(_trace_db(tmp_path / "t.sqlite"))
+    c = na.closure(trace, na.AuditConfig.from_json(CONFIG), skip_requests=1)
+    assert c["requests"] == 1 and c["stage_sum_ratio"]["p50"] == pytest.approx(1.0)
+    nested = dict(CONFIG, stages={**CONFIG["stages"], "all": ["send$"]}, closure_stages=["step"])
+    c2 = na.closure(trace, na.AuditConfig.from_json(nested), skip_requests=1)
+    assert c2["stage_sum_ratio"]["p50"] == pytest.approx(0.5)
+
+
+def test_no_window_left_after_warmup(tmp_path: Path) -> None:
+    trace = na.load_trace(_trace_db(tmp_path / "t.sqlite"))
+    with pytest.raises(ValueError, match="none left"):
+        na.audit(trace, na.AuditConfig.from_json(CONFIG), skip_requests=2)
+
+
+def test_analyze_script_writes_audit(tmp_path: Path) -> None:
+    spec = importlib.util.spec_from_file_location(
+        "p2_1_analyze", Path(__file__).parents[1] / "scripts" / "p2_1_analyze.py"
+    )
+    assert spec and spec.loader
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    cfg = tmp_path / "cfg.json"
+    cfg.write_text(json.dumps(CONFIG))
+    out = tmp_path / "out"
+    db = _trace_db(tmp_path / "t.sqlite")
+    args = [str(db), str(out), "--config", str(cfg), "--skip-requests", "1", "--closure"]
+    assert module.main(args) == 0
+    saved = json.loads((out / "audit.json").read_text())
+    assert saved["audit"]["gpu_busy_fraction"] == pytest.approx(0.32)
+    assert saved["closure"]["requests"] == 1 and len(saved["trace_sha256"]) == 64
+    assert "GPU busy 32.0%" in (out / "audit.md").read_text()
+    assert module.main(args) == 2  # never overwrites
+
+
+def test_shipped_audit_config_parses() -> None:
+    root = Path(__file__).parents[1] / "scripts"
+    config = na.AuditConfig.from_json(json.loads((root / "p2_1_audit.json").read_text()))
+    assert config.min_gap_ns == MS and set(config.closure_stages or []) <= set(config.stages)
+    functions = json.loads((root / "p2_1_functions.json").read_text())
+    assert all({"module", "functions"} <= set(entry) for entry in functions)
