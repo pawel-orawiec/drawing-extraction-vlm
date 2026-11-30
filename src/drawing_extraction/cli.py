@@ -300,6 +300,8 @@ def build_main(argv: list[str] | None = None) -> int:
         "host": {"machine": platform.machine(), "python": platform.python_version()},
         "command": ["drawing-build-benchmark", *(argv if argv is not None else sys.argv[1:])],
     }
+    if json.loads(args.lock.read_text()).get("benchmark_version", "").startswith("p1.0-human"):
+        return _build_human(args.lock, args.split, args.output, provenance)
     try:
         mismatches = build(args.lock, args.split, args.output, args.jobs, provenance)
     except FreezeError as exc:
@@ -311,6 +313,91 @@ def build_main(argv: list[str] | None = None) -> int:
         print(f"error: {len(mismatches)} hash mismatches; no manifest written", file=sys.stderr)
         return 1
     print(f"built {args.split} into {args.output}; every hash matches the lock")
+    return 0
+
+
+def _build_human(lock_path: Path, split: str, output: Path, provenance: dict[str, Any]) -> int:
+    import hashlib
+
+    from drawing_extraction import human
+
+    raw = lock_path.read_bytes()
+    lock = json.loads(raw)
+    try:
+        source = human.load_source()
+        problems = human.render_split(lock, split, output, source, need_records=True)
+    except human.HumanSliceError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    for line in problems[:20]:
+        print(f"MISMATCH {line}", file=sys.stderr)
+    if problems:
+        print(f"error: {len(problems)} problems; no manifest written", file=sys.stderr)
+        return 1
+    info = {
+        "benchmark_version": lock["benchmark_version"],
+        "split": split,
+        "schema_version": SCHEMA_VERSION,
+        "source": lock["source"],
+        "lock_sha256": hashlib.sha256(raw).hexdigest(),
+        "libraries": lock["libraries"],
+        **provenance,
+    }
+    human.write_manifest(lock, split, output, info)
+    print(f"built human {split} into {output}; every hash matches the lock")
+    return 0
+
+
+def human_slice_main(argv: list[str] | None = None) -> int:
+    from drawing_extraction import human
+
+    parser = argparse.ArgumentParser(
+        description="Human-drafted slice from openly licensed drawings (spec P1.0f)."
+    )
+    sub = parser.add_subparsers(dest="command", required=True)
+    fetch = sub.add_parser("fetch", help="download the source PDF and check its hash")
+    fetch.add_argument("--dest", type=Path, default=human.DEFAULT_SOURCE_PATH)
+    lock = sub.add_parser("lock", help="screening + seeded split + hashes -> lock")
+    lock.add_argument("--source", type=Path, default=human.DEFAULT_SOURCE_PATH)
+    lock.add_argument("--output", type=Path, default=human.LOCK_FILE)
+    render = sub.add_parser("render", help="render one split's sheets (no records needed)")
+    render.add_argument("--lock", type=Path, default=human.LOCK_FILE)
+    render.add_argument("--source", type=Path, default=human.DEFAULT_SOURCE_PATH)
+    render.add_argument("--split", required=True, choices=["dev", "test"])
+    render.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args(argv)
+    try:
+        if args.command == "fetch":
+            path = human.fetch(args.dest)
+            print(f"{path}: sha256 {human.SOURCE['sha256']} ok")
+        elif args.command == "lock":
+            lock_data = human.make_lock(human.load_source(args.source))
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_bytes(human.lock_bytes(lock_data))
+            counts = {s: sum(e["split"] == s for e in lock_data["sheets"]) for s in ("dev", "test")}
+            labelled = sum(e["sha256"]["record"] is not None for e in lock_data["sheets"])
+            print(
+                f"wrote {args.output}: dev {counts['dev']}, test {counts['test']}, "
+                f"reserve {len(lock_data['reserve'])}, excluded {len(lock_data['excluded'])}, "
+                f"re-entry {len(lock_data['reentry_pages'])}, labelled {labelled}"
+            )
+        else:
+            lock_data = json.loads(args.lock.read_text())
+            problems = human.render_split(
+                lock_data,
+                args.split,
+                args.output,
+                human.load_source(args.source),
+                need_records=False,
+            )
+            for line in problems:
+                print(f"MISMATCH {line}", file=sys.stderr)
+            if problems:
+                return 1
+            print(f"rendered {args.split} into {args.output}; every PNG hash matches the lock")
+    except human.HumanSliceError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
     return 0
 
 

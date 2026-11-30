@@ -163,11 +163,11 @@ Records use the unchanged schema `drawing-extraction/v1` and the rules in `bench
 
 ## Acceptance
 
-- [ ] Screening of all 100 pages committed; every exclusion names its rule.
-- [ ] The split rule is deterministic, tested without rendering, and gives
+- [x] Screening of all 100 pages committed; every exclusion names its rule.
+- [x] The split rule is deterministic, tested without rendering, and gives
       20 `dev` and 60 `test` sheets, or fewer only through recorded drops with
       `test` ≥ 50.
-- [ ] `fetch` refuses a PDF whose hash differs; `build` reproduces every PNG
+- [x] `fetch` refuses a PDF whose hash differs; `build` reproduces every PNG
       hash in the lock.
 - [ ] Every human record validates against `drawing-extraction/v1` and is
       canonical.
@@ -193,3 +193,13 @@ Records use the unchanged schema `drawing-extraction/v1` and the rules in `bench
 - 2026-11-30 decision (owner): spec accepted as written, including 60 `test`
   sheets, the source PDF fetched rather than committed, and model-assisted
   labelling verified by the owner.
+- 2026-11-30 result: screening of all 100 pages (Claude, Opus 5.5, from
+  the rendered pages and their text layers): 96 eligible, 4 excluded:
+  page 2 (rule 3, low-resolution raster), pages 16, 22, 28 (rule 2, several
+  parts dimensioned). No visible personal data; the text layers hold only a
+  course code and a logo file name besides drawing content. Pages 58 and 65
+  (two-item assemblies with a parts list) stay eligible: the parent spec
+  keeps assemblies with a BOM table in scope. Lock written: 20 `dev`, 60
+  `test`, 16 reserve; 13 `dev`/`test` sheets are raster-only, so re-entry
+  is those 13 plus 3 seeded sheets (16 = 20 % of 80). Re-running `lock`
+  reproduces the file byte for byte.

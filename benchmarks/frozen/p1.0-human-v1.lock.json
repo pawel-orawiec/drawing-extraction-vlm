@@ -1,0 +1,899 @@
+{
+ "benchmark_version": "p1.0-human-v1",
+ "schema_version": "drawing-extraction/v1",
+ "how": "uv run drawing-human-slice lock --output benchmarks/frozen/p1.0-human-v1.lock.json",
+ "source": {
+  "doi": "10.5281/zenodo.24167336",
+  "record": "https://zenodo.org/records/24167336",
+  "version": "V1.0",
+  "published": "2026-11-12",
+  "file": "1- 100 2D orthographic drawings.pdf",
+  "url": "https://zenodo.org/records/24167336/files/1-%20100%202D%20orthographic%20drawings.pdf?download=1",
+  "bytes": 35513665,
+  "sha256": "aede14d63e4831b547f4e2180e231c766beec3796051d14100d83e648edc02d6",
+  "pages": 100,
+  "licence": "CC-BY-4.0"
+ },
+ "dpi": 200,
+ "split_key": "p1.0-human-v1:split",
+ "split_sizes": {
+  "dev": 20,
+  "test": 60
+ },
+ "reentry_key": "p1.0-human-v1:reentry",
+ "text_layer_min_chars": 20,
+ "screening_sha256": "c490ba8b4deb8d7bd4e0bdcbbcdd59172eb982ba6dc6c0aee00875ab0fa652d6",
+ "excluded": [
+  {
+   "page": 2,
+   "status": "excluded",
+   "rule": 3,
+   "reason": "raster-only, low resolution: several values (e.g. radii near the slot, the diagonal diameter) cannot be read with certainty at 200 DPI"
+  },
+  {
+   "page": 16,
+   "status": "excluded",
+   "rule": 2,
+   "reason": "dimensions three parts (main body, washer, clip) on one sheet"
+  },
+  {
+   "page": 22,
+   "status": "excluded",
+   "rule": 2,
+   "reason": "brake assembly sheet dimensioning bobbin, hub and rotor separately"
+  },
+  {
+   "page": 28,
+   "status": "excluded",
+   "rule": 2,
+   "reason": "dimensions two parts (tie rod and pull rod) on one sheet"
+  }
+ ],
+ "drops": [],
+ "reserve": [
+  97,
+  32,
+  83,
+  11,
+  57,
+  30,
+  34,
+  71,
+  88,
+  50,
+  48,
+  99,
+  17,
+  85,
+  13,
+  33
+ ],
+ "reentry_pages": [
+  29,
+  40,
+  77,
+  78,
+  79,
+  80,
+  81,
+  86,
+  87,
+  89,
+  90,
+  91,
+  92,
+  93,
+  94,
+  96
+ ],
+ "libraries": {
+  "reportlab": "5.1.0",
+  "pypdfium2": "5.15.2",
+  "pdfium": "159.0.8149.0@sourcebuild-toolchained",
+  "pillow": "13.0.0",
+  "libjpeg": "6.2",
+  "numpy": "2.5.5"
+ },
+ "sheets": [
+  {
+   "sheet_id": "human-zenodo24167336-p008",
+   "split": "dev",
+   "page": 8,
+   "text_layer": true,
+   "sha256": {
+    "png": "aa2962d0a5c71ac2fd2adeb887555c78495fb09d00ad346aea83523a28b65268",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p010",
+   "split": "dev",
+   "page": 10,
+   "text_layer": true,
+   "sha256": {
+    "png": "12dcf1a005f73d9905776a31d022badf11404043f4976288dcf4704e7ce10d15",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p047",
+   "split": "dev",
+   "page": 47,
+   "text_layer": true,
+   "sha256": {
+    "png": "7de19f19d49c05e5f8a485cd7c021e5489d49854b00b7d9ec0f5105effb6b8af",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p019",
+   "split": "dev",
+   "page": 19,
+   "text_layer": true,
+   "sha256": {
+    "png": "2ed9a3101996e42ba72d234f1256a85761360b2ccebf99004cd467295ec660d0",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p037",
+   "split": "dev",
+   "page": 37,
+   "text_layer": true,
+   "sha256": {
+    "png": "ff5851844df5ca4d2c410d1b6193c52811db1c1c98c4a9f1210b03fa027d5151",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p064",
+   "split": "dev",
+   "page": 64,
+   "text_layer": true,
+   "sha256": {
+    "png": "e8f04cf6255087c3af2bd62d34305ebb92c8fa7b71ed368274a664650e29d4f7",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p062",
+   "split": "dev",
+   "page": 62,
+   "text_layer": true,
+   "sha256": {
+    "png": "87759ae3840fb7dd21618e2185c881ec618fe6418722129927c61e46c4266604",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p070",
+   "split": "dev",
+   "page": 70,
+   "text_layer": true,
+   "sha256": {
+    "png": "764f7f37b7c892f59c2813ef25e2bc4c405dccf729cf87e072a016b22609d081",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p006",
+   "split": "dev",
+   "page": 6,
+   "text_layer": true,
+   "sha256": {
+    "png": "b148157aea24fa149022ec509f0f81ea8f590b3f4b7e78d7cdc1ae46553d6967",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p007",
+   "split": "dev",
+   "page": 7,
+   "text_layer": true,
+   "sha256": {
+    "png": "6fe93d2dc969d1935025b228f6093d676e4b531dd64c858c58cc7f596c74af3d",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p012",
+   "split": "dev",
+   "page": 12,
+   "text_layer": true,
+   "sha256": {
+    "png": "2d02393243c1475e4b60326d183ebd62a00d461180c7d85554e7354f1aa02bfd",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p096",
+   "split": "dev",
+   "page": 96,
+   "text_layer": true,
+   "sha256": {
+    "png": "90e28f9b0ceae6d50fcc83a17a909398e6e1af0d56bdc56df28adb74cad0bb52",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p060",
+   "split": "dev",
+   "page": 60,
+   "text_layer": true,
+   "sha256": {
+    "png": "13e46046ac07639eba8bee3bea89ccb15e077fbc462a495fc610487ddc1afba4",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p029",
+   "split": "dev",
+   "page": 29,
+   "text_layer": true,
+   "sha256": {
+    "png": "a59090ab503e59c8b6509a8c344a4cfba5d7e974e5f9517737a83b8f79e3982c",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p052",
+   "split": "dev",
+   "page": 52,
+   "text_layer": true,
+   "sha256": {
+    "png": "cef1d8bb4ae0f5a7f13261b885ab7e06a594bac8e52c50b6ad11d996df2a0098",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p044",
+   "split": "dev",
+   "page": 44,
+   "text_layer": true,
+   "sha256": {
+    "png": "94aea6e9f6706e4e88caf1d64e1e94b4791bea9c6ce9cc9cb7c3ac5e9e890f0d",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p077",
+   "split": "dev",
+   "page": 77,
+   "text_layer": false,
+   "sha256": {
+    "png": "2541381b40e6dfc2b633eaeb3790f03e53091361fd9dd62f3156172568e364c0",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p027",
+   "split": "dev",
+   "page": 27,
+   "text_layer": true,
+   "sha256": {
+    "png": "588bad71e30bf08454051fb2e20daae7eb329ca1b5dcc115fad87b2ae297ff38",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p093",
+   "split": "dev",
+   "page": 93,
+   "text_layer": false,
+   "sha256": {
+    "png": "1bfc959d723442005a48a91a12045ccb5b845722bc71bcaa4321d5f437eed29d",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p095",
+   "split": "dev",
+   "page": 95,
+   "text_layer": true,
+   "sha256": {
+    "png": "438fb28ed493561bf05942fe3818431dda403b5d379a759118e063ab8bf2e00d",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p094",
+   "split": "test",
+   "page": 94,
+   "text_layer": false,
+   "sha256": {
+    "png": "43d85d09d0e2b9890b9958c46a5989b97c5193f94fddfa9c4b3c1cfcaa9570bd",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p065",
+   "split": "test",
+   "page": 65,
+   "text_layer": true,
+   "sha256": {
+    "png": "d37175aad226e421b1e9eeddd8edb906e2d41fe4bf92d3d318f324bd8e4ed41c",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p045",
+   "split": "test",
+   "page": 45,
+   "text_layer": true,
+   "sha256": {
+    "png": "84c12dda0274b955f6222e976bf7d2e909ae4daaf1cfb383fc1566823a47c0d9",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p066",
+   "split": "test",
+   "page": 66,
+   "text_layer": true,
+   "sha256": {
+    "png": "fe977ac986b79b80d37db942653f1cf1edadb4e6dc0b9e06c0cbfcba334936ca",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p068",
+   "split": "test",
+   "page": 68,
+   "text_layer": true,
+   "sha256": {
+    "png": "639211790465a3e311227022ac1859d919dfedc8948fa6df79ed944b7066d08d",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p049",
+   "split": "test",
+   "page": 49,
+   "text_layer": true,
+   "sha256": {
+    "png": "b07d41389090e3f192455b11af0257f76a6e2989fff4d6c9f4fc6a33b8a6850e",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p075",
+   "split": "test",
+   "page": 75,
+   "text_layer": true,
+   "sha256": {
+    "png": "db7aace7016e474c506fbc8f44213fe4896a0239eb9d4f889cafe8e112043963",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p020",
+   "split": "test",
+   "page": 20,
+   "text_layer": true,
+   "sha256": {
+    "png": "f3f5b63ab48d56cb1c3e08331796a416bb8422daec106acb7631298bd416a6fa",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p084",
+   "split": "test",
+   "page": 84,
+   "text_layer": true,
+   "sha256": {
+    "png": "23a7af13bca3bfa36e14896e17327649b8fb4328ba37e539272adde458adffac",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p025",
+   "split": "test",
+   "page": 25,
+   "text_layer": true,
+   "sha256": {
+    "png": "c4a10e72cb4748eb0d771ec7cd09b2f98fe7ff93e39c7d75fe700207dad28c2a",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p046",
+   "split": "test",
+   "page": 46,
+   "text_layer": true,
+   "sha256": {
+    "png": "aeb5c3434fb731dc3efa29a554454a83237bc4a2a57db6516517666f93f99eb5",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p004",
+   "split": "test",
+   "page": 4,
+   "text_layer": true,
+   "sha256": {
+    "png": "46269948900f6041d272e929597eb56d994c57cdb2a21507bebbe47caee982ee",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p023",
+   "split": "test",
+   "page": 23,
+   "text_layer": true,
+   "sha256": {
+    "png": "e5455eb904e8a374bc53d0b8af4f91c14fd014ed441fa34a8632162cf9a1fb0d",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p051",
+   "split": "test",
+   "page": 51,
+   "text_layer": true,
+   "sha256": {
+    "png": "a080ed33eca2f823eb0f69615eaebd3522153704570ece15b9480d4c4654657a",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p086",
+   "split": "test",
+   "page": 86,
+   "text_layer": false,
+   "sha256": {
+    "png": "9716ae301f12f18aa90cbe313c57f40ef6254db36f41dc92e20674a7f3da8fac",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p059",
+   "split": "test",
+   "page": 59,
+   "text_layer": true,
+   "sha256": {
+    "png": "16908bcca0ce40d466894fc477954091ed574a47d267a3459bcdc647762f79d8",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p053",
+   "split": "test",
+   "page": 53,
+   "text_layer": true,
+   "sha256": {
+    "png": "4251a1714fa3226cad501bbf620e07d9ea9561253693fd029b87851e3adef643",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p076",
+   "split": "test",
+   "page": 76,
+   "text_layer": true,
+   "sha256": {
+    "png": "cfbf9019318d8dd9914dce186caafaa55b1e06d14be36b2e49934ea26e4a2156",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p021",
+   "split": "test",
+   "page": 21,
+   "text_layer": true,
+   "sha256": {
+    "png": "57df935555f82f53b22d7f7b147f121beb2d85dd39fcca88ae943293d6083eeb",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p069",
+   "split": "test",
+   "page": 69,
+   "text_layer": true,
+   "sha256": {
+    "png": "7201a1b080d0bd5724bbb3f20c47a9c254acf2b915272fc26bcf10c11062343a",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p067",
+   "split": "test",
+   "page": 67,
+   "text_layer": true,
+   "sha256": {
+    "png": "2855c97b41235c84d32635f4a9b12630f40383a416e46f6e6c733739067a5d36",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p018",
+   "split": "test",
+   "page": 18,
+   "text_layer": true,
+   "sha256": {
+    "png": "a3897d0e54dd98613fb18ec3301ca55f31cfd32e2f8d172ffb1d8b446f28f7df",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p043",
+   "split": "test",
+   "page": 43,
+   "text_layer": true,
+   "sha256": {
+    "png": "ee53bdda6b36e0be16a64d87e56fc380af939e1e3d4c6a5ba648f77e15f75160",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p098",
+   "split": "test",
+   "page": 98,
+   "text_layer": true,
+   "sha256": {
+    "png": "b59fb74e591314b7d4be831d99e96d08c02fb56cc92e3a7cfff380f270221bd8",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p003",
+   "split": "test",
+   "page": 3,
+   "text_layer": true,
+   "sha256": {
+    "png": "45f6c2a70783d485c051c6efc1539d130f3a50320bb98cdf22c3b69eaf41a478",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p040",
+   "split": "test",
+   "page": 40,
+   "text_layer": true,
+   "sha256": {
+    "png": "e5f62e579850f8f8f84b57c7124a5afcc9f8735053e7f4924778d3bb8c62156a",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p090",
+   "split": "test",
+   "page": 90,
+   "text_layer": false,
+   "sha256": {
+    "png": "0d6e55e6e21c09300e2eb08e2157f420f3d74edd4be1cfe82458be45ecfd6da6",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p036",
+   "split": "test",
+   "page": 36,
+   "text_layer": true,
+   "sha256": {
+    "png": "ba2588298a9da1a87cb198bed89795a0474e6d691c254cd67538fc16e8cdd4bf",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p073",
+   "split": "test",
+   "page": 73,
+   "text_layer": true,
+   "sha256": {
+    "png": "0d6116683312179644211c6fe03c656c1dc904e97625741c059d243fcc17aada",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p024",
+   "split": "test",
+   "page": 24,
+   "text_layer": true,
+   "sha256": {
+    "png": "54ebe6115e2c02935a210cd4f812af80bdbc12e14f48005da12a8ec1223722a5",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p026",
+   "split": "test",
+   "page": 26,
+   "text_layer": true,
+   "sha256": {
+    "png": "7bb5bd936fee093d5d83c53bcf3314e69e3fef0cb38f87d9b6b08cf6e2e298cf",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p089",
+   "split": "test",
+   "page": 89,
+   "text_layer": false,
+   "sha256": {
+    "png": "0b468b651a333854102bd0817e13fa402c009c93f8011d4ca5c442c0ecd20c00",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p042",
+   "split": "test",
+   "page": 42,
+   "text_layer": true,
+   "sha256": {
+    "png": "27fc395380aa35ee23dd671a4bccdb6f9fb5813ce9099a8bd531ae6106c2fadd",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p055",
+   "split": "test",
+   "page": 55,
+   "text_layer": true,
+   "sha256": {
+    "png": "aa9a7a4b069bd7a7af62687932a141ec67b1940d0fcea37b2ff5dd20b055c04d",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p035",
+   "split": "test",
+   "page": 35,
+   "text_layer": true,
+   "sha256": {
+    "png": "6f2fd514ac52d8af2ca2f704c329dd892a230c10aa38ccb05bf19d8b2ac1b73f",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p087",
+   "split": "test",
+   "page": 87,
+   "text_layer": false,
+   "sha256": {
+    "png": "62367ed5a92f0ad895b14c09b466d114a0d9478382282b44fb788771382d0d39",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p038",
+   "split": "test",
+   "page": 38,
+   "text_layer": true,
+   "sha256": {
+    "png": "213623ec11764944c09a8cb8681901cd3596b7955d1725f89313b1b95b0f658d",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p100",
+   "split": "test",
+   "page": 100,
+   "text_layer": true,
+   "sha256": {
+    "png": "70e5f2be006d17ace6489e9e5dcfdd67107ed811f91e91e50f3b40530de8dfa9",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p081",
+   "split": "test",
+   "page": 81,
+   "text_layer": false,
+   "sha256": {
+    "png": "0126406190b9ad72cda1dc2403a77c22297f4355077d1eaff6078659ac6a2b7b",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p074",
+   "split": "test",
+   "page": 74,
+   "text_layer": true,
+   "sha256": {
+    "png": "2bb93ec6bbe9349a7df24c59862413658a85b00bf778145b25895d348a3ca3ed",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p092",
+   "split": "test",
+   "page": 92,
+   "text_layer": false,
+   "sha256": {
+    "png": "eab7925d28adc6b440b7469fd42ac88018646d8617959d6c2c942c729124d54c",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p091",
+   "split": "test",
+   "page": 91,
+   "text_layer": false,
+   "sha256": {
+    "png": "b2931899bc3ab13ce20386924f0b1dd53d2b98416030f2b815dbe9016812d9c5",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p005",
+   "split": "test",
+   "page": 5,
+   "text_layer": true,
+   "sha256": {
+    "png": "3a24b3fe92ab270c638ed9d2cb0b7b902485967d06f46a109fd68390d19abc6a",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p015",
+   "split": "test",
+   "page": 15,
+   "text_layer": true,
+   "sha256": {
+    "png": "f2f7e19067ec9a16a7faff3d5f9ccfbeb144ebbe13d178117e74a52948f40a0a",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p054",
+   "split": "test",
+   "page": 54,
+   "text_layer": true,
+   "sha256": {
+    "png": "5f720874fd1637c6e1ce1bc6ab0c5bad12e6690532b377c7ca9d721737215605",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p014",
+   "split": "test",
+   "page": 14,
+   "text_layer": true,
+   "sha256": {
+    "png": "bcbbb23cfcd989f3ebe82a0708887cd359f91fe36427a68c017f5020a9d761fa",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p078",
+   "split": "test",
+   "page": 78,
+   "text_layer": false,
+   "sha256": {
+    "png": "648d660ba63214802782736c1b822028e62e24ea7c0b7d1016561de1d115dead",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p009",
+   "split": "test",
+   "page": 9,
+   "text_layer": true,
+   "sha256": {
+    "png": "0f7524abd785ab016fe9fe6bb67d6de8f69831458b335bb7cd1555170fe5411b",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p041",
+   "split": "test",
+   "page": 41,
+   "text_layer": true,
+   "sha256": {
+    "png": "86e4a8ca422e59f69145218682967dc9b44a4429167b695aee50455a1e491890",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p061",
+   "split": "test",
+   "page": 61,
+   "text_layer": true,
+   "sha256": {
+    "png": "5797ef795f26cabc09737e399f7325763c08c91c0a332d50e96f59dfa4394a5a",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p039",
+   "split": "test",
+   "page": 39,
+   "text_layer": true,
+   "sha256": {
+    "png": "3e25b38f29bf5cc1f242c6aeaaecdd2ed901f047337dd04d455d6e4608a6f70e",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p080",
+   "split": "test",
+   "page": 80,
+   "text_layer": false,
+   "sha256": {
+    "png": "26cb2b865aa6f8f53c1866447ecd9d70ad47c7d3ad45f5cdb473bf53d685a4ec",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p001",
+   "split": "test",
+   "page": 1,
+   "text_layer": true,
+   "sha256": {
+    "png": "b43403ff335e8971a061220f87e1b386599a2ff6a7156081e6d5e8349fa38c65",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p063",
+   "split": "test",
+   "page": 63,
+   "text_layer": true,
+   "sha256": {
+    "png": "89a5e1e5097ada87f40d7b0ef301b10abb315dc553f7a93adbfa84adf6cbd5d9",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p031",
+   "split": "test",
+   "page": 31,
+   "text_layer": true,
+   "sha256": {
+    "png": "b2d9243b22c2c03f13a556d90d6577d7f82c5811485708a5ce0f9b7f79828050",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p079",
+   "split": "test",
+   "page": 79,
+   "text_layer": false,
+   "sha256": {
+    "png": "bd74968a103bb547eb6f009a10f15739e35357a89cb0b2fe58dd27f40ca9b1ed",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p058",
+   "split": "test",
+   "page": 58,
+   "text_layer": true,
+   "sha256": {
+    "png": "b8fe4ef9e56c13e596e93250c97ad610025a9741a6782268fc0cc171b3fb47f0",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p082",
+   "split": "test",
+   "page": 82,
+   "text_layer": true,
+   "sha256": {
+    "png": "87b00ce70c51165af5756c9182c3ecf528cbbc9fbde28e1a7121009befd707c8",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p072",
+   "split": "test",
+   "page": 72,
+   "text_layer": true,
+   "sha256": {
+    "png": "79e5c0f9ad3933d72a94534e72b6003d87102e654d0abaffe4434edf96ca3f25",
+    "record": null
+   }
+  },
+  {
+   "sheet_id": "human-zenodo24167336-p056",
+   "split": "test",
+   "page": 56,
+   "text_layer": true,
+   "sha256": {
+    "png": "6ceb87d9d52b397bf6357ed1be5b5f3ecbbc4ebc5216d08920b1a699a3508e4b",
+    "record": null
+   }
+  }
+ ]
+}

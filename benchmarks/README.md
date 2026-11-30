@@ -58,6 +58,22 @@ uv run drawing-spot-check verify --lock benchmarks/frozen/p1.0-synthetic-v1.lock
 `verify` exits 0 only when every sheet is answered and every `no` or `unsure`
 has a note and a resolution.
 
+### Human-drafted slice
+
+Real drawings from the openly licensed Zenodo record 10.5281/zenodo.24167336
+(CC BY 4.0), screened and split by a fixed seed
+([spec P1.0f](../docs/specs/p1-0f-human-slice.md)). The source PDF is fetched
+and hash-checked, never committed; screening, labels and the lock
+([`frozen/p1.0-human-v1.lock.json`](frozen/p1.0-human-v1.lock.json)) are:
+
+```bash
+uv run drawing-human-slice fetch                 # -> build/sources/, sha256 checked
+uv run drawing-human-slice lock                  # screening + seeded split -> lock
+uv run drawing-human-slice render --split dev --output build/human-dev   # images only
+uv run drawing-build-benchmark --lock benchmarks/frozen/p1.0-human-v1.lock.json \
+    --split dev --output /data/p1.0-human-dev     # needs every record labelled
+```
+
 ## Commands
 
 ```bash
