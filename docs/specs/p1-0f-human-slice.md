@@ -243,3 +243,8 @@ on a random sample.
   gives the second, independent label at a fraction of that, and the
   human decisions stay where they are needed. GPT rather than Gemini:
   owner's choice.
+- 2026-11-30 result: the lock's re-entry sample is replaced by the owner
+  sample check (`owner_check_pages`, key `p1.0-human-v1:owner-check`):
+  first round pages 1, 24, 31, 39, 44, 77, 81, 86, 91, 93; extension
+  7, 20, 36, 62, 72, 78, 79, 89, 90, 92 (5 raster-only + 5 text-layer
+  each). Split and PNG hashes unchanged; no labels existed yet.

@@ -379,7 +379,8 @@ def human_slice_main(argv: list[str] | None = None) -> int:
             print(
                 f"wrote {args.output}: dev {counts['dev']}, test {counts['test']}, "
                 f"reserve {len(lock_data['reserve'])}, excluded {len(lock_data['excluded'])}, "
-                f"re-entry {len(lock_data['reentry_pages'])}, labelled {labelled}"
+                f"owner check {len(lock_data['owner_check_pages']['first'])}"
+                f"+{len(lock_data['owner_check_pages']['extension'])}, labelled {labelled}"
             )
         else:
             lock_data = json.loads(args.lock.read_text())

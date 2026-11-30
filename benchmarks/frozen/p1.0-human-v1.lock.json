@@ -20,7 +20,7 @@
   "dev": 20,
   "test": 60
  },
- "reentry_key": "p1.0-human-v1:reentry",
+ "owner_check_key": "p1.0-human-v1:owner-check",
  "text_layer_min_chars": 20,
  "screening_sha256": "c490ba8b4deb8d7bd4e0bdcbbcdd59172eb982ba6dc6c0aee00875ab0fa652d6",
  "excluded": [
@@ -68,24 +68,32 @@
   13,
   33
  ],
- "reentry_pages": [
-  29,
-  40,
-  77,
-  78,
-  79,
-  80,
-  81,
-  86,
-  87,
-  89,
-  90,
-  91,
-  92,
-  93,
-  94,
-  96
- ],
+ "owner_check_pages": {
+  "first": [
+   1,
+   24,
+   31,
+   39,
+   44,
+   77,
+   81,
+   86,
+   91,
+   93
+  ],
+  "extension": [
+   7,
+   20,
+   36,
+   62,
+   72,
+   78,
+   79,
+   89,
+   90,
+   92
+  ]
+ },
  "libraries": {
   "reportlab": "5.1.0",
   "pypdfium2": "5.15.2",

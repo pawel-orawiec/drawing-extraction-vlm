@@ -1,4 +1,4 @@
-"""Human-drafted slice (spec P1.0f): screening, split, re-entry, source check, pages."""
+"""Human-drafted slice (spec P1.0f): screening, split, owner check sample, source check, pages."""
 
 from __future__ import annotations
 
@@ -92,14 +92,16 @@ def test_drops_need_a_reason() -> None:
         human.parse_drops([json.dumps({"page": 4, "reason": ""})])
 
 
-def test_reentry_covers_raster_pages_and_twenty_percent() -> None:
-    sheets = {p: p % 10 != 0 for p in range(1, 81)}  # 8 raster-only pages
-    sample = human.reentry_sample(sheets)
-    assert set(p for p, text in sheets.items() if not text) <= set(sample)
-    assert len(sample) == 16  # ceil(20 % of 80)
-    assert sample == human.reentry_sample(dict(reversed(list(sheets.items()))))
-    many_raster = {p: p > 30 for p in range(1, 81)}  # 30 raster-only > 20 %
-    assert human.reentry_sample(many_raster) == list(range(1, 31))
+def test_owner_check_sample_is_seeded_balanced_and_disjoint() -> None:
+    sheets = {p: p % 6 != 0 for p in range(1, 81)}  # 13 raster-only pages
+    sample = human.owner_check_sample(sheets)
+    first, ext = sample["first"], sample["extension"]
+    assert sum(not sheets[p] for p in first) == 5 and sum(sheets[p] for p in first) == 5
+    assert sum(not sheets[p] for p in ext) == 5 and sum(sheets[p] for p in ext) == 5
+    assert not set(first) & set(ext)
+    assert sample == human.owner_check_sample(dict(reversed(list(sheets.items()))))
+    few = {p: p > 3 for p in range(1, 81)}  # only 3 raster-only pages
+    assert sum(not few[p] for p in human.owner_check_sample(few)["first"]) == 3
 
 
 def test_source_check_and_fetch_refuse_wrong_bytes(tmp_path: Path) -> None:

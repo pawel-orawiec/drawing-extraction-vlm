@@ -37,10 +37,12 @@ SOURCE: dict[str, Any] = {
     "licence": "CC-BY-4.0",
 }
 SPLIT_KEY = f"{HUMAN_VERSION}:split"
-REENTRY_KEY = f"{HUMAN_VERSION}:reentry"
+OWNER_CHECK_KEY = f"{HUMAN_VERSION}:owner-check"
 SPLIT_SIZES = {"dev": 20, "test": 60}
 MIN_TEST = 50
-REENTRY_SHARE = 0.20
+# Owner sample check (spec P1.0f, labelling step 8): per round, this many
+# raster-only sheets and this many sheets with a text layer.
+OWNER_CHECK_PER_KIND = 5
 # A page "has a text layer" when pdfium extracts at least this many characters.
 TEXT_LAYER_MIN_CHARS = 20
 SCREENING_RULES = {
@@ -162,18 +164,24 @@ def assign(eligible: Sequence[int], drops: Sequence[Drop] = ()) -> dict[str, lis
     return splits
 
 
-def reentry_sample(sheets: Mapping[int, bool]) -> list[int]:
-    """Pages to re-enter: every page without a text layer, then seeded pages to >= 20 %.
+def owner_check_sample(sheets: Mapping[int, bool]) -> dict[str, list[int]]:
+    """Seeded owner sample check: a first round and the extension round.
 
-    `sheets` maps each `dev`/`test` page to whether it has a text layer.
+    `sheets` maps each `dev`/`test` page to whether it has a text layer. Each
+    round takes `OWNER_CHECK_PER_KIND` raster-only pages and as many pages with
+    a text layer (fewer only when a kind runs out). The draw order is fixed by
+    `OWNER_CHECK_KEY`, so the extension never repeats a page of the first round.
     """
-    pages = sorted(sheets)
-    target = -(-len(pages) * int(REENTRY_SHARE * 100) // 100)  # ceil
-    chosen = [p for p in pages if not sheets[p]]
-    rest = [p for p in pages if sheets[p]]
-    _rng(REENTRY_KEY).shuffle(rest)
-    chosen += rest[: max(0, target - len(chosen))]
-    return sorted(chosen)
+    rng = _rng(OWNER_CHECK_KEY)
+    raster = sorted(p for p, text in sheets.items() if not text)
+    text_layer = sorted(p for p, text in sheets.items() if text)
+    rng.shuffle(raster)
+    rng.shuffle(text_layer)
+    n = OWNER_CHECK_PER_KIND
+    return {
+        "first": sorted(raster[:n] + text_layer[:n]),
+        "extension": sorted(raster[n : 2 * n] + text_layer[n : 2 * n]),
+    }
 
 
 # --- source PDF ----------------------------------------------------------------
@@ -299,7 +307,7 @@ def make_lock(source: bytes, data_dir: Path = DATA_DIR) -> dict[str, Any]:
                 )
     finally:
         document.close()
-    reentry = reentry_sample({s["page"]: s["text_layer"] for s in sheets})
+    owner_check = owner_check_sample({s["page"]: s["text_layer"] for s in sheets})
     return {
         "benchmark_version": HUMAN_VERSION,
         "schema_version": SCHEMA_VERSION,
@@ -308,13 +316,13 @@ def make_lock(source: bytes, data_dir: Path = DATA_DIR) -> dict[str, Any]:
         "dpi": REFERENCE_DPI,
         "split_key": SPLIT_KEY,
         "split_sizes": SPLIT_SIZES,
-        "reentry_key": REENTRY_KEY,
+        "owner_check_key": OWNER_CHECK_KEY,
         "text_layer_min_chars": TEXT_LAYER_MIN_CHARS,
         "screening_sha256": sha256(screening_raw),
         "excluded": [asdict(r) for r in screening if r.status == "excluded"],
         "drops": [asdict(d) for d in drops],
         "reserve": splits["reserve"],
-        "reentry_pages": reentry,
+        "owner_check_pages": owner_check,
         "libraries": library_versions(),
         "sheets": sheets,
     }
