@@ -6,7 +6,7 @@ Platform `rtx3090_server`; spec `docs/specs/p2-2-gpu-kernels.md` (part A).
 |---|---|---|---|
 | 1. Parity, 200 sheets | max abs ≤ 1e-3, grid equal | max abs {'uint8': 0.0, 'bfloat16': 0.0, 'float32': 0.0} (uint8 / BF16 / FP32), 0 differing elements, grid 200/200, tokens 200/200 | yes |
 | 2. B = 8, S1 + S2 + S3 p50 | ≤ 207.3 ms | 80.8 ms (7.7× vs P2.1's 621.9 ms) | yes |
-| 3. DRAM traffic (ncu) | lower than the reference | open (counters admin-only); counted minimum for 8 sheets: 522 MB vs 897 MB | open |
+| 3. DRAM traffic (ncu), 8 sheets | lower than the reference | 500.5 MB vs 875.2 MB (1.75× lower; kernel reads 38.6 vs 225.7 MB, H2D 37.1 vs 224.1 MB) | yes |
 
 | Run | B | Output | S1-S3 p50 / p95 / p99 ms | decode | tiling | ipc | h2d | Same-session reference p50 | Speed-up |
 |---|---|---|---|---|---|---|---|---|---|

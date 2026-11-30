@@ -193,9 +193,9 @@ The `P2.2` section of the roadmap is replaced by two parts:
 ## Acceptance
 
 - [x] Spec and roadmap amendment accepted by the owner (Q1–Q4).
-- [ ] Part A: kernel, parity test, prep-bench backend, Nsight Compute
-      comparison; the three gate points reported. (2026-11-29: all but
-      the Nsight Compute run; gate points 1-2 met, 3 open.)
+- [x] Part A: kernel, parity test, prep-bench backend, Nsight Compute
+      comparison; the three gate points reported. (2026-11-30: all three
+      met on `dev`.)
 - [ ] Part B: probe; kernel with unit parity tests; vLLM plugin;
       `dev` runs scored; the four gate points reported; `test` after
       `P1.0`. (2026-11-29: all done on `dev`, four gate points met;
@@ -206,8 +206,8 @@ The `P2.2` section of the roadmap is replaced by two parts:
 
 ## Results — P2.2a on `dev` (2026-11-29)
 
-Gate points 1 and 2 are met on `dev`; gate point 3 (Nsight Compute) is open
-until the owner enables the driver's GPU-counter setting. Platform
+All three gate points are met on `dev` (gate point 3 on 2026-11-30, after
+the owner enabled the driver's GPU-counter setting). Platform
 `rtx3090_server`; vLLM 0.33.0 environment; kernel in
 `src/drawing_extraction/kernels/image_prep.py`, bench backend `GpuPrep`.
 
@@ -215,7 +215,7 @@ until the owner enables the driver's GPU-counter setting. Platform
 |---|---|---|
 | 1. Parity, 200 sheets, `atol=1e-3` | **met**: bit-identical; max abs 0 and 0 differing elements in all three outputs (uint8 = the served `pixel_values`; BF16 and FP32 = vLLM's input norm applied to them); grid 200/200, prompt tokens 200/200 (5552) | `artifacts/p2.2/prep/parity.json` |
 | 2. B = 8, S1 + S2 + S3 p50 ≤ 207.3 ms | **met**: 80.8 ms (p95 85.5, p99 92.0), 7.7× under P2.1's 621.9 ms; same-session reference 613.1 ms (7.6×). B = 32: 235.8 ms vs 2478.1 ms (10.5×) | `artifacts/p2.2/prep/summary.md`, `gpu-b8/`, `vllm-b8/` |
-| 3. DRAM traffic (ncu) | **open**: counters admin-only (`RmProfilingAdminOnly: 1`). Counted from tensor sizes, minimum, 8 sheets: 522 MB (ours) vs 897 MB (reference: H2D 224 MB + input norm); H2D alone 37 MB vs 224 MB | `summary.json` → `gate_point_3`; `scripts/p2_2a_ncu.sh` ready |
+| 3. DRAM traffic (ncu), 8 sheets | **met**: GPU side 500.5 MB (ours) vs 875.2 MB (reference), 1.75× lower. Kernels measured by `ncu` (`dram__bytes_read/write.sum`): ours read 38.6 / write 424.8 MB, vLLM input norm read 225.7 / write 425.4 MB; H2D counted from tensor sizes 37.1 vs 224.1 MB | `artifacts/p2.2/prep/ncu/` (raw CSV + summary) |
 
 - Where the 80.8 ms goes (B = 8, p50): PNG decode on 8 threads 64.8 ms
   (one thread: 216 ms), kernel launches + prompt tokens 11.8 ms, copy of
@@ -511,3 +511,11 @@ the plugin with `DX_VIT_ATTN=int8`.
   measured prep-bench path (it would save ≈ 60-70 ms of a 2.9 s request at
   C = 1 and nothing at C = 32). Gate point 3 runs after the owner enables
   the GPU counters.
+- 2026-11-30 result (gate point 3, `artifacts/p2.2/prep/ncu/summary.json`,
+  3eb72f0, Nsight Compute 2025.3.1): with the counters enabled by the owner
+  (`RmProfilingAdminOnly: 0`), one batch of 8 `dev` sheets: GPU-side bytes
+  500.5 MB (fused kernel 38.6 read + 424.8 write, H2D 37.1 counted) vs
+  875.2 MB (vLLM input norm 225.7 read + 425.4 write, H2D 224.1 counted),
+  1.75× lower. **Met.** Measured writes are ≈ 23 MB below the 448 MB BF16
+  output, the part still in the 6 MB L2 per kernel at its end; same for
+  both sides.

@@ -1,0 +1,74 @@
+{
+ "kind": "p2.2a-ncu",
+ "spec": "docs/specs/p2-2-gpu-kernels.md",
+ "batch": 8,
+ "metrics": [
+  "dram__bytes_read.sum",
+  "dram__bytes_write.sum"
+ ],
+ "git_commit": "3eb72f0c6672843468bb9b72d856bda436bb3c83",
+ "platform": "rtx3090_server",
+ "gpus": [
+  "NVIDIA GeForce RTX 3090, 580.178.04"
+ ],
+ "ncu": [
+  "Version 2025.3.1.0 (build 36398880) (public-release)"
+ ],
+ "command": "scripts/p2_2a_ncu.sh ",
+ "sides": {
+  "reference": {
+   "kernels_measured": {
+    "read_bytes": 225666944.0,
+    "write_bytes": 425433984.0,
+    "total_bytes": 651100928.0,
+    "kernels": {
+     "_fused_mm_input_norm_kernel": {
+      "launches": 8,
+      "dram__bytes_read.sum": 225666944.0,
+      "dram__bytes_write.sum": 425433984.0
+     }
+    }
+   },
+   "h2d_bytes_counted": 224133120,
+   "gpu_side_bytes": 875234048.0,
+   "sheets": [
+    "iso_a3_v1-0100000",
+    "iso_a3_v1-0100000-d1",
+    "iso_a3_v1-0100001",
+    "iso_a3_v1-0100001-d2",
+    "iso_a3_v1-0100002",
+    "iso_a3_v1-0100002-d3",
+    "iso_a3_v1-0100003",
+    "iso_a3_v1-0100003-d1"
+   ]
+  },
+  "ours": {
+   "kernels_measured": {
+    "read_bytes": 38602240.0,
+    "write_bytes": 424827264.0,
+    "total_bytes": 463429504.0,
+    "kernels": {
+     "_prep_kernel": {
+      "launches": 8,
+      "dram__bytes_read.sum": 38602240.0,
+      "dram__bytes_write.sum": 424827264.0
+     }
+    }
+   },
+   "h2d_bytes_counted": 37068800,
+   "gpu_side_bytes": 500498304.0,
+   "sheets": [
+    "iso_a3_v1-0100000",
+    "iso_a3_v1-0100000-d1",
+    "iso_a3_v1-0100001",
+    "iso_a3_v1-0100001-d2",
+    "iso_a3_v1-0100002",
+    "iso_a3_v1-0100002-d3",
+    "iso_a3_v1-0100003",
+    "iso_a3_v1-0100003-d1"
+   ]
+  }
+ },
+ "reference_over_ours": 1.7487253023738518,
+ "gate_point_3": true
+}

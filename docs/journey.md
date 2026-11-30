@@ -174,8 +174,10 @@ asked for 3-5× faster with the same pixels.
   went from 613-622 ms to 81 ms (7.6-7.7×), 32 drawings from 2.48 s to
   0.24 s. The kernel itself takes 0.11 ms per drawing; the PNG decode,
   now on 8 threads, is 80 % of what is left.
-- **Still open:** the memory-traffic measurement needs GPU counters that
-  only an admin can enable. The script is ready.
+- **Less memory traffic, measured.** Once the GPU counters were enabled,
+  Nsight Compute showed 500 MB moved on the GPU side for 8 drawings
+  instead of 875 MB: the copy shrinks from 224 to 37 MB and the kernel
+  reads 39 MB where vLLM's normalization read 226 MB.
 
 As P2.1 predicted, this hardly changes a full request (≈ 3 % of it); it
 was built because the roadmap asks for the kernel and the method of
