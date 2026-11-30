@@ -288,7 +288,7 @@ on a random sample.
   B's independence).
 - 2026-11-30 result: `dev` labels A and B are written for all 20 sheets.
   634 items agreed. 20 disagreement entries:
-  - 18 entries are 9 thread callouts read two ways (A: the class stays in
+  - 16 entries are 8 thread callouts read two ways (A: the class stays in
     `thread_designation` as printed, `"M8x1.00 6H"`; B: the class as a
     fit);
   - page 70: B has a third `R5.00`;
@@ -305,5 +305,15 @@ on a random sample.
 - 2026-11-30 question: where does a thread's tolerance class (`6H`, `6g`)
   go? Either it stays in `thread_designation` as printed (label A), or
   the designation stops at the pitch and the class goes to `unscored`.
-  The schema cannot hold it as a fit. One owner decision settles all 9
+  The schema cannot hold it as a fit. One owner decision settles all 8
   thread disagreements.
+- 2026-11-30 decision (owner): a thread's tolerance class (`6H`, `6g`)
+  stays in `thread_designation` as printed (`"M8x1.00 6H"`). This settles
+  the 8 thread disagreements (16 entries) in favour of label A; they are
+  recorded in `adjudication.jsonl`. Labelling instructions get this rule
+  before the `test` split is labelled (why: nothing printed is lost, and
+  the schema's fit field cannot hold an ISO 965 thread class).
+- 2026-11-30 correction: the thread disagreements are 8 callouts (16
+  entries), not 9 (18) as first written in the result and question lines
+  above, which are now corrected. The other 4 entries are the 3 real
+  differences (the runout frame counts twice: once per side).
