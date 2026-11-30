@@ -317,3 +317,17 @@ on a random sample.
   entries), not 9 (18) as first written in the result and question lines
   above, which are now corrected. The other 4 entries are the 3 real
   differences (the runout frame counts twice: once per side).
+- 2026-11-30 decision (owner): the remaining 3 differences (4 entries)
+  are settled in favour of label A. They were decided on a review page
+  that showed the sheet crop and both readings:
+  - page 70: two drawn `R5.00` dimensions; the `R5.00` in the notes is
+    text;
+  - page 77: one arrow, so circular runout;
+  - page 93: a diameter repeated inside a hole note (`Ø112.00 PCD`) is
+    note text and goes to `unscored`; only the drawn dimension counts.
+
+  All 20 disagreement entries of the `dev` comparison are now in
+  `adjudication.jsonl`. Before the `test` split is labelled, the
+  labelling instructions get two rules: the thread-class rule and the
+  hole-note diameter rule (why: both readings were defensible under the
+  current text, so the rule must be explicit for both labellers).
