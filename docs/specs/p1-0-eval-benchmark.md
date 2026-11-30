@@ -1,6 +1,8 @@
 # Spec P1.0 — deterministic evaluation benchmark
 
 **Status:** accepted 2026-11-19. Teacher choice deferred to `P1.1`.
+Amended 2026-11-30: the human-drafted slice comes from an openly licensed
+set of real drawings ([P1.0f](p1-0f-human-slice.md)), not owner drafting.
 
 ## Problem
 
@@ -23,7 +25,10 @@ Therefore:
   structured record, so the record *is* the ground truth by construction.
 - **A small human-drafted slice** checks that results transfer beyond the
   generator's own visual style.
-- **No scraped drawings** enter the committed or published benchmark.
+- **No scraped drawings** enter the committed or published benchmark. Public
+  drawings enter only under a licence that permits redistribution and
+  machine-learning use, pinned by DOI and file hash
+  ([P1.0f](p1-0f-human-slice.md)).
 
 ## Output schema (`drawing-extraction/v1`)
 
@@ -115,11 +120,16 @@ Implementation contract: [`p1-0-synthetic-generator.md`](p1-0-synthetic-generato
 
 ## Human-drafted slice
 
-- Drawings created by the project owner in an open CAD tool (e.g. FreeCAD
-  TechDraw) from self-made or permissively licensed part models, with sources
-  committed. No drawings from employers, clients or the web.
-- Labelled by hand in the same schema, then checked twice: an independent
-  re-entry of 20% of sheets and the automated text-layer check below.
+Contract: [`p1-0f-human-slice.md`](p1-0f-human-slice.md) (amended
+2026-11-30; originally owner-drafted FreeCAD sheets).
+
+- Real human-drafted drawings from an openly licensed record (CC BY 4.0,
+  published after the scored models' release dates), screened, split by a
+  fixed seed and pinned by DOI and file hash. No drawings from employers or
+  clients, and no web drawings without such a licence.
+- Labelled in the same schema (model-assisted, verified by the owner), then
+  checked twice: an independent re-entry of ≥ 20 % of sheets (and every
+  sheet without a text layer) and the automated text-layer check below.
 
 ## Evaluator
 
@@ -198,7 +208,9 @@ data alone does not prove the labels are right. Independent evidence:
 ## Storage and versioning
 
 - Git holds: generator code, templates, fonts, seeds and split manifests, the
-  human-drafted sources and labels, and the evaluator.
+  human-drafted source lock (DOI, file hash, licence) and labels, and the
+  evaluator. The human-drafted source PDF is fetched and hash-checked, not
+  committed.
 - Rendered sheets are not committed (≈ 150 MB+). Each benchmark version is
   regenerated from its manifest and, for release, published as a versioned
   dataset (Hugging Face) with manifest hashes.
@@ -234,6 +246,9 @@ per sheet beyond a BOM table, and handwritten drawings.
    template family used **only** in the held-out `test` group.
 2. **Human-drafted slice:** ≥ 50 `test` + ≥ 20 `dev` sheets drafted by the
    project owner (estimated 10–15 hours of drafting and labelling).
+   Amended 2026-11-30 (owner): the sheets come from the openly licensed
+   Zenodo record 10.5281/zenodo.24167336 instead (20 `dev` + 60 `test`,
+   [P1.0f](p1-0f-human-slice.md)); counts and checks unchanged.
 3. **Trailing zeros are significant:** `0.020` ≠ `0.02`. The evaluator scores
    what is printed.
 4. **Teacher model:** deferred to the `P1.1` spec. Ground truth comes from the

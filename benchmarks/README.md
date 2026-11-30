@@ -106,4 +106,6 @@ canonical.
      general-tolerance block verbatim, `sheet` as printed (`"1 OF 1"`);
    - the title-block date as ISO `YYYY-MM-DD`.
 3. Run `drawing-validate-record` on the file until it prints `ok`.
-4. Keep the CAD source next to the record; both are committed.
+4. Real drawings: also follow the extra conventions in
+   [spec P1.0f](../docs/specs/p1-0f-human-slice.md) ("Labelling") — redacted
+   fields, general-tolerance tables, reference dimensions, unscored items.

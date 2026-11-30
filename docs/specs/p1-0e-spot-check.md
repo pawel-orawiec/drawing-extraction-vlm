@@ -97,7 +97,8 @@ no script errors and shows all six questions and label tables.
 - One reviewer, no second opinion; 30 sheets cannot show a rare error rate
   (zero errors in 30 bounds the per-sheet error rate below about 10 % at
   95 % confidence, not lower).
-- The human-drafted slice gets its own spot-check when it is added.
+- The human-drafted slice is not sampled here; every one of its sheets is
+  reviewed by the owner and ≥ 20 % are re-entered ([P1.0f](p1-0f-human-slice.md)).
 
 ## Decision log
 
