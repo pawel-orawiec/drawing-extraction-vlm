@@ -1,0 +1,196 @@
+{
+ "sheet_id": "human-zenodo24167336-p095",
+ "labeller": "gpt",
+ "model": "gpt-6.2-sol",
+ "instructions_sha256": "c32be6f48a4a160dd5f410801fae4b2d2208edeb5fa9e77e2750516658123816",
+ "images": {
+  "overview.png": "98748ada6308420a534a113d348ba5d8099fe43a9662b66e40516cc02f543889",
+  "tile-r1-c1.png": "4a3bbc09d12594d28a0c3faf680fa8e484a1d8ad7ed1aba353eb09deb5a54bfe",
+  "tile-r1-c2.png": "5e2a557243991b076b5cc36b4d2fb75e75f5b11d550a32385a40d508e25378eb",
+  "tile-r1-c3.png": "bda974000d9560125a31922f72ffa9ae151953901f9121a1e88ddfb0effb96af",
+  "tile-r2-c1.png": "361b47a654107be6f33cb0c33bcf86e5e4355a4630e57137f04932b6352ba950",
+  "tile-r2-c2.png": "1f3ec218a3ca80425405ca2df3ee79e74451d2bf9a1b6cdcabe112730d7747ba",
+  "tile-r2-c3.png": "3fefc3e72d8f0ae1dfe9c4aca7589bed85448d53167c92ca48619d072c317344"
+ },
+ "run": {
+  "tool": "codex-cli 0.172.0",
+  "effort": "high",
+  "sandbox": "read-only, empty working directory",
+  "commands_run": 0,
+  "started": "2026-11-30T12:02:16+00:00",
+  "argv": [
+   "codex",
+   "exec",
+   "-m",
+   "gpt-6.2-sol",
+   "-c",
+   "model_reasoning_effort=\"high\"",
+   "-s",
+   "read-only",
+   "-C",
+   "<workdir>",
+   "--skip-git-repo-check",
+   "--ephemeral",
+   "--json",
+   "-o",
+   "<workdir>/answer.txt",
+   "-i",
+   "build/labelling/human-zenodo24167336-p095/overview.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p095/tile-r1-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p095/tile-r1-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p095/tile-r1-c3.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p095/tile-r2-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p095/tile-r2-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p095/tile-r2-c3.png"
+  ]
+ },
+ "problems": [
+  "/dimensions/4/tolerance: {'type': 'fit', 'designation': '6H'} is not valid under any of the given schemas"
+ ],
+ "record": {
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+   "drawing_number": "5",
+   "title": "Bearing retainer 1",
+   "revision": null,
+   "material": null,
+   "scale": "1:1",
+   "units": "mm",
+   "general_tolerance": "ISO 2768-mK",
+   "sheet": null,
+   "date": null
+  },
+  "dimensions": [
+   {
+    "kind": "linear",
+    "nominal": "99.04",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "98.90",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "46.17",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "79.71",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "thread",
+    "nominal": "5",
+    "count": 4,
+    "tolerance": {
+     "type": "fit",
+     "designation": "6H"
+    },
+    "thread_designation": "M5x0.8",
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "86.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "54.57",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "2.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "79.71",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "86.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "46.17",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "31.64",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "2.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   }
+  ],
+  "gdt": [],
+  "datums": [],
+  "surface_finish": [
+   {
+    "parameter": "Ra",
+    "value": "3.2",
+    "count": 1
+   }
+  ],
+  "bom": []
+ },
+ "unscored": [
+  "UNLESS OTHERWISE SPECIFIED qualifier in the dimensions note",
+  "Surface finish unit μm and grade (N8)",
+  "Projection symbol with concentric circles to the left of a truncated cone",
+  "Four sheet-border centering marks"
+ ],
+ "notes": ""
+}

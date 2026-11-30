@@ -1,0 +1,132 @@
+{
+ "sheet_id": "human-zenodo24167336-p047",
+ "labeller": "claude",
+ "model": "claude-opus-5-5",
+ "instructions_sha256": "c32be6f48a4a160dd5f410801fae4b2d2208edeb5fa9e77e2750516658123816",
+ "images": {
+  "overview.png": "31fd78b93e2c0764471883ab0676b7215609935f82a56111a55d6ee239746890",
+  "tile-r1-c1.png": "eb730f421c9164b17331175376b8dbadc6b669c13ce969740b5b51674efddb8e",
+  "tile-r1-c2.png": "2405dffd02e164b93ccd4932f4d3fc43ea02c63c754a6f47bc0522b2cc3d51e2",
+  "tile-r1-c3.png": "a58ee1f11ecca7b2b27bf4b8962cde5bd3bd4cbf6fd640365a39319f4800af5f",
+  "tile-r2-c1.png": "6e3c5a647a5a0f69d5d412bec20bc0271f0df560dd7f2c10740eab5d3e69619d",
+  "tile-r2-c2.png": "c06c36cb9c0a413a128efe7eec535908250aadbd623ede51a0bf7ff80fb39069",
+  "tile-r2-c3.png": "306dfb5748b9c34b751dce675832306f39bcd5bd75b3e0f8da294f263fc9ba26"
+ },
+ "run": {
+  "source": "written in a Claude Code session"
+ },
+ "problems": [],
+ "record": {
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+   "drawing_number": "1",
+   "title": "Retainer Ring Engineering Drawing",
+   "revision": null,
+   "material": null,
+   "scale": "1:2",
+   "units": "mm",
+   "general_tolerance": "X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125",
+   "sheet": "1/1",
+   "date": null
+  },
+  "dimensions": [
+   {
+    "kind": "linear",
+    "nominal": "0.67",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "140.84",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "4.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "130.24",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "108.48",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "121.11",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "2.09",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "0.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "0.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "140.84",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "120.12",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   }
+  ],
+  "gdt": [],
+  "datums": [],
+  "surface_finish": [],
+  "bom": []
+ },
+ "unscored": [
+  "title-block cell SURFACE FINISH 3.2 without a parameter",
+  "title-block cell NEXT ASSY \"N/A\" (no schema field)"
+ ],
+ "notes": "130.24 is printed without Ø although it spans the ring; labelled linear as printed"
+}

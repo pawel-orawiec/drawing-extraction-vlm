@@ -1,0 +1,216 @@
+{
+ "sheet_id": "human-zenodo24167336-p027",
+ "labeller": "claude",
+ "model": "claude-opus-5-5",
+ "instructions_sha256": "c32be6f48a4a160dd5f410801fae4b2d2208edeb5fa9e77e2750516658123816",
+ "images": {
+  "overview.png": "1089bbd07bfd0dfd0263a91ae36909bfc542e377a7c689d48c218b99fa2c8af6",
+  "tile-r1-c1.png": "7b66b159816c094ad5ea84de9f170ec553414269528ab1c09a73e3fa5d892af1",
+  "tile-r1-c2.png": "7f71a08dc2cfa6f7c2c1186b8ae1b16da8a9e2de789be2461ffe7b9c0858ee48",
+  "tile-r1-c3.png": "d6e9b0c04275be083d9571189eb840de716b6c17929cae2bc59bb27bb5d52e9d",
+  "tile-r2-c1.png": "08846ca0069fda2526a7612667689a5b0b2b0ea8ab8c6d99370c3a3b77af76c9",
+  "tile-r2-c2.png": "58092680d5b03065092580842c8e04d96cb5bbf390b217af8122c39f5ad77f6e",
+  "tile-r2-c3.png": "f7800ccb696535f4a6c102af326c059d321f0ed70d4baa064d1839ef7169374e"
+ },
+ "run": {
+  "source": "written in a Claude Code session"
+ },
+ "problems": [],
+ "record": {
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+   "drawing_number": "2",
+   "title": "TOP WISHBONE",
+   "revision": null,
+   "material": null,
+   "scale": "1:2",
+   "units": "mm",
+   "general_tolerance": "X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125",
+   "sheet": "1/2",
+   "date": null
+  },
+  "dimensions": [
+   {
+    "kind": "linear",
+    "nominal": "196.70",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "269.83",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "260.17",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "angular",
+    "nominal": "46.97",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "25.18",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "16.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "32",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "thread",
+    "nominal": "8",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": "M8x1.00 6H",
+    "angle": null
+   },
+   {
+    "kind": "thread",
+    "nominal": "8",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": "M8x1.00 6H",
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "19.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "12",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "2.0",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "19",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "15.70",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "13.70",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "3.20",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "2.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "22.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "26.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "28.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "34.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   }
+  ],
+  "gdt": [],
+  "datums": [
+   "A",
+   "B"
+  ],
+  "surface_finish": [],
+  "bom": []
+ },
+ "unscored": [
+  "title-block cell SURFACE FINISH 3.2 without a parameter",
+  "thread depth \"⊽25\" in both M8X1.00 6H callouts",
+  "process notes TURNING (3) and WELD (2)"
+ ],
+ "notes": "threads printed \"M8X1.00 6H\" with capital X; written with x per the rules; \"TUBE Ø12, 2.0 WALL\" labelled as diameter 12 and linear 2.0; \"ROD Ø19\" labelled as diameter 19"
+}

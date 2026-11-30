@@ -277,3 +277,33 @@ on a random sample.
   token, since a CAD table cell is its own text object; every other
   needle is unchanged. Trial sheet page 6: labels A and B agree on all 16
   items, no disagreement, text-layer check clean.
+- 2026-11-30 deviation: `drawing-human-label compare` accepts a label B
+  that is not a valid record. Label A must still be valid, and so must
+  the agreed record. Six GPT labels (pages 12, 27, 29, 70, 95, 96) put a
+  thread's tolerance class (`6H`, `6g`) in `tolerance` as a fit, which
+  the schema's ISO 286 pattern rejects. An invalid item can never equal a
+  valid one, so it reaches the owner as a disagreement (step 6) and is
+  never agreed (why: discarding or re-running those labels would hide a
+  real difference in reading; re-running with a hint would weaken label
+  B's independence).
+- 2026-11-30 result: `dev` labels A and B are written for all 20 sheets.
+  634 items agreed. 20 disagreement entries:
+  - 18 entries are 9 thread callouts read two ways (A: the class stays in
+    `thread_designation` as printed, `"M8x1.00 6H"`; B: the class as a
+    fit);
+  - page 70: B has a third `R5.00`;
+  - page 77: one runout frame, circular (A) vs total (B);
+  - page 93: B also labels the `Ø112.00` of the PCD text.
+
+  The text-layer check of the agreed items gives 14 misses, all recorded
+  as text-layer quirks in `textlayer-resolutions.jsonl`:
+  - GD&T symbols are drawn as graphics;
+  - surface texture is printed value-first (`0.8 Ra`);
+  - `Ø` is a separate text object, or a comma is attached (`Ø12,`);
+  - the count is printed after the value (`Ø6.00 x 20 Thru`);
+  - the fit is in parentheses (`(H7)`).
+- 2026-11-30 question: where does a thread's tolerance class (`6H`, `6g`)
+  go? Either it stays in `thread_designation` as printed (label A), or
+  the designation stops at the pitch and the class goes to `unscored`.
+  The schema cannot hold it as a fit. One owner decision settles all 9
+  thread disagreements.

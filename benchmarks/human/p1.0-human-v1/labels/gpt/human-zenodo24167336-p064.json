@@ -1,0 +1,236 @@
+{
+ "sheet_id": "human-zenodo24167336-p064",
+ "labeller": "gpt",
+ "model": "gpt-6.2-sol",
+ "instructions_sha256": "c32be6f48a4a160dd5f410801fae4b2d2208edeb5fa9e77e2750516658123816",
+ "images": {
+  "overview.png": "20bd29000326ce9c484feef5ae19ace94590d15e1a0e8a90d29588bc8b016076",
+  "tile-r1-c1.png": "e28155677c436036e74147191bb88fc51ed7db26ce5f0f467b5c779ff6a5bea3",
+  "tile-r1-c2.png": "1c94c3049073631307c6d4335cd7f22ce7950f0e408d5e079406c205ad5cf181",
+  "tile-r1-c3.png": "c2a2d18d5c46d294fa46c4697e8d993c07e992e94b045fad9693e33fffed90ad",
+  "tile-r2-c1.png": "632bff475edffd04f99d90748497ad82474ccdc6c14d77cabb887ab175c7d05f",
+  "tile-r2-c2.png": "e9478302e0d353b875ad409d302baecd987f6ae85055893f90039bee6f4fcb76",
+  "tile-r2-c3.png": "3536ffc967da1ce2ff24198e1cbd96d25639c45161fd31bd47573383a0da1b5e"
+ },
+ "run": {
+  "tool": "codex-cli 0.172.0",
+  "effort": "high",
+  "sandbox": "read-only, empty working directory",
+  "commands_run": 0,
+  "started": "2026-11-30T11:58:44+00:00",
+  "argv": [
+   "codex",
+   "exec",
+   "-m",
+   "gpt-6.2-sol",
+   "-c",
+   "model_reasoning_effort=\"high\"",
+   "-s",
+   "read-only",
+   "-C",
+   "<workdir>",
+   "--skip-git-repo-check",
+   "--ephemeral",
+   "--json",
+   "-o",
+   "<workdir>/answer.txt",
+   "-i",
+   "build/labelling/human-zenodo24167336-p064/overview.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p064/tile-r1-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p064/tile-r1-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p064/tile-r1-c3.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p064/tile-r2-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p064/tile-r2-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p064/tile-r2-c3.png"
+  ]
+ },
+ "problems": [],
+ "record": {
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+   "drawing_number": "1",
+   "title": "WHEEL OUTER RIM",
+   "revision": null,
+   "material": "TWILL QUASI-ISOTROPIC WOVEN CARBON FIBER REINFORCED POLYMER",
+   "scale": "1:2",
+   "units": "mm",
+   "general_tolerance": "X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125",
+   "sheet": "1/1",
+   "date": null
+  },
+  "dimensions": [
+   {
+    "kind": "linear",
+    "nominal": "62.80",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "9.20",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "295.31",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "330.20",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "angular",
+    "nominal": "135.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "6.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "6.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "6.00",
+    "count": 20,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "275.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "354.20",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "346.20",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "322.20",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "318.20",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "260.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "4.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "4.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "4.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "4.20",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "4.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   }
+  ],
+  "gdt": [],
+  "datums": [],
+  "surface_finish": [],
+  "bom": []
+ },
+ "unscored": [
+  "Standalone heading WHEEL OUTER RIM DRAWING",
+  "View labels ISOMETRIC VIEW, SIDE VIEW, FRONT VIEW, and PLAN VIEW",
+  "Sheet border zone labels 1–8 and A–F",
+  "Thru qualifier in the Ø6.00 x 20 Thru callout",
+  "FIRST ANGLE PROJECTION note and symbol",
+  "Title-block SURFACE FINISH 3.2 with no Ra or Rz parameter",
+  "Title-block sheet size A3"
+ ],
+ "notes": ""
+}

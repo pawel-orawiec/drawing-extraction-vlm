@@ -322,12 +322,20 @@ def write_label(path: Path, label: Mapping[str, Any]) -> None:
 
 
 def compare_sheet(sheet_id: str, sheet_dir: Path) -> dict[str, Any]:
-    """Compare labels A and B of one sheet; text-layer check of the agreed items."""
+    """Compare labels A and B of one sheet; text-layer check of the agreed items.
+
+    Label A must be a valid record. Label B may carry schema problems: an
+    invalid item can never equal a valid one, so it surfaces as a
+    disagreement for the owner (spec step 6) and is never agreed; the
+    problems are reported with the result.
+    """
     labels = {who: json.loads(label_path(who, sheet_id).read_text()) for who in LABELLERS}
-    for who, label in labels.items():
-        if label["problems"]:
-            raise HumanSliceError(f"{sheet_id}: label {who} is not a valid record")
+    if labels["claude"]["problems"]:
+        raise HumanSliceError(f"{sheet_id}: label A is not a valid record")
     result = compare(labels["claude"]["record"], labels["gpt"]["record"])
+    if record_problems(result["agreed"]):
+        raise HumanSliceError(f"{sheet_id}: the agreed record is not valid")
+    result["problems"] = {who: labels[who]["problems"] for who in LABELLERS}
     pdf = sheet_dir / "sheet.pdf"
     result["textlayer"] = (
         textlayer_problems(result["agreed"], pdf.read_bytes()) if pdf.exists() else None

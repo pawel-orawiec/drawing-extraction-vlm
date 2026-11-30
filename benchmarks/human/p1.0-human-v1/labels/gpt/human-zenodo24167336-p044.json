@@ -1,0 +1,296 @@
+{
+ "sheet_id": "human-zenodo24167336-p044",
+ "labeller": "gpt",
+ "model": "gpt-6.2-sol",
+ "instructions_sha256": "c32be6f48a4a160dd5f410801fae4b2d2208edeb5fa9e77e2750516658123816",
+ "images": {
+  "overview.png": "7898e15c0bc63dcbb6f085002d567fb441b7db4e3dbbefebb9df80fbaf21fe5c",
+  "tile-r1-c1.png": "2692cd0224b123b1ac16198bcb70637d21aabab90c030ab95ea2b3327999cb3f",
+  "tile-r1-c2.png": "cad1d5e6548934c637cd734e440b3afc3f30a949a213d9c145001bc75afde936",
+  "tile-r1-c3.png": "120affd18eaa76e42c44f3b5ed9a15a886faaac09ea9c61e8203ad7492638415",
+  "tile-r2-c1.png": "2dc3fb52e88ba24716e35c4fd18b6d7452ec4bf62a07fb4527be34727adc0009",
+  "tile-r2-c2.png": "ff2032a4cb83a620bb7e3aaab118f1ab9e76c2698f2838155e9bac38832b6cc2",
+  "tile-r2-c3.png": "b86d8d077a61cc3a0e26db7a9fc270f0b5f7093ec8a4404c543c60542983113f"
+ },
+ "run": {
+  "tool": "codex-cli 0.172.0",
+  "effort": "high",
+  "sandbox": "read-only, empty working directory",
+  "commands_run": 0,
+  "started": "2026-11-30T11:55:05+00:00",
+  "argv": [
+   "codex",
+   "exec",
+   "-m",
+   "gpt-6.2-sol",
+   "-c",
+   "model_reasoning_effort=\"high\"",
+   "-s",
+   "read-only",
+   "-C",
+   "<workdir>",
+   "--skip-git-repo-check",
+   "--ephemeral",
+   "--json",
+   "-o",
+   "<workdir>/answer.txt",
+   "-i",
+   "build/labelling/human-zenodo24167336-p044/overview.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p044/tile-r1-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p044/tile-r1-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p044/tile-r1-c3.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p044/tile-r2-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p044/tile-r2-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p044/tile-r2-c3.png"
+  ]
+ },
+ "problems": [],
+ "record": {
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+   "drawing_number": "1",
+   "title": "Brake Disc Engineering Drawing",
+   "revision": "1",
+   "material": null,
+   "scale": "1:2.5",
+   "units": "mm",
+   "general_tolerance": "X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125",
+   "sheet": "1/1",
+   "date": null
+  },
+  "dimensions": [
+   {
+    "kind": "linear",
+    "nominal": "205.84",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "102.99",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "2.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "75.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "8.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "8.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "4.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "82.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "4.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "47.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "70.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "6.60",
+    "count": 1,
+    "tolerance": {
+     "type": "fit",
+     "designation": "H8"
+    },
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "102.99",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "10.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "130.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "150.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "4.22",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "50.16",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "3.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "3.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "10.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "19.49",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "19.49",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "20.26",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "205.02",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "4.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   }
+  ],
+  "gdt": [],
+  "datums": [],
+  "surface_finish": [],
+  "bom": []
+ },
+ "unscored": [
+  "Detail callout A and enlarged view label A (1:1.5)",
+  "FIRST ANGLE PROJECTION note and symbol",
+  "General tolerance qualifier UNLESS OTHERWISE SPECIFIED",
+  "SURFACE FINISH 3.2 with no Ra or Rz parameter",
+  "Title-block sheet size A3",
+  "Title-block fields DRAWN BY, USED ON, NEXT ASSY and PROJECT with redacted values",
+  "Sheet border zones 1–8 and A–F",
+  "Faint V-shaped mark and short line above the projection note"
+ ],
+ "notes": "The right-hand R3.00 in Detail A overlaps a slot outline. The faint V-shaped mark above FIRST ANGLE PROJECTION is unclear."
+}

@@ -1,0 +1,289 @@
+{
+ "sheet_id": "human-zenodo24167336-p077",
+ "labeller": "claude",
+ "model": "claude-opus-5-5",
+ "instructions_sha256": "c32be6f48a4a160dd5f410801fae4b2d2208edeb5fa9e77e2750516658123816",
+ "images": {
+  "overview.png": "2a05efa82cfa74044c7791c9c19c0a81e4bc4bc49ac40609f4757b627a0478e5",
+  "tile-r1-c1.png": "72728170270ab918aa5bffb75cdbc84da89fdf1c3b261a0f98ed4d3cd888d597",
+  "tile-r1-c2.png": "5da20bb3f4244a7a20646b70eca4f31bb1edc29fbf9330af700c167fa19a8191",
+  "tile-r2-c1.png": "309a3343161775f9656850ab0b6c03d817619a826b44083c1d8b42b7ba6050f3",
+  "tile-r2-c2.png": "4385587f4088c792d6e2f0977978b484f03653afb62f0797976c0bbb3e4ffe7d"
+ },
+ "run": {
+  "source": "written in a Claude Code session"
+ },
+ "problems": [],
+ "record": {
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+   "drawing_number": null,
+   "title": "Bearing retainer",
+   "revision": null,
+   "material": "300M alloy steel",
+   "scale": null,
+   "units": "mm",
+   "general_tolerance": "ISO 2768-mK",
+   "sheet": null,
+   "date": null
+  },
+  "dimensions": [
+   {
+    "kind": "linear",
+    "nominal": "141.68",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "129.10",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "102.93",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "99.43",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "2.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "1.30",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "2.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "2.30",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "9.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "angular",
+    "nominal": "39.44",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "angular",
+    "nominal": "35.84",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "angular",
+    "nominal": "103.65",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "angular",
+    "nominal": "60.67",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "angular",
+    "nominal": "40.52",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "2.32",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "angular",
+    "nominal": "28.74",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "2.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "1.67",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "70.84",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "64.02",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "50.94",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "47.69",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "43.11",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "99.43",
+    "count": 1,
+    "tolerance": {
+     "type": "fit",
+     "designation": "H7"
+    },
+    "thread_designation": null,
+    "angle": null
+   }
+  ],
+  "gdt": [
+   {
+    "characteristic": "perpendicularity",
+    "tolerance": "0.02",
+    "diameter_zone": false,
+    "material_condition": null,
+    "datums": [
+     "A"
+    ]
+   },
+   {
+    "characteristic": "cylindricity",
+    "tolerance": "0.01",
+    "diameter_zone": false,
+    "material_condition": null,
+    "datums": []
+   },
+   {
+    "characteristic": "flatness",
+    "tolerance": "0.02",
+    "diameter_zone": false,
+    "material_condition": null,
+    "datums": [
+     "A"
+    ]
+   },
+   {
+    "characteristic": "position",
+    "tolerance": "0.10",
+    "diameter_zone": false,
+    "material_condition": null,
+    "datums": [
+     "A",
+     "B"
+    ]
+   },
+   {
+    "characteristic": "circular_runout",
+    "tolerance": "0.05",
+    "diameter_zone": false,
+    "material_condition": null,
+    "datums": [
+     "A"
+    ]
+   }
+  ],
+  "datums": [],
+  "surface_finish": [
+   {
+    "parameter": "Ra",
+    "value": "3.2",
+    "count": 1
+   }
+  ],
+  "bom": []
+ },
+ "unscored": [
+  "\"(N8)\" roughness grade after \"Ra 3.2 μm\" in the title-block SURFACE FINISH cell",
+  "view label \"SECTION A-A SCALE 1:2\" (view scale; the title block has no scale cell)",
+  "note \"Manufactoring: CNC machining\""
+ ],
+ "notes": "raster sheet; material from the note \"Material: 300M alloy steel\"; no drawing number, scale or sheet cell in the title block; \"Ø99.43 H7\" is printed as an extra cell of the cylindricity frame, labelled as a diameter with fit H7; flatness frame names datum A as printed; frames reference datums A and B but no datum feature symbol is drawn, so datums is empty; title-block surface finish \"Ra 3.2 μm (N8)\" labelled as Ra 3.2 count 1 (a note, not a symbol)"
+}

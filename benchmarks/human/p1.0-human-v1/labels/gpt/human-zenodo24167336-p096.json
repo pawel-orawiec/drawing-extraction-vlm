@@ -1,0 +1,179 @@
+{
+ "sheet_id": "human-zenodo24167336-p096",
+ "labeller": "gpt",
+ "model": "gpt-6.2-sol",
+ "instructions_sha256": "c32be6f48a4a160dd5f410801fae4b2d2208edeb5fa9e77e2750516658123816",
+ "images": {
+  "overview.png": "0df15070bd9f4fb497c782965c0561b0b9f347d56c827adfdaaf3ddfd017a6c4",
+  "tile-r1-c1.png": "b632a3a03da435b4ae7b472aa5874318f41eece25dfe584851bade9148102565",
+  "tile-r1-c2.png": "bfaf44337daae3ecdee0c27f7456b81006df4a81e9004dde9e8250c8c893da4d",
+  "tile-r1-c3.png": "8cf14c4034150f90573951cc04283f0da1df7171a0b4931bddeae36a53be236c",
+  "tile-r2-c1.png": "46d37bcf4707e1d8d4dae8d4ded6a5007bc8b7de9e6cb6fb62afac040dcec46f",
+  "tile-r2-c2.png": "ce6452d7ad0c38fb636b211bf9c4a4c2601c11b5edbb6467496c3efe317e2017",
+  "tile-r2-c3.png": "8e8838542807b9b6828eb215915aa3ee363326a9cb2cd4be69407fefcb1d4a7e"
+ },
+ "run": {
+  "tool": "codex-cli 0.172.0",
+  "effort": "high",
+  "sandbox": "read-only, empty working directory",
+  "commands_run": 0,
+  "started": "2026-11-30T12:02:49+00:00",
+  "argv": [
+   "codex",
+   "exec",
+   "-m",
+   "gpt-6.2-sol",
+   "-c",
+   "model_reasoning_effort=\"high\"",
+   "-s",
+   "read-only",
+   "-C",
+   "<workdir>",
+   "--skip-git-repo-check",
+   "--ephemeral",
+   "--json",
+   "-o",
+   "<workdir>/answer.txt",
+   "-i",
+   "build/labelling/human-zenodo24167336-p096/overview.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p096/tile-r1-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p096/tile-r1-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p096/tile-r1-c3.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p096/tile-r2-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p096/tile-r2-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p096/tile-r2-c3.png"
+  ]
+ },
+ "problems": [
+  "/dimensions/6/tolerance: {'type': 'fit', 'designation': '6H'} is not valid under any of the given schemas"
+ ],
+ "record": {
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+   "drawing_number": "6",
+   "title": "Bearing retainer 2",
+   "revision": null,
+   "material": null,
+   "scale": "1:1 (From parent)",
+   "units": "mm",
+   "general_tolerance": "ISO 2768-mK",
+   "sheet": null,
+   "date": null
+  },
+  "dimensions": [
+   {
+    "kind": "diameter",
+    "nominal": "86.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "22.60",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "2.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "98.90",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "86.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "79.71",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "thread",
+    "nominal": "5",
+    "count": 4,
+    "tolerance": {
+     "type": "fit",
+     "designation": "6H"
+    },
+    "thread_designation": "M5x0.8",
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "46.17",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "54.57",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "31.64",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "31.64",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   }
+  ],
+  "gdt": [],
+  "datums": [],
+  "surface_finish": [
+   {
+    "parameter": "Ra",
+    "value": "3.2",
+    "count": 1
+   }
+  ],
+  "bom": []
+ },
+ "unscored": [
+  "The millimetre units note includes the qualifier UNLESS OTHERWISE SPECIFIED.",
+  "The surface finish note specifies µm and grade (N8).",
+  "Projection symbol in the title block."
+ ],
+ "notes": ""
+}

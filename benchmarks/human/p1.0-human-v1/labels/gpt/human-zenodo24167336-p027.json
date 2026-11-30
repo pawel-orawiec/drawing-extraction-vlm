@@ -1,0 +1,272 @@
+{
+ "sheet_id": "human-zenodo24167336-p027",
+ "labeller": "gpt",
+ "model": "gpt-6.2-sol",
+ "instructions_sha256": "c32be6f48a4a160dd5f410801fae4b2d2208edeb5fa9e77e2750516658123816",
+ "images": {
+  "overview.png": "1089bbd07bfd0dfd0263a91ae36909bfc542e377a7c689d48c218b99fa2c8af6",
+  "tile-r1-c1.png": "7b66b159816c094ad5ea84de9f170ec553414269528ab1c09a73e3fa5d892af1",
+  "tile-r1-c2.png": "7f71a08dc2cfa6f7c2c1186b8ae1b16da8a9e2de789be2461ffe7b9c0858ee48",
+  "tile-r1-c3.png": "d6e9b0c04275be083d9571189eb840de716b6c17929cae2bc59bb27bb5d52e9d",
+  "tile-r2-c1.png": "08846ca0069fda2526a7612667689a5b0b2b0ea8ab8c6d99370c3a3b77af76c9",
+  "tile-r2-c2.png": "58092680d5b03065092580842c8e04d96cb5bbf390b217af8122c39f5ad77f6e",
+  "tile-r2-c3.png": "f7800ccb696535f4a6c102af326c059d321f0ed70d4baa064d1839ef7169374e"
+ },
+ "run": {
+  "tool": "codex-cli 0.172.0",
+  "effort": "high",
+  "sandbox": "read-only, empty working directory",
+  "commands_run": 0,
+  "started": "2026-11-30T11:52:35+00:00",
+  "argv": [
+   "codex",
+   "exec",
+   "-m",
+   "gpt-6.2-sol",
+   "-c",
+   "model_reasoning_effort=\"high\"",
+   "-s",
+   "read-only",
+   "-C",
+   "<workdir>",
+   "--skip-git-repo-check",
+   "--ephemeral",
+   "--json",
+   "-o",
+   "<workdir>/answer.txt",
+   "-i",
+   "build/labelling/human-zenodo24167336-p027/overview.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p027/tile-r1-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p027/tile-r1-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p027/tile-r1-c3.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p027/tile-r2-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p027/tile-r2-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p027/tile-r2-c3.png"
+  ]
+ },
+ "problems": [
+  "/dimensions/7/tolerance: {'type': 'fit', 'designation': '6H'} is not valid under any of the given schemas",
+  "/dimensions/8/tolerance: {'type': 'fit', 'designation': '6H'} is not valid under any of the given schemas"
+ ],
+ "record": {
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+   "drawing_number": "2",
+   "title": "TOP WISHBONE",
+   "revision": null,
+   "material": null,
+   "scale": "1:2",
+   "units": "mm",
+   "general_tolerance": "X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125",
+   "sheet": "1/2",
+   "date": null
+  },
+  "dimensions": [
+   {
+    "kind": "linear",
+    "nominal": "196.70",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "269.83",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "260.17",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "angular",
+    "nominal": "46.97",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "25.18",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "16.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "32",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "thread",
+    "nominal": "8",
+    "count": 1,
+    "tolerance": {
+     "type": "fit",
+     "designation": "6H"
+    },
+    "thread_designation": "M8x1.00",
+    "angle": null
+   },
+   {
+    "kind": "thread",
+    "nominal": "8",
+    "count": 1,
+    "tolerance": {
+     "type": "fit",
+     "designation": "6H"
+    },
+    "thread_designation": "M8x1.00",
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "12",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "2.0",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "19.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "19",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "15.70",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "13.70",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "3.20",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "2.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "22.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "26.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "28.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "34.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   }
+  ],
+  "gdt": [],
+  "datums": [
+   "A",
+   "B"
+  ],
+  "surface_finish": [],
+  "bom": []
+ },
+ "unscored": [
+  "TURNING note at the upper-left rod end",
+  "TURNING note at the upper-right end fitting",
+  "WELD note at the upper-right fitting-to-tube joint",
+  "TURNING note at the lower eye",
+  "WELD note at the lower tube-to-eye joint",
+  "Depth symbol and value 25 on the left M8X1.00 6H callout in section A-A",
+  "Depth symbol and value 25 on the right M8X1.00 6H callout in section A-A",
+  "TUBE Ø12, 2.0 WALL stock and wall-thickness wording",
+  "ROD Ø19 stock wording",
+  "A-A cutting-plane marks and section label A-A (1:2)",
+  "Detail B callout and detail label B (2:1)",
+  "FIRST ANGLE PROJECTION note and symbol",
+  "SURFACE FINISH 3.2 without a printed Ra or Rz parameter",
+  "A3 sheet size",
+  "Drawing border zones 1–8 and A–F"
+ ],
+ "notes": ""
+}

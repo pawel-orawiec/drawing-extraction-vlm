@@ -1,0 +1,236 @@
+{
+ "sheet_id": "human-zenodo24167336-p093",
+ "labeller": "gpt",
+ "model": "gpt-6.2-sol",
+ "instructions_sha256": "c32be6f48a4a160dd5f410801fae4b2d2208edeb5fa9e77e2750516658123816",
+ "images": {
+  "overview.png": "1e741dd3d4db3c924f935db0e1b4214038d15e2c28f07ad89d9952c63fb55a58",
+  "tile-r1-c1.png": "a8f4e0e38a463666530f43925081bca73f6ccaa28beac8e2824f93274dc14247",
+  "tile-r1-c2.png": "3068096ce1b4f63c7214e5ba89ceaf3fdfb30897d0db3525df34e6d3516288f4",
+  "tile-r1-c3.png": "82ecf6c01a31bab5585660fcadc1ee30818168694e0bfad8e5a8cd3c4c8f2746",
+  "tile-r1-c4.png": "ba31944f16afb054f61ce30a6346c7dd4e68f990827ee0b31c8ff3455b1e7b14",
+  "tile-r1-c5.png": "3ad654589b0ca3edb42e2747ae7ba2a41d97ef998d0ec4e57f5957c915d1c1ed",
+  "tile-r2-c1.png": "c43b8cc38f0efa62fbbf2319736f8f7120c4b14e80fda7ea4b84a65e2898dd31",
+  "tile-r2-c2.png": "edefabb0146f0623ae5c7b73a12200e618d2702571a86b33390f1641ecc3d835",
+  "tile-r2-c3.png": "2a9120c7a24180d9a9a7df4ca981fd859539cc651c49ba2c44d4b3138c023c2e",
+  "tile-r2-c4.png": "c3e2a29dbefa72da4fc4c402a094ac9c79b190e184b0f5047a28952f2c5b65bd",
+  "tile-r2-c5.png": "f3ff736f9e06b512a5d1b5a5fc16ba23e4a5f75fe25a0cc3e4a01a5a1a6ed246",
+  "tile-r3-c1.png": "469e5496e4535382f68f8c27ae4208b94276b2acd13f8d4c6c4580ea085c0fe0",
+  "tile-r3-c2.png": "ce5073b2bd332de32031f15c33c8de84dbe7b674bf5f9eee473901cb71ab6806",
+  "tile-r3-c3.png": "d74c17eef8e67d0f32d80f15c411cf73c22daf63aa33eb9eab7aa905de9c184c",
+  "tile-r3-c4.png": "b6d61e961bf13c955435864965eeb07e27e056c427042496928b052ff2b04422",
+  "tile-r3-c5.png": "a3f1f1bed742ffeead5d4526c124e5f538d1883bbe1ebd07231ce49f2caa7ebd"
+ },
+ "run": {
+  "tool": "codex-cli 0.172.0",
+  "effort": "high",
+  "sandbox": "read-only, empty working directory",
+  "commands_run": 0,
+  "started": "2026-11-30T12:01:35+00:00",
+  "argv": [
+   "codex",
+   "exec",
+   "-m",
+   "gpt-6.2-sol",
+   "-c",
+   "model_reasoning_effort=\"high\"",
+   "-s",
+   "read-only",
+   "-C",
+   "<workdir>",
+   "--skip-git-repo-check",
+   "--ephemeral",
+   "--json",
+   "-o",
+   "<workdir>/answer.txt",
+   "-i",
+   "build/labelling/human-zenodo24167336-p093/overview.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p093/tile-r1-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p093/tile-r1-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p093/tile-r1-c3.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p093/tile-r1-c4.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p093/tile-r1-c5.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p093/tile-r2-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p093/tile-r2-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p093/tile-r2-c3.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p093/tile-r2-c4.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p093/tile-r2-c5.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p093/tile-r3-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p093/tile-r3-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p093/tile-r3-c3.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p093/tile-r3-c4.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p093/tile-r3-c5.png"
+  ]
+ },
+ "problems": [],
+ "record": {
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+   "drawing_number": null,
+   "title": "Bearing Retaining Ring",
+   "revision": null,
+   "material": "316 Stainless Steel",
+   "scale": "1:1",
+   "units": "mm",
+   "general_tolerance": "ISO 2768-mK (UOS)",
+   "sheet": null,
+   "date": null
+  },
+  "dimensions": [
+   {
+    "kind": "diameter",
+    "nominal": "112.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "112.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "2.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "3.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "85.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "125.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "90.00",
+    "count": 1,
+    "tolerance": {
+     "type": "fit",
+     "designation": "J6"
+    },
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "125.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "5.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "1.10",
+    "count": 1,
+    "tolerance": {
+     "type": "deviation",
+     "upper": "0.00",
+     "lower": "-0.02"
+    },
+    "thread_designation": null,
+    "angle": null
+   }
+  ],
+  "gdt": [
+   {
+    "characteristic": "position",
+    "tolerance": "0.01",
+    "diameter_zone": false,
+    "material_condition": null,
+    "datums": [
+     "A",
+     "B"
+    ]
+   },
+   {
+    "characteristic": "flatness",
+    "tolerance": "0.01",
+    "diameter_zone": false,
+    "material_condition": null,
+    "datums": [
+     "A"
+    ]
+   },
+   {
+    "characteristic": "flatness",
+    "tolerance": "0.01",
+    "diameter_zone": false,
+    "material_condition": null,
+    "datums": [
+     "A"
+    ]
+   }
+  ],
+  "datums": [
+   "A",
+   "B"
+  ],
+  "surface_finish": [
+   {
+    "parameter": "Ra",
+    "value": "3.2",
+    "count": 1
+   }
+  ],
+  "bom": []
+ },
+ "unscored": [
+  "8X M5 CLEARANCE EQ SPACED ON Ø112.00 PCD. The dimension entry captures the pitch circle diameter.",
+  "SECTION A-A, SCALE 1:1",
+  "DETAIL B, SCALE 3:1",
+  "Manufacturing: 3-Axis CNC",
+  "The units note includes UNLESS OTHERWISE SPECIFIED (UOS).",
+  "The surface finish is printed as Ra 3.2 µm (N8).",
+  "Projection symbol in the title block."
+ ],
+ "notes": ""
+}

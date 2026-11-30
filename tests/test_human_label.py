@@ -69,6 +69,19 @@ def test_value_difference_is_two_one_sided_items() -> None:
     assert sorted(sides) == [(False, True), (True, False)]
 
 
+def test_invalid_item_in_label_b_is_a_disagreement_never_agreed() -> None:
+    a, b = _record(), _record()
+    thread = _dim("8", "thread")
+    a["dimensions"].append(dict(thread, thread_designation="M8x1.00 6H"))
+    b["dimensions"].append(
+        dict(thread, thread_designation="M8x1.00", tolerance={"type": "fit", "designation": "6H"})
+    )
+    assert hl.record_problems(b) and not hl.record_problems(a)
+    result = hl.compare(a, b)
+    assert [d["field"] for d in result["disagreements"]] == ["dimensions", "dimensions"]
+    assert hl.record_problems(result["agreed"]) == []
+
+
 def test_parse_answer_accepts_fence_and_rejects_bad_shapes() -> None:
     body = {"record": _record(), "unscored": ["SURFACE FINISH 3.2"], "notes": ""}
     assert hl.parse_answer("```json\n" + json.dumps(body) + "\n```")["unscored"] == [

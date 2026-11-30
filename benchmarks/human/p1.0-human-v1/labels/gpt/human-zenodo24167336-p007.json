@@ -1,0 +1,354 @@
+{
+ "sheet_id": "human-zenodo24167336-p007",
+ "labeller": "gpt",
+ "model": "gpt-6.2-sol",
+ "instructions_sha256": "c32be6f48a4a160dd5f410801fae4b2d2208edeb5fa9e77e2750516658123816",
+ "images": {
+  "overview.png": "739645a2ef7b1b1d0c1bc0c23f7d0222de592cdd4b7c87b798e9ffde35bf66ca",
+  "tile-r1-c1.png": "0574465abf0792a86a7fcaa168868929a7f9621633ac7d9cf21bf79a083a9c30",
+  "tile-r1-c2.png": "0a68fa2197f835541e5466fd0e65def0639336abd4a8b7d8e53a2b1a7da6f3e8",
+  "tile-r1-c3.png": "8cdf4069f6aa5b906348184b8cabf80ef0fa0a29d0394bc221437dc01ba3a78d",
+  "tile-r1-c4.png": "f48fddfbed4b60442dcbf900802e67ebecb9a0223df93409712adf15afb65e75",
+  "tile-r2-c1.png": "5b24835d8c71af9baa1c868129a641500169c0276625972a9acf4a6bb2c5d273",
+  "tile-r2-c2.png": "d6701108dba8bae2244b3577fa342bae1a82b5cf0f31bd3049661f61c6677c84",
+  "tile-r2-c3.png": "f25e100b65fc5186eb7194117f31dffe66e3ac7462c0d7a63e929ffc95373be0",
+  "tile-r2-c4.png": "86d6eee9ae3846eb10e8bcc3b764dcce9983ec78b7d00a691f20590b302075fc",
+  "tile-r3-c1.png": "c10841407fafc0fcb8c4dc147385dc3eaf3fc0e80a955ef7da1b85ef8bf7c893",
+  "tile-r3-c2.png": "d6abe29b55569fedcf39b61e7021b51f8815fb8db1ef9d2806e2a7f8ba5f4230",
+  "tile-r3-c3.png": "20e69179710cb84d838db4d5dcf530e5d7b6f30e144001f9d14c601f56e0fbf1",
+  "tile-r3-c4.png": "958af3c83324dabebadd3978ee098685f3d761fc3dd6d51aecd366edee6c56de"
+ },
+ "run": {
+  "tool": "codex-cli 0.172.0",
+  "effort": "high",
+  "sandbox": "read-only, empty working directory",
+  "commands_run": 0,
+  "started": "2026-11-30T11:48:30+00:00",
+  "argv": [
+   "codex",
+   "exec",
+   "-m",
+   "gpt-6.2-sol",
+   "-c",
+   "model_reasoning_effort=\"high\"",
+   "-s",
+   "read-only",
+   "-C",
+   "<workdir>",
+   "--skip-git-repo-check",
+   "--ephemeral",
+   "--json",
+   "-o",
+   "<workdir>/answer.txt",
+   "-i",
+   "build/labelling/human-zenodo24167336-p007/overview.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p007/tile-r1-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p007/tile-r1-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p007/tile-r1-c3.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p007/tile-r1-c4.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p007/tile-r2-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p007/tile-r2-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p007/tile-r2-c3.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p007/tile-r2-c4.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p007/tile-r3-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p007/tile-r3-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p007/tile-r3-c3.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p007/tile-r3-c4.png"
+  ]
+ },
+ "problems": [],
+ "record": {
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+   "drawing_number": "1",
+   "title": "Outer Hub",
+   "revision": null,
+   "material": null,
+   "scale": "1",
+   "units": "mm",
+   "general_tolerance": "X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125",
+   "sheet": "1/1",
+   "date": null
+  },
+  "dimensions": [
+   {
+    "kind": "linear",
+    "nominal": "30.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "1.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "1.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "10.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "12.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "4.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "10.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "17.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "24.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "44.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "10.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "2.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "0.25",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "50.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "50.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "60.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "3.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "3.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "3.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "3.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "110.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "35.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "89.70",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "8",
+    "count": 6,
+    "tolerance": {
+     "type": "limits",
+     "max": "8.0015",
+     "min": "8.0000"
+    },
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "5.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "101.60",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "thread",
+    "nominal": "12",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": "M12x1.5",
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "80.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   }
+  ],
+  "gdt": [
+   {
+    "characteristic": "position",
+    "tolerance": "0.01",
+    "diameter_zone": false,
+    "material_condition": null,
+    "datums": [
+     "A"
+    ]
+   },
+   {
+    "characteristic": "profile_of_a_surface",
+    "tolerance": "0.01",
+    "diameter_zone": false,
+    "material_condition": null,
+    "datums": [
+     "B"
+    ]
+   }
+  ],
+  "datums": [
+   "A",
+   "B"
+  ],
+  "surface_finish": [],
+  "bom": []
+ },
+ "unscored": [
+  "PCD qualifier on Ø35.00, Ø89.70 and Ø80.00.",
+  "Dowel Pins wording in the diameter limits callout.",
+  "Tapped qualifier on M12x1.5.",
+  "Section view label A-A (1) and its two A cutting-plane markers.",
+  "THIRD ANGLE PROJECTION text and symbol.",
+  "Title-block SURFACE FINISH 3.2, with no Ra or Rz parameter.",
+  "Title-block NEXT ASSY entry Hub Assembly.",
+  "Title-block SIZE entry A3.",
+  "Sheet border grid labels 1–12 and A–H."
+ ],
+ "notes": "A faint mark above the THIRD ANGLE PROJECTION text in the title block resembles a V, but its meaning is unclear."
+}

@@ -1,0 +1,270 @@
+{
+ "sheet_id": "human-zenodo24167336-p062",
+ "labeller": "gpt",
+ "model": "gpt-6.2-sol",
+ "instructions_sha256": "c32be6f48a4a160dd5f410801fae4b2d2208edeb5fa9e77e2750516658123816",
+ "images": {
+  "overview.png": "24386cf931e1521b6de072f202a6529b513b4afa9d4890c4cbf1f312c9c9e0ec",
+  "tile-r1-c1.png": "ba5d89a8566b29cc539a6b212adeedc697601392298b9f34ad38ef4198c57037",
+  "tile-r1-c2.png": "82610cbd438ee07ea12bb796b02fe82dca6b0161ac8d99ae757fe87eac7f1a16",
+  "tile-r1-c3.png": "4d40154f2fb94e48918440d95ed15de52c8f775ce7b3e708bb8f3f8b6283e99c",
+  "tile-r2-c1.png": "2b4831c41974f39397753e85a4942128893da8b458d6989ac3839755ad91bc52",
+  "tile-r2-c2.png": "b5617da6a1a6525f2580570407d66827f4a5d6a93c4c714dd9c850b61151e8f0",
+  "tile-r2-c3.png": "807bbdcca7f6f83b8897ba834396077fc80c8038d582a88b99bbcd03e1815ba5"
+ },
+ "run": {
+  "tool": "codex-cli 0.172.0",
+  "effort": "high",
+  "sandbox": "read-only, empty working directory",
+  "commands_run": 0,
+  "started": "2026-11-30T11:58:05+00:00",
+  "argv": [
+   "codex",
+   "exec",
+   "-m",
+   "gpt-6.2-sol",
+   "-c",
+   "model_reasoning_effort=\"high\"",
+   "-s",
+   "read-only",
+   "-C",
+   "<workdir>",
+   "--skip-git-repo-check",
+   "--ephemeral",
+   "--json",
+   "-o",
+   "<workdir>/answer.txt",
+   "-i",
+   "build/labelling/human-zenodo24167336-p062/overview.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p062/tile-r1-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p062/tile-r1-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p062/tile-r1-c3.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p062/tile-r2-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p062/tile-r2-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p062/tile-r2-c3.png"
+  ]
+ },
+ "problems": [],
+ "record": {
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+   "drawing_number": "1",
+   "title": "WHEEL FACE PLATE",
+   "revision": null,
+   "material": "MAGNESIUM T6",
+   "scale": "1:3.5",
+   "units": "mm",
+   "general_tolerance": "X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125",
+   "sheet": "1/1",
+   "date": null
+  },
+  "dimensions": [
+   {
+    "kind": "linear",
+    "nominal": "7.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "angular",
+    "nominal": "60.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "14.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "134.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "6.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "angular",
+    "nominal": "45.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "6.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "8.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "23.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "219.75",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "6.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "2.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "290.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "288.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "4.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "angular",
+    "nominal": "80.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "4.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "264.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "14.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "134.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "angular",
+    "nominal": "90.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "1.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "1.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   }
+  ],
+  "gdt": [],
+  "datums": [
+   "A"
+  ],
+  "surface_finish": [],
+  "bom": []
+ },
+ "unscored": [
+  "SURFACE FINISH 3.2 is printed without Ra or Rz.",
+  "FIRST ANGLE PROJECTION note and symbol.",
+  "A3 sheet size.",
+  "Sheet heading WHEEL FACE PLATE DRAWING.",
+  "SECTION VIEW A-A (1:2) label and scale, with A-A cutting-plane markers in the front view.",
+  "SIDE VIEW, FRONT VIEW, ISOMETRIC VIEW and PLAN VIEW labels.",
+  "Sheet border grid labels 1–8 and A–F."
+ ],
+ "notes": ""
+}

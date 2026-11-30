@@ -1,0 +1,360 @@
+{
+ "sheet_id": "human-zenodo24167336-p008",
+ "labeller": "gpt",
+ "model": "gpt-6.2-sol",
+ "instructions_sha256": "c32be6f48a4a160dd5f410801fae4b2d2208edeb5fa9e77e2750516658123816",
+ "images": {
+  "overview.png": "de606ebd5dc7bfeb6e8af42992b25f42d137e0a8fcedad04a54ebbfd8c09ffc6",
+  "tile-r1-c1.png": "880d76cc8bff7dc6e0a1ddbb6a5e48d2ea4a8fbde3dd096d77c239f72cb4908f",
+  "tile-r1-c2.png": "757bb00c9ad218ed098a25b09888ca0b1954ef13e2e097e9c04d3b583ae7a52f",
+  "tile-r1-c3.png": "cf77845e7cf5d83986fd477f15ca9c7b8e4b59b5626a093b7f585fff01354d1c",
+  "tile-r1-c4.png": "f82da3ebaa421195a288529ffe1fb906280446a197a3aebc3af3d12b4fa0846e",
+  "tile-r2-c1.png": "ff35e4941c63fe4f6ea540d7021cbbb97b6ead7b93320f781884340bd3aa7b88",
+  "tile-r2-c2.png": "e9e869e96d0ce4206c973667ca3a7d879ad7b5b7341e6401db0b2cd232792693",
+  "tile-r2-c3.png": "b5e517463d01a0f1460f6924847efbb44870c83db4367033ce7a9c64e0a77bed",
+  "tile-r2-c4.png": "b5ef33a4e3b5b813f86a6a95280c624b03a5d10068fdaa955c3a291a740a3031",
+  "tile-r3-c1.png": "677c94608e659b6d43d3cad7b77a846f80b15e0d999ecd073ce422bbc15ef86b",
+  "tile-r3-c2.png": "d86d0c29ffe41b1b89278bd7eabc9723ddbf5c56e406c1de15090d734907f226",
+  "tile-r3-c3.png": "33b46114c533a44ce323508c6ae70d8511a5731d6c4347bbcf9125efdcec2e69",
+  "tile-r3-c4.png": "4cb7c81448df9a647ec9e093af1871449697431002a8989a2e3e785fa9bff898"
+ },
+ "run": {
+  "tool": "codex-cli 0.172.0",
+  "effort": "high",
+  "sandbox": "read-only, empty working directory",
+  "commands_run": 0,
+  "started": "2026-11-30T11:49:16+00:00",
+  "argv": [
+   "codex",
+   "exec",
+   "-m",
+   "gpt-6.2-sol",
+   "-c",
+   "model_reasoning_effort=\"high\"",
+   "-s",
+   "read-only",
+   "-C",
+   "<workdir>",
+   "--skip-git-repo-check",
+   "--ephemeral",
+   "--json",
+   "-o",
+   "<workdir>/answer.txt",
+   "-i",
+   "build/labelling/human-zenodo24167336-p008/overview.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p008/tile-r1-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p008/tile-r1-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p008/tile-r1-c3.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p008/tile-r1-c4.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p008/tile-r2-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p008/tile-r2-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p008/tile-r2-c3.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p008/tile-r2-c4.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p008/tile-r3-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p008/tile-r3-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p008/tile-r3-c3.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p008/tile-r3-c4.png"
+  ]
+ },
+ "problems": [],
+ "record": {
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+   "drawing_number": "1",
+   "title": "Inner Hub",
+   "revision": null,
+   "material": null,
+   "scale": "1:2",
+   "units": "mm",
+   "general_tolerance": "X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125",
+   "sheet": "1/1",
+   "date": null
+  },
+  "dimensions": [
+   {
+    "kind": "linear",
+    "nominal": "3.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "0.25",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "2.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "1.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "1.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "1.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "16.20",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "30.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "52.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "64.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "0.80",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "3.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "3.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "11.35",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "19.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "96.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "35.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "8",
+    "count": 1,
+    "tolerance": {
+     "type": "limits",
+     "max": "8.002",
+     "min": "8.000"
+    },
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "17.90",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "25.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "5.80",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "62.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "50.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "2.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "5.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "8.20",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "10.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "8.20",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "80.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   }
+  ],
+  "gdt": [
+   {
+    "characteristic": "profile_of_a_surface",
+    "tolerance": "0.01",
+    "diameter_zone": false,
+    "material_condition": null,
+    "datums": [
+     "B"
+    ]
+   },
+   {
+    "characteristic": "position",
+    "tolerance": "0.01",
+    "diameter_zone": false,
+    "material_condition": null,
+    "datums": [
+     "A"
+    ]
+   }
+  ],
+  "datums": [
+   "A",
+   "B"
+  ],
+  "surface_finish": [],
+  "bom": []
+ },
+ "unscored": [
+  "PCD qualifier on Ø35.00 in the front view",
+  "PCD qualifier on Ø80.00 in the rear view",
+  "Title-block surface finish 3.2 with no Ra or Rz parameter",
+  "THIRD ANGLE PROJECTION note and symbol",
+  "Title-block sheet size A3",
+  "Section label A-A (1) and paired A cutting-plane markers",
+  "Sheet border zone labels 1–12 and A–H"
+ ],
+ "notes": ""
+}
