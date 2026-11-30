@@ -1,0 +1,19 @@
+{
+ "claude": [
+  "title-block cell SURFACE FINISH 3.2 without a parameter",
+  "hole depths in \"Ø14.00 x 36.00\" (three callouts) and \"x 8.00\" in the thread callout",
+  "NEXT ASSY: N/A"
+ ],
+ "gpt": [
+  "Main view hole callout Ø14.00 x 36.00 includes the suffix x 36.00.",
+  "Lower view hole callout Ø14.00 x 36.00 includes the suffix x 36.00.",
+  "Section A-A hole callout Ø14.00 x 36.00 includes the suffix x 36.00.",
+  "Thread callout 6x M4x0.7 6H x 8.00 includes the suffix x 8.00.",
+  "Section cutting-plane labels A and section view label A-A (1:1.5).",
+  "Title-block SURFACE FINISH 3.2 has no Ra or Rz parameter.",
+  "THIRD ANGLE PROJECTION note and symbol.",
+  "Title-block NEXT ASSY N/A.",
+  "Title-block SIZE A3.",
+  "Sheet border zone labels 1–8 and A–F."
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "claude": [
+  "thread length \"x 11.00\" in \"M45x2 6g x 11.00\"",
+  "hole depth \"x 22.00\" in \"4x Ø6.00 (H7) x 22.00\"",
+  "notes: material note (Low alloy steel, 300M (high carbon), quenched & tempered), \"All large external fillets on A-A are of R5.00\", roughness note 0.8 micro mm and \"tolerance of the inner bearing face is j6\", manufacturing note, zinc plating note",
+  "title-block cell SURFACE FINISH 3.2 without a parameter"
+ ],
+ "gpt": [
+  "View labels Back View, Section View, Side View, Front View and Isometric View, plus the A-A cutting-plane identifiers and section scale 2:3.",
+  "Side View thread length 11.00 in M45x2 6g x 11.00.",
+  "Front View hole depth 22.00 in 4x Ø6.00 (H7) x 22.00.",
+  "Material note specifies low alloy steel, 300M (high carbon), quenched & tempered.",
+  "Note applies R5.00 to all large external fillets on A-A.",
+  "Bearing note specifies average surface roughness of 0.8 micro mm and a j6 tolerance for the inner bearing face.",
+  "Manufacturing note specifies turning and drilling and machining to CAD data following the table tolerances U.O.S.",
+  "Finish note specifies zinc plating to reduce corrosion.",
+  "Title-block SURFACE FINISH 3.2 has no Ra or Rz parameter.",
+  "Third-angle projection label and symbol."
+ ]
+}

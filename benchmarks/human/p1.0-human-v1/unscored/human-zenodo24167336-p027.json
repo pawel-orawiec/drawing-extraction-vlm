@@ -1,0 +1,24 @@
+{
+ "claude": [
+  "title-block cell SURFACE FINISH 3.2 without a parameter",
+  "thread depth \"⊽25\" in both M8X1.00 6H callouts",
+  "process notes TURNING (3) and WELD (2)"
+ ],
+ "gpt": [
+  "TURNING note at the upper-left rod end",
+  "TURNING note at the upper-right end fitting",
+  "WELD note at the upper-right fitting-to-tube joint",
+  "TURNING note at the lower eye",
+  "WELD note at the lower tube-to-eye joint",
+  "Depth symbol and value 25 on the left M8X1.00 6H callout in section A-A",
+  "Depth symbol and value 25 on the right M8X1.00 6H callout in section A-A",
+  "TUBE Ø12, 2.0 WALL stock and wall-thickness wording",
+  "ROD Ø19 stock wording",
+  "A-A cutting-plane marks and section label A-A (1:2)",
+  "Detail B callout and detail label B (2:1)",
+  "FIRST ANGLE PROJECTION note and symbol",
+  "SURFACE FINISH 3.2 without a printed Ra or Rz parameter",
+  "A3 sheet size",
+  "Drawing border zones 1–8 and A–F"
+ ]
+}

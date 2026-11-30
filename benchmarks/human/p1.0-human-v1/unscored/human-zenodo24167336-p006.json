@@ -1,0 +1,19 @@
+{
+ "claude": [
+  "title-block cell SURFACE FINISH 3.2 without a parameter",
+  "Circular Pattern table: radius from datum A, distance between holes, hole diameter (4 rows)",
+  "NEXT ASSY: Brake Assembly"
+ ],
+ "gpt": [
+  "Circular Pattern table (Radius from Datum A, Distance between holes, Hole Diameter), with rows (65, 5.37, 2), (70, 7.31, 2.5), (72.5, 11.34, 3), and (83.75, 1.75, 4).",
+  "Section cutting-plane arrows marked A and section view label A-A (1:2).",
+  "View caption Front View of Brake Disc (1:2).",
+  "THIRD ANGLE PROJECTION label and symbol.",
+  "Faint V-shaped mark and short horizontal line above the projection label.",
+  "Title-block qualifier UNLESS OTHERWISE SPECIFIED.",
+  "Title-block surface finish value 3.2 without a parameter.",
+  "NEXT ASSY field reads Brake Assembly.",
+  "Sheet size A3.",
+  "Sheet border zone labels 1–8 and A–F."
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "claude": [
+  "sheet heading \"WHEEL FACE PLATE DRAWING\" and view captions (SECTION VIEW, SIDE VIEW, FRONT VIEW, PLAN VIEW, ISOMETRIC VIEW)",
+  "title-block cell SURFACE FINISH 3.2 without a parameter"
+ ],
+ "gpt": [
+  "SURFACE FINISH 3.2 is printed without Ra or Rz.",
+  "FIRST ANGLE PROJECTION note and symbol.",
+  "A3 sheet size.",
+  "Sheet heading WHEEL FACE PLATE DRAWING.",
+  "SECTION VIEW A-A (1:2) label and scale, with A-A cutting-plane markers in the front view.",
+  "SIDE VIEW, FRONT VIEW, ISOMETRIC VIEW and PLAN VIEW labels.",
+  "Sheet border grid labels 1–8 and A–F."
+ ]
+}

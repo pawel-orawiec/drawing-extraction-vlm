@@ -1,0 +1,14 @@
+{
+ "claude": [
+  "title-block cell SURFACE FINISH 3.2 without a parameter",
+  "title-block cell NEXT ASSY \"N/A\" (no schema field)"
+ ],
+ "gpt": [
+  "Title-block surface finish value 3.2 with no Ra or Rz parameter",
+  "FIRST ANGLE PROJECTION legend and symbol",
+  "Title-block NEXT ASSY value N/A",
+  "Title-block SIZE value A3",
+  "Sheet border zone labels 1–8 and A–F",
+  "Faint V-shaped mark and short horizontal line above the projection legend"
+ ]
+}

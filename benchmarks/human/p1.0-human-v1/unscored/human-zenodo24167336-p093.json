@@ -1,0 +1,17 @@
+{
+ "claude": [
+  "hole callout \"8X M5 CLEARANCE EQ SPACED ON Ø112.00 PCD\" (clearance holes, no diameter value; PCD text)",
+  "\"(N8)\" roughness grade after \"Ra 3.2 μm\" in the title-block SURFACE FINISH cell",
+  "view labels \"SECTION A-A SCALE 1:1\" and \"DETAIL B SCALE 3:1\"",
+  "note \"Manufacturing: 3-Axis CNC\""
+ ],
+ "gpt": [
+  "8X M5 CLEARANCE EQ SPACED ON Ø112.00 PCD. The dimension entry captures the pitch circle diameter.",
+  "SECTION A-A, SCALE 1:1",
+  "DETAIL B, SCALE 3:1",
+  "Manufacturing: 3-Axis CNC",
+  "The units note includes UNLESS OTHERWISE SPECIFIED (UOS).",
+  "The surface finish is printed as Ra 3.2 µm (N8).",
+  "Projection symbol in the title block."
+ ]
+}

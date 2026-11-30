@@ -1,0 +1,18 @@
+{
+ "claude": [
+  "title-block cell SURFACE FINISH 3.2 without a parameter",
+  "PCD notes on Ø35.00, Ø89.70 and Ø80.00 (pitch circle diameters)",
+  "\"6 Dowel Pins\" and \"Tapped\" text with the hole callouts"
+ ],
+ "gpt": [
+  "PCD qualifier on Ø35.00, Ø89.70 and Ø80.00.",
+  "Dowel Pins wording in the diameter limits callout.",
+  "Tapped qualifier on M12x1.5.",
+  "Section view label A-A (1) and its two A cutting-plane markers.",
+  "THIRD ANGLE PROJECTION text and symbol.",
+  "Title-block SURFACE FINISH 3.2, with no Ra or Rz parameter.",
+  "Title-block NEXT ASSY entry Hub Assembly.",
+  "Title-block SIZE entry A3.",
+  "Sheet border grid labels 1–12 and A–H."
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "claude": [
+  "title-block cell SURFACE FINISH 3.2 without a parameter",
+  "title-block cell NEXT ASSY \"N/A\" (no schema field)",
+  "fit class \"H8\" printed after each of the four limit dimensions Ø8.022/8.000 (schema holds one tolerance; labelled as limits)"
+ ],
+ "gpt": [
+  "H8 designation printed alongside the Ø8.022/8.000 limits in the upper middle view",
+  "H8 designation printed alongside the Ø8.022/8.000 limits at the base of the left side view",
+  "H8 designation printed alongside the upper Ø8.022/8.000 limits in the central view",
+  "H8 designation printed alongside the lower Ø8.022/8.000 limits in the central view",
+  "SURFACE FINISH 3.2 without a parameter",
+  "FIRST ANGLE PROJECTION note and symbol",
+  "NEXT ASSY N/A",
+  "Sheet size A3",
+  "Border zone labels 1–8 and A–F"
+ ]
+}

@@ -344,3 +344,58 @@ def compare_sheet(sheet_id: str, sheet_dir: Path) -> dict[str, Any]:
     result["unscored"] = {who: labels[who]["unscored"] for who in LABELLERS}
     result["notes"] = {who: labels[who]["notes"] for who in LABELLERS}
     return result
+
+
+# --- final record (agreed items + owner decisions) -------------------------------
+
+ADJUDICATION_FILE = DATA_DIR / "adjudication.jsonl"
+RECORDS_DIR = DATA_DIR / "records"
+UNSCORED_DIR = DATA_DIR / "unscored"
+
+
+def _entry_key(field: str, a: Any, b: Any) -> str:
+    return json.dumps([field, a, b], sort_keys=True, ensure_ascii=False)
+
+
+def final_record(
+    result: Mapping[str, Any], adjudications: Sequence[Mapping[str, Any]]
+) -> dict[str, Any]:
+    """The ground-truth record of one sheet: the agreed record plus the owner's decisions.
+
+    Every disagreement must have exactly one decision and every decision must
+    match a disagreement. A decision's `value` is what enters the record: the
+    item (or title-block value) to add, or `null` for nothing. The result must
+    be canonical ground truth.
+    """
+    sheet_id = result["sheet_id"]
+    decided: dict[str, list[Mapping[str, Any]]] = {}
+    for entry in adjudications:
+        if entry["sheet_id"] == sheet_id:
+            decided.setdefault(_entry_key(entry["field"], entry["a"], entry["b"]), []).append(entry)
+    record: dict[str, Any] = json.loads(json.dumps(result["agreed"]))
+    open_items = []
+    for d in result["disagreements"]:
+        entries = decided.get(_entry_key(d["field"], d["a"], d["b"]))
+        if not entries:
+            open_items.append(d["field"])
+            continue
+        value = entries.pop(0)["value"]
+        if d["field"].startswith("title_block."):
+            record["title_block"][d["field"].split(".", 1)[1]] = value
+        elif value is not None:
+            record[d["field"]].append(value)
+    if open_items:
+        raise HumanSliceError(f"{sheet_id}: {len(open_items)} disagreements not adjudicated")
+    unmatched = sum(len(v) for v in decided.values())
+    if unmatched:
+        raise HumanSliceError(f"{sheet_id}: {unmatched} decisions match no disagreement")
+    errors = ground_truth_errors(record)
+    if errors:
+        raise HumanSliceError(f"{sheet_id}: final record is not canonical ground truth: {errors}")
+    return record
+
+
+def read_adjudications(path: Path = ADJUDICATION_FILE) -> list[dict[str, Any]]:
+    if not path.exists():
+        return []
+    return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]

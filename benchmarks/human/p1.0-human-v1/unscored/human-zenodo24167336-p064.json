@@ -1,0 +1,16 @@
+{
+ "claude": [
+  "\"Thru\" in the hole callout \"Ø6.00 x 20 Thru\"",
+  "sheet heading \"WHEEL OUTER RIM DRAWING\" and view captions (SIDE VIEW, FRONT VIEW, PLAN VIEW, ISOMETRIC VIEW)",
+  "title-block cell SURFACE FINISH 3.2 without a parameter"
+ ],
+ "gpt": [
+  "Standalone heading WHEEL OUTER RIM DRAWING",
+  "View labels ISOMETRIC VIEW, SIDE VIEW, FRONT VIEW, and PLAN VIEW",
+  "Sheet border zone labels 1–8 and A–F",
+  "Thru qualifier in the Ø6.00 x 20 Thru callout",
+  "FIRST ANGLE PROJECTION note and symbol",
+  "Title-block SURFACE FINISH 3.2 with no Ra or Rz parameter",
+  "Title-block sheet size A3"
+ ]
+}

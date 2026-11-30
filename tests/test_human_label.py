@@ -164,3 +164,24 @@ def test_textlayer_check_adapts_units_and_tolerance_table() -> None:
     problems = hl.textlayer_problems(wrong, _sheet_pdf())
     assert len(problems) == 2
     assert any("0.20" in p for p in problems) and any("180.50" in p for p in problems)
+
+
+def test_final_record_applies_every_decision_and_refuses_open_ones() -> None:
+    a, b = _record(), _record()
+    b["dimensions"].append(_dim("5.00", "radius"))
+    b["title_block"]["units"] = None
+    result = dict(hl.compare(a, b), sheet_id="s")
+    by_field = {d["field"]: d for d in result["disagreements"]}
+    decisions: list[dict[str, Any]] = [
+        dict(by_field["dimensions"], sheet_id="s", value=None),
+        dict(by_field["title_block.units"], sheet_id="s", value="mm"),
+    ]
+    record = hl.final_record(result, decisions)
+    assert record == _record()
+    with pytest.raises(HumanSliceError, match="not adjudicated"):
+        hl.final_record(result, decisions[:1])
+    extra = dict(decisions[0], field="gdt")
+    with pytest.raises(HumanSliceError, match="match no disagreement"):
+        hl.final_record(result, [*decisions, extra])
+    added = dict(decisions[0], value=_dim("5.00", "radius"))
+    assert len(hl.final_record(result, [added, decisions[1]])["dimensions"]) == 4

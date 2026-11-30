@@ -1,0 +1,13 @@
+{
+ "claude": [
+  "hole depths in \"Ø13 x 170\" and \"9x Ø6 x 38\""
+ ],
+ "gpt": [
+  "The hole callout Ø13 x 170 includes the depth value 170.",
+  "The hole callout 9x Ø6 x 38 includes the depth value 38.",
+  "A-A (1:2) section-view label and the corresponding A cutting-plane markers.",
+  "B-B (1:2) section-view label and the corresponding B cutting-plane markers.",
+  "Projection symbol in the upper-right corner.",
+  "Sheet border zone labels 1–8 and A–F."
+ ]
+}

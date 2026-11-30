@@ -1072,6 +1072,8 @@ def human_label_main(argv: list[str] | None = None) -> int:
     compare = sub.add_parser("compare", help="compare labels A and B; text-layer check")
     compare.add_argument("--sheets", type=Path, required=True, help="render output (.../sheets)")
     compare.add_argument("--output", type=Path, required=True)
+    final = sub.add_parser("finalize", help="final records: agreed items + owner decisions")
+    final.add_argument("--compare", type=Path, required=True, help="output of compare")
     args = parser.parse_args(argv)
     try:
         if args.command == "images":
@@ -1080,6 +1082,22 @@ def human_label_main(argv: list[str] | None = None) -> int:
                     (sheet_dir / "sheet.png").read_bytes(), args.output / sheet_dir.name
                 )
                 print(f"{sheet_dir.name}: {len(hashes)} images")
+            return 0
+        if args.command == "finalize":
+            adjudications = human_label.read_adjudications()
+            for path in sorted(args.compare.glob("*.json")):
+                result = json.loads(path.read_text())
+                record = human_label.final_record(result, adjudications)
+                sheet_id = result["sheet_id"]
+                for directory, body in (
+                    (human_label.RECORDS_DIR, record),
+                    (human_label.UNSCORED_DIR, result["unscored"]),
+                ):
+                    directory.mkdir(parents=True, exist_ok=True)
+                    (directory / f"{sheet_id}.json").write_text(
+                        json.dumps(body, indent=1, ensure_ascii=False) + "\n"
+                    )
+                print(f"{sheet_id}: final record written")
             return 0
         instructions = human_label.INSTRUCTIONS_FILE.read_text()
         meta = {"instructions_sha256": human.sha256(instructions.encode())}

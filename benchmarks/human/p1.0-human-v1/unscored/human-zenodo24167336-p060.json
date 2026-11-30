@@ -1,0 +1,16 @@
+{
+ "claude": [
+  "sheet heading \"Tyre Drawing\" and view captions (RIGHT SIDE VIEW, FRONT VIEW, CROSS_SECTION VIEW, ISOMETRIC VIEW)",
+  "title-block cell SURFACE FINISH 3.2 without a parameter"
+ ],
+ "gpt": [
+  "Sheet heading 'Tyre Drawing'",
+  "View headings 'RIGHT SIDE VIEW', 'FRONT VIEW', 'CROSS_SECTION VIEW', and 'ISOMETRIC VIEW'",
+  "Section A-A cutting-plane labels and view caption 'A-A (1:4)'",
+  "Title-block qualifier 'UNLESS OTHERWISE SPECIFIED'",
+  "Title-block entry 'SURFACE FINISH 3.2' with no Ra or Rz parameter",
+  "'FIRST ANGLE PROJECTION' note and projection symbol",
+  "Title-block sheet size A3",
+  "Sheet border zone labels 1–8 and A–F"
+ ]
+}

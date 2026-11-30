@@ -331,3 +331,14 @@ on a random sample.
   labelling instructions get two rules: the thread-class rule and the
   hole-note diameter rule (why: both readings were defensible under the
   current text, so the rule must be explicit for both labellers).
+- 2026-11-30 result: `drawing-human-label finalize` writes the final
+  `records/` and `unscored/` of the 20 `dev` sheets: the agreed items
+  plus the owner's decisions, 643 items. Every disagreement must have
+  exactly one decision and every decision must match one; each record
+  passes the canonical ground-truth check. `unscored/` keeps both
+  labellers' lists, attributed.
+- 2026-11-30 decision: the owner sample check runs per split. The first
+  round's pages are fixed by the lock: 44, 77 and 93 are `dev` and are
+  checked now. Pages 1, 24, 31, 39, 81, 86 and 91 are `test` and are
+  checked once their labels are final (why: a sample page can only be
+  checked against a final record; the sample itself is unchanged).

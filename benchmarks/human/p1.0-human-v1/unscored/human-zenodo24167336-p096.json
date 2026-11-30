@@ -1,0 +1,10 @@
+{
+ "claude": [
+  "\"(N8)\" roughness grade after \"Ra 3.2 μm\" in the title-block SURFACE FINISH cell"
+ ],
+ "gpt": [
+  "The millimetre units note includes the qualifier UNLESS OTHERWISE SPECIFIED.",
+  "The surface finish note specifies µm and grade (N8).",
+  "Projection symbol in the title block."
+ ]
+}
