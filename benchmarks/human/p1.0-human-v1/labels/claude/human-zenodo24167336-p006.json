@@ -1,0 +1,119 @@
+{
+ "sheet_id": "human-zenodo24167336-p006",
+ "labeller": "claude",
+ "model": "claude-opus-5-5",
+ "instructions_sha256": "c32be6f48a4a160dd5f410801fae4b2d2208edeb5fa9e77e2750516658123816",
+ "images": {
+  "overview.png": "d6fc18a1a524a082cce6b5cf6fd39a333abd7fc3b24a97807e69bf1b14f2a7c2",
+  "tile-r1-c1.png": "cf4eb83f21706a8618c96df2cb64611e897d8878139feb5ec9cfe3fddbcbf24b",
+  "tile-r1-c2.png": "71398982e558b25219df6cc82f1eaff61223a5d85734d3d1479d42992471b61e",
+  "tile-r1-c3.png": "c6bb21f7d6513966c6ab02e08f1c4d440accf9d893dbb73cb594b4ffa9721b78",
+  "tile-r2-c1.png": "c33ebec25e8a4eefebd8fd8e1d1ced91f1eb0521544b90d46520ccf7307aa815",
+  "tile-r2-c2.png": "203a10b056dbca0d447fc1d8c7defe0397b376d4080143a0cd1bce1dee1dfe12",
+  "tile-r2-c3.png": "1325e4e0eeaaf8dc32521f8b5c27b52aff2868a7b9bc4a6b56e45648aa08f83c"
+ },
+ "run": {
+  "source": "written in a Claude Code session"
+ },
+ "problems": [],
+ "record": {
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+   "drawing_number": "1",
+   "title": "Brake Disc",
+   "revision": null,
+   "material": null,
+   "scale": "1:2",
+   "units": "mm",
+   "general_tolerance": "X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125",
+   "sheet": "1/1",
+   "date": null
+  },
+  "dimensions": [
+   {
+    "kind": "diameter",
+    "nominal": "89.70",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "5.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "5.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "180.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "2.18",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "3.31",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "4.03",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "3.31",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "4.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   }
+  ],
+  "gdt": [],
+  "datums": [
+   "A"
+  ],
+  "surface_finish": [],
+  "bom": []
+ },
+ "unscored": [
+  "title-block cell SURFACE FINISH 3.2 without a parameter",
+  "Circular Pattern table: radius from datum A, distance between holes, hole diameter (4 rows)",
+  "NEXT ASSY: Brake Assembly"
+ ],
+ "notes": ""
+}

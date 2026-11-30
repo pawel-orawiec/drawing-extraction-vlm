@@ -115,7 +115,7 @@ Records use the unchanged schema `drawing-extraction/v1` and the rules in `bench
    - from the title block or a general note, as printed (`Material: Grey Cast Iron (grade 60)` gives `"Grey Cast Iron (grade 60)"`);
    - `units: "mm"` comes from a note such as "DIMENSIONS ARE IN MILLIMETRES".
 3. **General tolerance.**
-   - A general-tolerance block is labelled verbatim with whitespace collapsed, as for inch sheets (decision 7). Example: `"X. ±0.5 .X ±0.25 .XX ±0.125"`. The angle row counts as part of the block.
+   - A general-tolerance block is labelled verbatim with whitespace collapsed, as for inch sheets (decision 7): its value cells in reading order (left to right, then top to bottom), headers ("TOLERANCES ARE", "DECIMALS", "ANGLES") left out, symbols as printed (`+/-` stays `+/-`). Example: `"X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125"`. The angle cells count as part of the block. A standard reference and a table on the same sheet are both given, in reading order.
    - A standard reference is labelled as printed (`"ISO 2768-mK"`).
    - Dimensions covered only by the general tolerance have `tolerance: null`.
 4. **Reference and annotated dimensions.**
@@ -126,7 +126,8 @@ Records use the unchanged schema `drawing-extraction/v1` and the rules in `bench
    - A surface-texture value printed without a parameter (title-block cell `SURFACE FINISH 3.2`) is **not** labelled, because the schema requires `Ra` or `Rz`. It goes on the sheet's `unscored` list instead.
    - The same applies to anything else the schema cannot express exactly.
    - The evaluator does not see this list. The number of sheets with such items is reported with the results, because a model that answers `Ra 3.2` there is scored as a false positive.
-6. **Drafting errors** (duplicated or inconsistent dimensions) are labelled as printed. The benchmark measures reading, not checking the design.
+6. **Other tables of values** (hole tables, pattern tables, revision tables) are not dimensions. Each one goes on the sheet's `unscored` list.
+7. **Drafting errors** (duplicated or inconsistent dimensions) are labelled as printed. The benchmark measures reading, not checking the design.
 
 **Labelling method: two independent models, owner adjudicates** (amended
 2026-11-30; it replaces the owner verifying every item). The owner is not a
@@ -171,6 +172,7 @@ on a random sample.
 - `drawing-human-slice fetch` downloads the PDF to `build/sources/`, which git ignores, and checks its SHA-256.
 - `drawing-human-slice lock` runs the screening table through the split rule and writes the lock.
   - The split rule is tested without rendering: the same input always gives the same split.
+- `drawing-human-label` runs the labelling method: `images` (overview plus overlapping full-resolution tiles, the same for both labellers), `claude` (wraps label A), `gpt` (runs label B through `codex exec`; refuses to run before label A exists, and refuses an answer if the model ran any command), `compare` (canonical item-by-item comparison and the adapted text-layer check of the agreed items).
 - `drawing-build-benchmark --lock benchmarks/frozen/p1.0-human-v1.lock.json --split S --output B` builds the human part of a split.
   - It renders the PNGs, checks every hash, and copies the records.
   - Combined with the synthetic lock, it builds one root for the evaluator.
@@ -248,3 +250,30 @@ on a random sample.
   first round pages 1, 24, 31, 39, 44, 77, 81, 86, 91, 93; extension
   7, 20, 36, 62, 72, 78, 79, 89, 90, 92 (5 raster-only + 5 text-layer
   each). Split and PNG hashes unchanged; no labels existed yet.
+- 2026-11-30 finding: OpenAI terms check before the first GPT call. The
+  Codex CLI is signed in with a personal ChatGPT plan, so the (Europe)
+  Terms of Use apply (page "Updated: January 16, 2026"; the business
+  terms cover API, Enterprise and Business only). Output ownership: "you
+  (a) retain your ownership rights in Input and (b) own the Output". The
+  only output restriction relevant here: "Using Output to develop models
+  that compete with OpenAI." No clause mentions evaluation or
+  benchmarking. Our use: GPT output becomes benchmark labels only, never
+  training data. Open point, not a legal opinion: `dev` results guide
+  choices about our own small extraction model, so GPT-derived `dev`
+  labels touch its development indirectly; the owner was told.
+- 2026-11-30 decision (Claude, clarification before any label B run;
+  owner told): two labelling conventions made exact so the two labellers
+  can agree: the general-tolerance table is read cell by cell in reading
+  order without headers, symbols as printed (the earlier example used
+  `±` where the sheets print `+/-`); other tables of values (hole and
+  pattern tables) go on the `unscored` list. The shared instructions are
+  `benchmarks/human/p1.0-human-v1/labelling-instructions.md`. Why: the
+  first trial sheet (page 6) has both, and the old wording allowed
+  several readings.
+- 2026-11-30 result: labelling tooling built; label B is `gpt-6.2-sol`,
+  effort `high`, Codex CLI 0.172.0, read-only sandbox in an empty
+  directory, zero commands allowed. The text-layer check confirms `units`
+  by the printed units word and the general-tolerance table token by
+  token, since a CAD table cell is its own text object; every other
+  needle is unchanged. Trial sheet page 6: labels A and B agree on all 16
+  items, no disagreement, text-layer check clean.

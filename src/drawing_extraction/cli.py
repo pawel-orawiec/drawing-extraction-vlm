@@ -1048,3 +1048,86 @@ def train_main(argv: list[str] | None = None) -> int:
         return 2
     print(f"done: {json.dumps(result)}")
     return 0
+
+
+def human_label_main(argv: list[str] | None = None) -> int:
+    """Two-labeller workflow for the human slice (spec P1.0f, "Labelling method")."""
+    from drawing_extraction import human, human_label
+
+    parser = argparse.ArgumentParser(description=human_label_main.__doc__)
+    sub = parser.add_subparsers(dest="command", required=True)
+    images = sub.add_parser("images", help="overview + full-resolution tiles of rendered sheets")
+    images.add_argument("--sheets", type=Path, required=True, help="render output (.../sheets)")
+    images.add_argument("--output", type=Path, required=True)
+    for name, text in (("claude", "wrap label A"), ("gpt", "run label B through codex exec")):
+        p = sub.add_parser(name, help=text)
+        p.add_argument("--sheet", required=True)
+        p.add_argument("--images", type=Path, required=True, help="images dir of the sheet")
+        if name == "claude":
+            p.add_argument("--answer", type=Path, required=True)
+        else:
+            p.add_argument("--model", default=human_label.GPT_MODEL)
+            p.add_argument("--effort", default=human_label.GPT_EFFORT)
+            p.add_argument("--force", action="store_true", help="replace an existing label B")
+    compare = sub.add_parser("compare", help="compare labels A and B; text-layer check")
+    compare.add_argument("--sheets", type=Path, required=True, help="render output (.../sheets)")
+    compare.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args(argv)
+    try:
+        if args.command == "images":
+            for sheet_dir in sorted(p for p in args.sheets.iterdir() if p.is_dir()):
+                hashes = human_label.write_sheet_images(
+                    (sheet_dir / "sheet.png").read_bytes(), args.output / sheet_dir.name
+                )
+                print(f"{sheet_dir.name}: {len(hashes)} images")
+            return 0
+        instructions = human_label.INSTRUCTIONS_FILE.read_text()
+        meta = {"instructions_sha256": human.sha256(instructions.encode())}
+        if args.command in ("claude", "gpt"):
+            hashes = {
+                p.name: human.sha256(p.read_bytes()) for p in sorted(args.images.glob("*.png"))
+            }
+            target = human_label.label_path(args.command, args.sheet)
+            if args.command == "claude":
+                answer = human_label.parse_answer(args.answer.read_text())
+                model, run = (
+                    human_label.CLAUDE_MODEL,
+                    {"source": "written in a Claude Code session"},
+                )
+            else:
+                if not human_label.label_path("claude", args.sheet).exists():
+                    raise human.HumanSliceError("label A must be written before label B runs")
+                if target.exists() and not args.force:
+                    raise human.HumanSliceError(f"{target} exists; --force to replace")
+                answer, run = human_label.run_gpt(
+                    args.images, instructions, model=args.model, effort=args.effort
+                )
+                model = args.model
+            label = human_label.label_file(
+                args.sheet, args.command, answer, model=model, images=hashes, run=run, **meta
+            )
+            human_label.write_label(target, label)
+            print(f"wrote {target}; problems: {label['problems'] or 'none'}")
+            return 0 if not label["problems"] else 1
+        results = []
+        args.output.mkdir(parents=True, exist_ok=True)
+        for sheet_dir in sorted(p for p in args.sheets.iterdir() if p.is_dir()):
+            if not all(
+                human_label.label_path(w, sheet_dir.name).exists() for w in human_label.LABELLERS
+            ):
+                continue
+            result = human_label.compare_sheet(sheet_dir.name, sheet_dir)
+            (args.output / f"{sheet_dir.name}.json").write_text(
+                json.dumps(result, indent=1, ensure_ascii=False) + "\n"
+            )
+            tl = result["textlayer"]
+            print(
+                f"{sheet_dir.name}: {len(result['disagreements'])} disagreements, "
+                f"text layer {'n/a' if tl is None else len(tl)} problems"
+            )
+            results.append(result)
+        print(human_label.summary(results))
+    except human.HumanSliceError as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 1
+    return 0
