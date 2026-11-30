@@ -22,9 +22,10 @@ with the seen template `iso_a3_v1` and the held-out templates `iso_a3_h1` and
 `asme_b_h1` (inch) per `docs/specs/p1-0b-heldout-templates.md`, and
 degradation levels 1–3 per `docs/specs/p1-0c-degradation.md`. The synthetic
 `dev`/`test` splits are frozen in `benchmarks/frozen/p1.0-synthetic-v1.lock.json`
-per `docs/specs/p1-0d-frozen-splits.md`. The spot-check tooling is ready per
-`docs/specs/p1-0e-spot-check.md`; the review itself and the human-drafted
-slice are owner work and still open.
+per `docs/specs/p1-0d-frozen-splits.md`. The spot-check per
+`docs/specs/p1-0e-spot-check.md` is done (2026-11-30, 30/30 sheets pass,
+`benchmarks/spot-check/`); the human-drafted slice is owner work and still
+open.
 `P1.1` (spec `docs/specs/p1-1-baseline.md`, accepted; models in
 `docs/adr/0002-model-family.md`): the prediction harness `drawing-predict`
 (ollama teacher, PyTorch BF16 students via `uv run --extra gpu`) and the

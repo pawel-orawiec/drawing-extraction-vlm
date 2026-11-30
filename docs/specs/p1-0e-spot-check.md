@@ -88,8 +88,9 @@ no script errors and shows all six questions and label tables.
 
 ## Acceptance (review, by the owner)
 
-- [ ] `benchmarks/spot-check/p1.0-synthetic-v1.results.json` committed;
-      `verify` exits 0.
+- [x] `benchmarks/spot-check/p1.0-synthetic-v1.results.json` committed;
+      `verify` exits 0. (2026-11-30: 30 sheets, 180 answers, all `yes`,
+      0 flagged; review model-assisted for sheets 1-20, see decision log.)
 
 ## Known gaps
 
@@ -110,3 +111,9 @@ no script errors and shows all six questions and label tables.
   purely human sample. Known effect: the guide can anchor the owner's
   answers on sheets 1-20; disagreements are answered `no`/`unsure` with a
   note and investigated like any other flag.
+- 2026-11-30 result: the owner's review of all 30 sheets (saved
+  2026-11-30T10:35Z) has 180 answers, all `yes`, no notes;
+  `drawing-spot-check verify` reports 30 passed, 0 flagged, 0 problems.
+  Committed as `benchmarks/spot-check/p1.0-synthetic-v1.results.json`.
+  Zero label errors in 30 sheets bounds the per-sheet error rate below
+  about 10 % at 95 % confidence (Known gaps).

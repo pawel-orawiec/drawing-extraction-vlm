@@ -211,7 +211,9 @@ data alone does not prove the labels are right. Independent evidence:
       ≥ 50 human-drafted; `dev` as specified.
 - [ ] Every ground-truth record validates against `drawing-extraction/v1`.
 - [ ] Text-layer check passes for 100% of synthetic sheets.
-- [ ] Human spot-check of 30 sheets committed with zero unresolved label errors.
+- [x] Human spot-check of 30 sheets committed with zero unresolved label errors.
+      (2026-11-30, `benchmarks/spot-check/`; model-assisted for 20 of 30,
+      see `p1-0e-spot-check.md`.)
 - [ ] Evaluator self-tests and determinism test pass in CI-equivalent local run.
 - [ ] A trivial reference predictor (empty output) and an oracle predictor
       (ground truth) produce the expected metric extremes on the full `test`

@@ -243,10 +243,11 @@ look large. Against an exact 32-bit encoder, 16-bit drifts almost as much
 
 ## What this does not show yet
 
-- **Everything above is synthetic.** The human-drafted slice (≥ 50 sheets)
-  and the 30-sheet spot-check of the labels are the open `P1.0` owner
-  tasks; until then, nothing here says how the student reads a real
-  drawing.
+- **Everything above is synthetic.** The labels themselves were checked
+  on 30 random sheets (2026-11-30, no errors found; the first 20 with a
+  model's pre-check as a guide, the last 10 by eye alone). The
+  human-drafted slice (≥ 50 sheets) is the open `P1.0` owner task; until
+  then, nothing here says how the student reads a real drawing.
 - **No `test` number yet.** The gate (`P1.2`: +20 points over the raw
   student and within 3 % of the teacher) is judged on `test`, scored once
   per frozen configuration.

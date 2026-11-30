@@ -1,0 +1,407 @@
+{
+  "benchmark_version": "p1.0-synthetic-v1",
+  "lock_sha256": "0109b4508abc5c7e6189fe88aab69ab9f74826711bcd5486a3d45dba7326a05f",
+  "sample_sha256": "b3269d04f7b13e117434b90f6b066f750ecfb141efb7f4725692c7e157de4e8d",
+  "reviewer": "project owner",
+  "saved": "2026-11-30T10:35:15.828Z",
+  "checklist": {
+    "values": "Every listed label is printed on the sheet as listed (value, tolerance, fit, Nx count). For limits only max and min are printed; the listed nominal is the basic size.",
+    "association": "Each dimension has the right kind (linear, ⌀, R, chamfer, thread); each GD&T frame, datum and surface symbol has the right characteristic, zone, modifier and datum order.",
+    "completeness": "Everything printed that the labels cover (dimensions, tolerances, fits, GD&T frames, datum symbols, surface symbols, title block, parts list) is in the labels. Nothing is missing.",
+    "title_block": "Listed title-block and parts-list fields match the sheet; fields listed as absent are blank on the sheet.",
+    "readability": "A person can read every listed value on this image.",
+    "artefacts": "No stamp, fold line, specks or noise hides or changes a listed value."
+  },
+  "sheets": [
+    {
+      "sheet_id": "asme_b_h1-0300028",
+      "answers": {
+        "values": "yes",
+        "association": "yes",
+        "completeness": "yes",
+        "title_block": "yes",
+        "readability": "yes",
+        "artefacts": "yes"
+      },
+      "note": "",
+      "resolution": ""
+    },
+    {
+      "sheet_id": "iso_a3_v1-0100011",
+      "answers": {
+        "values": "yes",
+        "association": "yes",
+        "completeness": "yes",
+        "title_block": "yes",
+        "readability": "yes",
+        "artefacts": "yes"
+      },
+      "note": "",
+      "resolution": ""
+    },
+    {
+      "sheet_id": "iso_a3_h1-0300045",
+      "answers": {
+        "values": "yes",
+        "association": "yes",
+        "completeness": "yes",
+        "title_block": "yes",
+        "readability": "yes",
+        "artefacts": "yes"
+      },
+      "note": "",
+      "resolution": ""
+    },
+    {
+      "sheet_id": "iso_a3_h1-0300012-d1",
+      "answers": {
+        "values": "yes",
+        "association": "yes",
+        "completeness": "yes",
+        "title_block": "yes",
+        "readability": "yes",
+        "artefacts": "yes"
+      },
+      "note": "",
+      "resolution": ""
+    },
+    {
+      "sheet_id": "asme_b_h1-0300055",
+      "answers": {
+        "values": "yes",
+        "association": "yes",
+        "completeness": "yes",
+        "title_block": "yes",
+        "readability": "yes",
+        "artefacts": "yes"
+      },
+      "note": "",
+      "resolution": ""
+    },
+    {
+      "sheet_id": "iso_a3_v1-0300005-d3",
+      "answers": {
+        "values": "yes",
+        "association": "yes",
+        "completeness": "yes",
+        "title_block": "yes",
+        "readability": "yes",
+        "artefacts": "yes"
+      },
+      "note": "",
+      "resolution": ""
+    },
+    {
+      "sheet_id": "asme_b_h1-0300057-d1",
+      "answers": {
+        "values": "yes",
+        "association": "yes",
+        "completeness": "yes",
+        "title_block": "yes",
+        "readability": "yes",
+        "artefacts": "yes"
+      },
+      "note": "",
+      "resolution": ""
+    },
+    {
+      "sheet_id": "asme_b_h1-0300051",
+      "answers": {
+        "values": "yes",
+        "association": "yes",
+        "completeness": "yes",
+        "title_block": "yes",
+        "readability": "yes",
+        "artefacts": "yes"
+      },
+      "note": "",
+      "resolution": ""
+    },
+    {
+      "sheet_id": "iso_a3_v1-0300036",
+      "answers": {
+        "values": "yes",
+        "association": "yes",
+        "completeness": "yes",
+        "title_block": "yes",
+        "readability": "yes",
+        "artefacts": "yes"
+      },
+      "note": "",
+      "resolution": ""
+    },
+    {
+      "sheet_id": "iso_a3_v1-0300019",
+      "answers": {
+        "values": "yes",
+        "association": "yes",
+        "completeness": "yes",
+        "title_block": "yes",
+        "readability": "yes",
+        "artefacts": "yes"
+      },
+      "note": "",
+      "resolution": ""
+    },
+    {
+      "sheet_id": "iso_a3_v1-0300093-d1",
+      "answers": {
+        "values": "yes",
+        "association": "yes",
+        "completeness": "yes",
+        "title_block": "yes",
+        "readability": "yes",
+        "artefacts": "yes"
+      },
+      "note": "",
+      "resolution": ""
+    },
+    {
+      "sheet_id": "iso_a3_h1-0300025",
+      "answers": {
+        "values": "yes",
+        "association": "yes",
+        "completeness": "yes",
+        "title_block": "yes",
+        "readability": "yes",
+        "artefacts": "yes"
+      },
+      "note": "",
+      "resolution": ""
+    },
+    {
+      "sheet_id": "iso_a3_v1-0300097-d2",
+      "answers": {
+        "values": "yes",
+        "association": "yes",
+        "completeness": "yes",
+        "title_block": "yes",
+        "readability": "yes",
+        "artefacts": "yes"
+      },
+      "note": "",
+      "resolution": ""
+    },
+    {
+      "sheet_id": "asme_b_h1-0300022-d2",
+      "answers": {
+        "values": "yes",
+        "association": "yes",
+        "completeness": "yes",
+        "title_block": "yes",
+        "readability": "yes",
+        "artefacts": "yes"
+      },
+      "note": "",
+      "resolution": ""
+    },
+    {
+      "sheet_id": "iso_a3_h1-0300048-d1",
+      "answers": {
+        "values": "yes",
+        "association": "yes",
+        "completeness": "yes",
+        "title_block": "yes",
+        "readability": "yes",
+        "artefacts": "yes"
+      },
+      "note": "",
+      "resolution": ""
+    },
+    {
+      "sheet_id": "iso_a3_h1-0300016-d2",
+      "answers": {
+        "values": "yes",
+        "association": "yes",
+        "completeness": "yes",
+        "title_block": "yes",
+        "readability": "yes",
+        "artefacts": "yes"
+      },
+      "note": "",
+      "resolution": ""
+    },
+    {
+      "sheet_id": "asme_b_h1-0300050-d3",
+      "answers": {
+        "values": "yes",
+        "association": "yes",
+        "completeness": "yes",
+        "title_block": "yes",
+        "readability": "yes",
+        "artefacts": "yes"
+      },
+      "note": "",
+      "resolution": ""
+    },
+    {
+      "sheet_id": "iso_a3_v1-0100021-d1",
+      "answers": {
+        "values": "yes",
+        "association": "yes",
+        "completeness": "yes",
+        "title_block": "yes",
+        "readability": "yes",
+        "artefacts": "yes"
+      },
+      "note": "",
+      "resolution": ""
+    },
+    {
+      "sheet_id": "iso_a3_h1-0300055-d2",
+      "answers": {
+        "values": "yes",
+        "association": "yes",
+        "completeness": "yes",
+        "title_block": "yes",
+        "readability": "yes",
+        "artefacts": "yes"
+      },
+      "note": "",
+      "resolution": ""
+    },
+    {
+      "sheet_id": "asme_b_h1-0300040",
+      "answers": {
+        "values": "yes",
+        "association": "yes",
+        "completeness": "yes",
+        "title_block": "yes",
+        "readability": "yes",
+        "artefacts": "yes"
+      },
+      "note": "",
+      "resolution": ""
+    },
+    {
+      "sheet_id": "iso_a3_v1-0100093",
+      "answers": {
+        "values": "yes",
+        "association": "yes",
+        "completeness": "yes",
+        "title_block": "yes",
+        "readability": "yes",
+        "artefacts": "yes"
+      },
+      "note": "",
+      "resolution": ""
+    },
+    {
+      "sheet_id": "iso_a3_v1-0100091-d2",
+      "answers": {
+        "values": "yes",
+        "association": "yes",
+        "completeness": "yes",
+        "title_block": "yes",
+        "readability": "yes",
+        "artefacts": "yes"
+      },
+      "note": "",
+      "resolution": ""
+    },
+    {
+      "sheet_id": "asme_b_h1-0300044-d3",
+      "answers": {
+        "values": "yes",
+        "association": "yes",
+        "completeness": "yes",
+        "title_block": "yes",
+        "readability": "yes",
+        "artefacts": "yes"
+      },
+      "note": "",
+      "resolution": ""
+    },
+    {
+      "sheet_id": "iso_a3_h1-0300011-d3",
+      "answers": {
+        "values": "yes",
+        "association": "yes",
+        "completeness": "yes",
+        "title_block": "yes",
+        "readability": "yes",
+        "artefacts": "yes"
+      },
+      "note": "",
+      "resolution": ""
+    },
+    {
+      "sheet_id": "iso_a3_h1-0300052",
+      "answers": {
+        "values": "yes",
+        "association": "yes",
+        "completeness": "yes",
+        "title_block": "yes",
+        "readability": "yes",
+        "artefacts": "yes"
+      },
+      "note": "",
+      "resolution": ""
+    },
+    {
+      "sheet_id": "iso_a3_h1-0300047-d3",
+      "answers": {
+        "values": "yes",
+        "association": "yes",
+        "completeness": "yes",
+        "title_block": "yes",
+        "readability": "yes",
+        "artefacts": "yes"
+      },
+      "note": "",
+      "resolution": ""
+    },
+    {
+      "sheet_id": "asme_b_h1-0300021-d1",
+      "answers": {
+        "values": "yes",
+        "association": "yes",
+        "completeness": "yes",
+        "title_block": "yes",
+        "readability": "yes",
+        "artefacts": "yes"
+      },
+      "note": "",
+      "resolution": ""
+    },
+    {
+      "sheet_id": "iso_a3_v1-0300104-d3",
+      "answers": {
+        "values": "yes",
+        "association": "yes",
+        "completeness": "yes",
+        "title_block": "yes",
+        "readability": "yes",
+        "artefacts": "yes"
+      },
+      "note": "",
+      "resolution": ""
+    },
+    {
+      "sheet_id": "iso_a3_h1-0300015",
+      "answers": {
+        "values": "yes",
+        "association": "yes",
+        "completeness": "yes",
+        "title_block": "yes",
+        "readability": "yes",
+        "artefacts": "yes"
+      },
+      "note": "",
+      "resolution": ""
+    },
+    {
+      "sheet_id": "asme_b_h1-0300031-d2",
+      "answers": {
+        "values": "yes",
+        "association": "yes",
+        "completeness": "yes",
+        "title_block": "yes",
+        "readability": "yes",
+        "artefacts": "yes"
+      },
+      "note": "",
+      "resolution": ""
+    }
+  ]
+}
