@@ -507,3 +507,7 @@ the plugin with `DX_VIT_ATTN=int8`.
   Counted minimum GPU-side bytes for 8 sheets 522 MB vs 897 MB are
   reported as counted, not as the gate measurement. **Open**, for the
   owner.
+- 2026-11-30 decision (owner): the P2.2a kernel is not served; it stays a
+  measured prep-bench path (it would save ≈ 60-70 ms of a 2.9 s request at
+  C = 1 and nothing at C = 32). Gate point 3 runs after the owner enables
+  the GPU counters.
