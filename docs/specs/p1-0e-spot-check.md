@@ -97,3 +97,16 @@ no script errors and shows all six questions and label tables.
   (zero errors in 30 bounds the per-sheet error rate below about 10 % at
   95 % confidence, not lower).
 - The human-drafted slice gets its own spot-check when it is added.
+
+## Decision log
+
+- 2026-11-30 decision (owner): the review is model-assisted for sheets
+  1-20 in page order and unassisted for sheets 21-30. Claude (Opus 5.5)
+  compared every label of sheets 1-20 with the rendered image (not with
+  the generator or its text layer), found no label errors, and wrote a
+  per-sheet guide of what to look at; the owner then answers all 30
+  sheets and remains the reviewer of record. Why: the owner is not a
+  drafting specialist and asked for help; the unassisted last 10 keep a
+  purely human sample. Known effect: the guide can anchor the owner's
+  answers on sheets 1-20; disagreements are answered `no`/`unsure` with a
+  note and investigated like any other flag.
