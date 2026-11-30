@@ -74,6 +74,45 @@ def main() -> int:
             "ours": 8 * (2 * ours_h2d + out_bf16),
         },
     }
+    ncu_path = PREP / "ncu" / "summary.json"
+    if ncu_path.exists():
+        ncu = json.loads(ncu_path.read_text())
+        gate3: dict[str, Any] = {
+            "met": ncu["gate_point_3"],
+            "status": "measured (ncu, artifacts/p2.2/prep/ncu/)",
+            "gpu_side_mb": {
+                m: round(v["gpu_side_bytes"] / 1e6, 1) for m, v in ncu["sides"].items()
+            },
+            "kernel_read_mb": {
+                m: round(v["kernels_measured"]["read_bytes"] / 1e6, 1)
+                for m, v in ncu["sides"].items()
+            },
+            "kernel_write_mb": {
+                m: round(v["kernels_measured"]["write_bytes"] / 1e6, 1)
+                for m, v in ncu["sides"].items()
+            },
+            "h2d_mb_counted": {
+                m: round(v["h2d_bytes_counted"] / 1e6, 1) for m, v in ncu["sides"].items()
+            },
+            "reference_over_ours": round(ncu["reference_over_ours"], 2),
+            "counted_minimum": counted,
+        }
+        g3 = gate3
+        row3 = (
+            f"| 3. DRAM traffic (ncu), 8 sheets | lower than the reference | "
+            f"{g3['gpu_side_mb']['ours']} MB vs {g3['gpu_side_mb']['reference']} MB "
+            f"({g3['reference_over_ours']}× lower; kernel reads "
+            f"{g3['kernel_read_mb']['ours']} vs {g3['kernel_read_mb']['reference']} MB, "
+            f"H2D {g3['h2d_mb_counted']['ours']} vs {g3['h2d_mb_counted']['reference']} MB) | "
+            f"{'yes' if g3['met'] else 'no'} |"
+        )
+    else:
+        gate3 = {"met": None, "status": "open: GPU counters are admin-only", **counted}
+        row3 = (
+            "| 3. DRAM traffic (ncu) | lower than the reference | open (counters admin-only); "
+            f"counted minimum for 8 sheets: {counted['batch_8_total']['ours'] / 1e6:.0f} MB vs "
+            f"{counted['batch_8_total']['reference'] / 1e6:.0f} MB | open |"
+        )
     summary = {
         "kind": "p2.2a-summary",
         "spec": "docs/specs/p2-2-gpu-kernels.md",
@@ -93,7 +132,7 @@ def main() -> int:
             "b8_p50_ms": gate["s1_s3_ms"]["p50"],
             "speedup_vs_p2_1": round(p21["p50"] * 1e3 / gate["s1_s3_ms"]["p50"], 2),
         },
-        "gate_point_3": {"met": None, "status": "open: GPU counters are admin-only", **counted},
+        "gate_point_3": gate3,
         "kernel_time_ms": {k: round(v["p50_ms"], 3) for k, v in ktime["timing"].items()},
         "runs": rows,
         "git_commit": subprocess.run(
@@ -117,9 +156,7 @@ def main() -> int:
         f"| 2. B = 8, S1 + S2 + S3 p50 | ≤ {g2['target_p50_ms']} ms | {g2['b8_p50_ms']} ms "
         f"({g2['speedup_vs_p2_1']}× vs P2.1's {g2['p2_1_baseline_p50_ms']} ms) | "
         f"{'yes' if g2['met'] else 'no'} |",
-        "| 3. DRAM traffic (ncu) | lower than the reference | open (counters admin-only); "
-        f"counted minimum for 8 sheets: {counted['batch_8_total']['ours'] / 1e6:.0f} MB vs "
-        f"{counted['batch_8_total']['reference'] / 1e6:.0f} MB | open |",
+        row3,
         "",
         "| Run | B | Output | S1-S3 p50 / p95 / p99 ms | decode | tiling | ipc | h2d |"
         " Same-session reference p50 | Speed-up |",
