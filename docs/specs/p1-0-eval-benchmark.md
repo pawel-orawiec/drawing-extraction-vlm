@@ -127,9 +127,10 @@ Contract: [`p1-0f-human-slice.md`](p1-0f-human-slice.md) (amended
   published after the scored models' release dates), screened, split by a
   fixed seed and pinned by DOI and file hash. No drawings from employers or
   clients, and no web drawings without such a licence.
-- Labelled in the same schema (model-assisted, verified by the owner), then
-  checked twice: an independent re-entry of ≥ 20 % of sheets (and every
-  sheet without a text layer) and the automated text-layer check below.
+- Labelled in the same schema by two independent models (Claude and a GPT
+  model); the owner adjudicates every disagreement and checks a seeded
+  sample of sheets in full; the automated text-layer check below confirms
+  every labelled value on sheets with a text layer.
 
 ## Evaluator
 

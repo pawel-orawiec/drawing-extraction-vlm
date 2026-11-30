@@ -1,6 +1,7 @@
 # Spec P1.0f — human-drafted slice from openly licensed drawings
 
-**Status:** accepted 2026-11-30 (owner).
+**Status:** accepted 2026-11-30 (owner); labelling method amended and
+accepted 2026-11-30 (owner).
 **Parent:** [`p1-0-eval-benchmark.md`](p1-0-eval-benchmark.md) ("Human-drafted
 slice", decision 2, acceptance "≥ 50 human-drafted"); roadmap `P1.0`
 ("openly licensed drawings, synthetic sheets … and original CAD-generated
@@ -127,23 +128,48 @@ Records use the unchanged schema `drawing-extraction/v1` and the rules in `bench
    - The evaluator does not see this list. The number of sheets with such items is reported with the results, because a model that answers `Ra 3.2` there is scored as a false positive.
 6. **Drafting errors** (duplicated or inconsistent dimensions) are labelled as printed. The benchmark measures reading, not checking the design.
 
-**Labelling method: model-assisted, owner-verified.** The owner is not a drafting specialist, so the method mirrors the spot-check decision in [P1.0e](p1-0e-spot-check.md).
+**Labelling method: two independent models, owner adjudicates** (amended
+2026-11-30; it replaces the owner verifying every item). The owner is not a
+drafting specialist and has limited time, so a second model checks the first
+model's labels, and the owner decides only where the two models disagree and
+on a random sample.
 
-1. **Pre-label.** Claude (Opus 5.5), which is not a model scored on this benchmark, writes a pre-label for each `dev`/`test` sheet. It works from the rendered image alone, never from the PDF text layer.
-2. **Verify.** The owner checks every pre-labelled item against the sheet in a review page, the same kind of page as the spot-check, and corrects, adds or removes items. The owner is the labeller of record.
-3. **Independent re-entry.** The re-entry sample is:
-   - every sheet without a text layer;
-   - plus sheets drawn with the seed `"p1.0-human-v1:reentry"` until ≥ 20 % of `dev`+`test` is covered.
+1. **Label A (Claude).** Claude (Opus 5.5) labels each `dev`/`test` sheet.
+2. **Label B (GPT).** An OpenAI GPT model labels the same sheet independently, run through the Codex CLI (`codex exec`, read-only sandbox, image attached). It never sees label A.
+   - The exact model id and CLI version are recorded with every label.
+3. **What both labellers see.** Both get the same inputs:
+   - the rendered PNG of the sheet;
+   - the same written instructions, which are the schema plus the labelling rules above and in `benchmarks/README.md`.
 
-   The owner labels each sample sheet from scratch, without the pre-label or the verified record. Every difference from the verified record is resolved item by item and written down.
-4. **Text-layer check.** For every sheet with a text layer, every labelled string must occur in the page's text layer. The check is `drawing-textlayer-check`, with needles adapted where real CAD exports split or rotate text.
-   - A miss is either a label error, which is fixed, or a text-layer quirk, which is written down with the needle and the reason.
+   Neither sees the PDF text layer, so the text-layer check stays independent of both.
+4. **Compare.** A script compares A and B after canonical normalization, with the evaluator's own rules:
+   - list fields as whole items, by multiset;
+   - title-block fields exactly.
+5. **Accept.** An item that A and B agree on is accepted, provided the text layer also confirms it on sheets that have one (step 7).
+6. **Owner adjudication.** Every disagreement goes to the owner in a review page. The page shows the crop of the sheet around the item, label A's answer, label B's answer, and the option to type the correct value. Disagreements include:
+   - an item that only one labeller listed;
+   - a field where the two values differ;
+   - an agreed item that the text layer does not confirm.
+
+   Each decision is committed with a short reason.
+7. **Text-layer check.** For every sheet with a text layer, every labelled string must occur in the page's text layer, checked with `drawing-textlayer-check`. Needles may be adapted where real CAD exports split or rotate text.
+   - A miss is either a label error, which goes to adjudication, or a text-layer quirk, which is written down with the needle and the reason.
    - No miss may stay unresolved.
+8. **Owner sample check.** This measures how often an item both models agreed on is still wrong.
+   - **Sample.** 10 sheets drawn with the seed `"p1.0-human-v1:owner-check"`: 5 of the raster-only sheets and 5 sheets with a text layer.
+   - **Check.** The owner compares every item of those sheets with the drawing, using the same six questions as the spot-check ([P1.0e](p1-0e-spot-check.md)).
+   - **If an error turns up.** Any error found in an agreed item is fixed, and 10 more seeded sheets are checked. A second error in an agreed item stops the method: the owner then reviews every remaining sheet in full.
+
+**Terms.** The labels are evaluation data, nothing more:
+
+- GPT output never enters training data, and neither do any `dev`/`test` labels. Training stays synthetic (`P1.2`).
+- OpenAI's terms forbid using output to develop models that compete with OpenAI. Before the first GPT call, the current clause and the account type are checked, and the result is recorded in the decision log with a quote.
+- The drawings sent to OpenAI are the public CC BY 4.0 pages. No other data is sent.
 
 ## Interface
 
 - `drawing-human-slice fetch` downloads the PDF to `build/sources/`, which git ignores, and checks its SHA-256.
-- `drawing-human-slice split` runs the screening table through the split rule and writes the lock.
+- `drawing-human-slice lock` runs the screening table through the split rule and writes the lock.
   - The split rule is tested without rendering: the same input always gives the same split.
 - `drawing-build-benchmark --lock benchmarks/frozen/p1.0-human-v1.lock.json --split S --output B` builds the human part of a split.
   - It renders the PNGs, checks every hash, and copies the records.
@@ -152,9 +178,11 @@ Records use the unchanged schema `drawing-extraction/v1` and the rules in `bench
   - `screening.jsonl`;
   - `records/<sheet_id>.json`;
   - `unscored/<sheet_id>.json`;
-  - `reentry/<sheet_id>.json`;
-  - `resolutions.jsonl` (re-entry differences and text-layer misses);
-  - `review-results.json`;
+  - `labels/claude/<sheet_id>.json` and `labels/gpt/<sheet_id>.json` (raw
+    labels A and B, with model id and run metadata);
+  - `adjudication.jsonl` (each disagreement, the owner's decision and reason);
+  - `textlayer-resolutions.jsonl` (text-layer misses and how each was resolved);
+  - `owner-check.json` (the sample check results);
   - `NOTICE.md` (DOI, authorship as stated in the record, licence, and the changes made: page split, rasterised).
 
 ## Effect on earlier results
@@ -171,9 +199,12 @@ Records use the unchanged schema `drawing-extraction/v1` and the rules in `bench
       hash in the lock.
 - [ ] Every human record validates against `drawing-extraction/v1` and is
       canonical.
-- [ ] Owner review of every `dev`/`test` sheet committed.
-- [ ] Re-entry covers ≥ 20 % of `dev`+`test` and every sheet without a text
-      layer; zero unresolved differences.
+- [ ] Labels A (Claude) and B (GPT) committed for every `dev`/`test` sheet,
+      each with its model id; the OpenAI terms check is in the decision log.
+- [ ] Every disagreement is adjudicated by the owner with a reason; none is
+      open.
+- [ ] Owner sample check committed: zero errors in agreed items on 10 sheets,
+      or the extension/full review rule applied and passed.
 - [ ] Text-layer check passes, or every miss has a written resolution, for
       every sheet with a text layer.
 - [ ] `NOTICE.md` carries the attribution CC BY 4.0 requires.
@@ -182,7 +213,8 @@ Records use the unchanged schema `drawing-extraction/v1` and the rules in `bench
 ## Known gaps
 
 - **One source, one style.** All sheets come from one course, probably drafted in one CAD tool. A good score here shows transfer to *one* real human style, not to drawings in general.
-- **Shared mistakes.** A pre-labelling model can misread a sheet the same way the models we score do. The owner's check and the unassisted re-entry guard against this. The text-layer check catches a misread value but not a value given to the wrong feature. Raster-only sheets have no text-layer check, so re-entry covers all of them.
+- **Shared mistakes.** Two labelling models can misread a sheet the same way, and the same way as the models we score. When they agree, no person looks at the item unless it falls in the sample check. The text-layer check catches a misread value, but not a value given to the wrong feature, and it does not exist for the 13 raster-only sheets. That is why the sample check takes half its sheets from those. Ten sheets with no error bound the per-sheet rate of agreed-item errors only loosely (below about 26 % at 95 % confidence). The benchmark card states the method as it is: "two independent models, text-layer check, owner adjudication and sample check". It does not claim the slice is human-labelled.
+- **Shared instructions.** Both labellers follow instructions written by Claude, so an error in the instructions would affect both. The owner sample check is the guard against this.
 - **Mostly ISO/mm.** No inch drawings were seen, so the ASME/inch held-out result stays synthetic-only.
 - **Exposure is not permanent.** Models released after 2026-11-12 may have seen the record. Any result on this slice for such a model is flagged "possible exposure".
 - **Small sample.** 60 `test` sheets give wide confidence intervals. The slice tells us whether results transfer; it cannot rank models that are close.
@@ -203,3 +235,11 @@ Records use the unchanged schema `drawing-extraction/v1` and the rules in `bench
   `test`, 16 reserve; 13 `dev`/`test` sheets are raster-only, so re-entry
   is those 13 plus 3 seeded sheets (16 = 20 % of 80). Re-running `lock`
   reproduces the file byte for byte.
+- 2026-11-30 decision (owner, amendment accepted): the labelling method
+  changes from "owner verifies every item + 20 % unassisted re-entry" to
+  "Claude and a GPT model label independently, owner adjudicates
+  disagreements and checks a 10-sheet sample". Why: about 11 h of
+  owner checking for a non-specialist; an independent model family
+  gives the second, independent label at a fraction of that, and the
+  human decisions stay where they are needed. GPT rather than Gemini:
+  owner's choice.
