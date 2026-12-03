@@ -543,8 +543,9 @@ def parse_check(text: str, n_lines: int) -> dict[str, Any]:
     }
 
 
-def _checker_command(checker: str, work: str, images: Sequence[Path], prompt: str) -> list[str]:
-    model, effort = CHECKERS[checker]
+def _checker_command(
+    checker: str, work: str, images: Sequence[Path], prompt: str, model: str, effort: str
+) -> list[str]:
     if checker == "sol":
         command = [
             "codex", "exec", "-m", model, "-c", f'model_reasoning_effort="{effort}"',
@@ -566,8 +567,10 @@ def _checker_command(checker: str, work: str, images: Sequence[Path], prompt: st
     ]  # fmt: skip
 
 
-def run_checker(checker: str, image_dir: Path, prompt: str) -> tuple[str, dict[str, Any]]:
-    """One checker in a fresh directory holding only the sheet images.
+def run_checker(
+    checker: str, image_dir: Path, prompt: str, *, effort: str | None = None
+) -> tuple[str, dict[str, Any]]:
+    """One model run in a fresh directory holding only the sheet images.
 
     `sol` gets the images attached and must run no command; `opus` and `neon`
     open the image files with their read tool (Claude Code limited to `Read`;
@@ -577,7 +580,10 @@ def run_checker(checker: str, image_dir: Path, prompt: str) -> tuple[str, dict[s
     with tempfile.TemporaryDirectory(prefix="dx-check-") as work:
         for image in images:
             (Path(work) / image.name).write_bytes(image.read_bytes())
-        command = _checker_command(checker, work, [Path(work) / i.name for i in images], prompt)
+        model, default_effort = CHECKERS[checker]
+        effort = effort or default_effort
+        copies = [Path(work) / i.name for i in images]
+        command = _checker_command(checker, work, copies, prompt, model, effort)
         started = datetime.now(UTC).isoformat(timespec="seconds")
         done = subprocess.run(
             command, cwd=work, stdin=subprocess.DEVNULL, capture_output=True, text=True,
@@ -599,7 +605,8 @@ def run_checker(checker: str, image_dir: Path, prompt: str) -> tuple[str, dict[s
                 raise HumanSliceError(f"opus error: {str(out)[:500]}")
             text = out.get("result" if checker == "opus" else "response", "")
             extra["usage"] = out.get("usage")
-    model, effort = CHECKERS[checker]
+            if checker == "opus":
+                extra["num_turns"] = out.get("num_turns")
     shown = [
         ("<workdir>" + p[len(work) :]) if p.startswith(work) else p for p in command if p != prompt
     ]
@@ -617,3 +624,23 @@ def disagreements_of_checks(checks: Mapping[str, Mapping[str, Any]]) -> dict[str
             review.append({"n": i + 1, "line": line, "verdicts": verdicts})
     missing = [dict(m, checker=c) for c in names for m in checks[c]["answer"]["missing"]]
     return {"lines": review, "missing": missing}
+
+
+# --- headless label A (owner-approved Plan Brief p1-0f-test, choice 1) -----------
+
+LABEL_A_EFFORT = "high"
+CLAUDE_FILE_PREFACE = (
+    "The images of the sheet are the PNG files in the current directory: overview.png "
+    "and the tile-rR-cC.png tiles. Open each of them with the Read tool; that is how you "
+    "see the images. Do not open any other file.\n\n"
+)
+
+
+def run_claude_label(
+    image_dir: Path, instructions: str, *, effort: str = LABEL_A_EFFORT
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Label A in a fresh Claude Code process limited to the Read tool."""
+    prompt = CLAUDE_FILE_PREFACE + GPT_PROMPT + instructions
+    text, run = run_checker("opus", image_dir, prompt, effort=effort)
+    run["source"] = "headless claude -p, fresh process per sheet, Read tool only"
+    return parse_answer(text), run

@@ -390,3 +390,19 @@ on a random sample.
   zero errors in agreed items, recorded in `owner-check.json`. The `test`
   pages of the round (1, 24, 31, 39, 81, 86, 91) follow once their labels
   are final.
+- 2026-12-03 decision: Plan Brief `p1-0f-test` approved by the owner
+  with both choices.
+  1. For `test`, label A runs headless: `drawing-human-label claude
+     --headless` starts a fresh `claude -p` process per sheet
+     (`claude-opus-5-5`, effort high, Read tool only, an empty directory
+     holding only the images). The model is the same as on `dev`; on
+     `dev`, label A was written inside a session.
+  2. The owner's review page shows Gemini Neon's reading of each
+     disagreement as a hint; the owner still decides each one.
+
+  The labelling instructions gain the two owner rules (thread class;
+  values in notes). Their hash changes from `c32be6f48a4a…` to `c7d51a223018…`;
+  the `dev` labels keep the hash they were made with. Label A's prompt
+  starts with a short preface naming the image files and the Read tool,
+  since Claude Code sees images only by opening the files. Label B's
+  prompt is unchanged.

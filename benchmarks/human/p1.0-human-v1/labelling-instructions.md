@@ -97,7 +97,8 @@ Every key is always present. Absent information is `null` (single values) or
   degrees (`nominal` = the degrees, e.g. `"30"`), `chamfer` for `1x45°`
   (`nominal` `"1"`, `angle` `"45"`), `thread` for a thread callout
   (`nominal` = major diameter, `thread_designation` as printed with `x`,
-  e.g. `"M16x1.5"`), otherwise `linear`. `thread_designation` and `angle` are
+  e.g. `"M16x1.5"`; a tolerance class printed after it stays in the
+  designation, `"M8x1.00 6H"`, and is never a fit), otherwise `linear`. `thread_designation` and `angle` are
   `null` for every other kind.
 - Tolerances:
   - `±0.1` → `{"type": "symmetric", "value": "0.1"}`;
@@ -156,6 +157,10 @@ Every key is always present. Absent information is `null` (single values) or
 
 - Drafting errors (duplicated or inconsistent dimensions) are labelled as
   printed. You are recording the drawing, not checking the design.
+- A value inside a note that only repeats or locates something, such as
+  a pitch circle in a hole note (`8X M5 CLEARANCE EQ SPACED ON Ø112.00
+  PCD`) or a radius in a general note (`All large fillets are R5.00`), is
+  note text: describe the note in `unscored` and do not label the value.
 - Anything printed that the schema cannot express exactly (hole callouts
   with depth or counterbore symbols, notes, surface values without a
   parameter, …) goes in `unscored` as a short description. Label the parts

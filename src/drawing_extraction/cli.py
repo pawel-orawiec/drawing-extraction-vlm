@@ -1064,7 +1064,10 @@ def human_label_main(argv: list[str] | None = None) -> int:
         p.add_argument("--sheet", required=True)
         p.add_argument("--images", type=Path, required=True, help="images dir of the sheet")
         if name == "claude":
-            p.add_argument("--answer", type=Path, required=True)
+            source = p.add_mutually_exclusive_group(required=True)
+            source.add_argument("--answer", type=Path, help="label written in a session")
+            source.add_argument("--headless", action="store_true", help="run claude -p")
+            p.add_argument("--force", action="store_true", help="replace an existing label A")
         else:
             p.add_argument("--model", default=human_label.GPT_MODEL)
             p.add_argument("--effort", default=human_label.GPT_EFFORT)
@@ -1142,11 +1145,14 @@ def human_label_main(argv: list[str] | None = None) -> int:
             }
             target = human_label.label_path(args.command, args.sheet)
             if args.command == "claude":
-                answer = human_label.parse_answer(args.answer.read_text())
-                model, run = (
-                    human_label.CLAUDE_MODEL,
-                    {"source": "written in a Claude Code session"},
-                )
+                if target.exists() and not args.force:
+                    raise human.HumanSliceError(f"{target} exists; --force to replace")
+                model = human_label.CLAUDE_MODEL
+                if args.headless:
+                    answer, run = human_label.run_claude_label(args.images, instructions)
+                else:
+                    answer = human_label.parse_answer(args.answer.read_text())
+                    run = {"source": "written in a Claude Code session"}
             else:
                 if not human_label.label_path("claude", args.sheet).exists():
                     raise human.HumanSliceError("label A must be written before label B runs")

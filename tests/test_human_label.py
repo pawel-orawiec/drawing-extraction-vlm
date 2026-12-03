@@ -234,3 +234,14 @@ def test_check_disagreements_list_every_non_correct_line_and_missing_claim() -> 
     review = hl.disagreements_of_checks(checks)
     assert [r["n"] for r in review["lines"]] == [2, 3]
     assert review["missing"] == [{"item": "R2", "where": "x", "checker": "neon"}]
+
+
+def test_checker_commands_keep_models_sandboxed(tmp_path: Any) -> None:
+    images = [tmp_path / "overview.png"]
+    sol = hl._checker_command("sol", str(tmp_path), images, "P", "gpt-6.2-sol", "medium")
+    assert sol[sol.index("-s") + 1] == "read-only" and sol[-2:] == ["--", "P"]
+    opus = hl._checker_command("opus", str(tmp_path), images, "P", "claude-opus-5-5", "high")
+    assert opus[opus.index("--tools") + 1] == "Read"
+    assert opus[opus.index("--effort") + 1] == "high"
+    neon = hl._checker_command("neon", str(tmp_path), images, "P", "gemini-4-neon-medium", "x")
+    assert neon[neon.index("--mode") + 1] == "plan" and "--sandbox" in neon
