@@ -1,0 +1,63 @@
+{
+ "benchmark_version": "p1.0-human-v1",
+ "method": "three-model check (Opus 5.5, gpt-6.2-sol, Gemini 4 Neon; medium effort); a line all three call correct is accepted; the owner decides every other line and every claimed missing item (spec P1.0f step 8, amended 2026-12-03)",
+ "rounds": {
+  "first": {
+   "pages": [
+    1,
+    24,
+    31,
+    39,
+    44,
+    77,
+    81,
+    86,
+    91,
+    93
+   ],
+   "checked": {
+    "44": {
+     "lines": 35,
+     "all_correct": 35,
+     "owner_lines": [],
+     "missing_claims": 0,
+     "errors": 0
+    },
+    "77": {
+     "lines": 39,
+     "all_correct": 38,
+     "owner_lines": [
+      {
+       "line": 38,
+       "text": "tolerance frame: circular runout (one arrow) | 0.05 | A",
+       "flagged_by": [
+        "sol"
+       ],
+       "owner": "correct: one arrow (owner decision 2026-11-30, review page; stands 2026-12-03)"
+      }
+     ],
+     "missing_claims": 0,
+     "errors": 0
+    },
+    "93": {
+     "lines": 24,
+     "all_correct": 24,
+     "owner_lines": [],
+     "missing_claims": 0,
+     "errors": 0
+    }
+   },
+   "pending_test_pages": [
+    1,
+    24,
+    31,
+    39,
+    81,
+    86,
+    91
+   ],
+   "errors_so_far": 0
+  }
+ },
+ "evidence": "checks/<checker>/<sheet_id>.json"
+}

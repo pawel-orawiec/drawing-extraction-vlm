@@ -382,3 +382,11 @@ on a random sample.
     own note). It read the rest from the scaled-down overview.
   - Neon gives no notes. Its input token count (35k to 42k per sheet)
     suggests it opened the images, but which ones is not recorded.
+- 2026-12-03 decision (owner): agreement of all three model checkers is
+  accepted as complete evidence for a line; the owner looks only at the
+  rest. Page 77 line 38 (the one line not agreed) was already decided by
+  the owner on 2026-11-30 as circular runout; that decision counts as its
+  check. Result for the `dev` part of the first round (pages 44, 77, 93):
+  zero errors in agreed items, recorded in `owner-check.json`. The `test`
+  pages of the round (1, 24, 31, 39, 81, 86, 91) follow once their labels
+  are final.
