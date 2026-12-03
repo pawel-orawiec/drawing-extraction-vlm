@@ -1,0 +1,277 @@
+{
+ "sheet_id": "human-zenodo24167336-p014",
+ "labeller": "claude",
+ "model": "claude-opus-5-5",
+ "instructions_sha256": "c7d51a2230180e5ee253ed49700be6520ba07c2b5b9fdd613c28de73f2534913",
+ "images": {
+  "overview.png": "3ed07ecb8589288d59e8888f138ad6a63a8c47d8bfe70e73eced40320ba9de9a",
+  "tile-r1-c1.png": "0daf091fc332bf333b93310b2aa78d8e2faa8d6d73aea339b8fac47b6ebb100e",
+  "tile-r1-c2.png": "55e8a093d2fddf6177bf391ec178517fb1e96e6284e4ee4f85538fec795c9199",
+  "tile-r1-c3.png": "a61b3497b516b60e17eed2a69d03d5d8e6deaedbedb4731567afea083a3726a2",
+  "tile-r2-c1.png": "ad7b41754d8926c8b95a01a1addaf18886996e9b8316e71f1278ecb375863895",
+  "tile-r2-c2.png": "74e40dd197ce6452dff2f6bbbca8b1a54b4db28e48e9d277a44128f606eb9e65",
+  "tile-r2-c3.png": "76acba6e8d35a2e66d40021aade24f4cbf2570223fff1026a010fa78a3bf79dd"
+ },
+ "run": {
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "started": "2026-12-03T16:56:35+00:00",
+  "argv": [
+   "claude",
+   "-p",
+   "--model",
+   "claude-opus-5-5",
+   "--effort",
+   "high",
+   "--tools",
+   "Read",
+   "--strict-mcp-config",
+   "--setting-sources",
+   "",
+   "--no-session-persistence",
+   "--output-format",
+   "json"
+  ],
+  "usage": {
+   "input_tokens": 8,
+   "cache_creation_input_tokens": 20422,
+   "cache_read_input_tokens": 31163,
+   "output_tokens": 2702,
+   "output_tokens_details": {
+    "thinking_tokens": 694
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 20422,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1958,
+     "cache_read_input_tokens": 12005,
+     "cache_creation_input_tokens": 10087,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 10087
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "num_turns": 9,
+  "source": "headless claude -p, fresh process per sheet, Read tool only"
+ },
+ "problems": [],
+ "record": {
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+   "drawing_number": "1",
+   "title": "Hub",
+   "revision": null,
+   "material": null,
+   "scale": "1",
+   "units": "mm",
+   "general_tolerance": "X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125",
+   "sheet": "1/1",
+   "date": null
+  },
+  "dimensions": [
+   {
+    "kind": "linear",
+    "nominal": "4.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "10.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "25.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "34.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "1.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "50.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "48.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "40.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "thread",
+    "nominal": "12",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": "M12x1.5 6H",
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "30.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "8.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "4.75",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "27.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "54.60",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "thread",
+    "nominal": "4",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": "M4x0.7 6H",
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "38.77",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "43.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "28.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "26.98",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "27.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "31.23",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "7.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   }
+  ],
+  "gdt": [],
+  "datums": [],
+  "surface_finish": [],
+  "bom": []
+ },
+ "unscored": [
+  "Title-block cell 'SURFACE FINISH 3.2' with no Ra/Rz parameter",
+  "Note 'UNLESS OTHERWISE SPECIFIED' above the general-tolerance table",
+  "Third angle projection symbol and label",
+  "Title-block cell SIZE A3",
+  "Unidentified small hand-drawn mark ('\\' and a short line) in the title-block projection cell"
+ ],
+ "notes": "The revision (ISS.) cell is empty. The date cell is blacked out. The 50.00 dimension of the middle side view also shows at the right edge of tile r2-c1, so I counted it once. The 27.00 in section A-A (zone D2-3) is printed without a Ø, so it is labelled as linear."
+}

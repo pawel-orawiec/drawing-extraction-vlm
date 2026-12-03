@@ -1,0 +1,545 @@
+{
+ "sheet_id": "human-zenodo24167336-p020",
+ "labeller": "gpt",
+ "model": "gpt-6.2-sol",
+ "instructions_sha256": "c7d51a2230180e5ee253ed49700be6520ba07c2b5b9fdd613c28de73f2534913",
+ "images": {
+  "overview.png": "007257217032a5633c43999a5a1c32d45a499574828d45e5ac1180a689742307",
+  "tile-r1-c1.png": "d8e892e0dfd0811b17f0c3cd2597b4ee9cb67394e0d22e87c02e9213afef18db",
+  "tile-r1-c2.png": "e066489ac0715980c04dee7533761e7fe3fbea47e038cb11138096ef8624e1fe",
+  "tile-r1-c3.png": "fdbf6323374115dd88145d1d01444b50f31ee3f8f64dd421e2bdd9bc8aa82192",
+  "tile-r2-c1.png": "c6a1a6574500d1d0e3eae812bb78b8c867fd2131486bd9187c1da40e32050f15",
+  "tile-r2-c2.png": "e9774a2af68d75fd7d123ca0b5030fd149378b4951ee45c8c89bd56481dc556a",
+  "tile-r2-c3.png": "f33833a4c5ee61c4fd9c299cf490f34eb5c73fc060f6032890564a4661a4e146"
+ },
+ "run": {
+  "tool": "codex-cli 0.172.0",
+  "effort": "high",
+  "sandbox": "read-only, empty working directory",
+  "commands_run": 0,
+  "started": "2026-12-03T16:58:04+00:00",
+  "argv": [
+   "codex",
+   "exec",
+   "-m",
+   "gpt-6.2-sol",
+   "-c",
+   "model_reasoning_effort=\"high\"",
+   "-s",
+   "read-only",
+   "-C",
+   "<workdir>",
+   "--skip-git-repo-check",
+   "--ephemeral",
+   "--json",
+   "-o",
+   "<workdir>/answer.txt",
+   "-i",
+   "build/labelling/human-zenodo24167336-p020/overview.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p020/tile-r1-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p020/tile-r1-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p020/tile-r1-c3.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p020/tile-r2-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p020/tile-r2-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p020/tile-r2-c3.png"
+  ]
+ },
+ "problems": [],
+ "record": {
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+   "drawing_number": null,
+   "title": "Upright 2D Engineering Drawings",
+   "revision": null,
+   "material": null,
+   "scale": null,
+   "units": null,
+   "general_tolerance": null,
+   "sheet": null,
+   "date": null
+  },
+  "dimensions": [
+   {
+    "kind": "linear",
+    "nominal": "156.48",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "70",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "5",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "14.13",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "10.7",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "25.89",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "140",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "117.74",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "10.3",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "14.15",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "8.97",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "57.15",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "34.74",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "56.48",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "10.7",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "5",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "107.22",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "7.85",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "84.42",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "angular",
+    "nominal": "80.29",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "275",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "240",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "120",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "angular",
+    "nominal": "160.59",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "8",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "108",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "137.5",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "185.5",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "89.5",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "115.06",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "43.18",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "5",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "61.8",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "44.33",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "5",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "20",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "15",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "15",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "67.49",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "43.19",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "92.47",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "76.71",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "84.23",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "87.86",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "94.48",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "27",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "22",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "9",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "8",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "16",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "62",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "108",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "62",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "126.26",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "64.97",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "95.29",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "84.23",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "76.71",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   }
+  ],
+  "gdt": [],
+  "datums": [],
+  "surface_finish": [],
+  "bom": []
+ },
+ "unscored": [
+  "B-B (1:3.5) section-view label and corresponding B cutting-plane markers.",
+  "A-A (1:3.5) section-view label and corresponding A cutting-plane markers.",
+  "Projection symbol at the upper right.",
+  "Sheet-border grid labels 1–8 and A–F."
+ ],
+ "notes": ""
+}

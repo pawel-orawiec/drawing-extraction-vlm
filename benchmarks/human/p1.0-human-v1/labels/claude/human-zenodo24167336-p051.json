@@ -1,0 +1,242 @@
+{
+ "sheet_id": "human-zenodo24167336-p051",
+ "labeller": "claude",
+ "model": "claude-opus-5-5",
+ "instructions_sha256": "c7d51a2230180e5ee253ed49700be6520ba07c2b5b9fdd613c28de73f2534913",
+ "images": {
+  "overview.png": "d295ccaac390b118fdac9108759149816bcd8e6f493e179d6c329cfede2dbd6c",
+  "tile-r1-c1.png": "9e26e4de2faec38ce3c5f4694a748170a4e9c3a8543cd9b366280927162d032d",
+  "tile-r1-c2.png": "787d58cb12f450a8d61709557691a71681c08c2e32687c4cf2e67367a13363c2",
+  "tile-r2-c1.png": "fd3d9a8d28c722f2452d61d92f568860fea2a93c54864548531449a69955f5f8",
+  "tile-r2-c2.png": "84f3912da7945526336a957f7e761c2873cef05f391afc735d600899496eb093",
+  "tile-r3-c1.png": "1f823bc60ccc824b87838f980e6b9178abf3d8024440e10f3f728f3c0b73a68f",
+  "tile-r3-c2.png": "d5aa429e73af174f92d847ea630356767005eb0bb6e2d7776749d4cf9b410bad"
+ },
+ "run": {
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "started": "2026-12-03T17:02:47+00:00",
+  "argv": [
+   "claude",
+   "-p",
+   "--model",
+   "claude-opus-5-5",
+   "--effort",
+   "high",
+   "--tools",
+   "Read",
+   "--strict-mcp-config",
+   "--setting-sources",
+   "",
+   "--no-session-persistence",
+   "--output-format",
+   "json"
+  ],
+  "usage": {
+   "input_tokens": 10,
+   "cache_creation_input_tokens": 20686,
+   "cache_read_input_tokens": 49428,
+   "output_tokens": 2788,
+   "output_tokens_details": {
+    "thinking_tokens": 964
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 20686,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1780,
+     "cache_read_input_tokens": 18361,
+     "cache_creation_input_tokens": 3995,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 3995
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "num_turns": 9,
+  "source": "headless claude -p, fresh process per sheet, Read tool only"
+ },
+ "problems": [],
+ "record": {
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+   "drawing_number": "1",
+   "title": "brake disc part 1 - Outer Ring",
+   "revision": null,
+   "material": "Cast Iron, White, High-Chromium Alloy, EN GJN HV600 (XCr23)",
+   "scale": "1:2 (From parent)",
+   "units": "mm",
+   "general_tolerance": "ISO 2768-mK",
+   "sheet": null,
+   "date": null
+  },
+  "dimensions": [
+   {
+    "kind": "linear",
+    "nominal": "219.99",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "4.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "21.60",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "31.86",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "36.92",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "7.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "110.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "63.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "108.25",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "154.27",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "7.94",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "1.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "1.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "1.25",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "2.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "10.68",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "1.30",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   }
+  ],
+  "gdt": [],
+  "datums": [],
+  "surface_finish": [
+   {
+    "parameter": "Ra",
+    "value": "3.2",
+    "count": 1
+   }
+  ],
+  "bom": []
+ },
+ "unscored": [
+  "Title-block note 'DIMENSIONS ARE IN MM UNLESS OTHERWISE SPECIFIED'",
+  "Surface finish title-block cell also gives roughness grade '(N8)' after 'Ra 3.2 µm'",
+  "Projection symbol in title block",
+  "Drawn by, checked by, approved by, group no, date fields and logo area are hidden by black boxes"
+ ],
+ "notes": "The 108.25 dimension in the main view is drawn as an aligned linear dimension running from the outer edge to the bore; I labelled it linear. In Detail A the second '1.00' sits on top of the part outline but reads clearly. The Ra 3.2 surface finish is a title-block note, not a symbol on a view, so I counted it once. The title-block date is hidden by a black box, so date is null."
+}

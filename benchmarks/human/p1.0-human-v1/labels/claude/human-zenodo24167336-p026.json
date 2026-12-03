@@ -1,0 +1,267 @@
+{
+ "sheet_id": "human-zenodo24167336-p026",
+ "labeller": "claude",
+ "model": "claude-opus-5-5",
+ "instructions_sha256": "c7d51a2230180e5ee253ed49700be6520ba07c2b5b9fdd613c28de73f2534913",
+ "images": {
+  "overview.png": "d80c393d4b8d9bf839f5313da4340daefde168b7129e2c7e0f0dc0663552d6c4",
+  "tile-r1-c1.png": "f065a2fd51e4fd10087674dee727409a7fda73e37504707df6bebe5caeb0216b",
+  "tile-r1-c2.png": "36b09b1b6d6eb94aa7fbd0af34492beb5a6911a6cb98214e7872a6de8d9db180",
+  "tile-r1-c3.png": "d7d382b5683ae9a7d2a78c44bdd22b6050661c82777d24635bb01067acdce1e0",
+  "tile-r2-c1.png": "b93a2b0db5cea5b0d0dba86d3576c9b390943503be250a289257d076973e944e",
+  "tile-r2-c2.png": "26d4c556297009316203c96aa51f8f406626a724128590e900a57a19f4c3579f",
+  "tile-r2-c3.png": "864e47da8dbbbcf0a49d4ce7003d6034a5d8f99deb3c0c81ce414a4b1d4edc4d"
+ },
+ "run": {
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "started": "2026-12-03T16:59:13+00:00",
+  "argv": [
+   "claude",
+   "-p",
+   "--model",
+   "claude-opus-5-5",
+   "--effort",
+   "high",
+   "--tools",
+   "Read",
+   "--strict-mcp-config",
+   "--setting-sources",
+   "",
+   "--no-session-persistence",
+   "--output-format",
+   "json"
+  ],
+  "usage": {
+   "input_tokens": 8,
+   "cache_creation_input_tokens": 20427,
+   "cache_read_input_tokens": 31090,
+   "output_tokens": 2764,
+   "output_tokens_details": {
+    "thinking_tokens": 745
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 20427,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 2009,
+     "cache_read_input_tokens": 12060,
+     "cache_creation_input_tokens": 10037,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 10037
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "num_turns": 9,
+  "source": "headless claude -p, fresh process per sheet, Read tool only"
+ },
+ "problems": [],
+ "record": {
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+   "drawing_number": "1",
+   "title": "BOTTOM WISHBONE",
+   "revision": null,
+   "material": null,
+   "scale": "1:5",
+   "units": "mm",
+   "general_tolerance": "X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125",
+   "sheet": "1/1",
+   "date": null
+  },
+  "dimensions": [
+   {
+    "kind": "thread",
+    "nominal": "8",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": "M8x1 6H",
+    "angle": null
+   },
+   {
+    "kind": "thread",
+    "nominal": "8",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": "M8x1 6H",
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "12",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "18",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "297.8",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "294.9",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "167.7",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "94.7",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "34.0",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "16.0",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "10.0",
+    "count": 1,
+    "tolerance": {
+     "type": "deviation",
+     "upper": "0.5",
+     "lower": "0.0"
+    },
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "angular",
+    "nominal": "50.5",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "18.0",
+    "count": 1,
+    "tolerance": {
+     "type": "deviation",
+     "upper": "0.5",
+     "lower": "0.0"
+    },
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "28.0",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "26.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "22.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "2.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "3.20",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "13.70",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   }
+  ],
+  "gdt": [],
+  "datums": [
+   "A",
+   "B"
+  ],
+  "surface_finish": [],
+  "bom": []
+ },
+ "unscored": [
+  "Thread depth symbol '↧25' on both M8x1 6H thread callouts (section A-A)",
+  "Leader note 'Ø12 TUBE, 2.0 WALL': the 2.0 wall thickness is note text",
+  "Leader note 'Ø18 ROD' (only the Ø18 is labelled)",
+  "Leader notes 'TURNING' (2x) and 'WELD' (2x) in the right-hand view",
+  "Title block cell 'SURFACE FINISH 3.2' with no Ra/Rz parameter",
+  "Title block note 'FIRST ANGLE PROJECTION' with its projection symbol",
+  "Title block sheet size 'A3'",
+  "Datum feature A is shown twice (section A-A and detail B (3:2))"
+ ],
+ "notes": "Drawn by, used on, project and date created fields in the title block (bottom right) are hidden by black boxes; the ISS. (revision) cell is empty. The tolerances on 10.0 and 18.0 in the right-hand view are printed as stacked '+0.5' over '0.0'."
+}

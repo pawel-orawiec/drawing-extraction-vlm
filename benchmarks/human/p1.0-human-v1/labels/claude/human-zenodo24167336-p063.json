@@ -1,0 +1,278 @@
+{
+ "sheet_id": "human-zenodo24167336-p063",
+ "labeller": "claude",
+ "model": "claude-opus-5-5",
+ "instructions_sha256": "c7d51a2230180e5ee253ed49700be6520ba07c2b5b9fdd613c28de73f2534913",
+ "images": {
+  "overview.png": "24e7045a6a5c3de5f0db4b36b58258753740827be754318003941a6767b127f2",
+  "tile-r1-c1.png": "a70fc5ca3bfceb575624e8629f100b455a977bff7a0a2bc4b890261a79f68c0d",
+  "tile-r1-c2.png": "61186a344291d0f52181b4c0ba5c436da23a32039bfcb2b88ed4d9bac6ead75e",
+  "tile-r1-c3.png": "8d31df0d692e9780cbf6d854f4a78300ba798d5977c0a31eb6a906d2df4c3b7d",
+  "tile-r2-c1.png": "757def10ff6ccba1dfdbda817fb2161a44aef52dbb1f6963da85714d2b45f71b",
+  "tile-r2-c2.png": "953a51b4addb9dee8365dd5f7fe77286bd6da892d7e2211857f1ec0acabc317a",
+  "tile-r2-c3.png": "a12083fed3c556ef0008a06446edc1de9b4614624975be2363f7e7b0dadcef8c"
+ },
+ "run": {
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "started": "2026-12-03T17:05:19+00:00",
+  "argv": [
+   "claude",
+   "-p",
+   "--model",
+   "claude-opus-5-5",
+   "--effort",
+   "high",
+   "--tools",
+   "Read",
+   "--strict-mcp-config",
+   "--setting-sources",
+   "",
+   "--no-session-persistence",
+   "--output-format",
+   "json"
+  ],
+  "usage": {
+   "input_tokens": 8,
+   "cache_creation_input_tokens": 20783,
+   "cache_read_input_tokens": 41284,
+   "output_tokens": 3447,
+   "output_tokens_details": {
+    "thinking_tokens": 1221
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 20783,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 2339,
+     "cache_read_input_tokens": 20115,
+     "cache_creation_input_tokens": 2338,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 2338
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "num_turns": 9,
+  "source": "headless claude -p, fresh process per sheet, Read tool only"
+ },
+ "problems": [],
+ "record": {
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+   "drawing_number": "1",
+   "title": "WHEEL INNER RIM",
+   "revision": null,
+   "material": "TWILL QUASI-ISOTROPIC WOVEN CARBON FIBER REINFORCED POLYMER",
+   "scale": "1:2.5",
+   "units": "mm",
+   "general_tolerance": "X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125",
+   "sheet": "1/1",
+   "date": null
+  },
+  "dimensions": [
+   {
+    "kind": "linear",
+    "nominal": "330.20",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "354.20",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "9.20",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "150.80",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "5.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "354.20",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "346.20",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "330.20",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "295.31",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "295.31",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "275.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "260.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "6.00",
+    "count": 20,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "4.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "4.20",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "4.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "346.20",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "2.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "4.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "12.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "12.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "16.64",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   }
+  ],
+  "gdt": [],
+  "datums": [],
+  "surface_finish": [],
+  "bom": []
+ },
+ "unscored": [
+  "Hole callout 'Ø6.00 x 20 Thru' in front view: 'Thru' (through-hole) cannot be expressed; '20' labelled as count",
+  "Title-block cell 'SURFACE FINISH 3.2' with no Ra/Rz parameter",
+  "Note 'UNLESS OTHERWISE SPECIFIED DIMENSIONS ARE IN MILLIMETRES'",
+  "Title-block cell 'FIRST ANGLE PROJECTION' with projection symbol",
+  "Title-block size 'A3'",
+  "Scale cell reads '1:2.5 (From parent)'"
+ ],
+ "notes": "Title block scale cell (bottom right) is printed very small and reads '1:2.5 (From parent)'. I recorded only '1:2.5' as the scale. In the front view the callout 'Ø6.00 x 20 Thru' (upper left of the circle) was read as 20 holes of Ø6.00, because the bolt circle shows 20 holes. That is why count is 20. Ø295.31 appears twice in the front view: once as a leader inside the circle (upper middle) and once on the right side. Both are labelled. Date, drawn by, used on, next assy and project fields are covered by black boxes. The ISS. (revision) field is empty."
+}

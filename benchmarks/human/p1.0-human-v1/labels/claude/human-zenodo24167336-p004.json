@@ -1,0 +1,141 @@
+{
+ "sheet_id": "human-zenodo24167336-p004",
+ "labeller": "claude",
+ "model": "claude-opus-5-5",
+ "instructions_sha256": "c7d51a2230180e5ee253ed49700be6520ba07c2b5b9fdd613c28de73f2534913",
+ "images": {
+  "overview.png": "de1c569e277d6d07208b163f8050a6be8908561c943bda69fb1dc2e3dc288687",
+  "tile-r1-c1.png": "c4a4889b9114e003618108268919fd3c3c496f78f7ee8f372f5a0d4051cdd1a2",
+  "tile-r1-c2.png": "941d796981944d244e8d377364725f3be66534ca15db8e14128dbb8f2ab0c664",
+  "tile-r1-c3.png": "19b6cb1443855789804a05a0651ee09ee11de815e65e6b2aa2b80160e766cdea",
+  "tile-r2-c1.png": "cd039b741335a4cad3a0f046535e4cc16e2aa3c043c8a38694b0357b1bcea924",
+  "tile-r2-c2.png": "a5d1258790c34084d08931ab311e515d4a8e0dde2e4acbfad0dec5b5deb60b52",
+  "tile-r2-c3.png": "00d38522a349d3698355add2bf440ec4498aa77a6e9d2508d31479e39cc2d0dd"
+ },
+ "run": {
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "started": "2026-12-03T16:56:10+00:00",
+  "argv": [
+   "claude",
+   "-p",
+   "--model",
+   "claude-opus-5-5",
+   "--effort",
+   "high",
+   "--tools",
+   "Read",
+   "--strict-mcp-config",
+   "--setting-sources",
+   "",
+   "--no-session-persistence",
+   "--output-format",
+   "json"
+  ],
+  "usage": {
+   "input_tokens": 8,
+   "cache_creation_input_tokens": 20392,
+   "cache_read_input_tokens": 31158,
+   "output_tokens": 1727,
+   "output_tokens_details": {
+    "thinking_tokens": 380
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 20392,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1007,
+     "cache_read_input_tokens": 12008,
+     "cache_creation_input_tokens": 10054,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 10054
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "num_turns": 9,
+  "source": "headless claude -p, fresh process per sheet, Read tool only"
+ },
+ "problems": [],
+ "record": {
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+   "drawing_number": "1",
+   "title": null,
+   "revision": null,
+   "material": null,
+   "scale": "1:2",
+   "units": "mm",
+   "general_tolerance": "X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125",
+   "sheet": "1/1",
+   "date": null
+  },
+  "dimensions": [
+   {
+    "kind": "linear",
+    "nominal": "4.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "110.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "82.10",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "4.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "angular",
+    "nominal": "72.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   }
+  ],
+  "gdt": [],
+  "datums": [],
+  "surface_finish": [],
+  "bom": []
+ },
+ "unscored": [
+  "Title-block cell 'SURFACE FINISH 3.2' (value without Ra/Rz parameter)",
+  "Large free-text part name 'Bearing Retaining Ring' printed outside the title block (lower left of sheet)",
+  "Note 'UNLESS OTHERWISE SPECIFIED' and 'THIRD ANGLE PROJECTION' symbol in title block",
+  "Title-block size field 'A3'",
+  "View labels with view scales: 'NE Isometric View (3:2)', 'Side View (3:2)', 'Front View (2:3)'"
+ ],
+ "notes": "The title-block TITLE field shows the unfilled placeholder '< >', so title is null. The part name 'Bearing Retaining Ring' appears only as large text at the lower left. NEXT ASSY shows the placeholder '<Next assembly>'. DATE CREATED, DRAWN BY, USED ON, PROJECT and the logo are hidden by black boxes. The ISS. (revision) cell is empty. The Ø4.50 hole has no count multiplier, although the front view shows 5 holes on a pitch circle with no dimension."
+}

@@ -1,0 +1,229 @@
+{
+ "sheet_id": "human-zenodo24167336-p068",
+ "labeller": "claude",
+ "model": "claude-opus-5-5",
+ "instructions_sha256": "c7d51a2230180e5ee253ed49700be6520ba07c2b5b9fdd613c28de73f2534913",
+ "images": {
+  "overview.png": "9c9a9ce084096a753725f44944266928d175309931d0403006f6d04bdce6b5c3",
+  "tile-r1-c1.png": "0a84e96fbc0a71756099c8fbdb96f025e38326c4169e64385c86c0a9d20d8a35",
+  "tile-r1-c2.png": "148e953cdcabfd1915dc7b36865d8adddb275e5093f15ee3116a403ed681fd2f",
+  "tile-r1-c3.png": "9a013bcc0e95e17a3c1e4a50146c359b27e8bbaee5700fd067706d5c5d0aa9b5",
+  "tile-r2-c1.png": "d207f4349f58e5cf0488fb824820317039c007848bc3027927f338d2ed312d28",
+  "tile-r2-c2.png": "b85388d1fa565a424df20d3a64f586f29b5e41b289807683ac8be28abd727226",
+  "tile-r2-c3.png": "31a27e3f8c48f62f19ce30f0f529785849fc288fc1b971425a6289714e004616"
+ },
+ "run": {
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "started": "2026-12-03T17:06:32+00:00",
+  "argv": [
+   "claude",
+   "-p",
+   "--model",
+   "claude-opus-5-5",
+   "--effort",
+   "high",
+   "--tools",
+   "Read",
+   "--strict-mcp-config",
+   "--setting-sources",
+   "",
+   "--no-session-persistence",
+   "--output-format",
+   "json"
+  ],
+  "usage": {
+   "input_tokens": 8,
+   "cache_creation_input_tokens": 20504,
+   "cache_read_input_tokens": 41368,
+   "output_tokens": 2579,
+   "output_tokens_details": {
+    "thinking_tokens": 720
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 20504,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1750,
+     "cache_read_input_tokens": 20188,
+     "cache_creation_input_tokens": 1986,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 1986
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "num_turns": 9,
+  "source": "headless claude -p, fresh process per sheet, Read tool only"
+ },
+ "problems": [],
+ "record": {
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+   "drawing_number": "4",
+   "title": "Outer Brake Rotor",
+   "revision": null,
+   "material": "300M (high carbon) steel",
+   "scale": "1:2",
+   "units": "mm",
+   "general_tolerance": "X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125",
+   "sheet": null,
+   "date": null
+  },
+  "dimensions": [
+   {
+    "kind": "diameter",
+    "nominal": "233.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "75.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "75.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "9.24",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "85.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "7.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "15.10",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "30.64",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "29.64",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "0.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "36.27",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "35.27",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "4.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   }
+  ],
+  "gdt": [
+   {
+    "characteristic": "perpendicularity",
+    "tolerance": "0",
+    "diameter_zone": true,
+    "material_condition": "M",
+    "datums": [
+     "A"
+    ]
+   },
+   {
+    "characteristic": "position",
+    "tolerance": "0.01",
+    "diameter_zone": true,
+    "material_condition": "M",
+    "datums": [
+     "B"
+    ]
+   }
+  ],
+  "datums": [
+   "A",
+   "B"
+  ],
+  "surface_finish": [],
+  "bom": []
+ },
+ "unscored": [
+  "Title-block cell 'SURFACE FINISH 3.2' with no Ra/Rz parameter",
+  "Note: 'Material: Low alloy steel, 300M (high carbon), quenched and tempered'",
+  "Note: 'Brake Rotor Manufactured by CNC milling. machined to CAD data following tolerances in the table U.O.S'",
+  "Note: 'Design of groove is mirrored at rear.'",
+  "Note: 'Depth of grooves: 0.3mm'",
+  "Title block: 'UNLESS OTHERWISE SPECIFIED' and third angle projection symbol",
+  "Detail view label 'Detailed View: A (1:1)' and detail circle A on the front view"
+ ],
+ "notes": "Title-block fields DRAWN BY, CHECKED BY, PROJECT - Group No, DATE CREATED and the logo are hidden by black boxes, so date is null. The VERSION cell is empty, so revision is null. Material is taken from the title block; the general note gives a longer wording (\"Low alloy steel, 300M (high carbon), quenched and tempered\"). The perpendicularity frame next to the side view (top right) reads 'Ø0 Ⓜ A', so the tolerance value is 0."
+}

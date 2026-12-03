@@ -1,0 +1,246 @@
+{
+ "sheet_id": "human-zenodo24167336-p067",
+ "labeller": "claude",
+ "model": "claude-opus-5-5",
+ "instructions_sha256": "c7d51a2230180e5ee253ed49700be6520ba07c2b5b9fdd613c28de73f2534913",
+ "images": {
+  "overview.png": "eb782d29bf1e41aef7e4b4049fdd6a75cfbafa0f83daed64a5d5ead431b71be9",
+  "tile-r1-c1.png": "8b83edb46b3da6aef71b571a17f51d5f0332b14a8950dcea23fc1a61df5ae42c",
+  "tile-r1-c2.png": "4a3e90cb08d6297a68d7c808f9546939c1e87b51985352a8b27229d384207acc",
+  "tile-r1-c3.png": "51ec60c87028e2005a75f07406f1dc493d43196bf36a67b5041d660b9ab2e551",
+  "tile-r2-c1.png": "cc7985afa28c49f9a2b40b03580402065604d92d9e649bb5e314b1a0dab44408",
+  "tile-r2-c2.png": "61f0e062b2ded083318f5ddfe5a76754e0f6d3126a9f09c7ae1a4c293ee5a9c2",
+  "tile-r2-c3.png": "9fe16afe33ccbd4f3732160f46c0050f1dacb4591643a05c013389db585d291d"
+ },
+ "run": {
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "started": "2026-12-03T17:06:28+00:00",
+  "argv": [
+   "claude",
+   "-p",
+   "--model",
+   "claude-opus-5-5",
+   "--effort",
+   "high",
+   "--tools",
+   "Read",
+   "--strict-mcp-config",
+   "--setting-sources",
+   "",
+   "--no-session-persistence",
+   "--output-format",
+   "json"
+  ],
+  "usage": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 20425,
+   "cache_read_input_tokens": 21171,
+   "output_tokens": 2545,
+   "output_tokens_details": {
+    "thinking_tokens": 539
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 20425,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1809,
+     "cache_read_input_tokens": 12014,
+     "cache_creation_input_tokens": 10081,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 10081
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "num_turns": 9,
+  "source": "headless claude -p, fresh process per sheet, Read tool only"
+ },
+ "problems": [],
+ "record": {
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+   "drawing_number": "3",
+   "title": "Wet tyre drawing",
+   "revision": null,
+   "material": null,
+   "scale": "1:3",
+   "units": "mm",
+   "general_tolerance": "X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125",
+   "sheet": null,
+   "date": null
+  },
+  "dimensions": [
+   {
+    "kind": "diameter",
+    "nominal": "360.67",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "330.0",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "162",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "19",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "4",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "56",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "25",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "8",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "32",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "162",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "183",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "508.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "5.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "4.16",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "8.32",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "3.79",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "6.23",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "4.29",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   }
+  ],
+  "gdt": [],
+  "datums": [],
+  "surface_finish": [],
+  "bom": []
+ },
+ "unscored": [
+  "Title-block cell 'SURFACE FINISH 3.2' (value without Ra/Rz parameter)",
+  "Alternate inch value '[20.0in]' printed with the 508.00 wheel diameter dimension",
+  "Notes: 'TYPE 3 TYRE - MASS: 5.202kg'; 'DIMENSIONS MET CRITERIA WHERE APPLICABLE - TREAD WAS ADJUSTED TO FIT SECTION WIDTH WHILST MAINTAINING DESIGN'",
+  "Feature labels: TREAD WIDTH, SECTION WIDTH, WHEEL DIAMETER, CIRCUMFERENTIAL GROOVE, LATERAL GROOVE, TREAD PATTERN",
+  "Third angle projection symbol",
+  "Title block field 'PROJECT - Group No' (value blacked out)"
+ ],
+ "notes": "The 5.00 dimension in detail C (zone D6) and the 4.29 dimension in detail D (zone D7) each have a second short extension-line pair near the groove top. I found no separate value for either, so each is labelled as one dimension. The 4.29 text is rotated; I read it as 4.29. The VERSION cell in the title block (zone F8) is empty, so revision is null. Material, date created and drawn/checked by are blacked out, so they are null."
+}

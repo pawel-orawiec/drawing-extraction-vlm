@@ -416,3 +416,9 @@ on a random sample.
   by `x <number>` (meant to stop `M4` matching `M4x0.7`), and here that
   number is the thread depth. This is a quirk.
   The remaining 57 sheets start.
+- 2026-12-03 result: the `test` labelling run finished 47 of 60 sheets,
+  each with both labels A and B; 16 sheets have no valid label A. Label A
+  (`claude -p`) failed with an empty error from about 17:56 onwards,
+  most likely the Claude usage limit; one answer was not JSON. Label B
+  ran only where label A existed. The run is paused: a usage limit is on
+  the Plan Brief's stop-and-ask list.

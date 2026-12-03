@@ -1,0 +1,344 @@
+{
+ "sheet_id": "human-zenodo24167336-p045",
+ "labeller": "gpt",
+ "model": "gpt-6.2-sol",
+ "instructions_sha256": "c7d51a2230180e5ee253ed49700be6520ba07c2b5b9fdd613c28de73f2534913",
+ "images": {
+  "overview.png": "e7f7a23db3df6dee4d9d78bd2728aac55358a9e56ed528f3bb21af0f875543e6",
+  "tile-r1-c1.png": "908e2fb17cf001e6d8c1226a18730a28734db20fc5be38acdd61d0042550025a",
+  "tile-r1-c2.png": "bf41eea45a1fea80f6734e8f017bd21028b146d3e3c7e56caac0fdb38f482baf",
+  "tile-r1-c3.png": "9fb77f6af5ce09c179922a8633a75ea363c19f652c77e1cfd68ee843f04a9d9c",
+  "tile-r2-c1.png": "ee57c6cbbca0ec21ab1bc3ce3ff3cca9bd63db5fd19937c5618aa40a381023fc",
+  "tile-r2-c2.png": "a62f2322d96b1d2463fec5d85b4c099dd324262e53a65eb7ac006faa5de1921e",
+  "tile-r2-c3.png": "4c16175c978e507b17f1bd8673296b421168fd97f07107d2caca85417187ab59"
+ },
+ "run": {
+  "tool": "codex-cli 0.172.0",
+  "effort": "high",
+  "sandbox": "read-only, empty working directory",
+  "commands_run": 0,
+  "started": "2026-12-03T17:03:07+00:00",
+  "argv": [
+   "codex",
+   "exec",
+   "-m",
+   "gpt-6.2-sol",
+   "-c",
+   "model_reasoning_effort=\"high\"",
+   "-s",
+   "read-only",
+   "-C",
+   "<workdir>",
+   "--skip-git-repo-check",
+   "--ephemeral",
+   "--json",
+   "-o",
+   "<workdir>/answer.txt",
+   "-i",
+   "build/labelling/human-zenodo24167336-p045/overview.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p045/tile-r1-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p045/tile-r1-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p045/tile-r1-c3.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p045/tile-r2-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p045/tile-r2-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p045/tile-r2-c3.png"
+  ]
+ },
+ "problems": [],
+ "record": {
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+   "drawing_number": "1",
+   "title": "CVJ Adaptor",
+   "revision": "1",
+   "material": null,
+   "scale": "1:2",
+   "units": "mm",
+   "general_tolerance": "X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125",
+   "sheet": "1/1",
+   "date": null
+  },
+  "dimensions": [
+   {
+    "kind": "radius",
+    "nominal": "20.55",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "2.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "3.93",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "8.53",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "13.59",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "21.10",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "43.70",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "67.99",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "55.72",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "35.95",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "thread",
+    "nominal": "12",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": "M12x1.75 6H",
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "43.93",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "1.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "0.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "1.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "0.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "0.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "12.78",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "43.70",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "96.24",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "101.60",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "101.60",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "93.74",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "96.24",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "thread",
+    "nominal": "8",
+    "count": 6,
+    "tolerance": null,
+    "thread_designation": "M8x1.25 6H",
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "26.49",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "6.3",
+    "count": 6,
+    "tolerance": {
+     "type": "limits",
+     "max": "6.322",
+     "min": "6.300"
+    },
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "2.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "2.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "25.32",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "13.51",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "7.02",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   }
+  ],
+  "gdt": [],
+  "datums": [],
+  "surface_finish": [],
+  "bom": []
+ },
+ "unscored": [
+  "H8 fit designation printed alongside the 6.322 and 6.300 limits for the six holes.",
+  "SURFACE FINISH 3.2.",
+  "FIRST ANGLE PROJECTION note and symbol.",
+  "A section arrows and A-A (1:2) section label.",
+  "C detail marker and C (1:1) detail label.",
+  "Title-block fields NEXT ASSY N/A and SIZE A3.",
+  "Sheet border grid references 1–8 and A–F."
+ ],
+ "notes": ""
+}

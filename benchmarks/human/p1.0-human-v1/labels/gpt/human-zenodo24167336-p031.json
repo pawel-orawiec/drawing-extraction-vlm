@@ -1,0 +1,385 @@
+{
+ "sheet_id": "human-zenodo24167336-p031",
+ "labeller": "gpt",
+ "model": "gpt-6.2-sol",
+ "instructions_sha256": "c7d51a2230180e5ee253ed49700be6520ba07c2b5b9fdd613c28de73f2534913",
+ "images": {
+  "overview.png": "1b1e4d65aa9df0d4455a7d06a6e96a75d76f6f747497f0c8ff5451fa1b19efef",
+  "tile-r1-c1.png": "6a92c863f04d1ea3bab084139dbc82fafd745f3e524637fcd4c8946c981679c2",
+  "tile-r1-c2.png": "3ed2d2fdba07c927ebff8b4dbcce80e23601db7e464b4512842a4655900161d9",
+  "tile-r1-c3.png": "b1bcaa5732c12a9452a23bd5bd837857e21c84f06a74f171396dcc1269a8b3c0",
+  "tile-r2-c1.png": "1627bf3742f86c6d954bbb82563989479243a0367e3ce3fbada2ef87aab0bcf1",
+  "tile-r2-c2.png": "b0c484632255b5c8e951e6412929eab5e4e9260a0f31c95cd357fe9d6b252d29",
+  "tile-r2-c3.png": "63fbdb509f187705db74e9845c0c5d47a1c7e72cc6c2c8fd6a514d64f55e8b2d"
+ },
+ "run": {
+  "tool": "codex-cli 0.172.0",
+  "effort": "high",
+  "sandbox": "read-only, empty working directory",
+  "commands_run": 0,
+  "started": "2026-12-03T16:59:58+00:00",
+  "argv": [
+   "codex",
+   "exec",
+   "-m",
+   "gpt-6.2-sol",
+   "-c",
+   "model_reasoning_effort=\"high\"",
+   "-s",
+   "read-only",
+   "-C",
+   "<workdir>",
+   "--skip-git-repo-check",
+   "--ephemeral",
+   "--json",
+   "-o",
+   "<workdir>/answer.txt",
+   "-i",
+   "build/labelling/human-zenodo24167336-p031/overview.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p031/tile-r1-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p031/tile-r1-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p031/tile-r1-c3.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p031/tile-r2-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p031/tile-r2-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p031/tile-r2-c3.png"
+  ]
+ },
+ "problems": [],
+ "record": {
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+   "drawing_number": "1",
+   "title": "Hub",
+   "revision": null,
+   "material": "AISI 1040 Normalised",
+   "scale": "1:2",
+   "units": "mm",
+   "general_tolerance": "X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125",
+   "sheet": "1/1",
+   "date": null
+  },
+  "dimensions": [
+   {
+    "kind": "thread",
+    "nominal": "39",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": "M39x2 6g",
+    "angle": null
+   },
+   {
+    "kind": "thread",
+    "nominal": "30",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": "M30x2 6H",
+    "angle": null
+   },
+   {
+    "kind": "thread",
+    "nominal": "10",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": "M10x1.5 6H",
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "58.45",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "39.04",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "25.02",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "124.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "20.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "16.54",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "2.32",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "thread",
+    "nominal": "10",
+    "count": 6,
+    "tolerance": null,
+    "thread_designation": "M10x1.5 6H",
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "5.09",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "88.58",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "83.90",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "80.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "75.98",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "60.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "angular",
+    "nominal": "60.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "15.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "50.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "48.90",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "1.10",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "19.75",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "17.25",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "0.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "6.00",
+    "count": 4,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "55.54",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "16.79",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "14.04",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "9.04",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "0.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "50.00",
+    "count": 1,
+    "tolerance": {
+     "type": "fit",
+     "designation": "P7"
+    },
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "thread",
+    "nominal": "10",
+    "count": 6,
+    "tolerance": null,
+    "thread_designation": "M10x1.5 6H",
+    "angle": null
+   },
+   {
+    "kind": "thread",
+    "nominal": "10",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": "M10x1.5 6H",
+    "angle": null
+   },
+   {
+    "kind": "thread",
+    "nominal": "30",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": "M30x2 6H",
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "29.62",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   }
+  ],
+  "gdt": [],
+  "datums": [],
+  "surface_finish": [
+   {
+    "parameter": "Ra",
+    "value": "0.74",
+    "count": 1
+   }
+  ],
+  "bom": []
+ },
+ "unscored": [
+  "Thread length suffix x 35.00 on M39x2 6g.",
+  "Suffix x 35.00/137.00 on the central M10x1.5 6H callout in the upper orthographic view.",
+  "Depth symbol beside 20.00.",
+  "Depth symbol beside 15.00.",
+  "Depth suffix x 30.00 on the 4x Ø6.00 hole callout.",
+  "Suffix x 35.00/137.00 on the central M10x1.5 6H callout in the circular view.",
+  "Manufacture: Lathe and Mill.",
+  "THIRD ANGLE PROJECTION label and symbol.",
+  "Small V-shaped mark and short horizontal line above the projection label.",
+  "Title-block SURFACE FINISH 3.2 without an Ra or Rz parameter.",
+  "Title-block sheet size A3."
+ ],
+ "notes": "The small mark above the projection label appears V-shaped, but its meaning is unclear."
+}

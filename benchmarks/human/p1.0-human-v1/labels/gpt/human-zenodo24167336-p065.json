@@ -1,0 +1,220 @@
+{
+ "sheet_id": "human-zenodo24167336-p065",
+ "labeller": "gpt",
+ "model": "gpt-6.2-sol",
+ "instructions_sha256": "c7d51a2230180e5ee253ed49700be6520ba07c2b5b9fdd613c28de73f2534913",
+ "images": {
+  "overview.png": "6cfc53cfc17792f957c8fbdb37ea727b94ef378b8f343b322d956031fba21474",
+  "tile-r1-c1.png": "aa236c9eb3798dd43f3ea120e22b1c0d4d199a678ca57df86f5dd1673dbadbfd",
+  "tile-r1-c2.png": "618cccbc0d3560578ad67ae7303d54a0ba5d5658b7aaa011b9fbddb38a32c7f3",
+  "tile-r1-c3.png": "588e5d289d634bd2995cfd33c885e925b3ebe6e17da5d269c0e5ba3cd7b3b2ac",
+  "tile-r2-c1.png": "0aec77814dba220aa8911441f24bac9d1c11ba401870d7c6740e0ed240a8c564",
+  "tile-r2-c2.png": "a5ebf901531ed5daf828d00043c964cb3a099f43520cfe152c905211cee0ec07",
+  "tile-r2-c3.png": "dd0731cc0992c1372922cde78c8fbe075c9071571695c925ca48baf6feb948ea"
+ },
+ "run": {
+  "tool": "codex-cli 0.172.0",
+  "effort": "high",
+  "sandbox": "read-only, empty working directory",
+  "commands_run": 0,
+  "started": "2026-12-03T17:06:01+00:00",
+  "argv": [
+   "codex",
+   "exec",
+   "-m",
+   "gpt-6.2-sol",
+   "-c",
+   "model_reasoning_effort=\"high\"",
+   "-s",
+   "read-only",
+   "-C",
+   "<workdir>",
+   "--skip-git-repo-check",
+   "--ephemeral",
+   "--json",
+   "-o",
+   "<workdir>/answer.txt",
+   "-i",
+   "build/labelling/human-zenodo24167336-p065/overview.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p065/tile-r1-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p065/tile-r1-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p065/tile-r1-c3.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p065/tile-r2-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p065/tile-r2-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p065/tile-r2-c3.png"
+  ]
+ },
+ "problems": [],
+ "record": {
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+   "drawing_number": "1",
+   "title": "WHEEL SIDE SEAL RETAINER",
+   "revision": null,
+   "material": "ALUMINIUM 7075",
+   "scale": "1:2",
+   "units": "mm",
+   "general_tolerance": "X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125",
+   "sheet": "1/1",
+   "date": null
+  },
+  "dimensions": [
+   {
+    "kind": "linear",
+    "nominal": "9.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "3.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "2.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "47.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "60.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "3.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "60.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "5.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "110.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "84.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "7.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "2.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "2.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "1.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "9.01",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   }
+  ],
+  "gdt": [],
+  "datums": [],
+  "surface_finish": [],
+  "bom": [
+   {
+    "item": "1",
+    "part_number": "Wheel side face plate",
+    "description": null,
+    "quantity": 1,
+    "material": "Aluminum 7075"
+   },
+   {
+    "item": "2",
+    "part_number": "Wheel side seal retainer",
+    "description": null,
+    "quantity": 1,
+    "material": "Aluminum 7075"
+   }
+  ]
+ },
+ "unscored": [
+  "Sheet heading WHEEL SIDE SHAFT SEAL RETAINER DRAWING",
+  "View labels RIGHT VIEW, FRONT VIEW, and ISOMETRIC VIEW",
+  "View label CROSS-SECTION VIEW A-A (1:1), with A cutting-plane markers in the front view",
+  "Cross-section item balloons 1 and 2",
+  "Title-block SURFACE FINISH 3.2 with no Ra or Rz parameter",
+  "FIRST ANGLE PROJECTION note and symbol",
+  "Title-block sheet size A3",
+  "Sheet border zones 1–8 and A–F"
+ ],
+ "notes": ""
+}

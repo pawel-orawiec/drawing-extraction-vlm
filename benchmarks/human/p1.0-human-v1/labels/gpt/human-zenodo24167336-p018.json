@@ -1,0 +1,275 @@
+{
+ "sheet_id": "human-zenodo24167336-p018",
+ "labeller": "gpt",
+ "model": "gpt-6.2-sol",
+ "instructions_sha256": "c7d51a2230180e5ee253ed49700be6520ba07c2b5b9fdd613c28de73f2534913",
+ "images": {
+  "overview.png": "b3940049090c51d958852852a6b20c3995dca36a03299592b98cba06012508aa",
+  "tile-r1-c1.png": "8d2e73f09533033b8d3d269eadc4c49a1c5b86639c3e9a4fa32c204bcfd03f20",
+  "tile-r1-c2.png": "dd011e2739e4198aef65fdca711f469aff48f49f17b385492fc324a2f161e0a4",
+  "tile-r1-c3.png": "1a93abd2e43b1826e292ab0a98655842866181e9e91c2e3d5629abe417d4ec53",
+  "tile-r2-c1.png": "d465944885fa71906c734fd9e41ce8d198b2f4af75e1d54d596bee90f18a2160",
+  "tile-r2-c2.png": "37d9ac255f8437542f42be11f6b4ff211e2751104a246ca4160b24bf637cf9c5",
+  "tile-r2-c3.png": "dd4def21bd9f2e253eb3a5939976115aa2f8801201bf868eebc2cdcc0fb631cf"
+ },
+ "run": {
+  "tool": "codex-cli 0.172.0",
+  "effort": "high",
+  "sandbox": "read-only, empty working directory",
+  "commands_run": 0,
+  "started": "2026-12-03T16:57:39+00:00",
+  "argv": [
+   "codex",
+   "exec",
+   "-m",
+   "gpt-6.2-sol",
+   "-c",
+   "model_reasoning_effort=\"high\"",
+   "-s",
+   "read-only",
+   "-C",
+   "<workdir>",
+   "--skip-git-repo-check",
+   "--ephemeral",
+   "--json",
+   "-o",
+   "<workdir>/answer.txt",
+   "-i",
+   "build/labelling/human-zenodo24167336-p018/overview.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p018/tile-r1-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p018/tile-r1-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p018/tile-r1-c3.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p018/tile-r2-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p018/tile-r2-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p018/tile-r2-c3.png"
+  ]
+ },
+ "problems": [],
+ "record": {
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+   "drawing_number": "1",
+   "title": "CV Adapter",
+   "revision": null,
+   "material": null,
+   "scale": "1",
+   "units": "mm",
+   "general_tolerance": "X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125",
+   "sheet": "1/1",
+   "date": null
+  },
+  "dimensions": [
+   {
+    "kind": "radius",
+    "nominal": "4.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "18.91",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "35.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "49.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "4.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "4.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "4.20",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "4.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "106.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "104.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "7.70",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "46.36",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "51.57",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "34.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "20.10",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "45.93",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "49.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "8.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "20.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "34.64",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "5.69",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "thread",
+    "nominal": "10",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": "M10x1.5 6H",
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "8.37",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "6.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   }
+  ],
+  "gdt": [],
+  "datums": [],
+  "surface_finish": [],
+  "bom": []
+ },
+ "unscored": [
+  "Section label A-A (1) and corresponding cutting-plane labels A.",
+  "Thread depth suffix x10.00 in the callout M10x1.5 6Hx10.00.",
+  "Assembly view note CV Adapter in assembly (Scale 1:2).",
+  "THIRD ANGLE PROJECTION note and symbol.",
+  "Title-block SURFACE FINISH 3.2 without an Ra or Rz parameter.",
+  "Title-block sheet size A3."
+ ],
+ "notes": ""
+}

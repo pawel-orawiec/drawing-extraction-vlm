@@ -1,0 +1,211 @@
+{
+ "sheet_id": "human-zenodo24167336-p053",
+ "labeller": "gpt",
+ "model": "gpt-6.2-sol",
+ "instructions_sha256": "c7d51a2230180e5ee253ed49700be6520ba07c2b5b9fdd613c28de73f2534913",
+ "images": {
+  "overview.png": "1956ecd01f67a9db474ffa2408935d65aa3e4ecdb52a6b03844dcdb06f51824a",
+  "tile-r1-c1.png": "5cb688e7a700cafe9bd3f329ea415b9ce6889144875df043a75c5da7a5b8989d",
+  "tile-r1-c2.png": "bdc25377e4cc8a7867acddd39b2ab5b6316f586dec309865447b435b91fe070e",
+  "tile-r1-c3.png": "b2ce80df8ec0412a7fa2f43d2ca192d621eecac94941709b6584ac38cf704ae3",
+  "tile-r2-c1.png": "9bca9d89ec0b43163cf8aa8eb232843b1f783ff6cc082ce42713310a5fcf82f7",
+  "tile-r2-c2.png": "8bfc6185eb4f925a10f729118fd89cdeac56838f412bd35af6706c673510a2e4",
+  "tile-r2-c3.png": "d9cca05e9fbf04d30df22e087f6f30bfcf67f887e9e2116cc84f9775fffc8b06"
+ },
+ "run": {
+  "tool": "codex-cli 0.172.0",
+  "effort": "high",
+  "sandbox": "read-only, empty working directory",
+  "commands_run": 0,
+  "started": "2026-12-03T17:04:04+00:00",
+  "argv": [
+   "codex",
+   "exec",
+   "-m",
+   "gpt-6.2-sol",
+   "-c",
+   "model_reasoning_effort=\"high\"",
+   "-s",
+   "read-only",
+   "-C",
+   "<workdir>",
+   "--skip-git-repo-check",
+   "--ephemeral",
+   "--json",
+   "-o",
+   "<workdir>/answer.txt",
+   "-i",
+   "build/labelling/human-zenodo24167336-p053/overview.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p053/tile-r1-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p053/tile-r1-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p053/tile-r1-c3.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p053/tile-r2-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p053/tile-r2-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p053/tile-r2-c3.png"
+  ]
+ },
+ "problems": [],
+ "record": {
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+   "drawing_number": "1",
+   "title": "BRAKE BOBBIN",
+   "revision": null,
+   "material": "TITANIUM, ALPHA-BETA ALLOY, Ti-6Al-4V",
+   "scale": "5:1",
+   "units": "mm",
+   "general_tolerance": "X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125",
+   "sheet": "1/1",
+   "date": null
+  },
+  "dimensions": [
+   {
+    "kind": "linear",
+    "nominal": "8.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "6.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "2.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "1.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "angular",
+    "nominal": "90.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "0.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "0.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "7.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "14.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "5.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "10.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "9.80",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "8.40",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "angular",
+    "nominal": "90.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "angular",
+    "nominal": "90.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "14.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   }
+  ],
+  "gdt": [],
+  "datums": [],
+  "surface_finish": [],
+  "bom": []
+ },
+ "unscored": [
+  "Sheet heading BOBBIN DRAWING",
+  "View labels RIGHT VIEW, FRONT VIEW, ISOMETRIC VIEW and TOP VIEW",
+  "FIRST ANGLE PROJECTION note and symbol",
+  "Title-block sheet size A3",
+  "Title-block SURFACE FINISH 3.2 without a roughness parameter",
+  "Sheet border zone labels 1–8 and A–F"
+ ],
+ "notes": ""
+}

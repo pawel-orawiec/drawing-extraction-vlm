@@ -1,0 +1,264 @@
+{
+ "sheet_id": "human-zenodo24167336-p026",
+ "labeller": "gpt",
+ "model": "gpt-6.2-sol",
+ "instructions_sha256": "c7d51a2230180e5ee253ed49700be6520ba07c2b5b9fdd613c28de73f2534913",
+ "images": {
+  "overview.png": "d80c393d4b8d9bf839f5313da4340daefde168b7129e2c7e0f0dc0663552d6c4",
+  "tile-r1-c1.png": "f065a2fd51e4fd10087674dee727409a7fda73e37504707df6bebe5caeb0216b",
+  "tile-r1-c2.png": "36b09b1b6d6eb94aa7fbd0af34492beb5a6911a6cb98214e7872a6de8d9db180",
+  "tile-r1-c3.png": "d7d382b5683ae9a7d2a78c44bdd22b6050661c82777d24635bb01067acdce1e0",
+  "tile-r2-c1.png": "b93a2b0db5cea5b0d0dba86d3576c9b390943503be250a289257d076973e944e",
+  "tile-r2-c2.png": "26d4c556297009316203c96aa51f8f406626a724128590e900a57a19f4c3579f",
+  "tile-r2-c3.png": "864e47da8dbbbcf0a49d4ce7003d6034a5d8f99deb3c0c81ce414a4b1d4edc4d"
+ },
+ "run": {
+  "tool": "codex-cli 0.172.0",
+  "effort": "high",
+  "sandbox": "read-only, empty working directory",
+  "commands_run": 0,
+  "started": "2026-12-03T16:59:37+00:00",
+  "argv": [
+   "codex",
+   "exec",
+   "-m",
+   "gpt-6.2-sol",
+   "-c",
+   "model_reasoning_effort=\"high\"",
+   "-s",
+   "read-only",
+   "-C",
+   "<workdir>",
+   "--skip-git-repo-check",
+   "--ephemeral",
+   "--json",
+   "-o",
+   "<workdir>/answer.txt",
+   "-i",
+   "build/labelling/human-zenodo24167336-p026/overview.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p026/tile-r1-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p026/tile-r1-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p026/tile-r1-c3.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p026/tile-r2-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p026/tile-r2-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p026/tile-r2-c3.png"
+  ]
+ },
+ "problems": [],
+ "record": {
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+   "drawing_number": "1",
+   "title": "BOTTOM WISHBONE",
+   "revision": null,
+   "material": null,
+   "scale": "1:5",
+   "units": "mm",
+   "general_tolerance": "X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125",
+   "sheet": "1/1",
+   "date": null
+  },
+  "dimensions": [
+   {
+    "kind": "thread",
+    "nominal": "8",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": "M8x1 6H",
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "12",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "2.0",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "18",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "thread",
+    "nominal": "8",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": "M8x1 6H",
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "297.8",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "294.9",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "167.7",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "94.7",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "34.0",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "16.0",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "10.0",
+    "count": 1,
+    "tolerance": {
+     "type": "deviation",
+     "upper": "0.5",
+     "lower": "0.0"
+    },
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "angular",
+    "nominal": "50.5",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "18.0",
+    "count": 1,
+    "tolerance": {
+     "type": "deviation",
+     "upper": "0.5",
+     "lower": "0.0"
+    },
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "28.0",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "26.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "22.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "2.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "3.20",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "13.70",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   }
+  ],
+  "gdt": [],
+  "datums": [
+   "A",
+   "B"
+  ],
+  "surface_finish": [],
+  "bom": []
+ },
+ "unscored": [
+  "Depth symbol and value 25 in the left M8x1 6H callout in section A-A",
+  "Depth symbol and value 25 in the right M8x1 6H callout in section A-A",
+  "TUBE and WALL descriptors in the Ø12 TUBE, 2.0 WALL callout",
+  "ROD descriptor in the Ø18 ROD callout",
+  "TURNING note at the upper left end of the right-hand view",
+  "TURNING note at the upper right end of the right-hand view",
+  "WELD note at the upper right joint",
+  "WELD note at the lower junction",
+  "Section A-A label and scale (1:3), with A cutting-plane indicators",
+  "Detail B label and scale (3:2), with circled B reference",
+  "ISOMETRIC VIEW label and scale (1:5)",
+  "FIRST ANGLE PROJECTION note and symbol",
+  "SURFACE FINISH 3.2 without an Ra or Rz parameter",
+  "Title-block sheet size A3",
+  "Sheet border zone labels 1–8 and A–F",
+  "Small mark and short horizontal line above the FIRST ANGLE PROJECTION note"
+ ],
+ "notes": "The small mark above FIRST ANGLE PROJECTION in the lower title block is unclear."
+}

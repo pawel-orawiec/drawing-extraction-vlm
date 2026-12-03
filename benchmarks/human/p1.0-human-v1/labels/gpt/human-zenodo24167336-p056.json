@@ -1,0 +1,281 @@
+{
+ "sheet_id": "human-zenodo24167336-p056",
+ "labeller": "gpt",
+ "model": "gpt-6.2-sol",
+ "instructions_sha256": "c7d51a2230180e5ee253ed49700be6520ba07c2b5b9fdd613c28de73f2534913",
+ "images": {
+  "overview.png": "3834067ae0dabc62a6c0c5ac11b5c3bc4d7425d891cb988cad04a35f51b43347",
+  "tile-r1-c1.png": "a05f9e1b0310362b8bd59f10bbf07cea5df51aa0f193df464531f2ca24ddfc7f",
+  "tile-r1-c2.png": "db8e74b3ca9d4e2fd8f61e515d4937577de46822c1ad2672905b265519e74ccf",
+  "tile-r1-c3.png": "fed3401d7b8a1a3da5cc979373fcedbfc5a2a8e2e68811468b6744f8711ee900",
+  "tile-r2-c1.png": "e811c8a84bb609a1e001fd569a9d4626de1e126768acc9fde39d491bcf5d054f",
+  "tile-r2-c2.png": "be0ad16c4141bbe27f6f1222997da0a8940ba467642537f3a06ecb9cb9e85d98",
+  "tile-r2-c3.png": "07b0c0484237763ca2741cd8ceefff4af4ea6a6153f449f177d98c7fa7c0681d"
+ },
+ "run": {
+  "tool": "codex-cli 0.172.0",
+  "effort": "high",
+  "sandbox": "read-only, empty working directory",
+  "commands_run": 0,
+  "started": "2026-12-03T17:04:37+00:00",
+  "argv": [
+   "codex",
+   "exec",
+   "-m",
+   "gpt-6.2-sol",
+   "-c",
+   "model_reasoning_effort=\"high\"",
+   "-s",
+   "read-only",
+   "-C",
+   "<workdir>",
+   "--skip-git-repo-check",
+   "--ephemeral",
+   "--json",
+   "-o",
+   "<workdir>/answer.txt",
+   "-i",
+   "build/labelling/human-zenodo24167336-p056/overview.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p056/tile-r1-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p056/tile-r1-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p056/tile-r1-c3.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p056/tile-r2-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p056/tile-r2-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p056/tile-r2-c3.png"
+  ]
+ },
+ "problems": [],
+ "record": {
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+   "drawing_number": "1",
+   "title": "CV JOINT ADAPTER",
+   "revision": null,
+   "material": "TITANIUM, ALPHA-BETA ALLOY, Ti-6Al-4V",
+   "scale": "1:1",
+   "units": "mm",
+   "general_tolerance": "X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125",
+   "sheet": "1/1",
+   "date": null
+  },
+  "dimensions": [
+   {
+    "kind": "diameter",
+    "nominal": "70.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "96.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "92.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "66.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "12.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "5.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "angular",
+    "nominal": "45.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "thread",
+    "nominal": "10",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": "M10x1.5 6H",
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "85.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "thread",
+    "nominal": "8",
+    "count": 6,
+    "tolerance": null,
+    "thread_designation": "M8x1.25 6H",
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "10.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "46.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "51.01",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "96.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "92.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "26.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "angular",
+    "nominal": "90.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "15.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "angular",
+    "nominal": "90.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "10.00",
+    "count": 1,
+    "tolerance": {
+     "type": "fit",
+     "designation": "H7"
+    },
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "5.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "5.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "60.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "75.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   }
+  ],
+  "gdt": [],
+  "datums": [
+   "A"
+  ],
+  "surface_finish": [],
+  "bom": []
+ },
+ "unscored": [
+  "The front-view callout 6x M8x1.25 6H x 12.00 includes a thread depth of 12.00.",
+  "Title-block SURFACE FINISH 3.2 has no Ra or Rz parameter.",
+  "FIRST ANGLE PROJECTION note and symbol.",
+  "Title-block sheet size A3.",
+  "Sheet heading CV JOINT ADAPTER DRAWING.",
+  "View labels SIDE VIEW, FRONT VIEW, ISOMETRIC VIEW and SECTION VIEW A-A (1:1), with A-A cutting-plane labels.",
+  "Sheet border grid labels 1–8 and A–F."
+ ],
+ "notes": ""
+}

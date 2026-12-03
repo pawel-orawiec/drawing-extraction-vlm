@@ -1,0 +1,239 @@
+{
+ "sheet_id": "human-zenodo24167336-p065",
+ "labeller": "claude",
+ "model": "claude-opus-5-5",
+ "instructions_sha256": "c7d51a2230180e5ee253ed49700be6520ba07c2b5b9fdd613c28de73f2534913",
+ "images": {
+  "overview.png": "6cfc53cfc17792f957c8fbdb37ea727b94ef378b8f343b322d956031fba21474",
+  "tile-r1-c1.png": "aa236c9eb3798dd43f3ea120e22b1c0d4d199a678ca57df86f5dd1673dbadbfd",
+  "tile-r1-c2.png": "618cccbc0d3560578ad67ae7303d54a0ba5d5658b7aaa011b9fbddb38a32c7f3",
+  "tile-r1-c3.png": "588e5d289d634bd2995cfd33c885e925b3ebe6e17da5d269c0e5ba3cd7b3b2ac",
+  "tile-r2-c1.png": "0aec77814dba220aa8911441f24bac9d1c11ba401870d7c6740e0ed240a8c564",
+  "tile-r2-c2.png": "a5ebf901531ed5daf828d00043c964cb3a099f43520cfe152c905211cee0ec07",
+  "tile-r2-c3.png": "dd0731cc0992c1372922cde78c8fbe075c9071571695c925ca48baf6feb948ea"
+ },
+ "run": {
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "started": "2026-12-03T17:05:24+00:00",
+  "argv": [
+   "claude",
+   "-p",
+   "--model",
+   "claude-opus-5-5",
+   "--effort",
+   "high",
+   "--tools",
+   "Read",
+   "--strict-mcp-config",
+   "--setting-sources",
+   "",
+   "--no-session-persistence",
+   "--output-format",
+   "json"
+  ],
+  "usage": {
+   "input_tokens": 8,
+   "cache_creation_input_tokens": 20395,
+   "cache_read_input_tokens": 31144,
+   "output_tokens": 4014,
+   "output_tokens_details": {
+    "thinking_tokens": 1968
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 20395,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 3291,
+     "cache_read_input_tokens": 12000,
+     "cache_creation_input_tokens": 10065,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 10065
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "num_turns": 9,
+  "source": "headless claude -p, fresh process per sheet, Read tool only"
+ },
+ "problems": [],
+ "record": {
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+   "drawing_number": "1",
+   "title": "WHEEL SIDE SEAL RETAINER",
+   "revision": null,
+   "material": "ALUMINIUM 7075",
+   "scale": "1:2",
+   "units": "mm",
+   "general_tolerance": "X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125",
+   "sheet": "1/1",
+   "date": null
+  },
+  "dimensions": [
+   {
+    "kind": "linear",
+    "nominal": "9.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "3.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "2.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "47.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "60.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "3.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "5.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "60.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "110.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "84.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "7.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "2.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "2.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "1.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "9.01",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   }
+  ],
+  "gdt": [],
+  "datums": [],
+  "surface_finish": [],
+  "bom": [
+   {
+    "item": "1",
+    "part_number": "Wheel side face plate",
+    "description": null,
+    "quantity": 1,
+    "material": "Aluminum 7075"
+   },
+   {
+    "item": "2",
+    "part_number": "Wheel side seal retainer",
+    "description": null,
+    "quantity": 1,
+    "material": "Aluminum 7075"
+   }
+  ]
+ },
+ "unscored": [
+  "Title-block cell 'SURFACE FINISH 3.2' with no Ra/Rz parameter",
+  "Title-block note 'UNLESS OTHERWISE SPECIFIED DIMENSIONS ARE IN MILLIMETRES'",
+  "Title-block field 'SIZE A3'",
+  "First angle projection symbol",
+  "Note 'MATERIAL: ALUMINIUM 7075' below the isometric view (used as the material)",
+  "Section view label 'CROSS-SECTION VIEW A-A (1:1)' and section cutting-plane markers A-A in the front view",
+  "Title-block fields DRAWN BY, USED ON, NEXT ASSY, PROJECT, DATE CREATED and the logo area are hidden by black boxes; ISS. field is empty",
+  "Sheet heading 'WHEEL SIDE SHAFT SEAL RETAINER DRAWING'"
+ ],
+ "notes": "The rightmost vertical dimension in the cross-section view (sheet zone E-7, below the 1.00 dimension) is printed rotated. I read it as '9.01'. It could also be read as '10.6' depending on which way the text runs. The measured length on the 1:1 section is about 9 mm, which supports 9.01. In the section view, the two 2.00 dimensions near zone E-6 are labelled as two separate items. The Ø3.00 has no multiplier printed, even though three holes are drawn, so its count is 1. The scale is taken from the title block (1:2), not the section-view scale (1:1)."
+}

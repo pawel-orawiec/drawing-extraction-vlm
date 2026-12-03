@@ -1,0 +1,226 @@
+{
+ "sheet_id": "human-zenodo24167336-p051",
+ "labeller": "gpt",
+ "model": "gpt-6.2-sol",
+ "instructions_sha256": "c7d51a2230180e5ee253ed49700be6520ba07c2b5b9fdd613c28de73f2534913",
+ "images": {
+  "overview.png": "d295ccaac390b118fdac9108759149816bcd8e6f493e179d6c329cfede2dbd6c",
+  "tile-r1-c1.png": "9e26e4de2faec38ce3c5f4694a748170a4e9c3a8543cd9b366280927162d032d",
+  "tile-r1-c2.png": "787d58cb12f450a8d61709557691a71681c08c2e32687c4cf2e67367a13363c2",
+  "tile-r2-c1.png": "fd3d9a8d28c722f2452d61d92f568860fea2a93c54864548531449a69955f5f8",
+  "tile-r2-c2.png": "84f3912da7945526336a957f7e761c2873cef05f391afc735d600899496eb093",
+  "tile-r3-c1.png": "1f823bc60ccc824b87838f980e6b9178abf3d8024440e10f3f728f3c0b73a68f",
+  "tile-r3-c2.png": "d5aa429e73af174f92d847ea630356767005eb0bb6e2d7776749d4cf9b410bad"
+ },
+ "run": {
+  "tool": "codex-cli 0.172.0",
+  "effort": "high",
+  "sandbox": "read-only, empty working directory",
+  "commands_run": 0,
+  "started": "2026-12-03T17:03:13+00:00",
+  "argv": [
+   "codex",
+   "exec",
+   "-m",
+   "gpt-6.2-sol",
+   "-c",
+   "model_reasoning_effort=\"high\"",
+   "-s",
+   "read-only",
+   "-C",
+   "<workdir>",
+   "--skip-git-repo-check",
+   "--ephemeral",
+   "--json",
+   "-o",
+   "<workdir>/answer.txt",
+   "-i",
+   "build/labelling/human-zenodo24167336-p051/overview.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p051/tile-r1-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p051/tile-r1-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p051/tile-r2-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p051/tile-r2-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p051/tile-r3-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p051/tile-r3-c2.png"
+  ]
+ },
+ "problems": [],
+ "record": {
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+   "drawing_number": "1",
+   "title": "brake disc part 1 - Outer Ring",
+   "revision": null,
+   "material": "Cast Iron, White, High-Chromium Alloy, EN GJN HV600 (XCr23)",
+   "scale": "1:2 (From parent)",
+   "units": "mm",
+   "general_tolerance": "ISO 2768-mK",
+   "sheet": null,
+   "date": null
+  },
+  "dimensions": [
+   {
+    "kind": "linear",
+    "nominal": "219.99",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "4.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "21.60",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "31.86",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "36.92",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "7.94",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "7.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "108.25",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "110.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "63.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "154.27",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "1.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "1.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "1.25",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "2.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "10.68",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "1.30",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   }
+  ],
+  "gdt": [],
+  "datums": [],
+  "surface_finish": [
+   {
+    "parameter": "Ra",
+    "value": "3.2",
+    "count": 1
+   }
+  ],
+  "bom": []
+ },
+ "unscored": [
+  "Detail callout A and DETAIL A caption with SCALE 2:1",
+  "Detail callout B and DETAIL B caption with SCALE 2:1",
+  "Cutting-plane arrows marked C and SECTION C-C caption with SCALE 1:2",
+  "Title-block projection symbol",
+  "Title-block units qualifier UNLESS OTHERWISE SPECIFIED",
+  "Surface finish unit µm and grade (N8)",
+  "Title-block fields DRAWN BY, CHECKED BY, APPROVED BY and GROUP No with obscured entries"
+ ],
+ "notes": ""
+}

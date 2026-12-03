@@ -1,0 +1,191 @@
+{
+ "sheet_id": "human-zenodo24167336-p054",
+ "labeller": "gpt",
+ "model": "gpt-6.2-sol",
+ "instructions_sha256": "c7d51a2230180e5ee253ed49700be6520ba07c2b5b9fdd613c28de73f2534913",
+ "images": {
+  "overview.png": "bdc95c2f16bcccaff64b2138becaec10dce4a74991e20340a4c6c804c0da5cbd",
+  "tile-r1-c1.png": "fbae13740b9cfa4d887dc01960c9289ac4fa25d5210ec88ab0296522f7975316",
+  "tile-r1-c2.png": "1696d645111934978385a39d8ee8a47bfee9b7ff1d21aae0d74649e79100b29f",
+  "tile-r1-c3.png": "c8ac774aee98d42900c3e070c663286a26d27c623cb1587c8c77b2fe9b6b4f1c",
+  "tile-r2-c1.png": "e50e81a06f3a2f0fb4b09024b2957493716794cf0ce4c4a81981e39085954946",
+  "tile-r2-c2.png": "49ce5f3e7d38a602378cef0dad372a65ac807f2ee4f181bb211eca4739a1d366",
+  "tile-r2-c3.png": "b4cc5c9e15ad11ebe319a337fd015c621b940fa0b6a097a86772506e05b9410c"
+ },
+ "run": {
+  "tool": "codex-cli 0.172.0",
+  "effort": "high",
+  "sandbox": "read-only, empty working directory",
+  "commands_run": 0,
+  "started": "2026-12-03T17:04:11+00:00",
+  "argv": [
+   "codex",
+   "exec",
+   "-m",
+   "gpt-6.2-sol",
+   "-c",
+   "model_reasoning_effort=\"high\"",
+   "-s",
+   "read-only",
+   "-C",
+   "<workdir>",
+   "--skip-git-repo-check",
+   "--ephemeral",
+   "--json",
+   "-o",
+   "<workdir>/answer.txt",
+   "-i",
+   "build/labelling/human-zenodo24167336-p054/overview.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p054/tile-r1-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p054/tile-r1-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p054/tile-r1-c3.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p054/tile-r2-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p054/tile-r2-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p054/tile-r2-c3.png"
+  ]
+ },
+ "problems": [],
+ "record": {
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+   "drawing_number": "1",
+   "title": "BRAKE DISC CARRIER",
+   "revision": null,
+   "material": "ALUMINIUM 7075",
+   "scale": "1:1 (From parent)",
+   "units": "mm",
+   "general_tolerance": "X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125",
+   "sheet": "1/1",
+   "date": null
+  },
+  "dimensions": [
+   {
+    "kind": "linear",
+    "nominal": "0.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "angular",
+    "nominal": "90.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "10.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "5.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "45.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "64.90",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "60.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "42.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "47.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "8.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "10.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "4.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "129.80",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   }
+  ],
+  "gdt": [],
+  "datums": [
+   "A"
+  ],
+  "surface_finish": [],
+  "bom": []
+ },
+ "unscored": [
+  "Title-block SURFACE FINISH 3.2, with no Ra or Rz parameter",
+  "FIRST ANGLE PROJECTION note and symbol",
+  "Title-block sheet size A3",
+  "ISOMETRIC VIEW label",
+  "SECTION VIEW A-A (1:1) label and view scale",
+  "FRONT VIEW label and A-A cutting-plane markers",
+  "SIDE VIEW label",
+  "Sheet border zones 1–8 and A–F"
+ ],
+ "notes": "The title-block DATE CREATED field is obscured except for a visible 6."
+}

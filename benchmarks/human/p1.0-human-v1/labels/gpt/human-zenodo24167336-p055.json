@@ -1,0 +1,263 @@
+{
+ "sheet_id": "human-zenodo24167336-p055",
+ "labeller": "gpt",
+ "model": "gpt-6.2-sol",
+ "instructions_sha256": "c7d51a2230180e5ee253ed49700be6520ba07c2b5b9fdd613c28de73f2534913",
+ "images": {
+  "overview.png": "70ac652e879eeb838eb1f52f2b60a2811c4c1f1ee360d00b6ebb35fc75cf9417",
+  "tile-r1-c1.png": "6be6bedc38baf5d7b6c7b19515f3776d66317c4d7c8361b9d1daf556e9aff5c5",
+  "tile-r1-c2.png": "4ae11f3ff909e4837fc096423d2812fb13970b14d0e8b5d4e9344505f81c3825",
+  "tile-r1-c3.png": "3038b6d9efa736e209ca319b527e0fde7ea03540e3aeb701a6500d5f71dc0ccb",
+  "tile-r2-c1.png": "cd0edb1e442a66a5e2b31dcd8dcc57ceb6a65c25691b56ff7f392a1f1d5d863f",
+  "tile-r2-c2.png": "a1a3ed824149e64edd143231badb1e15c68b390ac476e2f453b2a4a0e8f07431",
+  "tile-r2-c3.png": "e804d5647ea104259ec986c1aeec1212ae02f4c73eabbfaa6eda44511fa64f67"
+ },
+ "run": {
+  "tool": "codex-cli 0.172.0",
+  "effort": "high",
+  "sandbox": "read-only, empty working directory",
+  "commands_run": 0,
+  "started": "2026-12-03T17:04:30+00:00",
+  "argv": [
+   "codex",
+   "exec",
+   "-m",
+   "gpt-6.2-sol",
+   "-c",
+   "model_reasoning_effort=\"high\"",
+   "-s",
+   "read-only",
+   "-C",
+   "<workdir>",
+   "--skip-git-repo-check",
+   "--ephemeral",
+   "--json",
+   "-o",
+   "<workdir>/answer.txt",
+   "-i",
+   "build/labelling/human-zenodo24167336-p055/overview.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p055/tile-r1-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p055/tile-r1-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p055/tile-r1-c3.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p055/tile-r2-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p055/tile-r2-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p055/tile-r2-c3.png"
+  ]
+ },
+ "problems": [],
+ "record": {
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+   "drawing_number": "1",
+   "title": "BRAKE DISC",
+   "revision": null,
+   "material": "STAINLESS STEEL",
+   "scale": "1:2 (From parent)",
+   "units": "mm",
+   "general_tolerance": "X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125",
+   "sheet": "1/1",
+   "date": null
+  },
+  "dimensions": [
+   {
+    "kind": "linear",
+    "nominal": "205.01",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "217.39",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "219.22",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "65.10",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "9.14",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "7.19",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "4.66",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "80.44",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "9.71",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "8.02",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "5.69",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "5.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "75.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "110.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "10.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "211.86",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "165.19",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "4.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "102.32",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "174.14",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "212.63",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "217.10",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   }
+  ],
+  "gdt": [],
+  "datums": [
+   "A"
+  ],
+  "surface_finish": [],
+  "bom": []
+ },
+ "unscored": [
+  "Sheet heading BRAKE DISC DRAWING",
+  "View labels ISOMETRIC VIEW, SIDE VIEW, FRONT VIEW and SECTION VIEW",
+  "Section label A-A (1:2) and the two A cutting-plane markers",
+  "FIRST ANGLE PROJECTION note and symbol",
+  "SURFACE FINISH 3.2 without an Ra or Rz parameter",
+  "Title-block sheet size A3",
+  "Redacted title-block fields DRAWN BY, USED ON, NEXT ASSY and PROJECT",
+  "Sheet border zones 1–8 and A–F"
+ ],
+ "notes": "At the top of the front view, the horizontal dimensions read as 9.71 and 8.02. The text overlaps the hole outlines."
+}

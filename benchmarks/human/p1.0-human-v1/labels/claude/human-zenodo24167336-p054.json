@@ -1,0 +1,207 @@
+{
+ "sheet_id": "human-zenodo24167336-p054",
+ "labeller": "claude",
+ "model": "claude-opus-5-5",
+ "instructions_sha256": "c7d51a2230180e5ee253ed49700be6520ba07c2b5b9fdd613c28de73f2534913",
+ "images": {
+  "overview.png": "bdc95c2f16bcccaff64b2138becaec10dce4a74991e20340a4c6c804c0da5cbd",
+  "tile-r1-c1.png": "fbae13740b9cfa4d887dc01960c9289ac4fa25d5210ec88ab0296522f7975316",
+  "tile-r1-c2.png": "1696d645111934978385a39d8ee8a47bfee9b7ff1d21aae0d74649e79100b29f",
+  "tile-r1-c3.png": "c8ac774aee98d42900c3e070c663286a26d27c623cb1587c8c77b2fe9b6b4f1c",
+  "tile-r2-c1.png": "e50e81a06f3a2f0fb4b09024b2957493716794cf0ce4c4a81981e39085954946",
+  "tile-r2-c2.png": "49ce5f3e7d38a602378cef0dad372a65ac807f2ee4f181bb211eca4739a1d366",
+  "tile-r2-c3.png": "b4cc5c9e15ad11ebe319a337fd015c621b940fa0b6a097a86772506e05b9410c"
+ },
+ "run": {
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "started": "2026-12-03T17:03:51+00:00",
+  "argv": [
+   "claude",
+   "-p",
+   "--model",
+   "claude-opus-5-5",
+   "--effort",
+   "high",
+   "--tools",
+   "Read",
+   "--strict-mcp-config",
+   "--setting-sources",
+   "",
+   "--no-session-persistence",
+   "--output-format",
+   "json"
+  ],
+  "usage": {
+   "input_tokens": 8,
+   "cache_creation_input_tokens": 20426,
+   "cache_read_input_tokens": 39271,
+   "output_tokens": 2264,
+   "output_tokens_details": {
+    "thinking_tokens": 586
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 20426,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1530,
+     "cache_read_input_tokens": 18099,
+     "cache_creation_input_tokens": 3997,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 3997
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "num_turns": 9,
+  "source": "headless claude -p, fresh process per sheet, Read tool only"
+ },
+ "problems": [],
+ "record": {
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+   "drawing_number": "1",
+   "title": "BRAKE DISC CARRIER",
+   "revision": null,
+   "material": "ALUMINIUM 7075",
+   "scale": "1:1 (From parent)",
+   "units": "mm",
+   "general_tolerance": "X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125",
+   "sheet": "1/1",
+   "date": null
+  },
+  "dimensions": [
+   {
+    "kind": "linear",
+    "nominal": "0.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "angular",
+    "nominal": "90.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "10.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "5.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "45.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "64.90",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "60.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "42.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "47.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "8.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "10.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "4.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "129.80",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   }
+  ],
+  "gdt": [],
+  "datums": [
+   "A"
+  ],
+  "surface_finish": [],
+  "bom": []
+ },
+ "unscored": [
+  "Title-block cell 'SURFACE FINISH 3.2' with no Ra/Rz parameter",
+  "Title-block note 'UNLESS OTHERWISE SPECIFIED DIMENSIONS ARE IN MILLIMETRES'",
+  "First angle projection symbol in the title block",
+  "Title-block size cell 'A3'",
+  "Section view label 'A-A (1:1)' with view scale"
+ ],
+ "notes": "Most of the DATE CREATED field is covered by a black box and only a final '6' shows, so date is null. The SCALE cell is printed very small; I read it as '1:1 (From parent)'. The ISS. (revision) cell is empty. The R10.00 at the bottom of the front view (near the lower section arrow A, about zone D-E/5-6) overlaps the letter 'A', but the value is clear. The 90.00 in the section view (zone B/4) is an angle in degrees, printed as '90.00°'."
+}

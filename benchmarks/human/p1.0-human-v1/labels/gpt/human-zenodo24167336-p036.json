@@ -1,0 +1,211 @@
+{
+ "sheet_id": "human-zenodo24167336-p036",
+ "labeller": "gpt",
+ "model": "gpt-6.2-sol",
+ "instructions_sha256": "c7d51a2230180e5ee253ed49700be6520ba07c2b5b9fdd613c28de73f2534913",
+ "images": {
+  "overview.png": "8e3c14c923ce24349b43dbdea975a9283ade827adfde3f0d8100f705fc211414",
+  "tile-r1-c1.png": "426ddc19973fcf45848b8c355b8be425ed744abfab3c64b924e1ed4037643fb4",
+  "tile-r1-c2.png": "adf2d17cd1b82fda96921420e8645fc7ff54f0389a5186361ab11b5441a7f095",
+  "tile-r1-c3.png": "b2fdb669fcd2092db5dfafb6ec681cd04356f00793508bda900cd2e780746907",
+  "tile-r2-c1.png": "d30e91b167f93df5a97f2921d8b50d0d4174e2f44f41a727a6a48a977f17ca8d",
+  "tile-r2-c2.png": "9b161213c1a78352f5f5b7301762c356dc84e4835381dc22ce5acf94a4242e2e",
+  "tile-r2-c3.png": "f92e28741f6b9673eb086cec3910a1a2ce756a26266fe9557644df1ee55d75e6"
+ },
+ "run": {
+  "tool": "codex-cli 0.172.0",
+  "effort": "high",
+  "sandbox": "read-only, empty working directory",
+  "commands_run": 0,
+  "started": "2026-12-03T17:00:40+00:00",
+  "argv": [
+   "codex",
+   "exec",
+   "-m",
+   "gpt-6.2-sol",
+   "-c",
+   "model_reasoning_effort=\"high\"",
+   "-s",
+   "read-only",
+   "-C",
+   "<workdir>",
+   "--skip-git-repo-check",
+   "--ephemeral",
+   "--json",
+   "-o",
+   "<workdir>/answer.txt",
+   "-i",
+   "build/labelling/human-zenodo24167336-p036/overview.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p036/tile-r1-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p036/tile-r1-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p036/tile-r1-c3.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p036/tile-r2-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p036/tile-r2-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p036/tile-r2-c3.png"
+  ]
+ },
+ "problems": [],
+ "record": {
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+   "drawing_number": "1",
+   "title": null,
+   "revision": null,
+   "material": null,
+   "scale": "1:1",
+   "units": "mm",
+   "general_tolerance": "X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125",
+   "sheet": "1/1",
+   "date": null
+  },
+  "dimensions": [
+   {
+    "kind": "linear",
+    "nominal": "16.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "26.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "2.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "26.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "1.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "22.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "angular",
+    "nominal": "39.15",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "thread",
+    "nominal": "10",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": "M10",
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "58.57",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "102.62",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "thread",
+    "nominal": "10",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": "M10",
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "30.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "27.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "10.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "2.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "8.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   }
+  ],
+  "gdt": [],
+  "datums": [],
+  "surface_finish": [],
+  "bom": []
+ },
+ "unscored": [
+  "SURFACE FINISH 3.2 in the title block",
+  "THIRD ANGLE PROJECTION note and projection symbol",
+  "A3 sheet size",
+  "Section View A-A (1:1) label and A-A cutting-plane markers",
+  "Drawing border zone labels 1 through 8 and A through F",
+  "Faint V-shaped mark and short horizontal line above the projection note"
+ ],
+ "notes": "The faint mark above THIRD ANGLE PROJECTION resembles a V, but its meaning is unclear."
+}

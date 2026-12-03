@@ -1,0 +1,300 @@
+{
+ "sheet_id": "human-zenodo24167336-p073",
+ "labeller": "gpt",
+ "model": "gpt-6.2-sol",
+ "instructions_sha256": "c7d51a2230180e5ee253ed49700be6520ba07c2b5b9fdd613c28de73f2534913",
+ "images": {
+  "overview.png": "1f508bd69982b4087cc2e1c43375bdd0992cc9e8d950acef12ab41db0058f415",
+  "tile-r1-c1.png": "b08408f147efe986b239dd9180cb397c533692459fd0a7760bc8ecd7a120c1dd",
+  "tile-r1-c2.png": "b1e8886da75413bc472d491416e99ab61733f6cc82e9bf9a5afc5a3e51732ecc",
+  "tile-r1-c3.png": "203287601db05b3f435890e481ace4c95670ef42ccd8b017a46ae6cc5688443d",
+  "tile-r2-c1.png": "2591042bc9649a49c00d92f676d9db84a0bb4ead22763a172daa996d881ebe7a",
+  "tile-r2-c2.png": "eade1b54ccb31233a59a7107dbeb25258463a68b40f7e9ad2e12262bac4c4061",
+  "tile-r2-c3.png": "730e77778800d5023d53cd3b3194cfc60858a6ad23b8b1e6e7a1eb370604336f"
+ },
+ "run": {
+  "tool": "codex-cli 0.172.0",
+  "effort": "high",
+  "sandbox": "read-only, empty working directory",
+  "commands_run": 0,
+  "started": "2026-12-03T17:07:50+00:00",
+  "argv": [
+   "codex",
+   "exec",
+   "-m",
+   "gpt-6.2-sol",
+   "-c",
+   "model_reasoning_effort=\"high\"",
+   "-s",
+   "read-only",
+   "-C",
+   "<workdir>",
+   "--skip-git-repo-check",
+   "--ephemeral",
+   "--json",
+   "-o",
+   "<workdir>/answer.txt",
+   "-i",
+   "build/labelling/human-zenodo24167336-p073/overview.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p073/tile-r1-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p073/tile-r1-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p073/tile-r1-c3.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p073/tile-r2-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p073/tile-r2-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p073/tile-r2-c3.png"
+  ]
+ },
+ "problems": [],
+ "record": {
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+   "drawing_number": "10",
+   "title": "CVJ Adapter",
+   "revision": null,
+   "material": "Carbon Steel, AISI 1080",
+   "scale": "5:4",
+   "units": "mm",
+   "general_tolerance": "X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125",
+   "sheet": null,
+   "date": null
+  },
+  "dimensions": [
+   {
+    "kind": "diameter",
+    "nominal": "96.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "64.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "52.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "angular",
+    "nominal": "60.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "thread",
+    "nominal": "18",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": "M18x2.5 6H",
+    "angle": null
+   },
+   {
+    "kind": "thread",
+    "nominal": "8",
+    "count": 6,
+    "tolerance": null,
+    "thread_designation": "M8x1 6H",
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "6.00",
+    "count": 4,
+    "tolerance": {
+     "type": "fit",
+     "designation": "H7"
+    },
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "40.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "angular",
+    "nominal": "90.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "25.26",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "57.80",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "50.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "19.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "100.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "40.80",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "1.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "angular",
+    "nominal": "30.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "0.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "5.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "1.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   }
+  ],
+  "gdt": [
+   {
+    "characteristic": "position",
+    "tolerance": "0.01",
+    "diameter_zone": true,
+    "material_condition": "M",
+    "datums": [
+     "C",
+     "B"
+    ]
+   },
+   {
+    "characteristic": "perpendicularity",
+    "tolerance": "0",
+    "diameter_zone": true,
+    "material_condition": "M",
+    "datums": [
+     "C"
+    ]
+   },
+   {
+    "characteristic": "position",
+    "tolerance": "0.01",
+    "diameter_zone": true,
+    "material_condition": "M",
+    "datums": [
+     "A",
+     "B"
+    ]
+   },
+   {
+    "characteristic": "perpendicularity",
+    "tolerance": "0",
+    "diameter_zone": true,
+    "material_condition": "M",
+    "datums": [
+     "A"
+    ]
+   }
+  ],
+  "datums": [
+   "A",
+   "B",
+   "C"
+  ],
+  "surface_finish": [
+   {
+    "parameter": "Ra",
+    "value": "0.8",
+    "count": 1
+   }
+  ],
+  "bom": []
+ },
+ "unscored": [
+  "Material note specifies oil quenching and tempering at 205°c for AISI 1080 carbon steel.",
+  "Machining note specifies CNC hard turning on a CNC lathe with CBN inserts, using CAD data and the table tolerances unless otherwise specified.",
+  "Coating protection note specifies zinc coating.",
+  "Surface roughness note specifies the same roughness as the hub.",
+  "Title-block SURFACE FINISH value 3.2 has no Ra or Rz parameter.",
+  "The stacked GD&T frames share datum C at the M8 thread callout and datum A at the Ø6.00 hole callout.",
+  "Third-angle projection label and symbol.",
+  "Front View, Rear View, Side View and Isometric View labels.",
+  "Section A-A cutting-plane labels and section view scale 5:4.",
+  "Drawing border zone labels.",
+  "Small background-image filename in the projection block."
+ ],
+ "notes": ""
+}

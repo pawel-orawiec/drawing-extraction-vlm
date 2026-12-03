@@ -1,0 +1,212 @@
+{
+ "sheet_id": "human-zenodo24167336-p069",
+ "labeller": "gpt",
+ "model": "gpt-6.2-sol",
+ "instructions_sha256": "c7d51a2230180e5ee253ed49700be6520ba07c2b5b9fdd613c28de73f2534913",
+ "images": {
+  "overview.png": "45371b9544fde3d587f6f926e52e5896fcea6df09543d3d3790bcc6c5614e495",
+  "tile-r1-c1.png": "cda9d2626f88f1863e64b3db559656e01b8f3f029c6a089f492490879a97f912",
+  "tile-r1-c2.png": "07231d38bf52bb6b24db0f58642638d26735dc6fd9ea24d0ca26dc54fe59d51f",
+  "tile-r1-c3.png": "e059bec5640b70083f21585b7e46f28487ceb4262f3ab5d6b86491ce6b92e404",
+  "tile-r2-c1.png": "16caef687894e3ffa0fb2d389123a4a4eaf1d2b576f5c24f44f2fb3fa4a9eb7c",
+  "tile-r2-c2.png": "a62e9702f0e37ce8712efa2a399408dfb9b94b9e952f839d201d88de1b243e86",
+  "tile-r2-c3.png": "6c9f87768ac60a766bd50c9c151f338c9c3d67b11b37f2d9f1ff9876bcc79b0a"
+ },
+ "run": {
+  "tool": "codex-cli 0.172.0",
+  "effort": "high",
+  "sandbox": "read-only, empty working directory",
+  "commands_run": 0,
+  "started": "2026-12-03T17:06:55+00:00",
+  "argv": [
+   "codex",
+   "exec",
+   "-m",
+   "gpt-6.2-sol",
+   "-c",
+   "model_reasoning_effort=\"high\"",
+   "-s",
+   "read-only",
+   "-C",
+   "<workdir>",
+   "--skip-git-repo-check",
+   "--ephemeral",
+   "--json",
+   "-o",
+   "<workdir>/answer.txt",
+   "-i",
+   "build/labelling/human-zenodo24167336-p069/overview.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p069/tile-r1-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p069/tile-r1-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p069/tile-r1-c3.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p069/tile-r2-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p069/tile-r2-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p069/tile-r2-c3.png"
+  ]
+ },
+ "problems": [],
+ "record": {
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+   "drawing_number": "5",
+   "title": "Inner Brake Rotor",
+   "revision": null,
+   "material": "Aluminium 8009",
+   "scale": "1:1",
+   "units": "mm",
+   "general_tolerance": "X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125",
+   "sheet": null,
+   "date": null
+  },
+  "dimensions": [
+   {
+    "kind": "linear",
+    "nominal": "150.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "65.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "4.69",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "7.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "8.40",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "74.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "72.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "6.00",
+    "count": 4,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "60.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "10.76",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "8.75",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "46.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "3.60",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   }
+  ],
+  "gdt": [
+   {
+    "characteristic": "position",
+    "tolerance": "0.01",
+    "diameter_zone": true,
+    "material_condition": "M",
+    "datums": [
+     "B"
+    ]
+   },
+   {
+    "characteristic": "perpendicularity",
+    "tolerance": "0",
+    "diameter_zone": true,
+    "material_condition": "M",
+    "datums": [
+     "A"
+    ]
+   }
+  ],
+  "datums": [
+   "A",
+   "B"
+  ],
+  "surface_finish": [],
+  "bom": []
+ },
+ "unscored": [
+  "Manufacturing note specifying CNC milling to CAD data with the tabulated tolerances unless otherwise specified.",
+  "General note specifying R3.00 fillets for the triangular section and R3.77 fillets for the diamond section.",
+  "Title-block surface finish 3.2 with no Ra or Rz parameter.",
+  "THIRD ANGLE PROJECTION label and symbol.",
+  "Front View label.",
+  "Detailed View A label with scale 3:2 and matching detail callout A.",
+  "Side View label.",
+  "Isometric View label.",
+  "Drawing border grid labels 1 through 8 and A through F."
+ ],
+ "notes": ""
+}

@@ -1,0 +1,158 @@
+{
+ "sheet_id": "human-zenodo24167336-p024",
+ "labeller": "claude",
+ "model": "claude-opus-5-5",
+ "instructions_sha256": "c7d51a2230180e5ee253ed49700be6520ba07c2b5b9fdd613c28de73f2534913",
+ "images": {
+  "overview.png": "f34a5303eb9f8c33021f929230083bc3ad2365df581642a511ecf88d2f3f3a7e",
+  "tile-r1-c1.png": "0423a08c1f00448d3d73e799797edf9ee19dad324347057820f32b92322ef35f",
+  "tile-r1-c2.png": "b20853ad35f0e7ad7972f4d1672853a9ad78343d2ade5dd4bffa44ba274d0589",
+  "tile-r1-c3.png": "cb53664ddd0aa4b35d31144ee93e77410e5f5605aa466da2ef9b53009a2d41cb",
+  "tile-r2-c1.png": "82d81336f690dfae351d9053ecf483ba5dafdad87d45a927285b9c6dba046a79",
+  "tile-r2-c2.png": "ffe79374a6eff93022f5389db759bfecbaa1650b7d84707402979e6966990fb3",
+  "tile-r2-c3.png": "4d7fe6e84f8b7421559dcf1bd79191745ad1c65c909059cb0551bb48a72f77ca"
+ },
+ "run": {
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "started": "2026-12-03T16:58:40+00:00",
+  "argv": [
+   "claude",
+   "-p",
+   "--model",
+   "claude-opus-5-5",
+   "--effort",
+   "high",
+   "--tools",
+   "Read",
+   "--strict-mcp-config",
+   "--setting-sources",
+   "",
+   "--no-session-persistence",
+   "--output-format",
+   "json"
+  ],
+  "usage": {
+   "input_tokens": 8,
+   "cache_creation_input_tokens": 20439,
+   "cache_read_input_tokens": 41261,
+   "output_tokens": 1921,
+   "output_tokens_details": {
+    "thinking_tokens": 524
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 20439,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1148,
+     "cache_read_input_tokens": 20106,
+     "cache_creation_input_tokens": 2003,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 2003
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "num_turns": 9,
+  "source": "headless claude -p, fresh process per sheet, Read tool only"
+ },
+ "problems": [],
+ "record": {
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+   "drawing_number": "1",
+   "title": "RETAINING RING DIN472-1 130x4 36050",
+   "revision": null,
+   "material": null,
+   "scale": "1:2",
+   "units": "mm",
+   "general_tolerance": "X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125",
+   "sheet": "1/1",
+   "date": null
+  },
+  "dimensions": [
+   {
+    "kind": "diameter",
+    "nominal": "118.70",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "134.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "4",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "4",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "angular",
+    "nominal": "17.5",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "2.55",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "4",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   }
+  ],
+  "gdt": [],
+  "datums": [],
+  "surface_finish": [],
+  "bom": []
+ },
+ "unscored": [
+  "Title-block cell 'SURFACE FINISH 3.2' (value printed without Ra/Rz)",
+  "Note 'UNLESS OTHERWISE SPECIFIED' in the title block",
+  "'FIRST ANGLE PROJECTION' symbol in the title block",
+  "Title-block size field 'A3'",
+  "Title-block cell NEXT ASSY with the unfilled placeholder '<Next assembly>'",
+  "Title-block fields DRAWN BY, USED ON, PROJECT and DATE CREATED are covered by black boxes"
+ ],
+ "notes": "The title (title block, top right) is printed as '< RETAINING RING DIN472-1 130x4 36050 >'. The angle brackets look like leftover template delimiters, so I left them out of the title. The ISS. (revision) cell is empty. The date is covered by a black box, so it is null. The ANGLES column of the tolerance table has a value only in its first row ('X. +/- 0.5')."
+}

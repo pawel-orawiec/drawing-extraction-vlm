@@ -1,0 +1,214 @@
+{
+ "sheet_id": "human-zenodo24167336-p068",
+ "labeller": "gpt",
+ "model": "gpt-6.2-sol",
+ "instructions_sha256": "c7d51a2230180e5ee253ed49700be6520ba07c2b5b9fdd613c28de73f2534913",
+ "images": {
+  "overview.png": "9c9a9ce084096a753725f44944266928d175309931d0403006f6d04bdce6b5c3",
+  "tile-r1-c1.png": "0a84e96fbc0a71756099c8fbdb96f025e38326c4169e64385c86c0a9d20d8a35",
+  "tile-r1-c2.png": "148e953cdcabfd1915dc7b36865d8adddb275e5093f15ee3116a403ed681fd2f",
+  "tile-r1-c3.png": "9a013bcc0e95e17a3c1e4a50146c359b27e8bbaee5700fd067706d5c5d0aa9b5",
+  "tile-r2-c1.png": "d207f4349f58e5cf0488fb824820317039c007848bc3027927f338d2ed312d28",
+  "tile-r2-c2.png": "b85388d1fa565a424df20d3a64f586f29b5e41b289807683ac8be28abd727226",
+  "tile-r2-c3.png": "31a27e3f8c48f62f19ce30f0f529785849fc288fc1b971425a6289714e004616"
+ },
+ "run": {
+  "tool": "codex-cli 0.172.0",
+  "effort": "high",
+  "sandbox": "read-only, empty working directory",
+  "commands_run": 0,
+  "started": "2026-12-03T17:06:54+00:00",
+  "argv": [
+   "codex",
+   "exec",
+   "-m",
+   "gpt-6.2-sol",
+   "-c",
+   "model_reasoning_effort=\"high\"",
+   "-s",
+   "read-only",
+   "-C",
+   "<workdir>",
+   "--skip-git-repo-check",
+   "--ephemeral",
+   "--json",
+   "-o",
+   "<workdir>/answer.txt",
+   "-i",
+   "build/labelling/human-zenodo24167336-p068/overview.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p068/tile-r1-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p068/tile-r1-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p068/tile-r1-c3.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p068/tile-r2-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p068/tile-r2-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p068/tile-r2-c3.png"
+  ]
+ },
+ "problems": [],
+ "record": {
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+   "drawing_number": "4",
+   "title": "Outer Brake Rotor",
+   "revision": null,
+   "material": "300M (high carbon) steel",
+   "scale": "1:2",
+   "units": "mm",
+   "general_tolerance": "X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125",
+   "sheet": null,
+   "date": null
+  },
+  "dimensions": [
+   {
+    "kind": "diameter",
+    "nominal": "233.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "75.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "75.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "9.24",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "85.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "7.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "15.10",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "30.64",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "29.64",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "0.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "36.27",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "35.27",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "4.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   }
+  ],
+  "gdt": [
+   {
+    "characteristic": "position",
+    "tolerance": "0.01",
+    "diameter_zone": true,
+    "material_condition": "M",
+    "datums": [
+     "B"
+    ]
+   },
+   {
+    "characteristic": "perpendicularity",
+    "tolerance": "0",
+    "diameter_zone": true,
+    "material_condition": "M",
+    "datums": [
+     "A"
+    ]
+   }
+  ],
+  "datums": [
+   "A",
+   "B"
+  ],
+  "surface_finish": [],
+  "bom": []
+ },
+ "unscored": [
+  "Material note: Low alloy steel, 300M (high carbon), quenched and tempered.",
+  "Manufacturing note: CNC mill the brake rotor to CAD data, following the table tolerances U.O.S.",
+  "Groove design note: Design of groove is mirrored at rear.",
+  "Groove depth note: Depth of grooves: 0.3mm.",
+  "Title-block surface finish 3.2 without an Ra or Rz parameter.",
+  "Third angle projection label and symbol.",
+  "Front View label.",
+  "Detail callout A and Detailed View label A (1:1).",
+  "Side View label.",
+  "Isometric View label.",
+  "Sheet border grid labels 1–8 and A–F."
+ ],
+ "notes": ""
+}

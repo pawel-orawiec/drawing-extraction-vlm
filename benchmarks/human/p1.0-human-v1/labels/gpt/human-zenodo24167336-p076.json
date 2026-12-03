@@ -1,0 +1,223 @@
+{
+ "sheet_id": "human-zenodo24167336-p076",
+ "labeller": "gpt",
+ "model": "gpt-6.2-sol",
+ "instructions_sha256": "c7d51a2230180e5ee253ed49700be6520ba07c2b5b9fdd613c28de73f2534913",
+ "images": {
+  "overview.png": "100f47be67b79774135feb94ffd1c1be66484547ce9f807f14ac0cf0d5031950",
+  "tile-r1-c1.png": "9a25914e3c2a3f42e655a48db5c5cda7a889cf58ae805f1cb46a2853f21ea469",
+  "tile-r1-c2.png": "b4c8b2eeb65c03d3a4de8bfe7922309580171a96137f686507619ca6090981c4",
+  "tile-r1-c3.png": "c8e92c5e25b6ba496a60afa61272556984977bdc82c958070838641373c4caab",
+  "tile-r2-c1.png": "b69241bfb9abf89613ef2d775709ba1cb0f2b63f702268e17e2d49da05f0752a",
+  "tile-r2-c2.png": "5526dc5162ebfce4871dba826c421d1a61752fa1e9d8a35e37adead7e838e76e",
+  "tile-r2-c3.png": "12bf8bbb4b7e5ab8a1f1cf82c57f77de1f3cd14ab4f8e8d0879a0047dbb16627"
+ },
+ "run": {
+  "tool": "codex-cli 0.172.0",
+  "effort": "high",
+  "sandbox": "read-only, empty working directory",
+  "commands_run": 0,
+  "started": "2026-12-03T17:07:52+00:00",
+  "argv": [
+   "codex",
+   "exec",
+   "-m",
+   "gpt-6.2-sol",
+   "-c",
+   "model_reasoning_effort=\"high\"",
+   "-s",
+   "read-only",
+   "-C",
+   "<workdir>",
+   "--skip-git-repo-check",
+   "--ephemeral",
+   "--json",
+   "-o",
+   "<workdir>/answer.txt",
+   "-i",
+   "build/labelling/human-zenodo24167336-p076/overview.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p076/tile-r1-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p076/tile-r1-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p076/tile-r1-c3.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p076/tile-r2-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p076/tile-r2-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p076/tile-r2-c3.png"
+  ]
+ },
+ "problems": [],
+ "record": {
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+   "drawing_number": "13",
+   "title": "Strut Bell Crank",
+   "revision": null,
+   "material": "Aluminium 7075 T6",
+   "scale": "1:1 (From parent)",
+   "units": "mm",
+   "general_tolerance": "X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125",
+   "sheet": null,
+   "date": null
+  },
+  "dimensions": [
+   {
+    "kind": "linear",
+    "nominal": "41.01",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "42.43",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "13.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "30.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "9.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "12.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "31.01",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "32.43",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "30.000",
+    "count": 1,
+    "tolerance": {
+     "type": "deviation",
+     "upper": "0.021",
+     "lower": "-0.031"
+    },
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "32.10",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "25.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "20.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "thread",
+    "nominal": "5",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": "M5x0.8 6H",
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "6.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "9.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "1.30",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "30.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   }
+  ],
+  "gdt": [],
+  "datums": [],
+  "surface_finish": [],
+  "bom": []
+ },
+ "unscored": [
+  "Manufacturing note specifies Aluminium 7075 T6 and CNC milling.",
+  "Bearing note specifies a press fit into the 30mm bore and gives m6 as the bearing fit tolerance.",
+  "Title-block cell reads SURFACE FINISH 3.2 without an Ra or Rz parameter.",
+  "THIRD ANGLE PROJECTION text and symbol.",
+  "View labels read Front View, Side View and Isometric View.",
+  "Sheet border carries zone numbers 1 through 8 and letters A through F."
+ ],
+ "notes": ""
+}
