@@ -1,0 +1,244 @@
+{
+ "sheet_id": "human-zenodo24167336-p091",
+ "labeller": "gpt",
+ "model": "gpt-6.2-sol",
+ "instructions_sha256": "c7d51a2230180e5ee253ed49700be6520ba07c2b5b9fdd613c28de73f2534913",
+ "images": {
+  "overview.png": "ab1798ffdc25685ac883e609ce4fdf611a95a86f78c2722c5ca82759d799a5d0",
+  "tile-r1-c1.png": "f1f996afc2f3f7c1f48c648c345ec5894bc5905bbed6dfd44916714ba844eb26",
+  "tile-r1-c2.png": "3083959949e914b3a24bc9d95137f5913b748dc6993eeeb0baf0a86a92632630",
+  "tile-r1-c3.png": "b1ff3f2e2c1ad5a795ea9ff551ff054042904743b206f8835c9a3f9fdb1781c2",
+  "tile-r1-c4.png": "971ebf8a3e8f0722a69c2ffe3d140770e3a1e7057c0879017ced686934c20e5e",
+  "tile-r1-c5.png": "d01fa2004d6eb7082a69c60e97c2521082b4d4ea5d765763a8a19b6cadc5ad61",
+  "tile-r2-c1.png": "ba307ac170603de1a9b31ec14353617f940cf4940767df6017a6efb675061827",
+  "tile-r2-c2.png": "a33998798d82c3bdb685298a1dc13cc5a17a8ca83147c4a456aae2bcabbd3c39",
+  "tile-r2-c3.png": "bd1b64a886ad3ea7c4b7c632652fd0911578aadb3d603a6c83c28f6a123064f7",
+  "tile-r2-c4.png": "2ee03baae634ccc9e5711e52fa02eee3deee3a8878386bdb1432824660e19ec0",
+  "tile-r2-c5.png": "7bcf3f45eeffa0c05f75faeb13e7d4712b239883e3b320b7df7c2f3dc2466337",
+  "tile-r3-c1.png": "4b4a9562b342a17c3a962025183526cbb773ef47b13d5db8e058e013a1cbfdfa",
+  "tile-r3-c2.png": "64bd897ec3ea3f6f168c2fb172e91c96697efaaa448d18bec7b03e5bf29da386",
+  "tile-r3-c3.png": "7cc37b68a910a18631108869693a198f98d7eb0df919423ceeb57ac1fd188e30",
+  "tile-r3-c4.png": "45a44ae7a5c398445d7f415db5d27490897b678ee1be9da3fed4176ae7805fb5",
+  "tile-r3-c5.png": "31ce52905ce3c328cf6a1b30be96f567906af8a744e84c1dabebeb2313295b5a"
+ },
+ "run": {
+  "tool": "codex-cli 0.172.0",
+  "effort": "high",
+  "sandbox": "read-only, empty working directory",
+  "commands_run": 0,
+  "started": "2026-12-03T18:15:13+00:00",
+  "argv": [
+   "codex",
+   "exec",
+   "-m",
+   "gpt-6.2-sol",
+   "-c",
+   "model_reasoning_effort=\"high\"",
+   "-s",
+   "read-only",
+   "-C",
+   "<workdir>",
+   "--skip-git-repo-check",
+   "--ephemeral",
+   "--json",
+   "-o",
+   "<workdir>/answer.txt",
+   "-i",
+   "build/labelling/human-zenodo24167336-p091/overview.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p091/tile-r1-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p091/tile-r1-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p091/tile-r1-c3.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p091/tile-r1-c4.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p091/tile-r1-c5.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p091/tile-r2-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p091/tile-r2-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p091/tile-r2-c3.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p091/tile-r2-c4.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p091/tile-r2-c5.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p091/tile-r3-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p091/tile-r3-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p091/tile-r3-c3.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p091/tile-r3-c4.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p091/tile-r3-c5.png"
+  ]
+ },
+ "problems": [],
+ "record": {
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+   "drawing_number": null,
+   "title": "Bobbin for Brake Assembly",
+   "revision": null,
+   "material": "Stainless Steel AISI 304",
+   "scale": "8:1",
+   "units": "mm",
+   "general_tolerance": "ISO 2768-fH (UOS)",
+   "sheet": null,
+   "date": null
+  },
+  "dimensions": [
+   {
+    "kind": "linear",
+    "nominal": "1.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "7.90",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "2.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "1.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "0.28",
+    "count": 1,
+    "tolerance": {
+     "type": "symmetric",
+     "value": "0.01"
+    },
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "12.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "8.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "4.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "6.38",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "1.42",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "0.14",
+    "count": 1,
+    "tolerance": {
+     "type": "symmetric",
+     "value": "0.01"
+    },
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "0.71",
+    "count": 1,
+    "tolerance": {
+     "type": "symmetric",
+     "value": "0.01"
+    },
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "0.90",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   }
+  ],
+  "gdt": [
+   {
+    "characteristic": "circular_runout",
+    "tolerance": "0.05",
+    "diameter_zone": false,
+    "material_condition": null,
+    "datums": [
+     "A"
+    ]
+   }
+  ],
+  "datums": [
+   "A",
+   "B"
+  ],
+  "surface_finish": [
+   {
+    "parameter": "Ra",
+    "value": "3.2",
+    "count": 1
+   }
+  ],
+  "bom": []
+ },
+ "unscored": [
+  "A-A cutting-plane labels and section view scale 8:1",
+  "General note: All Chamfers at 45°",
+  "General note: Break all sharp edges 0.1 x 45°",
+  "General note: Adjusted general tolerance to fH",
+  "General note: Bobbins to be secured with standard retaining ring 90967A115 and Washer 90965A190_316",
+  "Title-block units qualifier: UNLESS OTHERWISE SPECIFIED (UOS)",
+  "Title-block surface finish unit µm and grade (N8)",
+  "Title-block projection symbol"
+ ],
+ "notes": ""
+}

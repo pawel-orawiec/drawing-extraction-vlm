@@ -1,0 +1,322 @@
+{
+ "sheet_id": "human-zenodo24167336-p082",
+ "labeller": "gpt",
+ "model": "gpt-6.2-sol",
+ "instructions_sha256": "c7d51a2230180e5ee253ed49700be6520ba07c2b5b9fdd613c28de73f2534913",
+ "images": {
+  "overview.png": "39a523a2e3a96df6b555e076cb499c86a191982a190405480f2a77920e8eca79",
+  "tile-r1-c1.png": "04a292950d2586e576068ecd27b52780d9d78ed7680736f173fe2b4e628dcd19",
+  "tile-r1-c2.png": "927762fb96608cbb9ed292bab9e3fa5e80ac747ef31defd8ae00da2213e8836a",
+  "tile-r1-c3.png": "fef88820d42b62ee73f9cdca75baa2ee85b82ba640e3aafd4550689320d951a9",
+  "tile-r2-c1.png": "01c31fdb5b96117e6a77ede21a6b5204916c1a5912798367868996a4cbabe267",
+  "tile-r2-c2.png": "6e1236256005d82460f9b8b5c54083e5c5ca47c5a07137da8287db0bb61cf93d",
+  "tile-r2-c3.png": "dc7e39226e79c925b55ec61aaf0e9c95184c90d6090964099926b6d59c995bd6"
+ },
+ "run": {
+  "tool": "codex-cli 0.172.0",
+  "effort": "high",
+  "sandbox": "read-only, empty working directory",
+  "commands_run": 0,
+  "started": "2026-12-03T18:13:01+00:00",
+  "argv": [
+   "codex",
+   "exec",
+   "-m",
+   "gpt-6.2-sol",
+   "-c",
+   "model_reasoning_effort=\"high\"",
+   "-s",
+   "read-only",
+   "-C",
+   "<workdir>",
+   "--skip-git-repo-check",
+   "--ephemeral",
+   "--json",
+   "-o",
+   "<workdir>/answer.txt",
+   "-i",
+   "build/labelling/human-zenodo24167336-p082/overview.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p082/tile-r1-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p082/tile-r1-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p082/tile-r1-c3.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p082/tile-r2-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p082/tile-r2-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p082/tile-r2-c3.png"
+  ]
+ },
+ "problems": [],
+ "record": {
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+   "drawing_number": "1",
+   "title": "01-003-001-000 Shaft Assembly Drawing",
+   "revision": null,
+   "material": "MEDIUM CARBON STEEL AISI 1045 HT",
+   "scale": "1:2",
+   "units": "mm",
+   "general_tolerance": "ISO 2768-mK",
+   "sheet": null,
+   "date": null
+  },
+  "dimensions": [
+   {
+    "kind": "radius",
+    "nominal": "29.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "thread",
+    "nominal": "14",
+    "count": 5,
+    "tolerance": null,
+    "thread_designation": "M14x1.25",
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "6.000",
+    "count": 8,
+    "tolerance": {
+     "type": "deviation",
+     "upper": "-0.001",
+     "lower": "-0.009"
+    },
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "7.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "5.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "12.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "5.80",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "thread",
+    "nominal": "6",
+    "count": 4,
+    "tolerance": null,
+    "thread_designation": "M6x1",
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "128.44",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "20",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "7.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "78.43",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "54.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "50.000",
+    "count": 1,
+    "tolerance": {
+     "type": "deviation",
+     "upper": "0.013",
+     "lower": "0.002"
+    },
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "21.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "43.44",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "2.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "153.34",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "104.78",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "49.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "43.90",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   }
+  ],
+  "gdt": [
+   {
+    "characteristic": "position",
+    "tolerance": "0.2",
+    "diameter_zone": false,
+    "material_condition": null,
+    "datums": [
+     "A",
+     "B"
+    ]
+   },
+   {
+    "characteristic": "position",
+    "tolerance": "0.1",
+    "diameter_zone": false,
+    "material_condition": null,
+    "datums": [
+     "A",
+     "B"
+    ]
+   },
+   {
+    "characteristic": "cylindricity",
+    "tolerance": "0.005",
+    "diameter_zone": false,
+    "material_condition": null,
+    "datums": []
+   },
+   {
+    "characteristic": "perpendicularity",
+    "tolerance": "0.02",
+    "diameter_zone": false,
+    "material_condition": null,
+    "datums": [
+     "A"
+    ]
+   }
+  ],
+  "datums": [
+   "A",
+   "B"
+  ],
+  "surface_finish": [
+   {
+    "parameter": "Ra",
+    "value": "0.8",
+    "count": 1
+   },
+   {
+    "parameter": "Ra",
+    "value": "3.2",
+    "count": 1
+   }
+  ],
+  "bom": []
+ },
+ "unscored": [
+  "Sheet headings: Shaft Design and Detailed drawing.",
+  "M14x1.25 callout: THRU, 5 off x 75° Ø85.00 BCD.",
+  "Ø6.000 hole callout: 38 DEEP, 8 off 45° Ø29.00 BCD.",
+  "M6x1 callout: THRU, 4 off x 90° Ø91.80 BCD.",
+  "View labels: FRONT VIEW and SECTION VIEW, with A-A (1:1) on the section.",
+  "Circled detail locations A and B in the section view.",
+  "General note 2: GENERAL TOLERANCE: ISO 2768-FH.",
+  "General note 3: ALL DIMENSIONS IN MM UNLESS OTHERWISE STATED. The title block repeats the millimetre convention.",
+  "General note 4: DO NOT SCALE DRAWING.",
+  "General note 5: BEARING SEAT Ø50 TO BE FINISH GROUND TO ISO 286 k5: Ø50.000–Ø50.013 MM.",
+  "General note 6: BEARING SEAT SURFACE FINISH: Ra 0.8 µm MAX.",
+  "General note 7: DOWEL PIN HOLES Ø6 MM TO ISO 286 m6: Ø5.991–Ø5.999 MM.",
+  "General note 8: DYNAMIC BALANCE AFTER FINAL MACHINING.",
+  "General note 9: INSPECT BEARING SEAT DIAMETER AND RUNOUT BEFORE ASSEMBLY.",
+  "Title-block surface finish grade N8.",
+  "Title-block projection symbol.",
+  "Title-block GROUP No 5.",
+  "Sheet border grid numbered 1–8 and lettered A–F."
+ ],
+ "notes": ""
+}

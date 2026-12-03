@@ -1,0 +1,329 @@
+{
+ "sheet_id": "human-zenodo24167336-p087",
+ "labeller": "claude",
+ "model": "claude-opus-5-5",
+ "instructions_sha256": "c7d51a2230180e5ee253ed49700be6520ba07c2b5b9fdd613c28de73f2534913",
+ "images": {
+  "overview.png": "ebfa47be373ea717e66a57833ac24d85983854dee0e4f4aaf1c196c2a6724199",
+  "tile-r1-c1.png": "54d97e4e07f703f42967ee1771fa8adafbd9e2b4abe0746f1683f4f37e1b7fb2",
+  "tile-r1-c2.png": "e4034efde644705c5f52c9195ae76992b72d9b22ca5478465730c32c36c65508",
+  "tile-r1-c3.png": "3c958740a1b5bc3a3dc5843c543c3f62c2121d6b77ac5c5c50cd08e5f84ece39",
+  "tile-r1-c4.png": "f76bde4c04f0feb1db8d293f99599aa7b9628167f35e827a0f678a1a4bf0dc4f",
+  "tile-r1-c5.png": "9d561cf758753e249a8ccf588ce5542be363db1eea0cf2dc3bb1428537a5a58a",
+  "tile-r2-c1.png": "113daa030985659c8245d31793bce9866a783f96c50078c36bccc0a3afdfbb28",
+  "tile-r2-c2.png": "40a208dd44ac20255c920bf6079a1db2d32da3e85953c8073732d0d830934ae9",
+  "tile-r2-c3.png": "ba5e04cdba84eb7cf9aa111f7e29e7d2381091bdb12b42622c68ed61a05316df",
+  "tile-r2-c4.png": "d80b1be59ac469b21cb0293143f4120719c6e3ce6b1fd5131caec785b2268b0b",
+  "tile-r2-c5.png": "348f882a19c60073f4542963525edfb8a1996c034106169c39b9ff805ca1a905",
+  "tile-r3-c1.png": "b5717d87f9449007ea912bdacdd1238401cfd667c1c458d97a2376ffa3fb325f",
+  "tile-r3-c2.png": "430c8d00f749b89c0e8779e7698e50d7ea310016e9a9a55b528c8e56c94b8129",
+  "tile-r3-c3.png": "b0489a9496755c685c93e4d1ae54dc16105f0e1a84ab37f21feaebc20d95f903",
+  "tile-r3-c4.png": "88d1862fbdb0fa243fcbec82f2ea841035457e1e579d4cf4ce1c70584eda6ff7",
+  "tile-r3-c5.png": "b1aac9e7fe539408832be546d6afd964ff4c609de101c0e3c9db40f40c030cd8"
+ },
+ "run": {
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "started": "2026-12-03T18:13:32+00:00",
+  "argv": [
+   "claude",
+   "-p",
+   "--model",
+   "claude-opus-5-5",
+   "--effort",
+   "high",
+   "--tools",
+   "Read",
+   "--strict-mcp-config",
+   "--setting-sources",
+   "",
+   "--no-session-persistence",
+   "--output-format",
+   "json"
+  ],
+  "usage": {
+   "input_tokens": 12,
+   "cache_creation_input_tokens": 37622,
+   "cache_read_input_tokens": 91827,
+   "output_tokens": 4455,
+   "output_tokens_details": {
+    "thinking_tokens": 1111
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 37622,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 3035,
+     "cache_read_input_tokens": 29507,
+     "cache_creation_input_tokens": 9785,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 9785
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "num_turns": 18,
+  "source": "headless claude -p, fresh process per sheet, Read tool only"
+ },
+ "problems": [],
+ "record": {
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+   "drawing_number": null,
+   "title": "Hub",
+   "revision": null,
+   "material": "AISI 4340 Steel, oil quenched 845C, 425C temper",
+   "scale": "1:1.2",
+   "units": "mm",
+   "general_tolerance": "ISO 2768-mK",
+   "sheet": null,
+   "date": null
+  },
+  "dimensions": [
+   {
+    "kind": "thread",
+    "nominal": "12",
+    "count": 3,
+    "tolerance": null,
+    "thread_designation": "M12x1.5 - 6H",
+    "angle": null
+   },
+   {
+    "kind": "thread",
+    "nominal": "6",
+    "count": 5,
+    "tolerance": null,
+    "thread_designation": "M6x1 - 6H",
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "114.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "75.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "7.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "7.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "32.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "32.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "61.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "50.00",
+    "count": 1,
+    "tolerance": {
+     "type": "fit",
+     "designation": "k6"
+    },
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "65.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "1.10",
+    "count": 1,
+    "tolerance": {
+     "type": "deviation",
+     "upper": "0.00",
+     "lower": "-0.02"
+    },
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "51.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "44.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "26.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "15.40",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "8.00",
+    "count": 5,
+    "tolerance": {
+     "type": "fit",
+     "designation": "H7"
+    },
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "12.0225",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "thread",
+    "nominal": "14",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": "M14x2 - 6H",
+    "angle": null
+   }
+  ],
+  "gdt": [
+   {
+    "characteristic": "position",
+    "tolerance": "0.1",
+    "diameter_zone": false,
+    "material_condition": null,
+    "datums": [
+     "A",
+     "B"
+    ]
+   },
+   {
+    "characteristic": "position",
+    "tolerance": "0.01",
+    "diameter_zone": false,
+    "material_condition": null,
+    "datums": [
+     "A",
+     "B"
+    ]
+   },
+   {
+    "characteristic": "flatness",
+    "tolerance": "0.01",
+    "diameter_zone": false,
+    "material_condition": null,
+    "datums": [
+     "A"
+    ]
+   },
+   {
+    "characteristic": "flatness",
+    "tolerance": "0.01",
+    "diameter_zone": false,
+    "material_condition": null,
+    "datums": [
+     "A"
+    ]
+   }
+  ],
+  "datums": [
+   "A",
+   "B"
+  ],
+  "surface_finish": [
+   {
+    "parameter": "Ra",
+    "value": "3.2",
+    "count": 1
+   }
+  ],
+  "bom": []
+ },
+ "unscored": [
+  "Depth 7.50 on the 3X M12x1.5 - 6H thread callout",
+  "Note 'EQ SPACED ON Ø75.00 PCD' on the 3X M12 thread callout",
+  "Depth 7.50 on the 5X M6x1 - 6H thread callout",
+  "Note 'EQ SPACED ON Ø114.00 PCD' on the 5X M6 thread callout",
+  "Depth 27.00 on the 5X Ø8.00 H7 hole callout",
+  "Note 'EQ SPACED ON Ø30.80 PCD' on the 5X Ø8.00 H7 hole callout",
+  "Depth 95.00 on the Ø12.0225 hole callout",
+  "Depth 11.50 on the M14x2 - 6H thread callout",
+  "Surface finish symbol with value 0.8 and no Ra/Rz parameter, on the Ø50 k6 journal",
+  "Title-block note 'SURFACE FINISH: Ra 3.2 µm (N8)' (general surface finish, N8 grade)",
+  "Note: Manufacturing Process: CNC Turning followed by 3-axis CNC",
+  "Note: Break Sharp Edges and Deburr",
+  "Title-block note 'DIMENSIONS ARE IN MM UNLESS OTHERWISE SPECIFIED (UOS)'",
+  "First-angle projection symbol in the title block"
+ ],
+ "notes": "General tolerance is printed as 'ISO 2768-mK (UOS)'. I recorded only the standard reference, 'ISO 2768-mK'. The two flatness frames (side view: one on the left flange face, one on the right lower-right of the Ø50 journal) carry datum reference A. That is printed this way, even though flatness normally takes no datum. The R1.10 tolerance is printed as '+.00' over '-.02' and recorded as 0.00 / -0.02. The two thread designations are copied with the spaced dash as printed ('M12x1.5 - 6H', 'M6x1 - 6H', 'M14x2 - 6H'). Neither position frame shows a Ø before the tolerance. The 65.00 in the side view has no Ø prefix, and neither do 51.00, 44.00 and 26.00 in Section A-A, so they are recorded as linear. 'SCALE 1:1' under Section A-A is a view scale. The title-block scale reads 1:1.2. The drawing number, date, group number and names are hidden by black boxes."
+}

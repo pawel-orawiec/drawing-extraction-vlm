@@ -422,3 +422,24 @@ on a random sample.
   most likely the Claude usage limit; one answer was not JSON. Label B
   ran only where label A existed. The run is paused: a usage limit is on
   the Plan Brief's stop-and-ask list.
+- 2026-12-03 result: after the usage limit reset, the 16 unfinished
+  `test` sheets were re-run. All 60 `test` sheets now have labels A and
+  B. Label A on pages 23 and 25 is invalid twice, so these 2 pages wait
+  for the owner (the brief's stop-and-ask rule). Both labellers write a
+  zero lower deviation as `-0.000` on the same dimensions; the evaluator
+  normalizes negative zero to zero, so ground truth must hold `0.000`.
+
+  The comparison of the other 58 sheets gives 1692 agreed items and 26
+  disagreement entries. Of the 41 text-layer misses, 37 are recorded as
+  quirks: threads followed by their depth, counts written as words
+  ("6 HOLES", "5 off"), symbols drawn as graphics, value-first
+  roughness, a fit in parentheses, a double space. The other 4 go to the
+  owner:
+  - page 39: three `R6.00`, the text shows two;
+  - page 40: three `Ø12.00`, the text shows one;
+  - pages 51 and 100: the title is not in the text layer at all.
+- 2026-12-03 decision: `drawing-human-label hint` asks Neon (medium
+  effort) about each owner question of a sheet. It runs in a fresh
+  directory with the images only and answers what is printed, which
+  label matches, and where. The answers are stored in `hints/` and shown
+  on the review page; they never decide anything.

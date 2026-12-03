@@ -1,0 +1,337 @@
+{
+ "sheet_id": "human-zenodo24167336-p081",
+ "labeller": "claude",
+ "model": "claude-opus-5-5",
+ "instructions_sha256": "c7d51a2230180e5ee253ed49700be6520ba07c2b5b9fdd613c28de73f2534913",
+ "images": {
+  "overview.png": "6a7fd2c43e305ec931d74e50c6f1cd32040b4c8861a713e959427a65cd7b1b84",
+  "tile-r1-c1.png": "6f7062aed06f76301920f0b0fa4c6482cc69f745bea169390f3f1032e377dd4d",
+  "tile-r1-c2.png": "11ad7faed54c8fea88bca61af63e2464a06fd8c20e7fbeaa70910af1e3630f95",
+  "tile-r2-c1.png": "40bfea5b26a987216f2772f8037507bba6df901e5709a46ec83f8503b6131d46",
+  "tile-r2-c2.png": "d20188eb20fc9147cf07db3be6c69cc35fc32d9ce7bce924e24a24ec9e530a07"
+ },
+ "run": {
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "started": "2026-12-03T18:12:20+00:00",
+  "argv": [
+   "claude",
+   "-p",
+   "--model",
+   "claude-opus-5-5",
+   "--effort",
+   "high",
+   "--tools",
+   "Read",
+   "--strict-mcp-config",
+   "--setting-sources",
+   "",
+   "--no-session-persistence",
+   "--output-format",
+   "json"
+  ],
+  "usage": {
+   "input_tokens": 10,
+   "cache_creation_input_tokens": 14765,
+   "cache_read_input_tokens": 46726,
+   "output_tokens": 3196,
+   "output_tokens_details": {
+    "thinking_tokens": 798
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 14765,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 2446,
+     "cache_read_input_tokens": 16056,
+     "cache_creation_input_tokens": 379,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 379
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "num_turns": 9,
+  "source": "headless claude -p, fresh process per sheet, Read tool only"
+ },
+ "problems": [],
+ "record": {
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+   "drawing_number": "1",
+   "title": "Uprignt",
+   "revision": null,
+   "material": "Aluminum 7075 - T6",
+   "scale": "1:3",
+   "units": "mm",
+   "general_tolerance": "ISO 2768-mK",
+   "sheet": null,
+   "date": null
+  },
+  "dimensions": [
+   {
+    "kind": "linear",
+    "nominal": "119.33",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "113.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "85.33",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "24.05",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "12.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "20.89",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "53.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "113.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "100.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "93.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "55.62",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "28.23",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "21.36",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "37.87",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "17.63",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "47.25",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "angular",
+    "nominal": "60.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "5.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "28.63",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "23.84",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "83.90",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "37.65",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "5.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   }
+  ],
+  "gdt": [
+   {
+    "characteristic": "angularity",
+    "tolerance": "0.2",
+    "diameter_zone": false,
+    "material_condition": null,
+    "datums": [
+     "A"
+    ]
+   },
+   {
+    "characteristic": "position",
+    "tolerance": "0.01",
+    "diameter_zone": false,
+    "material_condition": null,
+    "datums": [
+     "A",
+     "B"
+    ]
+   },
+   {
+    "characteristic": "perpendicularity",
+    "tolerance": "0.05",
+    "diameter_zone": false,
+    "material_condition": null,
+    "datums": [
+     "B"
+    ]
+   },
+   {
+    "characteristic": "position",
+    "tolerance": "0.02",
+    "diameter_zone": false,
+    "material_condition": null,
+    "datums": []
+   },
+   {
+    "characteristic": "flatness",
+    "tolerance": "0.05",
+    "diameter_zone": false,
+    "material_condition": null,
+    "datums": []
+   }
+  ],
+  "datums": [
+   "A",
+   "B"
+  ],
+  "surface_finish": [
+   {
+    "parameter": "Ra",
+    "value": "3.2",
+    "count": 1
+   }
+  ],
+  "bom": []
+ },
+ "unscored": [
+  "Angularity frame tolerance printed with a degree symbol: '0.2°' (schema cannot express the angular unit)",
+  "Note: 'Manufacturing: 3-Axis CNC'",
+  "Title block: surface finish 'Ra 3.2 µm (N8)' — N8 roughness grade not expressible",
+  "Title block: 'DIMENSIONS ARE IN MM UNLESS OTHERWISE SPECIFIED'",
+  "Title block: GROUP No 1",
+  "Title block: projection symbol (first-angle)",
+  "Viewer tab text 'Upright Drawing v4' (partially cut off) at top left, outside the drawing frame"
+ ],
+ "notes": "Title printed as 'Uprignt' (copied as printed, probably a typo for 'Upright'). The date, drawn-by/checked-by/approved-by fields and the logo area are blacked out. The 20.89 dimension in the front view has a leader pointing toward the bore centre but no R or Ø prefix, so I labelled it as linear. The angularity frame at the upper left reads '0.2°' with datum A."
+}

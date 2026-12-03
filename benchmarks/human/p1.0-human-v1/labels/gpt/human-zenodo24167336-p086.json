@@ -1,0 +1,205 @@
+{
+ "sheet_id": "human-zenodo24167336-p086",
+ "labeller": "gpt",
+ "model": "gpt-6.2-sol",
+ "instructions_sha256": "c7d51a2230180e5ee253ed49700be6520ba07c2b5b9fdd613c28de73f2534913",
+ "images": {
+  "overview.png": "49e8010821a48e8b5d2c13031cb2a279eb7c36b0fc512b3283c8d131a533fefc",
+  "tile-r1-c1.png": "ebfa9cddd6c63ea90f99a611791e9d4d1da67f8da7e35a1a8b7860846186f9c4",
+  "tile-r1-c2.png": "aaffb56f7f1e47806aa4b5d649d774bf7d6511a9b18fad82f838c9b9d6e9eb89",
+  "tile-r1-c3.png": "dcecbbf6041ae6e9615c3ada11ea7faae950ff669b5aaac9bfccf4d0b3d553af",
+  "tile-r1-c4.png": "c312b980840577640ee0b3d1a164dd72a171818bfcead8aa67c8f315ef9a4daa",
+  "tile-r1-c5.png": "9487cd85c486bd25e2b2a9f73ed5e389f88a69881c6f0555decfa668426a7f89",
+  "tile-r2-c1.png": "0772bbc0e59edb2f7661cb6e43d0845d6b3af572d399f7572d6da3b05b241e09",
+  "tile-r2-c2.png": "19fb138713537053dc97e8e12c5878721492a5726c8838c90749d2c6d3f91c6f",
+  "tile-r2-c3.png": "1e79ee2ed6b13defa324ebd60be24769f16224d82e7a2c3078ee8453e05b468f",
+  "tile-r2-c4.png": "6562d35af64458a4a421549fd5582e5702b33d550ae2a6d6e72eff4aa462fb87",
+  "tile-r2-c5.png": "5f617e6b7d7a835591c992416d2da0423ccc6e0fca7573c9530f1dc136ffda2b",
+  "tile-r3-c1.png": "e1a7d6d379d54ffa5443de7928bbb81096e848c05828a497f1acac5a196c5ed2",
+  "tile-r3-c2.png": "3e52e2b3ebf2bf26948b15bc274837255ae1191e68f1749852831643215f8f1b",
+  "tile-r3-c3.png": "275eed3a197682b91b342f4eaf384c0c196031b096b0d29b7018e4e830724070",
+  "tile-r3-c4.png": "8d6de94936d28a9e7ed3e987d6e388d2ca92623261545a2ec988530850422c14",
+  "tile-r3-c5.png": "313721e14635b72456e0b7164f413a7b84f2a6ce6406d194bc67c8dcde8f6ecc"
+ },
+ "run": {
+  "tool": "codex-cli 0.172.0",
+  "effort": "high",
+  "sandbox": "read-only, empty working directory",
+  "commands_run": 0,
+  "started": "2026-12-03T18:13:34+00:00",
+  "argv": [
+   "codex",
+   "exec",
+   "-m",
+   "gpt-6.2-sol",
+   "-c",
+   "model_reasoning_effort=\"high\"",
+   "-s",
+   "read-only",
+   "-C",
+   "<workdir>",
+   "--skip-git-repo-check",
+   "--ephemeral",
+   "--json",
+   "-o",
+   "<workdir>/answer.txt",
+   "-i",
+   "build/labelling/human-zenodo24167336-p086/overview.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p086/tile-r1-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p086/tile-r1-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p086/tile-r1-c3.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p086/tile-r1-c4.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p086/tile-r1-c5.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p086/tile-r2-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p086/tile-r2-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p086/tile-r2-c3.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p086/tile-r2-c4.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p086/tile-r2-c5.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p086/tile-r3-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p086/tile-r3-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p086/tile-r3-c3.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p086/tile-r3-c4.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p086/tile-r3-c5.png"
+  ]
+ },
+ "problems": [],
+ "record": {
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+   "drawing_number": null,
+   "title": "Tyre",
+   "revision": null,
+   "material": "SBR / Natural Rubber Blend",
+   "scale": "1:3",
+   "units": "mm",
+   "general_tolerance": "ISO 2768-mK (UOS)",
+   "sheet": null,
+   "date": null
+  },
+  "dimensions": [
+   {
+    "kind": "linear",
+    "nominal": "29.19",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "8.11",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "4.05",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "6.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "14.60",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "183.22",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "154.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "25.61",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "6.31",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "4.04",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "508.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   }
+  ],
+  "gdt": [],
+  "datums": [],
+  "surface_finish": [
+   {
+    "parameter": "Ra",
+    "value": "3.2",
+    "count": 1
+   }
+  ],
+  "bom": []
+ },
+ "unscored": [
+  "Detail A callout and view scale 1:2",
+  "Detail B callout and view scale 1:2",
+  "Mass note: 5.26kg",
+  "Units note qualifier: UNLESS OTHERWISE SPECIFIED (UOS)",
+  "Surface finish unit and grade: µm (N8)",
+  "Projection symbol with concentric circles to the left of the frustum",
+  "Title-block fields DRAWN BY, CHECKED BY, APPROVED BY and GROUP No have redacted values"
+ ],
+ "notes": ""
+}

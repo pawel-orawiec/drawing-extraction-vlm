@@ -1,0 +1,238 @@
+{
+ "sheet_id": "human-zenodo24167336-p090",
+ "labeller": "claude",
+ "model": "claude-opus-5-5",
+ "instructions_sha256": "c7d51a2230180e5ee253ed49700be6520ba07c2b5b9fdd613c28de73f2534913",
+ "images": {
+  "overview.png": "f380b7cb343a7a3e0e5e7cb82a714f69ff2f5f7354005f343a2cf67a009797f1",
+  "tile-r1-c1.png": "a8f4e0e38a463666530f43925081bca73f6ccaa28beac8e2824f93274dc14247",
+  "tile-r1-c2.png": "9f115a7da5d933fc846e3ca6cddefb5fab5bfd5bf6ef4215bd0fc2c1f229fd8c",
+  "tile-r1-c3.png": "842e31b117114fd04ee221446f2eb1df8db50c415f447d4734d675db23713fc8",
+  "tile-r1-c4.png": "330de70f7d75763d74b934eeb8b0bb84b19b8bcfa50fb631dee3e9dc75bb4ff0",
+  "tile-r1-c5.png": "814be2e998253e37779fb1d6d8f5509de11fd24a451c55b35e246c3f4bd5dc1f",
+  "tile-r2-c1.png": "2af7557ffb8059f9eb3634591c4ccea5fa1fe957d11a3d49a3c16ea16bc3182a",
+  "tile-r2-c2.png": "a5f52401670901b5f786294542fa2f5a0646b588fe519dbaee9d5c33ace95861",
+  "tile-r2-c3.png": "fdd126a972422af52d662baef5a36f7a207d909aedffca77fd0c5a8d1239ac1b",
+  "tile-r2-c4.png": "e433c261bd75ee7492b3293d7c62f4f54f9f1d600025a6df62da24217d2b6344",
+  "tile-r2-c5.png": "5f1c0df54bb80c30304d0d5e7097a73fd50ece1f4a7d383cec76321c429edf3d",
+  "tile-r3-c1.png": "82e824734200528573dd6df57000fa08aa05abdaae942b4d390f9dd4e730569c",
+  "tile-r3-c2.png": "b7a612eebee4801728db6713007f733f6a7890c983bed4b221838d26a3784404",
+  "tile-r3-c3.png": "d379162530a26af408b7597446eae7cfa6d266d2ee8170d64a35cba3d0448383",
+  "tile-r3-c4.png": "9756bba66ee441608a49ed82d5a73f02201ca61627ff26caf5bb266ef3520755",
+  "tile-r3-c5.png": "ed6d1081172e366d14cd3eec2079deb790233cb659762f385c547d0a61c06922"
+ },
+ "run": {
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "started": "2026-12-03T18:14:02+00:00",
+  "argv": [
+   "claude",
+   "-p",
+   "--model",
+   "claude-opus-5-5",
+   "--effort",
+   "high",
+   "--tools",
+   "Read",
+   "--strict-mcp-config",
+   "--setting-sources",
+   "",
+   "--no-session-persistence",
+   "--output-format",
+   "json"
+  ],
+  "usage": {
+   "input_tokens": 10,
+   "cache_creation_input_tokens": 37708,
+   "cache_read_input_tokens": 72307,
+   "output_tokens": 3715,
+   "output_tokens_details": {
+    "thinking_tokens": 1094
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 37708,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 2178,
+     "cache_read_input_tokens": 29614,
+     "cache_creation_input_tokens": 9764,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 9764
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "num_turns": 18,
+  "source": "headless claude -p, fresh process per sheet, Read tool only"
+ },
+ "problems": [],
+ "record": {
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+   "drawing_number": null,
+   "title": "Brake Hat",
+   "revision": null,
+   "material": "Aluminium 2014-T6",
+   "scale": "1:1",
+   "units": "mm",
+   "general_tolerance": "ISO 2768-mK",
+   "sheet": null,
+   "date": null
+  },
+  "dimensions": [
+   {
+    "kind": "linear",
+    "nominal": "2.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "114.00",
+    "count": 1,
+    "tolerance": {
+     "type": "symmetric",
+     "value": "0.05"
+    },
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "145.00",
+    "count": 1,
+    "tolerance": {
+     "type": "symmetric",
+     "value": "0.10"
+    },
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "152.02",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "156.02",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "129.94",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "100.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "80.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "8.00",
+    "count": 5,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "6.00",
+    "count": 5,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   }
+  ],
+  "gdt": [
+   {
+    "characteristic": "position",
+    "tolerance": "0.05",
+    "diameter_zone": false,
+    "material_condition": null,
+    "datums": [
+     "A",
+     "B"
+    ]
+   },
+   {
+    "characteristic": "position",
+    "tolerance": "0.1",
+    "diameter_zone": false,
+    "material_condition": null,
+    "datums": [
+     "A",
+     "B"
+    ]
+   },
+   {
+    "characteristic": "flatness",
+    "tolerance": "0.1",
+    "diameter_zone": false,
+    "material_condition": null,
+    "datums": [
+     "A"
+    ]
+   }
+  ],
+  "datums": [
+   "A",
+   "B"
+  ],
+  "surface_finish": [
+   {
+    "parameter": "Ra",
+    "value": "3.2",
+    "count": 1
+   }
+  ],
+  "bom": []
+ },
+ "unscored": [
+  "Hole note '5X Ø8.00 THROUGH EQ SPACED ON Ø145.00 PCD' (THROUGH depth and the Ø145.00 pitch circle are note text)",
+  "Hole note '5X Ø6.00 THROUGH EQ SPACED ON Ø114.00 PCD' (THROUGH depth and the Ø114.00 pitch circle are note text)",
+  "Title block: 'DIMENSIONS ARE IN MM UNLESS OTHERWISE SPECIFIED (UOS)'",
+  "Title block: surface finish cell 'Ra 3.2 µm (N8)': the µm unit and the N8 roughness grade are not expressible",
+  "Notes: 'Manufacturing: 3-Axis CNC'",
+  "Notes: 'Non-Functional Cutouts for weightsaving defined by 3D CAD model'",
+  "Projection symbol in the title block",
+  "Isometric pictorial view, no dimensions"
+ ],
+ "notes": "The general tolerance cell (title block, middle top) reads 'ISO 2768-mK (UOS)'. Only the standard reference 'ISO 2768-mK' is recorded. The surface finish Ra 3.2 is a general requirement written as text in the title block, not a symbol on the drawing, so count is set to 1. The flatness frame (left side view, left of the edge view) is printed as 'flatness | 0.1 | A' with a datum reference. It is recorded as printed. Neither position frame (top centre and right) shows a Ø before the tolerance. Drawing number, date, group number, drawn/checked/approved names and the left title-block panel are covered by black boxes. There is no sheet number or revision field."
+}

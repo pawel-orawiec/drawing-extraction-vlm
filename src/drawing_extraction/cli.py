@@ -1077,6 +1077,10 @@ def human_label_main(argv: list[str] | None = None) -> int:
     compare.add_argument("--output", type=Path, required=True)
     final = sub.add_parser("finalize", help="final records: agreed items + owner decisions")
     final.add_argument("--compare", type=Path, required=True, help="output of compare")
+    hint = sub.add_parser("hint", help="Neon's reading of each owner question (a hint)")
+    hint.add_argument("--compare", type=Path, required=True, help="output of compare")
+    hint.add_argument("--images", type=Path, required=True, help="root of per-sheet images")
+    hint.add_argument("--sheet", action="append", help="only these sheets (repeatable)")
     check = sub.add_parser("check", help="model sample check of one final record")
     check.add_argument("--sheet", required=True)
     check.add_argument("--images", type=Path, required=True, help="images dir of the sheet")
@@ -1107,6 +1111,32 @@ def human_label_main(argv: list[str] | None = None) -> int:
                 print(f"{sheet_id}: final record written")
             return 0
         instructions = human_label.INSTRUCTIONS_FILE.read_text()
+        if args.command == "hint":
+            quirks = {
+                (r["sheet_id"], r["miss"])
+                for r in map(json.loads, human_label.TEXTLAYER_RESOLUTIONS.read_text().splitlines())
+                if r["resolution"] == "text-layer quirk"
+            }
+            for path in sorted(args.compare.glob("*.json")):
+                result = json.loads(path.read_text())
+                sheet_id = result["sheet_id"]
+                if args.sheet and sheet_id not in args.sheet:
+                    continue
+                misses = [m for m in result["textlayer"] or [] if (sheet_id, m) not in quirks]
+                questions = human_label.review_questions(result, misses)
+                target = human_label.HINTS_DIR / f"{sheet_id}.json"
+                if not questions or target.exists():
+                    continue
+                prompt = human_label.hint_prompt(questions, instructions)
+                text, run = human_label.run_checker(
+                    human_label.HINT_CHECKER, args.images / sheet_id, prompt
+                )
+                body = {"sheet_id": sheet_id, "questions": questions, "run": run, "raw": text}
+                body["hints"] = human_label.parse_hints(text, [q["id"] for q in questions])
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text(json.dumps(body, indent=1, ensure_ascii=False) + "\n")
+                print(f"{sheet_id}: {len(questions)} hints")
+            return 0
         if args.command == "check":
             record_file = human_label.RECORDS_DIR / f"{args.sheet}.json"
             record = json.loads(record_file.read_text())

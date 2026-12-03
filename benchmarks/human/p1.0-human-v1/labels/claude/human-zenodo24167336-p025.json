@@ -15,7 +15,7 @@
  "run": {
   "model": "claude-opus-5-5",
   "effort": "high",
-  "started": "2026-12-03T16:59:33+00:00",
+  "started": "2026-12-03T18:11:37+00:00",
   "argv": [
    "claude",
    "-p",
@@ -34,11 +34,11 @@
   ],
   "usage": {
    "input_tokens": 10,
-   "cache_creation_input_tokens": 20435,
-   "cache_read_input_tokens": 47285,
-   "output_tokens": 5973,
+   "cache_creation_input_tokens": 20441,
+   "cache_read_input_tokens": 51358,
+   "output_tokens": 5164,
    "output_tokens_details": {
-    "thinking_tokens": 2432
+    "thinking_tokens": 1681
    },
    "server_tool_use": {
     "web_search_requests": 0,
@@ -46,19 +46,19 @@
    },
    "service_tier": "standard",
    "cache_creation": {
-    "ephemeral_1h_input_tokens": 20435,
+    "ephemeral_1h_input_tokens": 20441,
     "ephemeral_5m_input_tokens": 0
    },
    "inference_geo": "global",
    "iterations": [
     {
      "input_tokens": 2,
-     "output_tokens": 5222,
-     "cache_read_input_tokens": 16111,
-     "cache_creation_input_tokens": 5994,
+     "output_tokens": 4424,
+     "cache_read_input_tokens": 20103,
+     "cache_creation_input_tokens": 2008,
      "cache_creation": {
       "ephemeral_5m_input_tokens": 0,
-      "ephemeral_1h_input_tokens": 5994
+      "ephemeral_1h_input_tokens": 2008
      },
      "type": "message"
     }
@@ -70,7 +70,7 @@
   "source": "headless claude -p, fresh process per sheet, Read tool only"
  },
  "problems": [
-  "/dimensions/23/tolerance/lower: decimal '-0.000' is not canonical",
+  "/dimensions/25/tolerance/lower: decimal '-0.000' is not canonical",
   "/dimensions/38/tolerance/lower: decimal '-0.000' is not canonical"
  ],
  "record": {
@@ -216,14 +216,6 @@
     "angle": null
    },
    {
-    "kind": "radius",
-    "nominal": "4.00",
-    "count": 1,
-    "tolerance": null,
-    "thread_designation": null,
-    "angle": null
-   },
-   {
     "kind": "linear",
     "nominal": "2.30",
     "count": 1,
@@ -240,6 +232,14 @@
     "angle": null
    },
    {
+    "kind": "radius",
+    "nominal": "4.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
     "kind": "linear",
     "nominal": "51.85",
     "count": 1,
@@ -250,6 +250,22 @@
    {
     "kind": "linear",
     "nominal": "12.37",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "136.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "115.50",
     "count": 1,
     "tolerance": null,
     "thread_designation": null,
@@ -293,22 +309,6 @@
    },
    {
     "kind": "linear",
-    "nominal": "136.00",
-    "count": 1,
-    "tolerance": null,
-    "thread_designation": null,
-    "angle": null
-   },
-   {
-    "kind": "linear",
-    "nominal": "115.50",
-    "count": 1,
-    "tolerance": null,
-    "thread_designation": null,
-    "angle": null
-   },
-   {
-    "kind": "linear",
     "nominal": "47.65",
     "count": 1,
     "tolerance": null,
@@ -332,16 +332,16 @@
     "angle": null
    },
    {
-    "kind": "radius",
-    "nominal": "4.00",
+    "kind": "linear",
+    "nominal": "134.00",
     "count": 1,
     "tolerance": null,
     "thread_designation": null,
     "angle": null
    },
    {
-    "kind": "linear",
-    "nominal": "134.00",
+    "kind": "radius",
+    "nominal": "4.00",
     "count": 1,
     "tolerance": null,
     "thread_designation": null,
@@ -408,16 +408,16 @@
     "angle": null
    },
    {
-    "kind": "linear",
-    "nominal": "9.30",
+    "kind": "angular",
+    "nominal": "30",
     "count": 1,
     "tolerance": null,
     "thread_designation": null,
     "angle": null
    },
    {
-    "kind": "angular",
-    "nominal": "30",
+    "kind": "linear",
+    "nominal": "9.30",
     "count": 1,
     "tolerance": null,
     "thread_designation": null,
@@ -467,20 +467,20 @@
   "gdt": [
    {
     "characteristic": "concentricity",
-    "tolerance": "25.00",
-    "diameter_zone": true,
-    "material_condition": null,
-    "datums": [
-     "G"
-    ]
-   },
-   {
-    "characteristic": "concentricity",
     "tolerance": "16.00",
     "diameter_zone": true,
     "material_condition": null,
     "datums": [
      "H"
+    ]
+   },
+   {
+    "characteristic": "concentricity",
+    "tolerance": "25.00",
+    "diameter_zone": true,
+    "material_condition": null,
+    "datums": [
+     "G"
     ]
    }
   ],
@@ -492,13 +492,14 @@
   "bom": []
  },
  "unscored": [
-  "Thread callout depth: 2x M8 x 1.5 x 12.57 (depth 12.57) in front view",
-  "Thread callout depth: 4x M10 x 1.5 x 17 (depth 17) in side view",
-  "Title-block cell SURFACE FINISH 3.2 without Ra/Rz parameter",
-  "Note: Side view angles are revolved 180° about origin.",
-  "Note: Upright members t5.00 (thickness)",
-  "Note: All fillets R5.00, unless specified.",
-  "Title-block note: UNLESS OTHERWISE SPECIFIED, DIMENSIONS ARE IN MILLIMETRES; FIRST ANGLE PROJECTION symbol; sheet size A3"
+  "Thread callout depth '2x M8 x 1.5 x 12.57' (thread depth 12.57) in front view",
+  "Thread callout depth '4x M10 x 1.5 x 17' (thread depth 17) in side view",
+  "Title-block cell 'SURFACE FINISH 3.2' with no Ra/Rz parameter",
+  "Note: 'Side view angles are revolved 180° about origin.'",
+  "Note: 'Upright members t5.00.' (thickness 5.00)",
+  "Note: 'All fillets R5.00, unless specified.'",
+  "Title-block notes 'UNLESS OTHERWISE SPECIFIED' and 'FIRST ANGLE PROJECTION' symbol",
+  "Title-block SIZE A3"
  ],
- "notes": "Front view (upper right) and side view (upper left): the tolerance '(+0.015 / -0.000)' is printed in parentheses, stacked above the 2x M8 x 1.5 x 12.57 and 4x M10 x 1.5 x 17 thread callouts. I assigned it to those threads as a deviation, but it is not clear which feature it applies to. Section A-A: the angle near the top right is partly hidden by hatching; my best reading is 9.61°. The two lower angles, read as 12.85° and 13.21°, are also partly hidden by lines. The two feature control frames (◎ Ø25.00 G in the side view and ◎ Ø16.00 H in the front view) use the concentricity/coaxiality symbol; I recorded them as concentricity, with the values exactly as printed. Date created, drawn by, used on, next assy and project are hidden by black boxes. The ISS. (revision) cell is empty."
+ "notes": "In section A-A (top left), several angle values are partly crossed by hatching or leader lines: '9.61°' (could be 9.67°), '12.85°' and '13.21°' (the first digits are partly hidden). The '(+0.015 / -0.000)' tolerances in parentheses are printed next to the M8 thread callout in the front view and the M10 thread callout in the side view. I attached them to those threads, but they might instead belong to the hole or the thread depth. Both concentricity frames print a Ø value (Ø16.00 to H, Ø25.00 to G) that looks like a size rather than a tolerance. I recorded both as printed. The drawn-by, used-on, next-assy, project and date-created fields are covered by black boxes. The ISS. (revision) field is empty."
 }

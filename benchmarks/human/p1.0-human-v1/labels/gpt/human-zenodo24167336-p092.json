@@ -1,0 +1,315 @@
+{
+ "sheet_id": "human-zenodo24167336-p092",
+ "labeller": "gpt",
+ "model": "gpt-6.2-sol",
+ "instructions_sha256": "c7d51a2230180e5ee253ed49700be6520ba07c2b5b9fdd613c28de73f2534913",
+ "images": {
+  "overview.png": "cb429aba3ee4f0f50056a9e6e8aa24719a02143f6d8cc2472e3bf9486953e2f1",
+  "tile-r1-c1.png": "7191adba49ae185ac27ad5f890a289733cba57a3893a5203267498c32a85c043",
+  "tile-r1-c2.png": "5c1454653c118536c870a9aa77efaa3cc7f0406b39500fa3dfa46fc8337182e7",
+  "tile-r1-c3.png": "4805576e172c408a45f98234fdbc2f431e1411327de550d60523456d97a2a178",
+  "tile-r1-c4.png": "6865b391ef7102923ddec267f33c0580385eb02706c58f1b3816f69c3efe9fe4",
+  "tile-r1-c5.png": "7a7dd7d18a234790604e0a8c04041879ae9014e4183e80e73f43f62f64071fe6",
+  "tile-r2-c1.png": "1c5f3a4ae4ae8a7332be57ce02982d5aa3ee45e6b0d3f9053816ed18ed532830",
+  "tile-r2-c2.png": "ce9806a23343e5dc04f3fe4e4beffaf67f935460f5beb7079aeaf851b3fef511",
+  "tile-r2-c3.png": "980183f3995dd1fd93fb3346b1abd29aaae0b61005660454d2f2047654f22f6e",
+  "tile-r2-c4.png": "1ed5ed34c902d78f0c5952ac8ce7690cda8552a88ee73cc1fe6b49fef8fc3e4c",
+  "tile-r2-c5.png": "feaa18ff8c8e8629c9cb8f49f4c332990810d74ad429bab4b880f875031af3fd",
+  "tile-r3-c1.png": "01ed53a04e5227f1fad4613967e36323a7b851ab74a36ccd8b1ea34d800da7da",
+  "tile-r3-c2.png": "fc2c142339bcca243728bbe883fd73790634c3d67131332baceba5ea28e4238d",
+  "tile-r3-c3.png": "4f0b7c3d5496e107fea5473860c9b796682441bad8c8175a26654d315af8ae29",
+  "tile-r3-c4.png": "1ad2738acef03d6d2e6d2a8da77e79ea80cc0132683cebf07382967bca16c53b",
+  "tile-r3-c5.png": "aeb41c2372d2c3d18bc01afe52b6ad41f0b6ee8e351b29e9bc3b721ab98418dc"
+ },
+ "run": {
+  "tool": "codex-cli 0.172.0",
+  "effort": "high",
+  "sandbox": "read-only, empty working directory",
+  "commands_run": 0,
+  "started": "2026-12-03T18:15:35+00:00",
+  "argv": [
+   "codex",
+   "exec",
+   "-m",
+   "gpt-6.2-sol",
+   "-c",
+   "model_reasoning_effort=\"high\"",
+   "-s",
+   "read-only",
+   "-C",
+   "<workdir>",
+   "--skip-git-repo-check",
+   "--ephemeral",
+   "--json",
+   "-o",
+   "<workdir>/answer.txt",
+   "-i",
+   "build/labelling/human-zenodo24167336-p092/overview.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p092/tile-r1-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p092/tile-r1-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p092/tile-r1-c3.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p092/tile-r1-c4.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p092/tile-r1-c5.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p092/tile-r2-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p092/tile-r2-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p092/tile-r2-c3.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p092/tile-r2-c4.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p092/tile-r2-c5.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p092/tile-r3-c1.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p092/tile-r3-c2.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p092/tile-r3-c3.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p092/tile-r3-c4.png",
+   "-i",
+   "build/labelling/human-zenodo24167336-p092/tile-r3-c5.png"
+  ]
+ },
+ "problems": [],
+ "record": {
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+   "drawing_number": null,
+   "title": "CVJ (Adapter Only)",
+   "revision": null,
+   "material": "EN24T steel",
+   "scale": "1:1.5",
+   "units": "mm",
+   "general_tolerance": "ISO 2768-mK (UOS)",
+   "sheet": null,
+   "date": null
+  },
+  "dimensions": [
+   {
+    "kind": "linear",
+    "nominal": "14.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "3.95",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "11.05",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "56.26",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "102.23",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "8.02",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "96.36",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "8.20",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "8.20",
+    "count": 8,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "80.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "30.81",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "8",
+    "count": 5,
+    "tolerance": {
+     "type": "fit",
+     "designation": "H7"
+    },
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "thread",
+    "nominal": "12",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": "M12x1.75 - 6H",
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "1.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "14.72",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "64.72",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "40.23",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "3.13",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "12.48",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "4.15",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "12.85",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "1.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   }
+  ],
+  "gdt": [
+   {
+    "characteristic": "position",
+    "tolerance": "0.01",
+    "diameter_zone": false,
+    "material_condition": null,
+    "datums": [
+     "A",
+     "B"
+    ]
+   }
+  ],
+  "datums": [
+   "A",
+   "B"
+  ],
+  "surface_finish": [
+   {
+    "parameter": "Ra",
+    "value": "3.2",
+    "count": 1
+   }
+  ],
+  "bom": []
+ },
+ "unscored": [
+  "8 × Ø8.20 THROUGH, EQ SPACED ON Ø80.00 PCD",
+  "5X Ø8 H7 THROUGH REAMED, EQ SPACED ON Ø30.8 PCD",
+  "THRU specification on the M12 × 1.75 - 6H thread callout",
+  "Section A and its cutting-plane markers, scale 1:1.5",
+  "Detail B and its detail marker, scale 2:1",
+  "Manufacturing process: 3-axis CNC machining",
+  "Weight: 0.789 kg",
+  "All fillets R3 unless stated otherwise",
+  "Dowel holes to be drilled and reamed to final size",
+  "Break sharp edges and deburr",
+  "Surface finish unit µm and grade N8",
+  "Title-block projection symbol"
+ ],
+ "notes": ""
+}

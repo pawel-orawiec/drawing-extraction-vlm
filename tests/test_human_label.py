@@ -245,3 +245,22 @@ def test_checker_commands_keep_models_sandboxed(tmp_path: Any) -> None:
     assert opus[opus.index("--effort") + 1] == "high"
     neon = hl._checker_command("neon", str(tmp_path), images, "P", "gemini-4-neon-medium", "x")
     assert neon[neon.index("--mode") + 1] == "plan" and "--sandbox" in neon
+
+
+def test_review_questions_and_hints() -> None:
+    a, b = _record(), _record()
+    b["dimensions"].append(_dim("5.00", "radius"))
+    b["title_block"]["units"] = None
+    result = hl.compare(a, b)
+    questions = hl.review_questions(result, ["missing: /title_block/title 'X'"])
+    assert [q["id"] for q in questions] == ["d1", "d2", "t1"]
+    assert questions[0]["text"] == "label A: title block units: mm | label B: nothing"
+    assert questions[1]["text"] == "label A: nothing | label B: dimension (radius): R5.00"
+    ids = [q["id"] for q in questions]
+    answers = [{"id": i, "reading": "r", "matches": "A", "where": "w"} for i in reversed(ids)]
+    hints = hl.parse_hints(json.dumps({"answers": answers}), ids)
+    assert [h["id"] for h in hints] == ids
+    with pytest.raises(HumanSliceError):
+        hl.parse_hints(json.dumps({"answers": answers[:2]}), ids)
+    with pytest.raises(HumanSliceError):
+        hl.parse_hints(json.dumps({"answers": [dict(x, matches="C") for x in answers]}), ids)

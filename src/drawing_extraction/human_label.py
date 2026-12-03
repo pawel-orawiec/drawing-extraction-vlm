@@ -644,3 +644,98 @@ def run_claude_label(
     text, run = run_checker("opus", image_dir, prompt, effort=effort)
     run["source"] = "headless claude -p, fresh process per sheet, Read tool only"
     return parse_answer(text), run
+
+
+# --- review questions and Neon hints (Plan Brief p1-0f-test, choice 2) -----------
+
+HINTS_DIR = DATA_DIR / "hints"
+TEXTLAYER_RESOLUTIONS = DATA_DIR / "textlayer-resolutions.jsonl"
+HINT_CHECKER = "neon"
+
+
+def item_line(field: str, value: Any) -> str:
+    """One item (or title-block value) as a plain line, as in `check_lines`."""
+    if value is None:
+        return "nothing"
+    if field.startswith("title_block."):
+        return f"title block {field.split('.', 1)[1]}: {value}"
+    record: dict[str, Any] = {
+        "title_block": dict.fromkeys(TITLE_BLOCK_FIELDS),
+        **{f: [] for f in LIST_FIELDS},
+    }
+    record[field] = [value]
+    return check_lines(record)[len(TITLE_BLOCK_FIELDS)]
+
+
+def review_questions(
+    result: Mapping[str, Any], textlayer_misses: Sequence[str]
+) -> list[dict[str, Any]]:
+    """What the owner decides on one sheet: each disagreement, then each text-layer
+    miss of an agreed item that is not a recorded quirk."""
+    questions: list[dict[str, Any]] = [
+        {
+            "id": f"d{i}",
+            "kind": "disagreement",
+            "field": d["field"],
+            "a": d["a"],
+            "b": d["b"],
+            "text": f"label A: {item_line(d['field'], d['a'])} | "
+            f"label B: {item_line(d['field'], d['b'])}",
+        }
+        for i, d in enumerate(result["disagreements"], 1)
+    ]
+    questions += [
+        {"id": f"t{i}", "kind": "textlayer", "text": "both labels agree, but the PDF text "
+         f"layer does not confirm it: {miss}"}
+        for i, miss in enumerate(textlayer_misses, 1)
+    ]  # fmt: skip
+    return questions
+
+
+def hint_prompt(questions: Sequence[Mapping[str, Any]], instructions: str) -> str:
+    listed = "\n".join(f"- {q['id']}: {q['text']}" for q in questions)
+    return (
+        "Two independent labels of one engineering drawing sheet were compared. The "
+        "questions below are where they disagree, or where an agreed item could not be "
+        "confirmed automatically. A person will decide each one; your reading is a hint "
+        "for them.\n\n"
+        "The images of the sheet are overview.png (whole sheet, scaled down) and "
+        "tile-rR-cC.png (full resolution, overlapping tiles). Use these images only: do not "
+        "open any other file, run any command or search anything. Open the tiles: small "
+        "symbols and digits are only readable at full resolution.\n\n"
+        f"## Questions\n\n{listed}\n\n"
+        "## Task\n\n"
+        "For each question, say what the sheet actually prints, which label matches the "
+        "labelling instructions below (`A`, `B`, `both`, `neither`; for an agreed item "
+        "`both` means it is right), and where on the sheet it is (view and position, so a "
+        "person can find it quickly). Count carefully when the question is about how many "
+        "times something is printed, and list each place.\n\n"
+        "Answer with one JSON object and nothing else:\n"
+        '{"answers": [{"id": "d1", "reading": "what is printed", "matches": "A", '
+        '"where": "front view, upper left"}]}\n'
+        "Answer every id exactly once.\n\n"
+        f"## Labelling instructions\n\n{instructions}"
+    )
+
+
+def parse_hints(text: str, ids: Sequence[str]) -> list[dict[str, str]]:
+    body = text.strip()
+    if body.startswith("```"):
+        body = body.split("\n", 1)[1].rsplit("```", 1)[0]
+    try:
+        answer = json.loads(body)
+    except json.JSONDecodeError as error:
+        raise HumanSliceError(f"hint answer is not JSON: {error}") from error
+    answers = answer.get("answers") if isinstance(answer, dict) else None
+    if (
+        not isinstance(answers, list)
+        or sorted(str(a.get("id")) for a in answers if isinstance(a, dict)) != sorted(ids)
+        or len(answers) != len(ids)
+    ):
+        raise HumanSliceError("hint answer must answer every id exactly once")
+    out = []
+    for a in answers:
+        if a.get("matches") not in ("A", "B", "both", "neither"):
+            raise HumanSliceError(f"{a.get('id')}: matches must be A, B, both or neither")
+        out.append({k: str(a.get(k, "")) for k in ("id", "reading", "matches", "where")})
+    return sorted(out, key=lambda a: ids.index(a["id"]))
