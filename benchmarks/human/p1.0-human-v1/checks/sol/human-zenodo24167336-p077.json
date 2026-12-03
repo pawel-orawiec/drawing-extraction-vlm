@@ -1,0 +1,290 @@
+{
+ "sheet_id": "human-zenodo24167336-p077",
+ "checker": "sol",
+ "record_sha256": "9ea1582a6067fcff27fb6218e675e9a79abb3d6e73bf05b641a7e6c009dcd3f2",
+ "prompt_sha256": "a498e9fa60b42ff1d0237586cc670b36ff895a7fe1b8e801f04c3387b5236b34",
+ "images": {
+  "overview.png": "2a05efa82cfa74044c7791c9c19c0a81e4bc4bc49ac40609f4757b627a0478e5",
+  "tile-r1-c1.png": "72728170270ab918aa5bffb75cdbc84da89fdf1c3b261a0f98ed4d3cd888d597",
+  "tile-r1-c2.png": "5da20bb3f4244a7a20646b70eca4f31bb1edc29fbf9330af700c167fa19a8191",
+  "tile-r2-c1.png": "309a3343161775f9656850ab0b6c03d817619a826b44083c1d8b42b7ba6050f3",
+  "tile-r2-c2.png": "4385587f4088c792d6e2f0977978b484f03653afb62f0797976c0bbb3e4ffe7d"
+ },
+ "run": {
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "started": "2026-12-03T16:31:55+00:00",
+  "argv": [
+   "codex",
+   "exec",
+   "-m",
+   "gpt-6.2-sol",
+   "-c",
+   "model_reasoning_effort=\"medium\"",
+   "-s",
+   "read-only",
+   "-C",
+   "<workdir>",
+   "--skip-git-repo-check",
+   "--ephemeral",
+   "--json",
+   "-o",
+   "<workdir>/answer.txt",
+   "-i",
+   "<workdir>/overview.png",
+   "-i",
+   "<workdir>/tile-r1-c1.png",
+   "-i",
+   "<workdir>/tile-r1-c2.png",
+   "-i",
+   "<workdir>/tile-r2-c1.png",
+   "-i",
+   "<workdir>/tile-r2-c2.png",
+   "--"
+  ],
+  "commands_run": 0
+ },
+ "lines": [
+  "title block drawing_number: not on sheet",
+  "title block title: Bearing retainer",
+  "title block revision: not on sheet",
+  "title block material: 300M alloy steel",
+  "title block scale: not on sheet",
+  "title block units: mm",
+  "title block general_tolerance: ISO 2768-mK",
+  "title block sheet: not on sheet",
+  "title block date: not on sheet",
+  "dimension (linear): 141.68",
+  "dimension (linear): 129.10",
+  "dimension (linear): 102.93",
+  "dimension (linear): 99.43",
+  "dimension (linear): 2.00",
+  "dimension (linear): 1.30",
+  "dimension (linear): 2.00",
+  "dimension (linear): 2.30",
+  "dimension (linear): 9.50",
+  "dimension (angular): 39.44°",
+  "dimension (angular): 35.84°",
+  "dimension (angular): 103.65°",
+  "dimension (angular): 60.67°",
+  "dimension (angular): 40.52°",
+  "dimension (linear): 2.32",
+  "dimension (angular): 28.74°",
+  "dimension (linear): 2.00",
+  "dimension (radius): R1.67",
+  "dimension (radius): R70.84",
+  "dimension (radius): R64.02",
+  "dimension (radius): R50.94",
+  "dimension (radius): R47.69",
+  "dimension (radius): R43.11",
+  "dimension (diameter): Ø99.43 H7",
+  "tolerance frame: perpendicularity | 0.02 | A",
+  "tolerance frame: cylindricity | 0.01",
+  "tolerance frame: flatness | 0.02 | A",
+  "tolerance frame: position | 0.10 | A | B",
+  "tolerance frame: circular runout (one arrow) | 0.05 | A",
+  "surface finish: Ra 3.2"
+ ],
+ "raw": "{\n  \"items\": [\n    {\"n\": 1, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 2, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 3, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 4, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 5, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 6, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 7, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 8, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 9, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 10, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 11, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 12, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 13, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 14, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 15, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 16, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 17, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 18, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 19, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 20, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 21, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 22, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 23, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 24, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 25, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 26, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 27, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 28, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 29, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 30, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 31, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 32, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 33, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 34, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 35, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 36, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 37, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 38, \"verdict\": \"wrong\", \"note\": \"The frame pointing to the outer rim of the right-hand circular view shows the two-arrow total runout symbol, followed by 0.05 and datum A.\"},\n    {\"n\": 39, \"verdict\": \"correct\", \"note\": \"\"}\n  ],\n  \"missing\": [],\n  \"notes\": \"\"\n}",
+ "answer": {
+  "items": [
+   {
+    "n": 1,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 2,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 3,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 4,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 5,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 6,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 7,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 8,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 9,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 10,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 11,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 12,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 13,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 14,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 15,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 16,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 17,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 18,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 19,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 20,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 21,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 22,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 23,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 24,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 25,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 26,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 27,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 28,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 29,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 30,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 31,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 32,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 33,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 34,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 35,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 36,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 37,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 38,
+    "verdict": "wrong",
+    "note": "The frame pointing to the outer rim of the right-hand circular view shows the two-arrow total runout symbol, followed by 0.05 and datum A."
+   },
+   {
+    "n": 39,
+    "verdict": "correct",
+    "note": ""
+   }
+  ],
+  "missing": [],
+  "notes": ""
+ }
+}

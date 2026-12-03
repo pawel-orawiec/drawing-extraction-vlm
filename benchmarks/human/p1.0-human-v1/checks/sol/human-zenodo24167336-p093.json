@@ -1,0 +1,233 @@
+{
+ "sheet_id": "human-zenodo24167336-p093",
+ "checker": "sol",
+ "record_sha256": "53835ce987574543b1600ed43c9c5e785ec90768aeb7a921d6430f2493f1f46b",
+ "prompt_sha256": "d5493130e65c15d3a0be3cdcf48622f256aa4545c39e301d41e829f7237c48c5",
+ "images": {
+  "overview.png": "1e741dd3d4db3c924f935db0e1b4214038d15e2c28f07ad89d9952c63fb55a58",
+  "tile-r1-c1.png": "a8f4e0e38a463666530f43925081bca73f6ccaa28beac8e2824f93274dc14247",
+  "tile-r1-c2.png": "3068096ce1b4f63c7214e5ba89ceaf3fdfb30897d0db3525df34e6d3516288f4",
+  "tile-r1-c3.png": "82ecf6c01a31bab5585660fcadc1ee30818168694e0bfad8e5a8cd3c4c8f2746",
+  "tile-r1-c4.png": "ba31944f16afb054f61ce30a6346c7dd4e68f990827ee0b31c8ff3455b1e7b14",
+  "tile-r1-c5.png": "3ad654589b0ca3edb42e2747ae7ba2a41d97ef998d0ec4e57f5957c915d1c1ed",
+  "tile-r2-c1.png": "c43b8cc38f0efa62fbbf2319736f8f7120c4b14e80fda7ea4b84a65e2898dd31",
+  "tile-r2-c2.png": "edefabb0146f0623ae5c7b73a12200e618d2702571a86b33390f1641ecc3d835",
+  "tile-r2-c3.png": "2a9120c7a24180d9a9a7df4ca981fd859539cc651c49ba2c44d4b3138c023c2e",
+  "tile-r2-c4.png": "c3e2a29dbefa72da4fc4c402a094ac9c79b190e184b0f5047a28952f2c5b65bd",
+  "tile-r2-c5.png": "f3ff736f9e06b512a5d1b5a5fc16ba23e4a5f75fe25a0cc3e4a01a5a1a6ed246",
+  "tile-r3-c1.png": "469e5496e4535382f68f8c27ae4208b94276b2acd13f8d4c6c4580ea085c0fe0",
+  "tile-r3-c2.png": "ce5073b2bd332de32031f15c33c8de84dbe7b674bf5f9eee473901cb71ab6806",
+  "tile-r3-c3.png": "d74c17eef8e67d0f32d80f15c411cf73c22daf63aa33eb9eab7aa905de9c184c",
+  "tile-r3-c4.png": "b6d61e961bf13c955435864965eeb07e27e056c427042496928b052ff2b04422",
+  "tile-r3-c5.png": "a3f1f1bed742ffeead5d4526c124e5f538d1883bbe1ebd07231ce49f2caa7ebd"
+ },
+ "run": {
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "started": "2026-12-03T16:32:26+00:00",
+  "argv": [
+   "codex",
+   "exec",
+   "-m",
+   "gpt-6.2-sol",
+   "-c",
+   "model_reasoning_effort=\"medium\"",
+   "-s",
+   "read-only",
+   "-C",
+   "<workdir>",
+   "--skip-git-repo-check",
+   "--ephemeral",
+   "--json",
+   "-o",
+   "<workdir>/answer.txt",
+   "-i",
+   "<workdir>/overview.png",
+   "-i",
+   "<workdir>/tile-r1-c1.png",
+   "-i",
+   "<workdir>/tile-r1-c2.png",
+   "-i",
+   "<workdir>/tile-r1-c3.png",
+   "-i",
+   "<workdir>/tile-r1-c4.png",
+   "-i",
+   "<workdir>/tile-r1-c5.png",
+   "-i",
+   "<workdir>/tile-r2-c1.png",
+   "-i",
+   "<workdir>/tile-r2-c2.png",
+   "-i",
+   "<workdir>/tile-r2-c3.png",
+   "-i",
+   "<workdir>/tile-r2-c4.png",
+   "-i",
+   "<workdir>/tile-r2-c5.png",
+   "-i",
+   "<workdir>/tile-r3-c1.png",
+   "-i",
+   "<workdir>/tile-r3-c2.png",
+   "-i",
+   "<workdir>/tile-r3-c3.png",
+   "-i",
+   "<workdir>/tile-r3-c4.png",
+   "-i",
+   "<workdir>/tile-r3-c5.png",
+   "--"
+  ],
+  "commands_run": 0
+ },
+ "lines": [
+  "title block drawing_number: not on sheet",
+  "title block title: Bearing Retaining Ring",
+  "title block revision: not on sheet",
+  "title block material: 316 Stainless Steel",
+  "title block scale: 1:1",
+  "title block units: mm",
+  "title block general_tolerance: ISO 2768-mK (UOS)",
+  "title block sheet: not on sheet",
+  "title block date: not on sheet",
+  "dimension (diameter): Ø112.00",
+  "dimension (diameter): Ø85.00",
+  "dimension (diameter): Ø125.00",
+  "dimension (radius): R2.00",
+  "dimension (radius): R3.00",
+  "dimension (linear): 90.00 J6",
+  "dimension (linear): 125.00",
+  "dimension (linear): 5.00",
+  "dimension (radius): R1.10 +0.00/-0.02",
+  "tolerance frame: position | 0.01 | A | B",
+  "tolerance frame: flatness | 0.01 | A",
+  "tolerance frame: flatness | 0.01 | A",
+  "datum feature symbol: A",
+  "datum feature symbol: B",
+  "surface finish: Ra 3.2"
+ ],
+ "raw": "{\n  \"items\": [\n    {\"n\": 1, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 2, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 3, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 4, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 5, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 6, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 7, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 8, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 9, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 10, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 11, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 12, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 13, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 14, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 15, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 16, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 17, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 18, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 19, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 20, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 21, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 22, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 23, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 24, \"verdict\": \"correct\", \"note\": \"\"}\n  ],\n  \"missing\": [],\n  \"notes\": \"\"\n}",
+ "answer": {
+  "items": [
+   {
+    "n": 1,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 2,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 3,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 4,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 5,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 6,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 7,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 8,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 9,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 10,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 11,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 12,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 13,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 14,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 15,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 16,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 17,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 18,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 19,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 20,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 21,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 22,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 23,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 24,
+    "verdict": "correct",
+    "note": ""
+   }
+  ],
+  "missing": [],
+  "notes": ""
+ }
+}

@@ -370,3 +370,15 @@ on a random sample.
   Our use: Neon sees only the public CC BY 4.0 pages and our labels. Its
   output is check verdicts that the owner reviews. It never enters
   labels or training data.
+- 2026-12-03 result: three-model check of the `dev` sample pages 44, 77
+  and 93 (98 lines), in `checks/<checker>/`. Opus and Neon call every
+  line correct and find nothing missing. Sol calls one line wrong: page
+  77 line 38, the runout frame. Sol reads it as total runout, as label B
+  did; the owner decided it as circular runout on 2026-11-30. No checker
+  claims a missing item. The only line for the owner is that frame.
+
+  How thorough each check was:
+  - Opus at medium effort opened only 2 of the 7 images on page 44 (its
+    own note). It read the rest from the scaled-down overview.
+  - Neon gives no notes. Its input token count (35k to 42k per sheet)
+    suggests it opened the images, but which ones is not recorded.
