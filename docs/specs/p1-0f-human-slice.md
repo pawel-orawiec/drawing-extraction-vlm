@@ -406,3 +406,13 @@ on a random sample.
   starts with a short preface naming the image files and the Read tool,
   since Claude Code sees images only by opening the files. Label B's
   prompt is unchanged.
+- 2026-12-03 result: trial of headless label A on `test` pages 1, 3 and
+  78 (two with a text layer, one raster-only). All three labels are
+  valid, and each process opened all 7 images (9 turns). Labels A and B
+  agree on 91 items; the 2 disagreement entries are one runout frame on
+  page 78 (A circular, B total, as on `dev` page 77). Text-layer misses:
+  page 3, `M4x0.7 6H` and 2× `M14x2 6H`. The text layer prints them as
+  `4x M4x0.7 6H x 8.00/8.00`: the needle refuses a designation followed
+  by `x <number>` (meant to stop `M4` matching `M4x0.7`), and here that
+  number is the thread depth. This is a quirk.
+  The remaining 57 sheets start.

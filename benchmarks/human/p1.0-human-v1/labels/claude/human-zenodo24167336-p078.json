@@ -1,0 +1,376 @@
+{
+ "sheet_id": "human-zenodo24167336-p078",
+ "labeller": "claude",
+ "model": "claude-opus-5-5",
+ "instructions_sha256": "c7d51a2230180e5ee253ed49700be6520ba07c2b5b9fdd613c28de73f2534913",
+ "images": {
+  "overview.png": "1d4c53a37c113bf5d228dae64281b66ab02aea84d140f8583f0d43417fc79bed",
+  "tile-r1-c1.png": "95612e3bb0f4fc3971a7b734429d95c15dc6ec2018e119b5fb0fe07af5feee67",
+  "tile-r1-c2.png": "9fe233e48a57b622aa5b45b8bc67259c051cce887641f6d7c5d8152d38b82b29",
+  "tile-r2-c1.png": "2c5bb54e148c50bef07c0ad7a77ba7ceb7b758e3dd3166eca84c2fa35211752d",
+  "tile-r2-c2.png": "15156e9e1f440867359cf1d12598e57dffb28dd0393516842c933f1bf20919fe"
+ },
+ "run": {
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "started": "2026-12-03T16:53:45+00:00",
+  "argv": [
+   "claude",
+   "-p",
+   "--model",
+   "claude-opus-5-5",
+   "--effort",
+   "high",
+   "--tools",
+   "Read",
+   "--strict-mcp-config",
+   "--setting-sources",
+   "",
+   "--no-session-persistence",
+   "--output-format",
+   "json"
+  ],
+  "usage": {
+   "input_tokens": 10,
+   "cache_creation_input_tokens": 14813,
+   "cache_read_input_tokens": 46965,
+   "output_tokens": 3797,
+   "output_tokens_details": {
+    "thinking_tokens": 1064
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 14813,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 3034,
+     "cache_read_input_tokens": 16148,
+     "cache_creation_input_tokens": 335,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 335
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "num_turns": 9,
+  "source": "headless claude -p, fresh process per sheet, Read tool only"
+ },
+ "problems": [],
+ "record": {
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+   "drawing_number": null,
+   "title": "BREK DISK REAL Copy",
+   "revision": null,
+   "material": "SAE 431 G3000",
+   "scale": null,
+   "units": "mm",
+   "general_tolerance": "ISO 2768-mK",
+   "sheet": null,
+   "date": null
+  },
+  "dimensions": [
+   {
+    "kind": "linear",
+    "nominal": "220.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "1.83",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "2.84",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "6.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "110.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "1.29",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "20.70",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "43.66",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "3.02",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "32.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "11.27",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "6.69",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "52.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "55.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "45.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "47.50",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "2.41",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "radius",
+    "nominal": "64.14",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "diameter",
+    "nominal": "52.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "22.35",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "10.10",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "linear",
+    "nominal": "4.75",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "angular",
+    "nominal": "12.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "angular",
+    "nominal": "18.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "angular",
+    "nominal": "12.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   {
+    "kind": "angular",
+    "nominal": "18.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   }
+  ],
+  "gdt": [
+   {
+    "characteristic": "parallelism",
+    "tolerance": "0.05",
+    "diameter_zone": false,
+    "material_condition": null,
+    "datums": [
+     "A"
+    ]
+   },
+   {
+    "characteristic": "circular_runout",
+    "tolerance": "0.10",
+    "diameter_zone": false,
+    "material_condition": null,
+    "datums": [
+     "A"
+    ]
+   },
+   {
+    "characteristic": "position",
+    "tolerance": "0.05",
+    "diameter_zone": false,
+    "material_condition": null,
+    "datums": [
+     "A"
+    ]
+   },
+   {
+    "characteristic": "circularity",
+    "tolerance": "0.05",
+    "diameter_zone": false,
+    "material_condition": null,
+    "datums": []
+   },
+   {
+    "characteristic": "position",
+    "tolerance": "52",
+    "diameter_zone": false,
+    "material_condition": null,
+    "datums": [
+     "A"
+    ]
+   },
+   {
+    "characteristic": "flatness",
+    "tolerance": "0.05",
+    "diameter_zone": false,
+    "material_condition": null,
+    "datums": []
+   },
+   {
+    "characteristic": "parallelism",
+    "tolerance": "0.05",
+    "diameter_zone": false,
+    "material_condition": null,
+    "datums": [
+     "A"
+    ]
+   }
+  ],
+  "datums": [
+   "A"
+  ],
+  "surface_finish": [
+   {
+    "parameter": "Ra",
+    "value": "3.2",
+    "count": 1
+   }
+  ],
+  "bom": []
+ },
+ "unscored": [
+  "Position feature control frame in section A-A reads '⌖ | 52 | H7 | A' — an extra 'H7' cell that the schema cannot express",
+  "Title-block surface finish note 'SURFACE FINISH: Ra 3.2 µm (N8)' — the N8 roughness grade cannot be expressed",
+  "General note 'Manufactoring: forged/cast'",
+  "Title-block note 'DIMENSIONS ARE IN MM UNLESS OTHERWISE SPECIFIED'",
+  "Projection symbol in the title block",
+  "View label 'SECTION A-A SCALE 1:3' (view scale, not a title-block scale)"
+ ],
+ "notes": "The title block has no scale field. The only scale printed is the view scale 'SCALE 1:3' under SECTION A-A, so title_block.scale is null. The date field (bottom of the title block) is mostly hidden by a black box, so date is null. The sheet, drawing number, drawn by, checked/approved by and group fields are hidden by black boxes. The runout frame near R110.00 (upper left of the front view) shows a single slanted arrow, which I read as circular runout 0.10 A. The section-view position frame (upper right) reads 52 | H7 | A, so I recorded tolerance '52' as printed; this looks like a drafting error. The dimensions 20.70 and 43.66 at the top right of the front view are measured between angled extension lines; I labelled both as linear."
+}
