@@ -1,0 +1,44 @@
+{
+ "sheet_id": "human-zenodo24167336-p039",
+ "questions": [
+  {
+   "id": "t1",
+   "kind": "textlayer",
+   "text": "both labels agree, but the PDF text layer does not confirm it: missing: /dimensions/0 radius 6.00 (count 1); /dimensions/1 radius 6.00 (count 1); /dimensions/2 radius 6.00 (count 1) — found 2, need 3"
+  }
+ ],
+ "run": {
+  "model": "gemini-4-neon-medium",
+  "effort": "medium",
+  "started": "2026-12-03T18:23:33+00:00",
+  "argv": [
+   "agy",
+   "-p",
+   "--model",
+   "gemini-4-neon-medium",
+   "--mode",
+   "plan",
+   "--sandbox",
+   "--output-format",
+   "json",
+   "--print-timeout",
+   "1700s"
+  ],
+  "usage": {
+   "input_tokens": 24240,
+   "output_tokens": 1598,
+   "thinking_tokens": 1314,
+   "cache_read_tokens": 38741,
+   "total_tokens": 25838
+  }
+ },
+ "raw": "{\"answers\": [{\"id\": \"t1\", \"reading\": \"Three separate R6.00 radius callouts (each count 1): R6.00, R6.00, R6.00\", \"matches\": \"both\", \"where\": \"Left side view, upper left (zone A1-A2), three leaders stacked along the upper-left stepped profile: (1) lowest R6.00 on the outer left corner fillet, (2) middle R6.00 on the concave step fillet, (3) uppermost R6.00 on the upper convex step fillet\"}]}\n",
+ "hints": [
+  {
+   "id": "t1",
+   "reading": "Three separate R6.00 radius callouts (each count 1): R6.00, R6.00, R6.00",
+   "matches": "both",
+   "where": "Left side view, upper left (zone A1-A2), three leaders stacked along the upper-left stepped profile: (1) lowest R6.00 on the outer left corner fillet, (2) middle R6.00 on the concave step fillet, (3) uppermost R6.00 on the upper convex step fillet"
+  }
+ ]
+}

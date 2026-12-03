@@ -1,0 +1,47 @@
+{
+ "sheet_id": "human-zenodo24167336-p081",
+ "questions": [
+  {
+   "id": "d1",
+   "kind": "disagreement",
+   "field": "title_block.title",
+   "a": "Uprignt",
+   "b": "Upright",
+   "text": "label A: title block title: Uprignt | label B: title block title: Upright"
+  }
+ ],
+ "run": {
+  "model": "gemini-4-neon-medium",
+  "effort": "medium",
+  "started": "2026-12-03T18:25:01+00:00",
+  "argv": [
+   "agy",
+   "-p",
+   "--model",
+   "gemini-4-neon-medium",
+   "--mode",
+   "plan",
+   "--sandbox",
+   "--output-format",
+   "json",
+   "--print-timeout",
+   "1700s"
+  ],
+  "usage": {
+   "input_tokens": 19790,
+   "output_tokens": 1160,
+   "thinking_tokens": 921,
+   "cache_read_tokens": 26282,
+   "total_tokens": 20950
+  }
+ },
+ "raw": "{\"answers\": [{\"id\": \"d1\", \"reading\": \"Uprignt\", \"matches\": \"A\", \"where\": \"title block, bottom right of sheet, TITLE cell (upper right of title block)\"}]}\n",
+ "hints": [
+  {
+   "id": "d1",
+   "reading": "Uprignt",
+   "matches": "A",
+   "where": "title block, bottom right of sheet, TITLE cell (upper right of title block)"
+  }
+ ]
+}

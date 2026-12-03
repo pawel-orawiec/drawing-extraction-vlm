@@ -1,0 +1,77 @@
+{
+ "sheet_id": "human-zenodo24167336-p078",
+ "questions": [
+  {
+   "id": "d1",
+   "kind": "disagreement",
+   "field": "gdt",
+   "a": {
+    "characteristic": "circular_runout",
+    "tolerance": "0.10",
+    "diameter_zone": false,
+    "material_condition": null,
+    "datums": [
+     "A"
+    ]
+   },
+   "b": null,
+   "text": "label A: tolerance frame: circular runout (one arrow) | 0.10 | A | label B: nothing"
+  },
+  {
+   "id": "d2",
+   "kind": "disagreement",
+   "field": "gdt",
+   "a": null,
+   "b": {
+    "characteristic": "total_runout",
+    "tolerance": "0.10",
+    "diameter_zone": false,
+    "material_condition": null,
+    "datums": [
+     "A"
+    ]
+   },
+   "text": "label A: nothing | label B: tolerance frame: total runout (two arrows) | 0.10 | A"
+  }
+ ],
+ "run": {
+  "model": "gemini-4-neon-medium",
+  "effort": "medium",
+  "started": "2026-12-03T18:25:21+00:00",
+  "argv": [
+   "agy",
+   "-p",
+   "--model",
+   "gemini-4-neon-medium",
+   "--mode",
+   "plan",
+   "--sandbox",
+   "--output-format",
+   "json",
+   "--print-timeout",
+   "1700s"
+  ],
+  "usage": {
+   "input_tokens": 22370,
+   "output_tokens": 1375,
+   "thinking_tokens": 982,
+   "cache_read_tokens": 43893,
+   "total_tokens": 23745
+  }
+ },
+ "raw": "{\"answers\": [{\"id\": \"d1\", \"reading\": \"circular runout (single inclined arrow) | 0.10 | A\", \"matches\": \"A\", \"where\": \"front view, upper left, pointing to the outer rim\"}, {\"id\": \"d2\", \"reading\": \"no total runout frame; the 0.10 | A frame has a single arrow (circular runout), not two arrows\", \"matches\": \"A\", \"where\": \"front view, upper left (same frame as d1)\"}]}\n",
+ "hints": [
+  {
+   "id": "d1",
+   "reading": "circular runout (single inclined arrow) | 0.10 | A",
+   "matches": "A",
+   "where": "front view, upper left, pointing to the outer rim"
+  },
+  {
+   "id": "d2",
+   "reading": "no total runout frame; the 0.10 | A frame has a single arrow (circular runout), not two arrows",
+   "matches": "A",
+   "where": "front view, upper left (same frame as d1)"
+  }
+ ]
+}

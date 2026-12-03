@@ -1,0 +1,75 @@
+{
+ "sheet_id": "human-zenodo24167336-p084",
+ "questions": [
+  {
+   "id": "d1",
+   "kind": "disagreement",
+   "field": "dimensions",
+   "a": {
+    "kind": "thread",
+    "nominal": "12",
+    "count": 2,
+    "tolerance": null,
+    "thread_designation": "M12x1.75 6H",
+    "angle": null
+   },
+   "b": null,
+   "text": "label A: dimension (thread): 2x M12x1.75 6H | label B: nothing"
+  },
+  {
+   "id": "d2",
+   "kind": "disagreement",
+   "field": "dimensions",
+   "a": null,
+   "b": {
+    "kind": "thread",
+    "nominal": "12",
+    "count": 2,
+    "tolerance": null,
+    "thread_designation": "M12 x 1.75 - 6H",
+    "angle": null
+   },
+   "text": "label A: nothing | label B: dimension (thread): 2x M12 x 1.75 - 6H"
+  }
+ ],
+ "run": {
+  "model": "gemini-4-neon-medium",
+  "effort": "medium",
+  "started": "2026-12-03T18:26:00+00:00",
+  "argv": [
+   "agy",
+   "-p",
+   "--model",
+   "gemini-4-neon-medium",
+   "--mode",
+   "plan",
+   "--sandbox",
+   "--output-format",
+   "json",
+   "--print-timeout",
+   "1700s"
+  ],
+  "usage": {
+   "input_tokens": 22674,
+   "output_tokens": 3086,
+   "thinking_tokens": 2707,
+   "cache_read_tokens": 40605,
+   "total_tokens": 25760
+  }
+ },
+ "raw": "{\"answers\": [{\"id\": \"d1\", \"reading\": \"2 x M12 x 1.75 - 6H THRU (same callout as d2; printed with spaces around 'x' and ' - ' before '6H', which label A dropped)\", \"matches\": \"B\", \"where\": \"Top View, upper center-right (zones A5-A6, diagonal leader pointing to left hole)\"}, {\"id\": \"d2\", \"reading\": \"2 x M12 x 1.75 - 6H THRU (printed with spaces around 'x' and ' - ' before '6H', matching label B 'as printed'; 'THRU' goes in unscored)\", \"matches\": \"B\", \"where\": \"Top View, upper center-right (zones A5-A6, diagonal leader pointing to left hole)\"}]}\n",
+ "hints": [
+  {
+   "id": "d1",
+   "reading": "2 x M12 x 1.75 - 6H THRU (same callout as d2; printed with spaces around 'x' and ' - ' before '6H', which label A dropped)",
+   "matches": "B",
+   "where": "Top View, upper center-right (zones A5-A6, diagonal leader pointing to left hole)"
+  },
+  {
+   "id": "d2",
+   "reading": "2 x M12 x 1.75 - 6H THRU (printed with spaces around 'x' and ' - ' before '6H', matching label B 'as printed'; 'THRU' goes in unscored)",
+   "matches": "B",
+   "where": "Top View, upper center-right (zones A5-A6, diagonal leader pointing to left hole)"
+  }
+ ]
+}

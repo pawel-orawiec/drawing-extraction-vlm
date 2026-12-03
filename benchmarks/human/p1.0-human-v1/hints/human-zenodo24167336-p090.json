@@ -1,0 +1,47 @@
+{
+ "sheet_id": "human-zenodo24167336-p090",
+ "questions": [
+  {
+   "id": "d1",
+   "kind": "disagreement",
+   "field": "title_block.general_tolerance",
+   "a": "ISO 2768-mK",
+   "b": "ISO 2768-mK (UOS)",
+   "text": "label A: title block general_tolerance: ISO 2768-mK | label B: title block general_tolerance: ISO 2768-mK (UOS)"
+  }
+ ],
+ "run": {
+  "model": "gemini-4-neon-medium",
+  "effort": "medium",
+  "started": "2026-12-03T18:27:01+00:00",
+  "argv": [
+   "agy",
+   "-p",
+   "--model",
+   "gemini-4-neon-medium",
+   "--mode",
+   "plan",
+   "--sandbox",
+   "--output-format",
+   "json",
+   "--print-timeout",
+   "1700s"
+  ],
+  "usage": {
+   "input_tokens": 23346,
+   "output_tokens": 2162,
+   "thinking_tokens": 1863,
+   "cache_read_tokens": 45096,
+   "total_tokens": 25508
+  }
+ },
+ "raw": "{\"answers\": [{\"id\": \"d1\", \"reading\": \"GENERAL TOLERANCES: ISO 2768-mK (UOS)\", \"matches\": \"B\", \"where\": \"title block, bottom center-right, top cell of middle column (left of TITLE)\"}]}\n",
+ "hints": [
+  {
+   "id": "d1",
+   "reading": "GENERAL TOLERANCES: ISO 2768-mK (UOS)",
+   "matches": "B",
+   "where": "title block, bottom center-right, top cell of middle column (left of TITLE)"
+  }
+ ]
+}

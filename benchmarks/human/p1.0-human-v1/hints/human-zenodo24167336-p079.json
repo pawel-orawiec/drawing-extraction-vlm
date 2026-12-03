@@ -1,0 +1,57 @@
+{
+ "sheet_id": "human-zenodo24167336-p079",
+ "questions": [
+  {
+   "id": "d1",
+   "kind": "disagreement",
+   "field": "dimensions",
+   "a": null,
+   "b": {
+    "kind": "diameter",
+    "nominal": "28",
+    "count": 1,
+    "tolerance": {
+     "type": "fit",
+     "designation": "H7"
+    },
+    "thread_designation": null,
+    "angle": null
+   },
+   "text": "label A: nothing | label B: dimension (diameter): Ø28 H7"
+  }
+ ],
+ "run": {
+  "model": "gemini-4-neon-medium",
+  "effort": "medium",
+  "started": "2026-12-03T18:24:38+00:00",
+  "argv": [
+   "agy",
+   "-p",
+   "--model",
+   "gemini-4-neon-medium",
+   "--mode",
+   "plan",
+   "--sandbox",
+   "--output-format",
+   "json",
+   "--print-timeout",
+   "1700s"
+  ],
+  "usage": {
+   "input_tokens": 22166,
+   "output_tokens": 2663,
+   "thinking_tokens": 2340,
+   "cache_read_tokens": 43807,
+   "total_tokens": 24829
+  }
+ },
+ "raw": "{\"answers\": [{\"id\": \"d1\", \"reading\": \"Ø28 H7 is printed inside the third (datum) compartment of a cylindricity feature control frame [cylindricity | 0.01 | Ø28 H7], not as a standalone dimension\", \"matches\": \"A\", \"where\": \"right circular view, lower right (leader pointing to the outer circle)\"}]}\n",
+ "hints": [
+  {
+   "id": "d1",
+   "reading": "Ø28 H7 is printed inside the third (datum) compartment of a cylindricity feature control frame [cylindricity | 0.01 | Ø28 H7], not as a standalone dimension",
+   "matches": "A",
+   "where": "right circular view, lower right (leader pointing to the outer circle)"
+  }
+ ]
+}

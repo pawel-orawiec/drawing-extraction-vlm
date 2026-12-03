@@ -1,0 +1,75 @@
+{
+ "sheet_id": "human-zenodo24167336-p045",
+ "questions": [
+  {
+   "id": "d1",
+   "kind": "disagreement",
+   "field": "dimensions",
+   "a": {
+    "kind": "radius",
+    "nominal": "43.99",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   "b": null,
+   "text": "label A: dimension (radius): R43.99 | label B: nothing"
+  },
+  {
+   "id": "d2",
+   "kind": "disagreement",
+   "field": "dimensions",
+   "a": null,
+   "b": {
+    "kind": "radius",
+    "nominal": "43.93",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   "text": "label A: nothing | label B: dimension (radius): R43.93"
+  }
+ ],
+ "run": {
+  "model": "gemini-4-neon-medium",
+  "effort": "medium",
+  "started": "2026-12-03T18:23:33+00:00",
+  "argv": [
+   "agy",
+   "-p",
+   "--model",
+   "gemini-4-neon-medium",
+   "--mode",
+   "plan",
+   "--sandbox",
+   "--output-format",
+   "json",
+   "--print-timeout",
+   "1700s"
+  ],
+  "usage": {
+   "input_tokens": 23355,
+   "output_tokens": 3651,
+   "thinking_tokens": 3263,
+   "cache_read_tokens": 44457,
+   "total_tokens": 27006
+  }
+ },
+ "raw": "{\"answers\": [{\"id\": \"d1\", \"reading\": \"R43.99\", \"matches\": \"A\", \"where\": \"section view A-A (1:2), upper right (zone B7), angled leader on the upper-left side of the part\"}, {\"id\": \"d2\", \"reading\": \"R43.99 (no R43.93 on the sheet; the final 9 of R43.99 overlaps the part outline)\", \"matches\": \"A\", \"where\": \"section view A-A (1:2), upper right (zone B7), angled leader on the upper-left side of the part\"}]}\n",
+ "hints": [
+  {
+   "id": "d1",
+   "reading": "R43.99",
+   "matches": "A",
+   "where": "section view A-A (1:2), upper right (zone B7), angled leader on the upper-left side of the part"
+  },
+  {
+   "id": "d2",
+   "reading": "R43.99 (no R43.93 on the sheet; the final 9 of R43.99 overlaps the part outline)",
+   "matches": "A",
+   "where": "section view A-A (1:2), upper right (zone B7), angled leader on the upper-left side of the part"
+  }
+ ]
+}

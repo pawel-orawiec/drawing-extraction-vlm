@@ -1,0 +1,75 @@
+{
+ "sheet_id": "human-zenodo24167336-p046",
+ "questions": [
+  {
+   "id": "d1",
+   "kind": "disagreement",
+   "field": "dimensions",
+   "a": {
+    "kind": "linear",
+    "nominal": "11.94",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   "b": null,
+   "text": "label A: dimension (linear): 11.94 | label B: nothing"
+  },
+  {
+   "id": "d2",
+   "kind": "disagreement",
+   "field": "dimensions",
+   "a": null,
+   "b": {
+    "kind": "linear",
+    "nominal": "17.94",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   "text": "label A: nothing | label B: dimension (linear): 17.94"
+  }
+ ],
+ "run": {
+  "model": "gemini-4-neon-medium",
+  "effort": "medium",
+  "started": "2026-12-03T18:24:22+00:00",
+  "argv": [
+   "agy",
+   "-p",
+   "--model",
+   "gemini-4-neon-medium",
+   "--mode",
+   "plan",
+   "--sandbox",
+   "--output-format",
+   "json",
+   "--print-timeout",
+   "1700s"
+  ],
+  "usage": {
+   "input_tokens": 22929,
+   "output_tokens": 2120,
+   "thinking_tokens": 1687,
+   "cache_read_tokens": 42930,
+   "total_tokens": 25049
+  }
+ },
+ "raw": "{\"answers\": [{\"id\": \"d1\", \"reading\": \"11.94 (tilted linear dimension; the vertical outline of the right flange crosses the first '1', but both leading digits are clearly '1')\", \"matches\": \"A\", \"where\": \"top-center side view, lower right (zone C5-C6, crossing the right-hand flange just left of 17.32)\"}, {\"id\": \"d2\", \"reading\": \"nothing (17.94 is not printed anywhere on the sheet; the tilted linear dimension at the lower right of the top-center view is 11.94, next to 17.32)\", \"matches\": \"A\", \"where\": \"top-center side view, lower right (zone C5-C6, where 11.94 is printed crossing the right-hand flange)\"}]}\n",
+ "hints": [
+  {
+   "id": "d1",
+   "reading": "11.94 (tilted linear dimension; the vertical outline of the right flange crosses the first '1', but both leading digits are clearly '1')",
+   "matches": "A",
+   "where": "top-center side view, lower right (zone C5-C6, crossing the right-hand flange just left of 17.32)"
+  },
+  {
+   "id": "d2",
+   "reading": "nothing (17.94 is not printed anywhere on the sheet; the tilted linear dimension at the lower right of the top-center view is 11.94, next to 17.32)",
+   "matches": "A",
+   "where": "top-center side view, lower right (zone C5-C6, where 11.94 is printed crossing the right-hand flange)"
+  }
+ ]
+}

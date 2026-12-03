@@ -1,0 +1,44 @@
+{
+ "sheet_id": "human-zenodo24167336-p051",
+ "questions": [
+  {
+   "id": "t1",
+   "kind": "textlayer",
+   "text": "both labels agree, but the PDF text layer does not confirm it: missing: /title_block/title 'brake disc part 1 - Outer Ring' — found 0, need 1"
+  }
+ ],
+ "run": {
+  "model": "gemini-4-neon-medium",
+  "effort": "medium",
+  "started": "2026-12-03T18:24:04+00:00",
+  "argv": [
+   "agy",
+   "-p",
+   "--model",
+   "gemini-4-neon-medium",
+   "--mode",
+   "plan",
+   "--sandbox",
+   "--output-format",
+   "json",
+   "--print-timeout",
+   "1700s"
+  ],
+  "usage": {
+   "input_tokens": 22113,
+   "output_tokens": 1298,
+   "thinking_tokens": 1064,
+   "cache_read_tokens": 26255,
+   "total_tokens": 23411
+  }
+ },
+ "raw": "{\"answers\": [{\"id\": \"t1\", \"reading\": \"brake disc part 1 - Outer Ring\", \"matches\": \"both\", \"where\": \"title block, bottom right, TITLE cell\"}]}\n",
+ "hints": [
+  {
+   "id": "t1",
+   "reading": "brake disc part 1 - Outer Ring",
+   "matches": "both",
+   "where": "title block, bottom right, TITLE cell"
+  }
+ ]
+}

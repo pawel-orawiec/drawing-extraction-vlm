@@ -1,0 +1,44 @@
+{
+ "sheet_id": "human-zenodo24167336-p040",
+ "questions": [
+  {
+   "id": "t1",
+   "kind": "textlayer",
+   "text": "both labels agree, but the PDF text layer does not confirm it: missing: /dimensions/6 diameter 12.00 (count 1); /dimensions/7 diameter 12.00 (count 1); /dimensions/8 diameter 12.00 (count 1) — found 1, need 3"
+  }
+ ],
+ "run": {
+  "model": "gemini-4-neon-medium",
+  "effort": "medium",
+  "started": "2026-12-03T18:23:33+00:00",
+  "argv": [
+   "agy",
+   "-p",
+   "--model",
+   "gemini-4-neon-medium",
+   "--mode",
+   "plan",
+   "--sandbox",
+   "--output-format",
+   "json",
+   "--print-timeout",
+   "1700s"
+  ],
+  "usage": {
+   "input_tokens": 22351,
+   "output_tokens": 1353,
+   "thinking_tokens": 1113,
+   "cache_read_tokens": 40499,
+   "total_tokens": 23704
+  }
+ },
+ "raw": "{\"answers\": [{\"id\": \"t1\", \"reading\": \"Three separate Ø12.00 dimensions are printed on three parallel diagonal leaders\", \"matches\": \"both\", \"where\": \"center side view, upper left (grid A3-A4), pointing to the three stepped fillets on the top-left rim profile (outer corner, middle concave fillet, and upper shoulder fillet)\"}]}\n",
+ "hints": [
+  {
+   "id": "t1",
+   "reading": "Three separate Ø12.00 dimensions are printed on three parallel diagonal leaders",
+   "matches": "both",
+   "where": "center side view, upper left (grid A3-A4), pointing to the three stepped fillets on the top-left rim profile (outer corner, middle concave fillet, and upper shoulder fillet)"
+  }
+ ]
+}

@@ -1,0 +1,161 @@
+{
+ "sheet_id": "human-zenodo24167336-p080",
+ "questions": [
+  {
+   "id": "d1",
+   "kind": "disagreement",
+   "field": "dimensions",
+   "a": {
+    "kind": "thread",
+    "nominal": "12",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": "M12X1.25 6H",
+    "angle": null
+   },
+   "b": null,
+   "text": "label A: dimension (thread): M12X1.25 6H | label B: nothing"
+  },
+  {
+   "id": "d2",
+   "kind": "disagreement",
+   "field": "dimensions",
+   "a": {
+    "kind": "thread",
+    "nominal": "7",
+    "count": 4,
+    "tolerance": null,
+    "thread_designation": "M7X1 6H",
+    "angle": null
+   },
+   "b": null,
+   "text": "label A: dimension (thread): 4x M7X1 6H | label B: nothing"
+  },
+  {
+   "id": "d3",
+   "kind": "disagreement",
+   "field": "dimensions",
+   "a": null,
+   "b": {
+    "kind": "thread",
+    "nominal": "12",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": "M12x1.25 6H",
+    "angle": null
+   },
+   "text": "label A: nothing | label B: dimension (thread): M12x1.25 6H"
+  },
+  {
+   "id": "d4",
+   "kind": "disagreement",
+   "field": "dimensions",
+   "a": null,
+   "b": {
+    "kind": "thread",
+    "nominal": "7",
+    "count": 4,
+    "tolerance": null,
+    "thread_designation": "M7x1 6H",
+    "angle": null
+   },
+   "text": "label A: nothing | label B: dimension (thread): 4x M7x1 6H"
+  },
+  {
+   "id": "d5",
+   "kind": "disagreement",
+   "field": "gdt",
+   "a": {
+    "characteristic": "cylindricity",
+    "tolerance": "0.02",
+    "diameter_zone": false,
+    "material_condition": null,
+    "datums": [
+     "A"
+    ]
+   },
+   "b": null,
+   "text": "label A: tolerance frame: cylindricity | 0.02 | A | label B: nothing"
+  },
+  {
+   "id": "d6",
+   "kind": "disagreement",
+   "field": "gdt",
+   "a": null,
+   "b": {
+    "characteristic": "total_runout",
+    "tolerance": "0.02",
+    "diameter_zone": false,
+    "material_condition": null,
+    "datums": [
+     "A"
+    ]
+   },
+   "text": "label A: nothing | label B: tolerance frame: total runout (two arrows) | 0.02 | A"
+  }
+ ],
+ "run": {
+  "model": "gemini-4-neon-medium",
+  "effort": "medium",
+  "started": "2026-12-03T18:24:52+00:00",
+  "argv": [
+   "agy",
+   "-p",
+   "--model",
+   "gemini-4-neon-medium",
+   "--mode",
+   "plan",
+   "--sandbox",
+   "--output-format",
+   "json",
+   "--print-timeout",
+   "1700s"
+  ],
+  "usage": {
+   "input_tokens": 22884,
+   "output_tokens": 5793,
+   "thinking_tokens": 5041,
+   "cache_read_tokens": 42534,
+   "total_tokens": 28677
+  }
+ },
+ "raw": "{\"answers\": [{\"id\": \"d1\", \"reading\": \"Printed as 'M12X 1.25 6H' (uppercase X), but the labelling rules specify lowercase 'x' in thread_designation ('M12x1.25 6H', covered by d3).\", \"matches\": \"B\", \"where\": \"Section A-A (center view), upper right flange hole\"}, {\"id\": \"d2\", \"reading\": \"Printed as '4X M7X1 6H' (uppercase X), but the labelling rules specify lowercase 'x' in thread_designation ('4x M7x1 6H', covered by d4).\", \"matches\": \"B\", \"where\": \"bottom-left view, upper right corner hole\"}, {\"id\": \"d3\", \"reading\": \"Printed as 'M12X 1.25 6H'; normalized with lowercase 'x' per the labelling rules as 'M12x1.25 6H'.\", \"matches\": \"B\", \"where\": \"Section A-A (center view), upper right flange hole\"}, {\"id\": \"d4\", \"reading\": \"Printed as '4X M7X1 6H'; normalized with count 4 and lowercase 'x' per the labelling rules as '4x M7x1 6H'.\", \"matches\": \"B\", \"where\": \"bottom-left view, upper right corner hole\"}, {\"id\": \"d5\", \"reading\": \"No cylindricity frame is printed on the sheet; the 0.02 | A frame above Section A-A is total runout (two arrows) and the 0.02 | A frame on Section A-A is circularity.\", \"matches\": \"B\", \"where\": \"upper center, above Section A-A pointing to the upper-left flange edge of the right-hand elevation view\"}, {\"id\": \"d6\", \"reading\": \"Total runout (two inclined arrows joined at the base) | 0.02 | A\", \"matches\": \"B\", \"where\": \"upper center, above Section A-A pointing to the upper-left flange edge of the right-hand elevation view\"}]}\n",
+ "hints": [
+  {
+   "id": "d1",
+   "reading": "Printed as 'M12X 1.25 6H' (uppercase X), but the labelling rules specify lowercase 'x' in thread_designation ('M12x1.25 6H', covered by d3).",
+   "matches": "B",
+   "where": "Section A-A (center view), upper right flange hole"
+  },
+  {
+   "id": "d2",
+   "reading": "Printed as '4X M7X1 6H' (uppercase X), but the labelling rules specify lowercase 'x' in thread_designation ('4x M7x1 6H', covered by d4).",
+   "matches": "B",
+   "where": "bottom-left view, upper right corner hole"
+  },
+  {
+   "id": "d3",
+   "reading": "Printed as 'M12X 1.25 6H'; normalized with lowercase 'x' per the labelling rules as 'M12x1.25 6H'.",
+   "matches": "B",
+   "where": "Section A-A (center view), upper right flange hole"
+  },
+  {
+   "id": "d4",
+   "reading": "Printed as '4X M7X1 6H'; normalized with count 4 and lowercase 'x' per the labelling rules as '4x M7x1 6H'.",
+   "matches": "B",
+   "where": "bottom-left view, upper right corner hole"
+  },
+  {
+   "id": "d5",
+   "reading": "No cylindricity frame is printed on the sheet; the 0.02 | A frame above Section A-A is total runout (two arrows) and the 0.02 | A frame on Section A-A is circularity.",
+   "matches": "B",
+   "where": "upper center, above Section A-A pointing to the upper-left flange edge of the right-hand elevation view"
+  },
+  {
+   "id": "d6",
+   "reading": "Total runout (two inclined arrows joined at the base) | 0.02 | A",
+   "matches": "B",
+   "where": "upper center, above Section A-A pointing to the upper-left flange edge of the right-hand elevation view"
+  }
+ ]
+}

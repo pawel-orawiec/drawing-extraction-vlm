@@ -1,0 +1,47 @@
+{
+ "sheet_id": "human-zenodo24167336-p066",
+ "questions": [
+  {
+   "id": "d1",
+   "kind": "disagreement",
+   "field": "title_block.material",
+   "a": null,
+   "b": "Steel",
+   "text": "label A: nothing | label B: title block material: Steel"
+  }
+ ],
+ "run": {
+  "model": "gemini-4-neon-medium",
+  "effort": "medium",
+  "started": "2026-12-03T18:24:25+00:00",
+  "argv": [
+   "agy",
+   "-p",
+   "--model",
+   "gemini-4-neon-medium",
+   "--mode",
+   "plan",
+   "--sandbox",
+   "--output-format",
+   "json",
+   "--print-timeout",
+   "1700s"
+  ],
+  "usage": {
+   "input_tokens": 23360,
+   "output_tokens": 2236,
+   "thinking_tokens": 1954,
+   "cache_read_tokens": 44028,
+   "total_tokens": 25596
+  }
+ },
+ "raw": "{\"answers\": [{\"id\": \"d1\", \"reading\": \"Title block MATERIAL cell is covered by a black box; above it, NOTES prints 'Custom M6 Steel Bolt for use in rim assembly'\", \"matches\": \"A\", \"where\": \"title block MATERIAL cell (lower right, zone F6-F7) and NOTES above title block (lower right, zone E6-E8)\"}]}\n",
+ "hints": [
+  {
+   "id": "d1",
+   "reading": "Title block MATERIAL cell is covered by a black box; above it, NOTES prints 'Custom M6 Steel Bolt for use in rim assembly'",
+   "matches": "A",
+   "where": "title block MATERIAL cell (lower right, zone F6-F7) and NOTES above title block (lower right, zone E6-E8)"
+  }
+ ]
+}

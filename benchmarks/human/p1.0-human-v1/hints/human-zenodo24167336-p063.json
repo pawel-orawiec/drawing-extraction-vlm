@@ -1,0 +1,47 @@
+{
+ "sheet_id": "human-zenodo24167336-p063",
+ "questions": [
+  {
+   "id": "d1",
+   "kind": "disagreement",
+   "field": "title_block.scale",
+   "a": "1:2.5",
+   "b": "1:2.5 (From parent)",
+   "text": "label A: title block scale: 1:2.5 | label B: title block scale: 1:2.5 (From parent)"
+  }
+ ],
+ "run": {
+  "model": "gemini-4-neon-medium",
+  "effort": "medium",
+  "started": "2026-12-03T18:24:16+00:00",
+  "argv": [
+   "agy",
+   "-p",
+   "--model",
+   "gemini-4-neon-medium",
+   "--mode",
+   "plan",
+   "--sandbox",
+   "--output-format",
+   "json",
+   "--print-timeout",
+   "1700s"
+  ],
+  "usage": {
+   "input_tokens": 22297,
+   "output_tokens": 2125,
+   "thinking_tokens": 1866,
+   "cache_read_tokens": 26475,
+   "total_tokens": 24422
+  }
+ },
+ "raw": "{\"answers\": [{\"id\": \"d1\", \"reading\": \"1:2.5 (From parent)\", \"matches\": \"B\", \"where\": \"title block, bottom right (zone F8), SCALE cell between SIZE A3 and SHEET NUMBER 1/1\"}]}\n",
+ "hints": [
+  {
+   "id": "d1",
+   "reading": "1:2.5 (From parent)",
+   "matches": "B",
+   "where": "title block, bottom right (zone F8), SCALE cell between SIZE A3 and SHEET NUMBER 1/1"
+  }
+ ]
+}

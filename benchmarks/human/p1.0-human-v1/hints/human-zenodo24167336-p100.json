@@ -1,0 +1,44 @@
+{
+ "sheet_id": "human-zenodo24167336-p100",
+ "questions": [
+  {
+   "id": "t1",
+   "kind": "textlayer",
+   "text": "both labels agree, but the PDF text layer does not confirm it: missing: /title_block/title 'brake disc Part 2 - Inner Hat' — found 0, need 1"
+  }
+ ],
+ "run": {
+  "model": "gemini-4-neon-medium",
+  "effort": "medium",
+  "started": "2026-12-03T18:26:04+00:00",
+  "argv": [
+   "agy",
+   "-p",
+   "--model",
+   "gemini-4-neon-medium",
+   "--mode",
+   "plan",
+   "--sandbox",
+   "--output-format",
+   "json",
+   "--print-timeout",
+   "1700s"
+  ],
+  "usage": {
+   "input_tokens": 22189,
+   "output_tokens": 1348,
+   "thinking_tokens": 1098,
+   "cache_read_tokens": 26404,
+   "total_tokens": 23537
+  }
+ },
+ "raw": "{\"answers\": [{\"id\": \"t1\", \"reading\": \"brake disc Part 2 - Inner Hat\", \"matches\": \"both\", \"where\": \"title block, upper right (TITLE box)\"}]}\n",
+ "hints": [
+  {
+   "id": "t1",
+   "reading": "brake disc Part 2 - Inner Hat",
+   "matches": "both",
+   "where": "title block, upper right (TITLE box)"
+  }
+ ]
+}

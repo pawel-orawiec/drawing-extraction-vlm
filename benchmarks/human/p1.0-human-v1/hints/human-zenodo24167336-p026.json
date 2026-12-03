@@ -1,0 +1,54 @@
+{
+ "sheet_id": "human-zenodo24167336-p026",
+ "questions": [
+  {
+   "id": "d1",
+   "kind": "disagreement",
+   "field": "dimensions",
+   "a": null,
+   "b": {
+    "kind": "linear",
+    "nominal": "2.0",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": null,
+    "angle": null
+   },
+   "text": "label A: nothing | label B: dimension (linear): 2.0"
+  }
+ ],
+ "run": {
+  "model": "gemini-4-neon-medium",
+  "effort": "medium",
+  "started": "2026-12-03T18:23:33+00:00",
+  "argv": [
+   "agy",
+   "-p",
+   "--model",
+   "gemini-4-neon-medium",
+   "--mode",
+   "plan",
+   "--sandbox",
+   "--output-format",
+   "json",
+   "--print-timeout",
+   "1700s"
+  ],
+  "usage": {
+   "input_tokens": 24276,
+   "output_tokens": 4084,
+   "thinking_tokens": 3745,
+   "cache_read_tokens": 39038,
+   "total_tokens": 28360
+  }
+ },
+ "raw": "{\"answers\": [{\"id\": \"d1\", \"reading\": \"Printed as \\\"Ø12 TUBE, 2.0 WALL\\\" in a leader callout note (not a standalone linear dimension; wall thickness inside a tube callout belongs in unscored). Detail B separately prints \\\"2.00\\\", not \\\"2.0\\\".\", \"matches\": \"A\", \"where\": \"section view A-A (1:3), upper left (zones A2-A3)\"}]}\n",
+ "hints": [
+  {
+   "id": "d1",
+   "reading": "Printed as \"Ø12 TUBE, 2.0 WALL\" in a leader callout note (not a standalone linear dimension; wall thickness inside a tube callout belongs in unscored). Detail B separately prints \"2.00\", not \"2.0\".",
+   "matches": "A",
+   "where": "section view A-A (1:3), upper left (zones A2-A3)"
+  }
+ ]
+}

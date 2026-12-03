@@ -1,0 +1,47 @@
+{
+ "sheet_id": "human-zenodo24167336-p024",
+ "questions": [
+  {
+   "id": "d1",
+   "kind": "disagreement",
+   "field": "title_block.title",
+   "a": "RETAINING RING DIN472-1 130x4 36050",
+   "b": "< RETAINING RING DIN472-1 130x4 36050 >",
+   "text": "label A: title block title: RETAINING RING DIN472-1 130x4 36050 | label B: title block title: < RETAINING RING DIN472-1 130x4 36050 >"
+  }
+ ],
+ "run": {
+  "model": "gemini-4-neon-medium",
+  "effort": "medium",
+  "started": "2026-12-03T18:21:56+00:00",
+  "argv": [
+   "agy",
+   "-p",
+   "--model",
+   "gemini-4-neon-medium",
+   "--mode",
+   "plan",
+   "--sandbox",
+   "--output-format",
+   "json",
+   "--print-timeout",
+   "1700s"
+  ],
+  "usage": {
+   "input_tokens": 22358,
+   "output_tokens": 2655,
+   "thinking_tokens": 2393,
+   "cache_read_tokens": 26565,
+   "total_tokens": 25013
+  }
+ },
+ "raw": "{\"answers\": [{\"id\": \"d1\", \"reading\": \"< RETAINING RING DIN472-1 130x4 36050 >\", \"matches\": \"B\", \"where\": \"title block, bottom right, TITLE cell (zone F7-F8)\"}]}\n",
+ "hints": [
+  {
+   "id": "d1",
+   "reading": "< RETAINING RING DIN472-1 130x4 36050 >",
+   "matches": "B",
+   "where": "title block, bottom right, TITLE cell (zone F7-F8)"
+  }
+ ]
+}

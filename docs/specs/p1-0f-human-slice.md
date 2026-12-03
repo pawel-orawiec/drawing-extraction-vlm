@@ -443,3 +443,7 @@ on a random sample.
   directory with the images only and answers what is printed, which
   label matches, and where. The answers are stored in `hints/` and shown
   on the review page; they never decide anything.
+- 2026-12-03 result: Neon answered all 30 owner questions on 21 `test`
+  sheets, 4 sheets at a time. The answers are in `hints/` and are shown on
+  the owner's review page. They are hints only and never enter the
+  records or training data.
