@@ -158,8 +158,12 @@ on a random sample.
    - No miss may stay unresolved.
 8. **Owner sample check.** This measures how often an item both models agreed on is still wrong.
    - **Sample.** 10 sheets drawn with the seed `"p1.0-human-v1:owner-check"`: 5 of the raster-only sheets and 5 sheets with a text layer.
-   - **Check.** The owner compares every item of those sheets with the drawing, using the same six questions as the spot-check ([P1.0e](p1-0e-spot-check.md)).
-   - **If an error turns up.** Any error found in an agreed item is fixed, and 10 more seeded sheets are checked. A second error in an agreed item stops the method: the owner then reviews every remaining sheet in full.
+   - **Check** (amended 2026-12-03, owner decision). Three models check every line of the final record of each sample sheet against the sheet: Claude Opus 5.5, GPT `gpt-6.2-sol` and Gemini 4 Neon, all at medium effort (`drawing-human-label check`).
+     - Each runs in a fresh directory holding only the sheet images. It gets the numbered label lines, the list of things deliberately not labelled, the labelling instructions and the owner rules.
+     - Each gives every line a verdict (`correct`, `wrong` or `unsure`) and lists the printed items it finds missing.
+     - The owner then checks against the drawing every line that any checker did not call `correct`, and every claimed missing item.
+     - A line all three call `correct` is accepted without the owner.
+   - **If an error turns up.** An error is a label line the owner confirms wrong, or a missing item the owner confirms. Any error found in an agreed item is fixed, and 10 more seeded sheets are checked. A second error in an agreed item stops the method: the owner then reviews every remaining sheet in full.
 
 **Terms.** The labels are evaluation data, nothing more:
 
@@ -342,3 +346,27 @@ on a random sample.
   checked now. Pages 1, 24, 31, 39, 81, 86 and 91 are `test` and are
   checked once their labels are final (why: a sample page can only be
   checked against a final record; the sample itself is unchanged).
+- 2026-12-03 deviation (owner decision): the owner sample check (step 8)
+  is done by three model checkers plus the owner. Claude Opus 5.5,
+  `gpt-6.2-sol` and Gemini 4 Neon check every line of each sample sheet
+  at medium effort. The owner reviews only the lines that any checker
+  did not call correct, and every claimed missing item. Why: the owner
+  is not confident of checking about 60 lines per sheet by eye after
+  work; a targeted list is checked more reliably.
+
+  Known limit: Opus and Sol are the models that made labels A and B, so
+  they can repeat the same misreading. Neon is the only new model family.
+  The benchmark card states the check as "three-model check, owner
+  review of the flagged lines", not as an owner check of every item.
+- 2026-12-03 finding: Gemini terms, before the first Neon call. Neon
+  runs through the Antigravity CLI on a personal Google account.
+
+  The Antigravity terms say that Google uses Interactions to evaluate
+  and improve its products. Sibling Google AI terms (Gemini API) bar
+  using the services to develop models that compete with them. This
+  check was a search only; the exact current Antigravity clause was
+  not read.
+
+  Our use: Neon sees only the public CC BY 4.0 pages and our labels. Its
+  output is check verdicts that the owner reviews. It never enters
+  labels or training data.

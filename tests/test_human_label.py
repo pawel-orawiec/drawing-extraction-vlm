@@ -185,3 +185,52 @@ def test_final_record_applies_every_decision_and_refuses_open_ones() -> None:
         hl.final_record(result, [*decisions, extra])
     added = dict(decisions[0], value=_dim("5.00", "radius"))
     assert len(hl.final_record(result, [added, decisions[1]])["dimensions"]) == 4
+
+
+def test_check_lines_and_parse_check() -> None:
+    record = _record()
+    record["dimensions"].append(dict(_dim("8", "thread"), thread_designation="M8x1.00 6H", count=4))
+    record["dimensions"][0] = dict(
+        _dim("3.31"), tolerance={"type": "deviation", "upper": "0.1", "lower": "-0.05"}
+    )
+    lines = hl.check_lines(record)
+    assert lines[0] == "title block drawing_number: not on sheet"
+    assert "dimension (linear): 3.31 +0.1/-0.05" in lines
+    assert "dimension (thread): 4x M8x1.00 6H" in lines
+    assert "dimension (diameter): Ø180.00" in lines and "datum feature symbol: A" in lines
+    n = len(lines)
+    items: list[dict[str, Any]] = [
+        {"n": i, "verdict": "correct", "note": ""} for i in range(n, 0, -1)
+    ]
+    good: dict[str, Any] = {
+        "items": items,
+        "missing": [{"item": "R2", "where": "top view"}],
+        "notes": "",
+    }
+    parsed = hl.parse_check("```json\n" + json.dumps(good) + "\n```", n)
+    assert [i["n"] for i in parsed["items"]] == list(range(1, n + 1))
+    for bad in (
+        dict(good, items=items[1:]),
+        dict(good, items=[*items, {"n": 1, "verdict": "correct", "note": ""}]),
+        dict(good, items=[dict(items[0], verdict="ok"), *items[1:]]),
+        dict(good, items={}),
+    ):
+        with pytest.raises(HumanSliceError):
+            hl.parse_check(json.dumps(bad), n)
+
+
+def test_check_disagreements_list_every_non_correct_line_and_missing_claim() -> None:
+    lines = ["a", "b", "c"]
+
+    def answer(verdicts: list[str], missing: list[dict[str, str]]) -> dict[str, Any]:
+        items = [{"n": i, "verdict": v, "note": ""} for i, v in enumerate(verdicts, 1)]
+        return {"lines": lines, "answer": {"items": items, "missing": missing, "notes": ""}}
+
+    checks = {
+        "opus": answer(["correct", "correct", "correct"], []),
+        "sol": answer(["correct", "wrong", "correct"], []),
+        "neon": answer(["correct", "correct", "unsure"], [{"item": "R2", "where": "x"}]),
+    }
+    review = hl.disagreements_of_checks(checks)
+    assert [r["n"] for r in review["lines"]] == [2, 3]
+    assert review["missing"] == [{"item": "R2", "where": "x", "checker": "neon"}]

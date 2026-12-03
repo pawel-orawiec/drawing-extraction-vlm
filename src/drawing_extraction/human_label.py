@@ -399,3 +399,221 @@ def read_adjudications(path: Path = ADJUDICATION_FILE) -> list[dict[str, Any]]:
     if not path.exists():
         return []
     return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+
+
+# --- model sample check (spec P1.0f step 8, amended 2026-12-03) ------------------
+
+CHECKS_DIR = DATA_DIR / "checks"
+CHECKERS: dict[str, tuple[str, str]] = {
+    "opus": ("claude-opus-5-5", "medium"),
+    "sol": ("gpt-6.2-sol", "medium"),
+    "neon": ("gemini-4-neon-medium", "medium"),
+}
+VERDICTS = ("correct", "wrong", "unsure")
+OWNER_RULES = (
+    "- A thread's tolerance class stays in thread_designation as printed "
+    '("M8x1.00 6H"); it is never a fit.\n'
+    "- A value repeated inside a note or hole callout (for example the "
+    '"Ø112.00" in "EQ SPACED ON Ø112.00 PCD") is note text, not a dimension.\n'
+)
+_GDT_NAMES = {
+    "circular_runout": "circular runout (one arrow)",
+    "total_runout": "total runout (two arrows)",
+}
+
+
+def _signed(x: str) -> str:
+    return x if x == "0" or x.startswith("-") else f"+{x}"
+
+
+def _tolerance_text(t: Mapping[str, Any] | None) -> str:
+    if t is None:
+        return ""
+    if t["type"] == "symmetric":
+        return f" ±{t['value']}"
+    if t["type"] == "deviation":
+        return f" {_signed(t['upper'])}/{_signed(t['lower'])}"
+    if t["type"] == "limits":
+        return f" (limits {t['max']} / {t['min']})"
+    return f" {t['designation']}"
+
+
+def check_lines(record: Mapping[str, Any]) -> list[str]:
+    """Every scored item of a record as one numbered-able line, in a fixed order."""
+    lines = []
+    for name in TITLE_BLOCK_FIELDS:
+        value = record["title_block"][name]
+        lines.append(f"title block {name}: {'not on sheet' if value is None else value}")
+    prefix = {"diameter": "Ø", "radius": "R"}
+    for d in record["dimensions"]:
+        count = f"{d['count']}x " if d["count"] > 1 else ""
+        if d["kind"] == "thread":
+            body = str(d["thread_designation"])
+        elif d["kind"] == "chamfer":
+            body = f"{d['nominal']} x {d['angle']}°"
+        else:
+            body = (
+                prefix.get(d["kind"], "") + d["nominal"] + ("°" if d["kind"] == "angular" else "")
+            )
+        lines.append(f"dimension ({d['kind']}): {count}{body}{_tolerance_text(d['tolerance'])}")
+    for g in record["gdt"]:
+        zone = "Ø" if g["diameter_zone"] else ""
+        mc = f" ({g['material_condition']})" if g["material_condition"] else ""
+        datums = "".join(f" | {x}" for x in g["datums"])
+        name = _GDT_NAMES.get(g["characteristic"], g["characteristic"].replace("_", " "))
+        lines.append(f"tolerance frame: {name} | {zone}{g['tolerance']}{mc}{datums}")
+    lines += [f"datum feature symbol: {x}" for x in record["datums"]]
+    for s in record["surface_finish"]:
+        count = f"{s['count']}x " if s["count"] > 1 else ""
+        lines.append(f"surface finish: {count}{s['parameter']} {s['value']}")
+    for b in record["bom"]:
+        fields = (b["item"], b["part_number"], b["description"], b["quantity"], b["material"])
+        lines.append("parts list row: " + " | ".join("—" if f is None else str(f) for f in fields))
+    return lines
+
+
+def check_prompt(lines: Sequence[str], unscored: Sequence[str], instructions: str) -> str:
+    numbered = "\n".join(f"{i}. {line}" for i, line in enumerate(lines, 1))
+    left_out = "\n".join(f"- {u}" for u in unscored) or "- (none)"
+    return (
+        "You are checking a finished label of one engineering drawing sheet against the "
+        "sheet itself. Do not relabel the sheet: check each line below.\n\n"
+        "The images of the sheet are overview.png (whole sheet, scaled down) and "
+        "tile-rR-cC.png (full resolution, overlapping tiles). Use these images only: do not "
+        "open any other file, run any command or search anything.\n\n"
+        f"## Label to check ({len(lines)} lines)\n\n{numbered}\n\n"
+        "## Printed but deliberately not labelled (not missing)\n\n"
+        f"{left_out}\n\n"
+        "## Task\n\n"
+        "1. For every numbered line give a verdict: `correct` if the sheet prints exactly "
+        "this (value, tolerance, count, kind, symbol, datum letters, as the labelling "
+        "instructions below require), `wrong` if not, `unsure` if you cannot tell. A title-"
+        "block line `not on sheet` is correct when the field is absent, blank, hidden or an "
+        "unfilled placeholder. A note is required for every wrong or unsure line: say what "
+        "the sheet shows and where.\n"
+        "2. List every item the instructions say to label that is printed on the sheet but "
+        "missing from the label, with where it is. Count duplicates: if the sheet prints a "
+        "value twice and the label lists it once, one is missing.\n\n"
+        "Answer with one JSON object and nothing else:\n"
+        '{"items": [{"n": 1, "verdict": "correct", "note": ""}, ...], '
+        '"missing": [{"item": "short description as printed", "where": "view / position"}], '
+        '"notes": ""}\n'
+        f"`items` has every n from 1 to {len(lines)} exactly once.\n\n"
+        "## Labelling instructions the label follows\n\n"
+        f"{instructions}\n\n## Owner rules added after the instructions\n\n{OWNER_RULES}"
+    )
+
+
+def parse_check(text: str, n_lines: int) -> dict[str, Any]:
+    """A checker's answer; refused unless every line has exactly one valid verdict."""
+    body = text.strip()
+    if body.startswith("```"):
+        body = body.split("\n", 1)[1].rsplit("```", 1)[0]
+    try:
+        answer = json.loads(body)
+    except json.JSONDecodeError as error:
+        raise HumanSliceError(f"check answer is not JSON: {error}") from error
+    if not isinstance(answer, dict) or set(answer) != {"items", "missing", "notes"}:
+        raise HumanSliceError("check answer must have keys items, missing, notes")
+    items = answer["items"]
+    if not isinstance(items, list):
+        raise HumanSliceError("items must be a list")
+    numbers = [i.get("n") for i in items if isinstance(i, dict)]
+    if len(numbers) != len(items) or sorted(n for n in numbers if isinstance(n, int)) != list(
+        range(1, n_lines + 1)
+    ):
+        raise HumanSliceError(f"check answer must give each line 1..{n_lines} exactly once")
+    for item in items:
+        if item.get("verdict") not in VERDICTS or not isinstance(item.get("note", ""), str):
+            raise HumanSliceError(f"line {item.get('n')}: bad verdict or note")
+    missing = answer["missing"]
+    if not isinstance(missing, list) or not all(
+        isinstance(m, dict) and isinstance(m.get("item"), str) for m in missing
+    ):
+        raise HumanSliceError("missing must be a list of {item, where}")
+    if not isinstance(answer["notes"], str):
+        raise HumanSliceError("notes must be a string")
+    return {
+        "items": sorted(
+            ({"n": i["n"], "verdict": i["verdict"], "note": i.get("note", "")} for i in items),
+            key=lambda i: i["n"],
+        ),
+        "missing": [{"item": m["item"], "where": str(m.get("where", ""))} for m in missing],
+        "notes": answer["notes"],
+    }
+
+
+def _checker_command(checker: str, work: str, images: Sequence[Path], prompt: str) -> list[str]:
+    model, effort = CHECKERS[checker]
+    if checker == "sol":
+        command = [
+            "codex", "exec", "-m", model, "-c", f'model_reasoning_effort="{effort}"',
+            "-s", "read-only", "-C", work, "--skip-git-repo-check", "--ephemeral",
+            "--json", "-o", str(Path(work) / "answer.txt"),
+        ]  # fmt: skip
+        for image in images:
+            command += ["-i", str(image)]
+        return [*command, "--", prompt]
+    if checker == "opus":
+        return [
+            "claude", "-p", prompt, "--model", model, "--effort", effort,
+            "--tools", "Read", "--strict-mcp-config", "--setting-sources", "",
+            "--no-session-persistence", "--output-format", "json",
+        ]  # fmt: skip
+    return [
+        "agy", "-p", prompt, "--model", model, "--mode", "plan", "--sandbox",
+        "--output-format", "json", "--print-timeout", "1700s",
+    ]  # fmt: skip
+
+
+def run_checker(checker: str, image_dir: Path, prompt: str) -> tuple[str, dict[str, Any]]:
+    """One checker in a fresh directory holding only the sheet images.
+
+    `sol` gets the images attached and must run no command; `opus` and `neon`
+    open the image files with their read tool (Claude Code limited to `Read`;
+    Antigravity in plan mode with a sandboxed terminal).
+    """
+    images = sorted(image_dir.glob("*.png"))
+    with tempfile.TemporaryDirectory(prefix="dx-check-") as work:
+        for image in images:
+            (Path(work) / image.name).write_bytes(image.read_bytes())
+        command = _checker_command(checker, work, [Path(work) / i.name for i in images], prompt)
+        started = datetime.now(UTC).isoformat(timespec="seconds")
+        done = subprocess.run(
+            command, cwd=work, stdin=subprocess.DEVNULL, capture_output=True, text=True,
+            check=False, timeout=3600,
+        )  # fmt: skip
+        if done.returncode != 0:
+            raise HumanSliceError(f"{checker} failed ({done.returncode}): {done.stderr[-2000:]}")
+        extra: dict[str, Any] = {}
+        if checker == "sol":
+            text = (Path(work) / "answer.txt").read_text()
+            extra["commands_run"] = _commands_run(done.stdout)
+            if extra["commands_run"]:
+                raise HumanSliceError(f"sol ran {extra['commands_run']} command(s); refused")
+        else:
+            out = json.loads(done.stdout)
+            if checker == "neon" and out.get("status") != "SUCCESS":
+                raise HumanSliceError(f"neon status {out.get('status')}")
+            if checker == "opus" and out.get("is_error"):
+                raise HumanSliceError(f"opus error: {str(out)[:500]}")
+            text = out.get("result" if checker == "opus" else "response", "")
+            extra["usage"] = out.get("usage")
+    model, effort = CHECKERS[checker]
+    shown = [
+        ("<workdir>" + p[len(work) :]) if p.startswith(work) else p for p in command if p != prompt
+    ]
+    return text, {"model": model, "effort": effort, "started": started, "argv": shown, **extra}
+
+
+def disagreements_of_checks(checks: Mapping[str, Mapping[str, Any]]) -> dict[str, Any]:
+    """Lines where the checkers do not all say `correct`, and every claimed missing item."""
+    names = sorted(checks)
+    lines = next(iter(checks.values()))["lines"]
+    review = []
+    for i, line in enumerate(lines):
+        verdicts = {c: checks[c]["answer"]["items"][i] for c in names}
+        if any(v["verdict"] != "correct" for v in verdicts.values()):
+            review.append({"n": i + 1, "line": line, "verdicts": verdicts})
+    missing = [dict(m, checker=c) for c in names for m in checks[c]["answer"]["missing"]]
+    return {"lines": review, "missing": missing}

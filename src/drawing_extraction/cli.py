@@ -1074,6 +1074,10 @@ def human_label_main(argv: list[str] | None = None) -> int:
     compare.add_argument("--output", type=Path, required=True)
     final = sub.add_parser("finalize", help="final records: agreed items + owner decisions")
     final.add_argument("--compare", type=Path, required=True, help="output of compare")
+    check = sub.add_parser("check", help="model sample check of one final record")
+    check.add_argument("--sheet", required=True)
+    check.add_argument("--images", type=Path, required=True, help="images dir of the sheet")
+    check.add_argument("--checker", choices=sorted(human_label.CHECKERS), required=True)
     args = parser.parse_args(argv)
     try:
         if args.command == "images":
@@ -1100,6 +1104,37 @@ def human_label_main(argv: list[str] | None = None) -> int:
                 print(f"{sheet_id}: final record written")
             return 0
         instructions = human_label.INSTRUCTIONS_FILE.read_text()
+        if args.command == "check":
+            record_file = human_label.RECORDS_DIR / f"{args.sheet}.json"
+            record = json.loads(record_file.read_text())
+            unscored = json.loads((human_label.UNSCORED_DIR / f"{args.sheet}.json").read_text())
+            lines = human_label.check_lines(record)
+            prompt = human_label.check_prompt(lines, unscored["claude"], instructions)
+            text, run = human_label.run_checker(args.checker, args.images, prompt)
+            target = human_label.CHECKS_DIR / args.checker / f"{args.sheet}.json"
+            target.parent.mkdir(parents=True, exist_ok=True)
+            body = {
+                "sheet_id": args.sheet,
+                "checker": args.checker,
+                "record_sha256": human.sha256(record_file.read_bytes()),
+                "prompt_sha256": human.sha256(prompt.encode()),
+                "images": {
+                    p.name: human.sha256(p.read_bytes()) for p in sorted(args.images.glob("*.png"))
+                },
+                "run": run,
+                "lines": lines,
+                "raw": text,
+            }
+            try:
+                body["answer"] = human_label.parse_check(text, len(lines))
+            finally:
+                target.write_text(json.dumps(body, indent=1, ensure_ascii=False) + "\n")
+            bad = [i for i in body["answer"]["items"] if i["verdict"] != "correct"]
+            print(
+                f"{args.sheet} {args.checker}: {len(bad)} not correct, "
+                f"{len(body['answer']['missing'])} missing"
+            )
+            return 0
         meta = {"instructions_sha256": human.sha256(instructions.encode())}
         if args.command in ("claude", "gpt"):
             hashes = {
