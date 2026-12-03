@@ -67,13 +67,19 @@
    "fallback_credit": null
   },
   "num_turns": 9,
-  "source": "headless claude -p, fresh process per sheet, Read tool only"
+  "source": "headless claude -p, fresh process per sheet, Read tool only",
+  "post_edit": {
+   "date": "2026-12-03",
+   "by": "owner decision",
+   "change": "negative zero written as zero (canonical decimal; the evaluator normalizes it the same way)",
+   "paths": [
+    "/dimensions/2/tolerance/lower",
+    "/dimensions/25/tolerance/lower",
+    "/dimensions/53/tolerance/lower"
+   ]
+  }
  },
- "problems": [
-  "/dimensions/2/tolerance/lower: decimal '-0.000' is not canonical",
-  "/dimensions/25/tolerance/lower: decimal '-0.000' is not canonical",
-  "/dimensions/53/tolerance/lower: decimal '-0.000' is not canonical"
- ],
+ "problems": [],
  "record": {
   "schema_version": "drawing-extraction/v1",
   "title_block": {
@@ -111,7 +117,7 @@
     "tolerance": {
      "type": "deviation",
      "upper": "0.015",
-     "lower": "-0.000"
+     "lower": "0.000"
     },
     "thread_designation": "M12.00x1.5 - 6G",
     "angle": null
@@ -302,7 +308,7 @@
     "tolerance": {
      "type": "deviation",
      "upper": "0.015",
-     "lower": "-0.000"
+     "lower": "0.000"
     },
     "thread_designation": "M8x1.25 - 6H",
     "angle": null
@@ -530,7 +536,7 @@
     "tolerance": {
      "type": "deviation",
      "upper": "0.015",
-     "lower": "-0.000"
+     "lower": "0.000"
     },
     "thread_designation": "M8x1.25 - 6H",
     "angle": null

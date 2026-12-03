@@ -447,3 +447,19 @@ on a random sample.
   sheets, 4 sheets at a time. The answers are in `hints/` and are shown on
   the owner's review page. They are hints only and never enter the
   records or training data.
+- 2026-12-03 decision (owner): on `test` pages 23 and 25 both labellers
+  wrote a zero lower deviation as `-0.000`. It is rewritten to `0.000` in
+  both labels; each label's `run.post_edit` lists the changed paths. The
+  evaluator normalizes negative zero the same way.
+
+  Compare of all 60 `test` sheets: 1806 agreed items and 42 disagreement
+  entries. Four more text-layer misses are quirks (graphic GD&T symbols,
+  threads followed by their depth). The owner review page holds 46
+  questions on 23 sheets, each with a Neon hint.
+- 2026-12-03 question: one spelling question covers 20 of the 42
+  disagreement entries (pages 23, 80, 84). Label A writes thread
+  designations without spaces and with a lowercase `x`; label B copies
+  the spacing and case as printed. `normalize_thread` keeps spaces, so
+  the two spellings score as different strings. The owner decides it on
+  the review page; making the normalization ignore spaces would be an
+  evaluator change, so it is not done here.

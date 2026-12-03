@@ -48,13 +48,19 @@
    "build/labelling/human-zenodo24167336-p023/tile-r2-c2.png",
    "-i",
    "build/labelling/human-zenodo24167336-p023/tile-r2-c3.png"
-  ]
+  ],
+  "post_edit": {
+   "date": "2026-12-03",
+   "by": "owner decision",
+   "change": "negative zero written as zero (canonical decimal; the evaluator normalizes it the same way)",
+   "paths": [
+    "/dimensions/2/tolerance/lower",
+    "/dimensions/25/tolerance/lower",
+    "/dimensions/53/tolerance/lower"
+   ]
+  }
  },
- "problems": [
-  "/dimensions/2/tolerance/lower: decimal '-0.000' is not canonical",
-  "/dimensions/25/tolerance/lower: decimal '-0.000' is not canonical",
-  "/dimensions/53/tolerance/lower: decimal '-0.000' is not canonical"
- ],
+ "problems": [],
  "record": {
   "schema_version": "drawing-extraction/v1",
   "title_block": {
@@ -92,7 +98,7 @@
     "tolerance": {
      "type": "deviation",
      "upper": "0.015",
-     "lower": "-0.000"
+     "lower": "0.000"
     },
     "thread_designation": "M12.00 x 1.5 - 6G",
     "angle": null
@@ -283,7 +289,7 @@
     "tolerance": {
      "type": "deviation",
      "upper": "0.015",
-     "lower": "-0.000"
+     "lower": "0.000"
     },
     "thread_designation": "M8 x 1.25 - 6H",
     "angle": null
@@ -511,7 +517,7 @@
     "tolerance": {
      "type": "deviation",
      "upper": "0.015",
-     "lower": "-0.000"
+     "lower": "0.000"
     },
     "thread_designation": "M8 x 1.25 - 6H",
     "angle": null

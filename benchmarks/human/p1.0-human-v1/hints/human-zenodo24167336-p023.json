@@ -1,0 +1,351 @@
+{
+ "sheet_id": "human-zenodo24167336-p023",
+ "questions": [
+  {
+   "id": "d1",
+   "kind": "disagreement",
+   "field": "dimensions",
+   "a": {
+    "kind": "thread",
+    "nominal": "12.00",
+    "count": 5,
+    "tolerance": {
+     "type": "deviation",
+     "upper": "0.015",
+     "lower": "0.000"
+    },
+    "thread_designation": "M12.00x1.5 - 6G",
+    "angle": null
+   },
+   "b": null,
+   "text": "label A: dimension (thread): 5x M12.00x1.5 - 6G +0.015/+0.000 | label B: nothing"
+  },
+  {
+   "id": "d2",
+   "kind": "disagreement",
+   "field": "dimensions",
+   "a": {
+    "kind": "thread",
+    "nominal": "8",
+    "count": 5,
+    "tolerance": {
+     "type": "deviation",
+     "upper": "0.015",
+     "lower": "0.000"
+    },
+    "thread_designation": "M8x1.25 - 6H",
+    "angle": null
+   },
+   "b": null,
+   "text": "label A: dimension (thread): 5x M8x1.25 - 6H +0.015/+0.000 | label B: nothing"
+  },
+  {
+   "id": "d3",
+   "kind": "disagreement",
+   "field": "dimensions",
+   "a": {
+    "kind": "thread",
+    "nominal": "8.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": "Ø8.00x1.25 - 6H",
+    "angle": null
+   },
+   "b": null,
+   "text": "label A: dimension (thread): Ø8.00x1.25 - 6H | label B: nothing"
+  },
+  {
+   "id": "d4",
+   "kind": "disagreement",
+   "field": "dimensions",
+   "a": {
+    "kind": "thread",
+    "nominal": "8.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": "Ø8.00x1.25",
+    "angle": null
+   },
+   "b": null,
+   "text": "label A: dimension (thread): Ø8.00x1.25 | label B: nothing"
+  },
+  {
+   "id": "d5",
+   "kind": "disagreement",
+   "field": "dimensions",
+   "a": {
+    "kind": "thread",
+    "nominal": "38",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": "M38x1.5",
+    "angle": null
+   },
+   "b": null,
+   "text": "label A: dimension (thread): M38x1.5 | label B: nothing"
+  },
+  {
+   "id": "d6",
+   "kind": "disagreement",
+   "field": "dimensions",
+   "a": {
+    "kind": "thread",
+    "nominal": "12.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": "Ø12.00x1.5 - 6G",
+    "angle": null
+   },
+   "b": null,
+   "text": "label A: dimension (thread): Ø12.00x1.5 - 6G | label B: nothing"
+  },
+  {
+   "id": "d7",
+   "kind": "disagreement",
+   "field": "dimensions",
+   "a": {
+    "kind": "thread",
+    "nominal": "8",
+    "count": 3,
+    "tolerance": {
+     "type": "deviation",
+     "upper": "0.015",
+     "lower": "0.000"
+    },
+    "thread_designation": "M8x1.25 - 6H",
+    "angle": null
+   },
+   "b": null,
+   "text": "label A: dimension (thread): 3x M8x1.25 - 6H +0.015/+0.000 | label B: nothing"
+  },
+  {
+   "id": "d8",
+   "kind": "disagreement",
+   "field": "dimensions",
+   "a": null,
+   "b": {
+    "kind": "thread",
+    "nominal": "12.00",
+    "count": 5,
+    "tolerance": {
+     "type": "deviation",
+     "upper": "0.015",
+     "lower": "0.000"
+    },
+    "thread_designation": "M12.00 x 1.5 - 6G",
+    "angle": null
+   },
+   "text": "label A: nothing | label B: dimension (thread): 5x M12.00 x 1.5 - 6G +0.015/+0.000"
+  },
+  {
+   "id": "d9",
+   "kind": "disagreement",
+   "field": "dimensions",
+   "a": null,
+   "b": {
+    "kind": "thread",
+    "nominal": "8",
+    "count": 5,
+    "tolerance": {
+     "type": "deviation",
+     "upper": "0.015",
+     "lower": "0.000"
+    },
+    "thread_designation": "M8 x 1.25 - 6H",
+    "angle": null
+   },
+   "text": "label A: nothing | label B: dimension (thread): 5x M8 x 1.25 - 6H +0.015/+0.000"
+  },
+  {
+   "id": "d10",
+   "kind": "disagreement",
+   "field": "dimensions",
+   "a": null,
+   "b": {
+    "kind": "thread",
+    "nominal": "8.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": "Ø8.00 x1.25 - 6H",
+    "angle": null
+   },
+   "text": "label A: nothing | label B: dimension (thread): Ø8.00 x1.25 - 6H"
+  },
+  {
+   "id": "d11",
+   "kind": "disagreement",
+   "field": "dimensions",
+   "a": null,
+   "b": {
+    "kind": "thread",
+    "nominal": "8.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": "Ø8.00 x 1.25",
+    "angle": null
+   },
+   "text": "label A: nothing | label B: dimension (thread): Ø8.00 x 1.25"
+  },
+  {
+   "id": "d12",
+   "kind": "disagreement",
+   "field": "dimensions",
+   "a": null,
+   "b": {
+    "kind": "thread",
+    "nominal": "38",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": "M38 x 1.5",
+    "angle": null
+   },
+   "text": "label A: nothing | label B: dimension (thread): M38 x 1.5"
+  },
+  {
+   "id": "d13",
+   "kind": "disagreement",
+   "field": "dimensions",
+   "a": null,
+   "b": {
+    "kind": "thread",
+    "nominal": "12.00",
+    "count": 1,
+    "tolerance": null,
+    "thread_designation": "Ø12.00 x 1.5 - 6G",
+    "angle": null
+   },
+   "text": "label A: nothing | label B: dimension (thread): Ø12.00 x 1.5 - 6G"
+  },
+  {
+   "id": "d14",
+   "kind": "disagreement",
+   "field": "dimensions",
+   "a": null,
+   "b": {
+    "kind": "thread",
+    "nominal": "8",
+    "count": 3,
+    "tolerance": {
+     "type": "deviation",
+     "upper": "0.015",
+     "lower": "0.000"
+    },
+    "thread_designation": "M8 x 1.25 - 6H",
+    "angle": null
+   },
+   "text": "label A: nothing | label B: dimension (thread): 3x M8 x 1.25 - 6H +0.015/+0.000"
+  }
+ ],
+ "run": {
+  "model": "gemini-4-neon-medium",
+  "effort": "medium",
+  "started": "2026-12-03T18:30:01+00:00",
+  "argv": [
+   "agy",
+   "-p",
+   "--model",
+   "gemini-4-neon-medium",
+   "--mode",
+   "plan",
+   "--sandbox",
+   "--output-format",
+   "json",
+   "--print-timeout",
+   "1700s"
+  ],
+  "usage": {
+   "input_tokens": 23194,
+   "output_tokens": 10155,
+   "thinking_tokens": 8760,
+   "cache_read_tokens": 30802,
+   "total_tokens": 33349
+  }
+ },
+ "raw": "{\"answers\": [{\"id\": \"d1\", \"reading\": \"5 holes (+0.015 / -0.000) M12.00 x 1.5 - 6G (printed with spaces around 'x'; matches d8 rather than d1)\", \"matches\": \"B\", \"where\": \"3:4 Front view of Hub, upper left (zone A1)\"}, {\"id\": \"d2\", \"reading\": \"5 holes (+0.015 / -0.000) M8 x 1.25 - 6H (printed with spaces around 'x'; matches d9 rather than d2)\", \"matches\": \"B\", \"where\": \"D-D (3:4) Disc brake connection, upper right (zone A8)\"}, {\"id\": \"d3\", \"reading\": \"Ø8.00 x1.25 - 6H (printed with a space before 'x' and no space after 'x'; matches d10 rather than d3)\", \"matches\": \"B\", \"where\": \"C-C (3:4) Cross section of CVJ bolt holes, left side (zone D1)\"}, {\"id\": \"d4\", \"reading\": \"Ø8.00 x 1.25 (printed with spaces around 'x'; matches d11 rather than d4)\", \"matches\": \"B\", \"where\": \"A-A (3:4) Hub cross section, upper right (zone D6)\"}, {\"id\": \"d5\", \"reading\": \"M38 x 1.5 (printed with spaces around 'x'; matches d12 rather than d5)\", \"matches\": \"B\", \"where\": \"A-A (3:4) Hub cross section, right side (zone D6-E6)\"}, {\"id\": \"d6\", \"reading\": \"Ø12.00 x 1.5 - 6G (printed with spaces around 'x'; matches d13 rather than d6)\", \"matches\": \"B\", \"where\": \"A-A (3:4) Hub cross section, lower right (zone E6)\"}, {\"id\": \"d7\", \"reading\": \"3 holes (+0.015 / -0.000) M8 x 1.25 - 6H (printed with spaces around 'x'; matches d14 rather than d7)\", \"matches\": \"B\", \"where\": \"3:4 Back view of Hub, upper right of view (zone C7-D8)\"}, {\"id\": \"d8\", \"reading\": \"5 holes (+0.015 / -0.000) M12.00 x 1.5 - 6G (spaces around 'x' as printed; lower deviation printed as -0.000)\", \"matches\": \"B\", \"where\": \"3:4 Front view of Hub, upper left (zone A1)\"}, {\"id\": \"d9\", \"reading\": \"5 holes (+0.015 / -0.000) M8 x 1.25 - 6H (spaces around 'x' as printed; lower deviation printed as -0.000)\", \"matches\": \"B\", \"where\": \"D-D (3:4) Disc brake connection, upper right (zone A8)\"}, {\"id\": \"d10\", \"reading\": \"Ø8.00 x1.25 - 6H (space before 'x', no space after 'x', exact as printed)\", \"matches\": \"B\", \"where\": \"C-C (3:4) Cross section of CVJ bolt holes, left side (zone D1)\"}, {\"id\": \"d11\", \"reading\": \"Ø8.00 x 1.25 (spaces around 'x', exact as printed)\", \"matches\": \"B\", \"where\": \"A-A (3:4) Hub cross section, upper right (zone D6)\"}, {\"id\": \"d12\", \"reading\": \"M38 x 1.5 (spaces around 'x', exact as printed)\", \"matches\": \"B\", \"where\": \"A-A (3:4) Hub cross section, right side (zone D6-E6)\"}, {\"id\": \"d13\", \"reading\": \"Ø12.00 x 1.5 - 6G (spaces around 'x', exact as printed)\", \"matches\": \"B\", \"where\": \"A-A (3:4) Hub cross section, lower right (zone E6)\"}, {\"id\": \"d14\", \"reading\": \"3 holes (+0.015 / -0.000) M8 x 1.25 - 6H (spaces around 'x' as printed; lower deviation printed as -0.000)\", \"matches\": \"B\", \"where\": \"3:4 Back view of Hub, upper right of view (zone C7-D8)\"}]}\n",
+ "hints": [
+  {
+   "id": "d1",
+   "reading": "5 holes (+0.015 / -0.000) M12.00 x 1.5 - 6G (printed with spaces around 'x'; matches d8 rather than d1)",
+   "matches": "B",
+   "where": "3:4 Front view of Hub, upper left (zone A1)"
+  },
+  {
+   "id": "d2",
+   "reading": "5 holes (+0.015 / -0.000) M8 x 1.25 - 6H (printed with spaces around 'x'; matches d9 rather than d2)",
+   "matches": "B",
+   "where": "D-D (3:4) Disc brake connection, upper right (zone A8)"
+  },
+  {
+   "id": "d3",
+   "reading": "Ø8.00 x1.25 - 6H (printed with a space before 'x' and no space after 'x'; matches d10 rather than d3)",
+   "matches": "B",
+   "where": "C-C (3:4) Cross section of CVJ bolt holes, left side (zone D1)"
+  },
+  {
+   "id": "d4",
+   "reading": "Ø8.00 x 1.25 (printed with spaces around 'x'; matches d11 rather than d4)",
+   "matches": "B",
+   "where": "A-A (3:4) Hub cross section, upper right (zone D6)"
+  },
+  {
+   "id": "d5",
+   "reading": "M38 x 1.5 (printed with spaces around 'x'; matches d12 rather than d5)",
+   "matches": "B",
+   "where": "A-A (3:4) Hub cross section, right side (zone D6-E6)"
+  },
+  {
+   "id": "d6",
+   "reading": "Ø12.00 x 1.5 - 6G (printed with spaces around 'x'; matches d13 rather than d6)",
+   "matches": "B",
+   "where": "A-A (3:4) Hub cross section, lower right (zone E6)"
+  },
+  {
+   "id": "d7",
+   "reading": "3 holes (+0.015 / -0.000) M8 x 1.25 - 6H (printed with spaces around 'x'; matches d14 rather than d7)",
+   "matches": "B",
+   "where": "3:4 Back view of Hub, upper right of view (zone C7-D8)"
+  },
+  {
+   "id": "d8",
+   "reading": "5 holes (+0.015 / -0.000) M12.00 x 1.5 - 6G (spaces around 'x' as printed; lower deviation printed as -0.000)",
+   "matches": "B",
+   "where": "3:4 Front view of Hub, upper left (zone A1)"
+  },
+  {
+   "id": "d9",
+   "reading": "5 holes (+0.015 / -0.000) M8 x 1.25 - 6H (spaces around 'x' as printed; lower deviation printed as -0.000)",
+   "matches": "B",
+   "where": "D-D (3:4) Disc brake connection, upper right (zone A8)"
+  },
+  {
+   "id": "d10",
+   "reading": "Ø8.00 x1.25 - 6H (space before 'x', no space after 'x', exact as printed)",
+   "matches": "B",
+   "where": "C-C (3:4) Cross section of CVJ bolt holes, left side (zone D1)"
+  },
+  {
+   "id": "d11",
+   "reading": "Ø8.00 x 1.25 (spaces around 'x', exact as printed)",
+   "matches": "B",
+   "where": "A-A (3:4) Hub cross section, upper right (zone D6)"
+  },
+  {
+   "id": "d12",
+   "reading": "M38 x 1.5 (spaces around 'x', exact as printed)",
+   "matches": "B",
+   "where": "A-A (3:4) Hub cross section, right side (zone D6-E6)"
+  },
+  {
+   "id": "d13",
+   "reading": "Ø12.00 x 1.5 - 6G (spaces around 'x', exact as printed)",
+   "matches": "B",
+   "where": "A-A (3:4) Hub cross section, lower right (zone E6)"
+  },
+  {
+   "id": "d14",
+   "reading": "3 holes (+0.015 / -0.000) M8 x 1.25 - 6H (spaces around 'x' as printed; lower deviation printed as -0.000)",
+   "matches": "B",
+   "where": "3:4 Back view of Hub, upper right of view (zone C7-D8)"
+  }
+ ]
+}
