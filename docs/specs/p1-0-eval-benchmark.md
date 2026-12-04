@@ -159,6 +159,13 @@ plus a per-sheet JSONL table.
 - Typographic minus (U+2212) and dashes → `-`; `-0` → `0`; redundant leading
   zeros removed. Text: Unicode NFC and whitespace collapse only; `×` → `x` in
   thread designations.
+- Comparison (evaluator 1.2.0, decision 8): whitespace never counts when two
+  texts are compared (`M8 x 1.25` = `M8x1.25`, `Cast Iron, White` =
+  `Cast Iron,White`). In thread designations `x`, `X` and `×` are one sign,
+  and a dash before the tolerance class is optional (`M12x1.75-6H` =
+  `M12 x 1.75 6H`). Case and every other character still count (`H7` ≠ `h7`,
+  `6H` ≠ `6g`, `ISO 2768-mK (UOS)` ≠ `ISO 2768-mK`). Stored records keep their
+  canonical spelling.
 - No fuzzy matching, no edit-distance credit.
 
 ### Metrics
@@ -269,3 +276,13 @@ per sheet beyond a BOM table, and handwritten drawings.
    labelled verbatim with whitespace collapsed (`"X.XX ±.01 X.XXX ±.005"`);
    `sheet` is labelled as printed (`"1 OF 1"`); `Ra 63` is a microinch value,
    not converted.
+8. **Spacing is not a reading error** (owner, 2026-12-04; evaluator
+   1.1.0 → 1.2.0). The `test` label review showed two careful readers
+   writing the same printed thread as `M38x1.5` and `M38 x 1.5`, `M12X1.25`
+   and `M12x1.25`, `M12 x 1.75 - 6H` and `M12x1.75 6H`. Scoring such pairs as
+   different would measure spelling, not reading. Text comparisons ignore
+   whitespace everywhere; threads also ignore `x`/`X`/`×` and an optional
+   dash before the tolerance class (see Normalization). Decided before any
+   model was scored on `test`. Re-scoring all 48 `dev`/`select` metrics
+   files stored under 1.1.0 with 1.2.0 from their saved predictions changes
+   no point metric. The stored files are left as recorded under 1.1.0.

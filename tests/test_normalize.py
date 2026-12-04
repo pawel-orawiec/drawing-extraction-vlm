@@ -2,7 +2,13 @@ from __future__ import annotations
 
 import pytest
 
-from drawing_extraction.normalize import canonical_decimal, normalize_text, normalize_thread
+from drawing_extraction.normalize import (
+    canonical_decimal,
+    normalize_text,
+    normalize_thread,
+    text_key,
+    thread_key,
+)
 
 
 @pytest.mark.parametrize(
@@ -53,3 +59,24 @@ def test_text_whitespace_only() -> None:
 
 def test_thread_multiplication_sign() -> None:
     assert normalize_thread("M8\u00d71.25") == "M8x1.25"
+
+
+def test_text_key_ignores_whitespace_but_not_case_or_words() -> None:
+    assert text_key("ISO 2768 - mK") == text_key("ISO 2768-mK")
+    assert text_key("Drive  shaft") == text_key("Driveshaft")
+    assert text_key("H7") != text_key("h7")
+    assert text_key("ISO 2768-mK (UOS)") != text_key("ISO 2768-mK")
+
+
+@pytest.mark.parametrize(
+    "spelling",
+    ["M12x1.75 6H", "M12 x 1.75 - 6H", "M12X1.75-6H", "M12\u00d71.75 6H", "M12 X 1.75 6H"],
+)
+def test_thread_key_spellings_match(spelling: str) -> None:
+    assert thread_key(spelling) == thread_key("M12x1.75-6H")
+
+
+def test_thread_key_keeps_meaning() -> None:
+    assert thread_key("M8x1.25 6H") != thread_key("M8x1.25 6g")  # internal vs external class
+    assert thread_key("M8x1.25") != thread_key("M8x1.25 6H")  # the class still counts
+    assert thread_key("M8x1") != thread_key("M8x1.25")

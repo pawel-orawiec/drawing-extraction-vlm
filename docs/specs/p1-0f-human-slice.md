@@ -470,3 +470,9 @@ on a random sample.
   misses (pages 39, 40, 51, 100) as correct labels, recorded in
   `textlayer-resolutions.jsonl`. `finalize` wrote the 60 `test` records;
   all are canonical ground truth.
+- 2026-12-04 decision (owner): spacing is not a reading error. The
+  evaluator 1.2.0 comparison ignores whitespace in all text, and in
+  thread designations also `x`/`X` and the dash before the class (spec
+  P1.0, decision 8). The `test` records keep the spelling the owner chose,
+  which is no longer consistent across pages (pages 23 and 80 use label
+  A's style, page 84 label B's) and no longer matters for scoring.

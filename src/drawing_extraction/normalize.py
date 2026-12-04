@@ -16,6 +16,15 @@ Text
     - Unicode NFC; any run of whitespace -> one space; stripped.
     - Case is significant (fit classes H7 vs h7 differ; part numbers are exact).
     - In thread designations the multiplication sign (U+00D7) is spelled "x".
+
+Comparison (evaluator 1.2.0, owner decision 2026-12-04)
+    - Whitespace never counts when two texts are compared ("M8 x 1.25" ==
+      "M8x1.25"); case and every other character still count, so "(UOS)" or
+      "h7" vs "H7" still differ.
+    - Thread designations also treat "x", "X" and U+00D7 as one sign, and a
+      dash before the tolerance class is optional ("M12x1.75-6H" ==
+      "M12 x 1.75 6H").
+    Records keep their canonical spelling; only the comparison keys change.
 """
 
 from __future__ import annotations
@@ -50,3 +59,18 @@ def normalize_text(value: str) -> str:
 
 def normalize_thread(value: str) -> str:
     return normalize_text(value).replace("\u00d7", "x")
+
+
+_THREAD_CLASS_DASH_RE = re.compile(r"-(?=[0-9][A-Za-z])")
+
+
+def text_key(value: str) -> str:
+    """Comparison form of a text value: NFC with all whitespace removed."""
+    return _WHITESPACE_RE.sub("", unicodedata.normalize("NFC", value))
+
+
+def thread_key(value: str) -> str:
+    """Comparison form of a thread designation: `text_key`, one multiplication
+    sign (`x`), and no dash before the tolerance class."""
+    key = text_key(value).replace("\u00d7", "x").replace("X", "x")
+    return _THREAD_CLASS_DASH_RE.sub("", key)

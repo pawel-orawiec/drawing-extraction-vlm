@@ -106,6 +106,23 @@ def test_fit_case_is_significant(example: Record) -> None:
     )
 
 
+def test_whitespace_never_counts_but_case_does(example: Record) -> None:
+    """Evaluator 1.2.0 (owner, 2026-12-04): spacing is not a reading error."""
+    gt = copy.deepcopy(example)
+    gt["dimensions"].append(
+        {"kind": "thread", "nominal": "12", "count": 2, "tolerance": None,
+         "thread_designation": "M12 x 1.75 - 6H", "angle": None}
+    )  # fmt: skip
+    pred = copy.deepcopy(gt)
+    pred["dimensions"][-1]["thread_designation"] = "M12X1.75 6H"
+    pred["title_block"]["material"] = "C45 E"  # GT "C45E"
+    m = metrics((gt, pred))
+    assert m["dimensions.f1"] == 1.0
+    assert m["title_block.material.exact_match"] == 1.0
+    pred["dimensions"][-1]["thread_designation"] = "M12x1.75 6h"
+    assert metrics((gt, pred))["dimensions.f1"] != 1.0
+
+
 def test_decimal_comma_matches(example: Record) -> None:
     pred = copy.deepcopy(example)
     pred["dimensions"][1]["tolerance"]["value"] = "0,1"

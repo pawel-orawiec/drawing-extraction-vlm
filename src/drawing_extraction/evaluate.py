@@ -29,7 +29,7 @@ import numpy as np
 import numpy.typing as npt
 
 from drawing_extraction import EVALUATOR_VERSION, SCHEMA_VERSION
-from drawing_extraction.normalize import canonical_decimal, normalize_text, normalize_thread
+from drawing_extraction.normalize import canonical_decimal, text_key, thread_key
 from drawing_extraction.schema import (
     LIST_FIELDS,
     TITLE_BLOCK_FIELDS,
@@ -59,7 +59,7 @@ def _dec(value: str) -> str:
 
 
 def _text(value: str | None) -> str | None:
-    return None if value is None else normalize_text(value)
+    return None if value is None else text_key(value)
 
 
 def tolerance_key(tol: Mapping[str, Any] | None) -> tuple[str, ...] | None:
@@ -77,7 +77,7 @@ def tolerance_key(tol: Mapping[str, Any] | None) -> tuple[str, ...] | None:
     if kind == "limits":
         return ("limits", _dec(tol["max"]), _dec(tol["min"]))
     if kind == "fit":
-        return ("fit", normalize_text(tol["designation"]))
+        return ("fit", text_key(tol["designation"]))
     raise ValueError(f"unknown tolerance type {kind!r}")
 
 
@@ -89,7 +89,7 @@ def dimension_key(dim: Mapping[str, Any]) -> Hashable:
         _dec(dim["nominal"]),
         dim["count"],
         tolerance_key(dim["tolerance"]),
-        None if thread is None else normalize_thread(thread),
+        None if thread is None else thread_key(thread),
         None if angle is None else _dec(angle),
     )
 
@@ -110,7 +110,7 @@ def surface_finish_key(finish: Mapping[str, Any]) -> Hashable:
 
 def bom_key(row: Mapping[str, Any]) -> Hashable:
     return (
-        normalize_text(row["item"]),
+        text_key(row["item"]),
         _text(row["part_number"]),
         _text(row["description"]),
         row["quantity"],
@@ -193,7 +193,7 @@ def sheet_counts(gt: Record, pred: Record, *, valid: bool) -> dict[str, int]:
 
 
 def _scalar_equal(gt_value: str, pred_value: str | None) -> bool:
-    return pred_value is not None and normalize_text(pred_value) == normalize_text(gt_value)
+    return pred_value is not None and text_key(pred_value) == text_key(gt_value)
 
 
 # --------------------------------------------------------------------------
