@@ -18,6 +18,7 @@ from drawing_extraction.evaluate import (
     BenchmarkError,
     Sheet,
     build_report,
+    combine_benchmarks,
     load_benchmark,
     load_prediction,
     sheet_counts,
@@ -361,3 +362,24 @@ def test_paired_twins_do_not_narrow_the_interval(example: Record, tmp_path: Path
     wide = b["overall"]["ci95"]["critical.f1"]
     narrow = c["overall"]["ci95"]["critical.f1"]
     assert narrow["high"] - narrow["low"] < wide["high"] - wide["low"]
+
+
+def test_combine_benchmarks_joins_parts_and_refuses_overlap(
+    tmp_path: Path, example: Record
+) -> None:
+    for name, ids, source in (("syn", ["a", "b"], "synthetic"), ("hum", ["h"], "human")):
+        _write_benchmark(
+            tmp_path / name, [(i, {"split": "test", "source": source}, example) for i in ids]
+        )
+        info = json.loads((tmp_path / name / "benchmark.json").read_text())
+        (tmp_path / name / "benchmark.json").write_text(json.dumps({**info, "split": "test"}))
+    out = tmp_path / "out"
+    n = combine_benchmarks([tmp_path / "syn", tmp_path / "hum"], out, {"benchmark_version": "x+y"})
+    assert n == 3
+    bench = load_benchmark(out, split="test")
+    assert [s.sheet_id for s in bench.sheets] == ["a", "b", "h"]
+    assert [s.meta["source"] for s in bench.sheets] == ["synthetic", "synthetic", "human"]
+    info = json.loads((out / "benchmark.json").read_text())
+    assert info["benchmark_version"] == "x+y" and len(info["parts"]) == 2
+    with pytest.raises(BenchmarkError, match="two parts"):
+        combine_benchmarks([tmp_path / "syn", tmp_path / "syn"], tmp_path / "out2", {})

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import platform
@@ -282,12 +283,16 @@ def freeze_main(argv: list[str] | None = None) -> int:
 def build_main(argv: list[str] | None = None) -> int:
     import os
 
-    from drawing_extraction.synth.freeze import FreezeError, build
-
     parser = argparse.ArgumentParser(
         description="Rebuild one frozen split from its lock, checking every hash (spec P1.0d)."
     )
-    parser.add_argument("--lock", type=Path, required=True)
+    parser.add_argument(
+        "--lock",
+        type=Path,
+        required=True,
+        action="append",
+        help="frozen lock; give it twice (synthetic, human) for one combined root",
+    )
     parser.add_argument("--split", required=True, choices=["dev", "test"])
     parser.add_argument("--output", type=Path, required=True, help="benchmark root to create")
     parser.add_argument("--jobs", type=int, default=os.cpu_count() or 1)
@@ -300,10 +305,47 @@ def build_main(argv: list[str] | None = None) -> int:
         "host": {"machine": platform.machine(), "python": platform.python_version()},
         "command": ["drawing-build-benchmark", *(argv if argv is not None else sys.argv[1:])],
     }
-    if json.loads(args.lock.read_text()).get("benchmark_version", "").startswith("p1.0-human"):
-        return _build_human(args.lock, args.split, args.output, provenance)
+    if len(args.lock) > 1:
+        return _build_combined(args.lock, args.split, args.output, args.jobs, provenance)
+    return _build_one(args.lock[0], args.split, args.output, args.jobs, provenance)
+
+
+def _build_combined(
+    locks: list[Path], split: str, output: Path, jobs: int, provenance: dict[str, Any]
+) -> int:
+    """Build each lock into `<output>/.parts/<n>`, then combine them into `output`."""
+    import shutil
+
+    from drawing_extraction.evaluate import BenchmarkError, combine_benchmarks
+
+    parts = [output / ".parts" / str(n) for n in range(len(locks))]
+    for lock, part in zip(locks, parts, strict=True):
+        status = _build_one(lock, split, part, jobs, provenance)
+        if status:
+            return status
+    versions = [json.loads((p / "benchmark.json").read_text())["benchmark_version"] for p in parts]
+    info = {
+        "benchmark_version": "+".join(versions),
+        "locks": {str(lock): hashlib.sha256(lock.read_bytes()).hexdigest() for lock in locks},
+        "provenance": provenance,
+    }
     try:
-        mismatches = build(args.lock, args.split, args.output, args.jobs, provenance)
+        n = combine_benchmarks(parts, output, info)
+    except BenchmarkError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    shutil.rmtree(output / ".parts")
+    print(f"combined {split}: {n} sheets from {' + '.join(versions)} into {output}")
+    return 0
+
+
+def _build_one(lock: Path, split: str, output: Path, jobs: int, provenance: dict[str, Any]) -> int:
+    from drawing_extraction.synth.freeze import FreezeError, build
+
+    if json.loads(lock.read_text()).get("benchmark_version", "").startswith("p1.0-human"):
+        return _build_human(lock, split, output, provenance)
+    try:
+        mismatches = build(lock, split, output, jobs, provenance)
     except FreezeError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
@@ -312,7 +354,7 @@ def build_main(argv: list[str] | None = None) -> int:
     if mismatches:
         print(f"error: {len(mismatches)} hash mismatches; no manifest written", file=sys.stderr)
         return 1
-    print(f"built {args.split} into {args.output}; every hash matches the lock")
+    print(f"built {split} into {output}; every hash matches the lock")
     return 0
 
 

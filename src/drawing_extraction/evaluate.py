@@ -19,6 +19,7 @@ Scoring model
 from __future__ import annotations
 
 import json
+import shutil
 from collections import Counter
 from collections.abc import Callable, Hashable, Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
@@ -339,6 +340,45 @@ class SheetResult:
 
 class BenchmarkError(ValueError):
     """The ground truth itself is invalid; evaluation is refused."""
+
+
+def combine_benchmarks(parts: Sequence[Path], output: Path, info: Mapping[str, Any]) -> int:
+    """One evaluator root from built parts of the same split (spec P1.0f, "Outputs").
+
+    Every file of every part is copied except `benchmark.json` and `manifest.jsonl`;
+    the manifests are concatenated in part order and `benchmark.json` lists each
+    part's own `benchmark.json` under `parts`. A file present in two parts, a
+    sheet id present twice, or parts of different splits are refused. Returns the
+    number of sheets.
+    """
+    infos = [json.loads((part / "benchmark.json").read_text()) for part in parts]
+    splits = {i.get("split") for i in infos}
+    if len(splits) != 1 or {i.get("schema_version") for i in infos} != {SCHEMA_VERSION}:
+        raise BenchmarkError(f"parts differ in split or schema: {sorted(map(str, splits))}")
+    rows: list[str] = []
+    seen: set[str] = set()
+    for part in parts:
+        for line in (part / "manifest.jsonl").read_text().splitlines():
+            if not line.strip():
+                continue
+            sheet_id = json.loads(line)["sheet_id"]
+            if sheet_id in seen:
+                raise BenchmarkError(f"sheet {sheet_id!r} is in two parts")
+            seen.add(sheet_id)
+            rows.append(line)
+        for src in sorted(p for p in part.rglob("*") if p.is_file()):
+            rel = src.relative_to(part)
+            if rel.parts in (("benchmark.json",), ("manifest.jsonl",)):
+                continue
+            dst = output / rel
+            if dst.exists():
+                raise BenchmarkError(f"{rel} is in two parts")
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, dst)
+    combined = {**info, "split": splits.pop(), "schema_version": SCHEMA_VERSION, "parts": infos}
+    (output / "benchmark.json").write_text(json.dumps(combined, indent=2) + "\n")
+    (output / "manifest.jsonl").write_text("".join(f"{row}\n" for row in rows))
+    return len(rows)
 
 
 def load_benchmark(root: Path, *, split: str | None = None) -> Benchmark:

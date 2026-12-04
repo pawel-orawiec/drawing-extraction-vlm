@@ -26,7 +26,11 @@ per `docs/specs/p1-0d-frozen-splits.md`. The spot-check per
 `docs/specs/p1-0e-spot-check.md` is done (2026-11-30, 30/30 sheets pass,
 `benchmarks/spot-check/`). The human-drafted slice comes from an openly
 licensed set of real drawings per `docs/specs/p1-0f-human-slice.md`
-(accepted 2026-11-30); tooling and labelling are open.
+(accepted 2026-11-30) and is labelled and closed (2026-12-04): 80 sheets
+(20 `dev`, 60 `test`) in `benchmarks/human/p1.0-human-v1/`, the lock holds
+every record hash, and `drawing-build-benchmark` given both locks builds one
+combined root per split. Evaluator 1.2.0 ignores whitespace in text
+comparisons (spec P1.0, decision 8). `P1.0` acceptance is the owner's call.
 `P1.1` (spec `docs/specs/p1-1-baseline.md`, accepted; models in
 `docs/adr/0002-model-family.md`): the prediction harness `drawing-predict`
 (ollama teacher, PyTorch BF16 students via `uv run --extra gpu`) and the

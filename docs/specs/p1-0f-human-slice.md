@@ -179,7 +179,7 @@ on a random sample.
 - `drawing-human-label` runs the labelling method: `images` (overview plus overlapping full-resolution tiles, the same for both labellers), `claude` (wraps label A), `gpt` (runs label B through `codex exec`; refuses to run before label A exists, and refuses an answer if the model ran any command), `compare` (canonical item-by-item comparison and the adapted text-layer check of the agreed items).
 - `drawing-build-benchmark --lock benchmarks/frozen/p1.0-human-v1.lock.json --split S --output B` builds the human part of a split.
   - It renders the PNGs, checks every hash, and copies the records.
-  - Combined with the synthetic lock, it builds one root for the evaluator.
+  - Given both locks (`--lock` twice: synthetic, then human), it builds each part with its own hash checks and combines them into one root for the evaluator (`benchmark_version` `p1.0-synthetic-v1+p1.0-human-v1`).
 - Committed under `benchmarks/human/p1.0-human-v1/`:
   - `screening.jsonl`;
   - `records/<sheet_id>.json`;
@@ -203,18 +203,18 @@ on a random sample.
       `test` ≥ 50.
 - [x] `fetch` refuses a PDF whose hash differs; `build` reproduces every PNG
       hash in the lock.
-- [ ] Every human record validates against `drawing-extraction/v1` and is
+- [x] Every human record validates against `drawing-extraction/v1` and is
       canonical.
-- [ ] Labels A (Claude) and B (GPT) committed for every `dev`/`test` sheet,
+- [x] Labels A (Claude) and B (GPT) committed for every `dev`/`test` sheet,
       each with its model id; the OpenAI terms check is in the decision log.
-- [ ] Every disagreement is adjudicated by the owner with a reason; none is
+- [x] Every disagreement is adjudicated by the owner with a reason; none is
       open.
-- [ ] Owner sample check committed: zero errors in agreed items on 10 sheets,
+- [x] Owner sample check committed: zero errors in agreed items on 10 sheets,
       or the extension/full review rule applied and passed.
-- [ ] Text-layer check passes, or every miss has a written resolution, for
+- [x] Text-layer check passes, or every miss has a written resolution, for
       every sheet with a text layer.
-- [ ] `NOTICE.md` carries the attribution CC BY 4.0 requires.
-- [ ] `ruff`, `mypy --strict` and `pytest` pass.
+- [x] `NOTICE.md` carries the attribution CC BY 4.0 requires.
+- [x] `ruff`, `mypy --strict` and `pytest` pass.
 
 ## Known gaps
 
@@ -495,3 +495,15 @@ on a random sample.
   (`owner-check.json`). Limit: Opus used only 2 turns on pages 24 and 31,
   so it opened few of the tiles there. Sol and Neon do not report which
   images they opened.
+- 2026-12-04 decision (owner): the lock is regenerated with
+  `drawing-human-slice lock` to fill in the 80 record hashes, which were
+  empty because the records did not exist yet at freeze. A diff against
+  the previous lock shows that nothing else changed: the same sheets,
+  splits, page numbers and PNG hashes, and the same top-level fields.
+- 2026-12-04 result: `drawing-build-benchmark` accepts `--lock` twice. It
+  builds the synthetic and the human part of a split, each checked
+  against its own lock, and combines them (`combine_benchmarks`, tested).
+  Combined `dev`: 220 sheets (200 synthetic + 20 human). Combined `test`:
+  540 sheets (480 synthetic + 60 human). `NOTICE.md` names the source, its creator as stated
+  in the Zenodo record, the licence and the changes made. Every
+  acceptance box is ticked; P1.0f is closed.

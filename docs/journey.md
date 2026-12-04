@@ -222,6 +222,49 @@ look large. Against an exact 32-bit encoder, 16-bit drifts almost as much
 (mean similarity 0.984 against 0.983 for 8-bit). Every step is in the
 [P2.2 decision log](specs/p2-2-gpu-kernels.md#decision-log).
 
+## P1.0f: real drawings, labelled by two models
+
+Everything before this was measured on drawings the project generated
+itself. To learn whether the student reads a real drawing, the benchmark
+needed real ones, with correct answers that nobody had to invent.
+
+- **The source.** An openly licensed Zenodo record (CC BY 4.0, published
+  2026-11-12): 100 students' part drawings in one PDF. Screening removed 4
+  pages; a fixed seed split 80 of the rest into 20 `dev` and 60 `test`
+  sheets.
+- **Two independent labellers.** Claude (Opus 5.5) wrote label A for each
+  sheet first, then GPT (`gpt-6.2-sol`) wrote label B, without seeing A.
+  Both read only the images, never the PDF's text. For `test`, each label A
+  ran in a fresh process that could do nothing but open the sheet's images.
+- **Checks that do not trust the labellers.** Where the PDF has a text
+  layer (67 sheets), every agreed value was searched for in it. Each of
+  the 59 misses was explained: a value printed in another form ("6 HOLES"
+  instead of "6x"), a symbol drawn as graphics, or a value the owner
+  confirmed on the image.
+- **The owner decides what the models disagree on.** 62 disagreement
+  entries over both splits, each decided on a review page that showed the
+  sheet, both labels and a third model's reading (Gemini Neon) as a hint.
+- **A three-model sample check.** Opus, Sol and Neon checked the final
+  records of 10 sheets line by line; the owner looked only where they
+  disagreed. 0 errors in agreed items.
+- **The result.** 2473 labelled items: 643 on `dev`, 1830 on `test`.
+
+Two rules changed on the way, both decided by the owner. First, a thread's
+tolerance class stays in the thread designation. Second, spacing is not a
+reading error. Two careful readers wrote the same printed thread as
+`M38x1.5` and `M38 x 1.5`, so evaluator 1.2.0 ignores whitespace in every
+text comparison. That was decided before any model was scored on `test`.
+Re-scoring all 48 stored `dev` results with it changed no number.
+
+What went wrong on the way: a usage limit stopped label A at 44 of 60
+sheets, and the run paused until it reset. Both labellers wrote a zero
+tolerance as `-0.000` on two pages, which the format rejects; the owner
+had it rewritten to `0.000`. The first `test` review page showed a
+spelling difference as two unrelated questions, one "A has it, B does
+not" and one the other way round; the owner noticed and the page was
+rebuilt with each pair as one question. Every step is in the
+[P1.0f decision log](specs/p1-0f-human-slice.md#decision-log).
+
 ## What went wrong, and how it was caught
 
 - **A silently broken adapter load.** transformers' `load_adapter` renamed
@@ -243,11 +286,11 @@ look large. Against an exact 32-bit encoder, 16-bit drifts almost as much
 
 ## What this does not show yet
 
-- **Everything above is synthetic.** The labels themselves were checked
+- **Every number above is synthetic.** The synthetic labels were checked
   on 30 random sheets (2026-11-30, no errors found; the first 20 with a
-  model's pre-check as a guide, the last 10 by eye alone). The
-  human-drafted slice (≥ 50 sheets) is the open `P1.0` owner task; until
-  then, nothing here says how the student reads a real drawing.
+  model's pre-check as a guide, the last 10 by eye alone). The real
+  drawings of P1.0f are labelled, but no model has been scored on them yet,
+  so nothing here says how the student reads a real drawing.
 - **No `test` number yet.** The gate (`P1.2`: +20 points over the raw
   student and within 3 % of the teacher) is judged on `test`, scored once
   per frozen configuration.
@@ -263,6 +306,7 @@ look large. Against an exact 32-bit encoder, 16-bit drifts almost as much
 | Baselines and their decision log | [`specs/p1-1-baseline.md`](specs/p1-1-baseline.md), [`../artifacts/p1.1/dev/summary.md`](../artifacts/p1.1/dev/summary.md) |
 | Fine-tuning, every run and decision | [`specs/p1-2-finetune.md`](specs/p1-2-finetune.md) |
 | Selection layout | [`specs/p1-2a-selection-set.md`](specs/p1-2a-selection-set.md) |
+| Real drawings: source, labelling, every decision | [`specs/p1-0f-human-slice.md`](specs/p1-0f-human-slice.md), [`../benchmarks/human/p1.0-human-v1/`](../benchmarks/human/p1.0-human-v1/) |
 | Model choice | [`adr/0002-model-family.md`](adr/0002-model-family.md) |
 | Metrics, predictions, timings | [`../artifacts/p1.2/`](../artifacts/p1.2/) |
 | Engines, 4-bit, every serving run | [`specs/p1-3-engine-quant.md`](specs/p1-3-engine-quant.md), [`../artifacts/p1.3/`](../artifacts/p1.3/) |
