@@ -473,3 +473,15 @@ multi-GPU, the 0.8B and 9B. The unit-economics calculator (`P1.4`).
   as busy. The check in `scripts/test_runs_p1_3_p2_2.sh` and
   `scripts/p2_2_serve_run.sh` now counts only processes holding >= 1 GiB.
   Nothing was scored; the measured setup is unchanged.
+- 2026-12-04 question: the `test` runs of E0 and E2 at C = 32 each aborted
+  twice under the rule "a truncation during timing aborts the run" (E0 at
+  request 492, real page p023; E2 at request 489, real page p025). No
+  result file was written, nothing was scored. The answers are not
+  long but endless: the frozen student hits the 4096-token limit on p023
+  and p056 also in `drawing-predict` (scored there as invalid), while the
+  teacher's longest `test` answer is 2923 tokens. `dev` had no truncation,
+  so the rule never fired. Continuing needs a spec change, so it waits for
+  the owner. Recommended: for the accuracy runs, a truncated answer is
+  scored as invalid (as in `drawing-predict`) and counted under
+  "truncations", instead of aborting. Decoding and `max_tokens` stay
+  frozen.

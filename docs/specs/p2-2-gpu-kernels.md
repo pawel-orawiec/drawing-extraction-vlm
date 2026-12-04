@@ -525,3 +525,7 @@ the plugin with `DX_VIT_ATTN=int8`.
   script `scripts/p2_2_serve_run.sh` now takes the root and the split from
   `DX_BENCH` / `DX_SPLIT`, and defaults to `dev` as before). It is compared
   with E2 on `test` from P1.3.
+- 2026-12-04 question: the P2.2b `test` runs (E2 + INT8 attention at C = 1
+  and 32) were not started. They use the same benchmark client, whose
+  truncation rule aborted both P1.3 `test` runs on real pages (see the P1.3
+  decision log, same date). They wait for the owner's decision there.
