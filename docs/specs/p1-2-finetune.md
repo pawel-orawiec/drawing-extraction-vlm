@@ -348,3 +348,11 @@ quantization and engines (`P1.3`).
   rule 1 on `test`. This spec does not ask for it (its latency is measured
   on `dev`, `artifacts/p1.2/dev/latency/`), so tonight's `test` run is
   accuracy only. The P1.1 latency item concerns the P1.1 students.
+- 2026-12-04 decision: frozen 2B student (run-1 LoRA merged, adapter hashes
+  checked against the `dev` run) scored once on the combined `test` root
+  (540 sheets, 20:53–22:45; 536 parsed, 4 unparseable, 0 failed; evaluator
+  1.2.0): critical F1 0.892 [0.867, 0.916]; synthetic (480) 0.916
+  [0.893, 0.937], real (60) 0.282 [0.191, 0.379]; schema valid 0.957,
+  absent-field FPR 0.033. Artifacts
+  `artifacts/p1.2/test/qwen3.5-2b-r1-merged/2560/`. The gate verdict waits
+  for the raw 2B run.
