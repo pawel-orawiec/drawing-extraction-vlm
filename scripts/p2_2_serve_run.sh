@@ -9,7 +9,8 @@
 set -euo pipefail
 mode="$1"; c="$2"; out="$3"; shift 3
 ckpt=build/p1.3/ckpt/qwen3.5-2b-r1-merged-w4a16
-bench=build/benchmarks/p1.0-dev
+bench="${DX_BENCH:-build/benchmarks/p1.0-dev}"
+split="${DX_SPLIT:-dev}"  # test: also pass --split test --allow-test --timed N
 plugin=/data/drawing-extraction-vlm/p2.2/plugin
 [ -e "$out" ] && { echo "$out exists"; exit 1; }
 [ -z "$(nvidia-smi --query-compute-apps=pid --format=csv,noheader)" ] || { echo "GPU busy"; exit 1; }
@@ -41,6 +42,6 @@ json.dump(s, open(sys.argv[2], "w"), indent=1)
 PY
 grep -q "DX vision attention: mode=$mode" "$out/server.log" || { echo "plugin not active in server.log"; exit 1; }
 [ "$rc" = 0 ] || exit "$rc"
-uv run drawing-eval --benchmark "$bench" --predictions "$out/predictions" --split dev \
+uv run drawing-eval --benchmark "$bench" --predictions "$out/predictions" --split "$split" \
   --output "$out/metrics.json" > /dev/null
 grep "DX vision attention" "$out/server.log" | head -3

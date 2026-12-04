@@ -519,3 +519,9 @@ the plugin with `DX_VIT_ATTN=int8`.
   1.75× lower. **Met.** Measured writes are ≈ 23 MB below the 448 MB BF16
   output, the part still in the 6 MB L2 per kernel at its end; same for
   both sides.
+- 2026-12-04 decision: the P2.2b `test` run is E2 with `DX_VIT_ATTN=int8`
+  at C = 1 and C = 32, as on `dev`. It runs once on the combined `test`
+  root with `--timed 540` (`scripts/test_runs_p1_3_p2_2.sh`; the run
+  script `scripts/p2_2_serve_run.sh` now takes the root and the split from
+  `DX_BENCH` / `DX_SPLIT`, and defaults to `dev` as before). It is compared
+  with E2 on `test` from P1.3.

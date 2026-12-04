@@ -463,3 +463,8 @@ multi-GPU, the 0.8B and 9B. The unit-economics calculator (`P1.4`).
   measured: a per-sheet stage that does not overlap across requests caps
   throughput. P2.1 measures it. The owner decision to record P1.3 as
   missed does not depend on the explanation; the numbers are unchanged.
+- 2026-12-04 decision: the `test` accuracy runs repeat the runs behind
+  the `dev` accuracy number (E0 and E2 at C = 32, `scripts/p1_3_summary.py`)
+  with the frozen flags, on the combined `test` root (540 sheets), with
+  `--timed 540` so that each sheet gets exactly one scored answer
+  (`scripts/test_runs_p1_3_p2_2.sh`).

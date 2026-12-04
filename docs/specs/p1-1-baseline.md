@@ -303,3 +303,10 @@ model's own processor.
   so batch-1 decoding here is dominated by per-token overhead (Python /
   kernel launches, PyTorch linear-attention fallback), not by memory
   bandwidth. A hypothesis for `P1.3` / `P2.1` profiling, not yet shown.
+- 2026-12-04 decision (window 2026-12-04, P1.0 accepted): `test` is the
+  combined root `p1.0-synthetic-v1+p1.0-human-v1` (540 sheets, built with
+  `drawing-build-benchmark --lock … --lock …`). Each frozen configuration
+  runs once with its `dev` command, `--split test --allow-test` and that
+  root. Tonight: the teacher (ollama 0.40.16, `qwen3.8:27b` digest
+  `aaee06c3…`, the same as on `dev`) and the raw 2B (the P1.2 gate's
+  reference). The raw 9B and 4B follow in a later window.

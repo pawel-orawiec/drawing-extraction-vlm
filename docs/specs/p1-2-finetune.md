@@ -344,3 +344,7 @@ quantization and engines (`P1.3`).
   +25.6 pp over the raw 4B (0.738), above the teacher (0.964); schema
   validity and FPR better than both raw students. Gate still judged on
   `test`.
+- 2026-12-04 correction: the window brief says the frozen 2B is timed per
+  rule 1 on `test`. This spec does not ask for it (its latency is measured
+  on `dev`, `artifacts/p1.2/dev/latency/`), so tonight's `test` run is
+  accuracy only. The P1.1 latency item concerns the P1.1 students.
