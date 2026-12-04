@@ -1,6 +1,7 @@
 # Spec P1.0 — deterministic evaluation benchmark
 
-**Status:** accepted 2026-11-19. Teacher choice deferred to `P1.1`.
+**Status:** accepted 2026-11-19. Teacher choice deferred to `P1.1`. Gate
+`P1.0` accepted by the owner 2026-12-04 (decision 9).
 Amended 2026-11-30: the human-drafted slice comes from an openly licensed
 set of real drawings ([P1.0f](p1-0f-human-slice.md)), not owner drafting.
 
@@ -286,3 +287,9 @@ per sheet beyond a BOM table, and handwritten drawings.
    model was scored on `test`. Re-scoring all 48 `dev`/`select` metrics
    files stored under 1.1.0 with 1.2.0 from their saved predictions changes
    no point metric. The stored files are left as recorded under 1.1.0.
+9. **Gate P1.0 accepted** (owner, 2026-12-04, after the P1.0f report). The
+   benchmark is `p1.0-synthetic-v1` + `p1.0-human-v1`, built as one root per
+   split with `drawing-build-benchmark --lock <synthetic> --lock <human>`
+   (`dev` 220 sheets, `test` 540). The acceptance boxes above that are still
+   open are checked with their evidence before the first model is scored
+   on `test`; a box that fails stops the `test` runs.

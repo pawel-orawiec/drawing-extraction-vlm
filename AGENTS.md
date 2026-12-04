@@ -14,7 +14,7 @@
 
 ## Current scope
 
-Gate `P1.0` is in progress: the output schema, normalization rules and
+Gate `P1.0` is accepted (owner, 2026-12-04; spec P1.0, decision 9): the output schema, normalization rules and
 evaluator are implemented; the renderer is decided in `docs/adr/0001`
 (reportlab + pypdfium2). The synthetic generator (level-0 renders) and the
 text-layer check are implemented per `docs/specs/p1-0-synthetic-generator.md`,
@@ -30,7 +30,8 @@ licensed set of real drawings per `docs/specs/p1-0f-human-slice.md`
 (20 `dev`, 60 `test`) in `benchmarks/human/p1.0-human-v1/`, the lock holds
 every record hash, and `drawing-build-benchmark` given both locks builds one
 combined root per split. Evaluator 1.2.0 ignores whitespace in text
-comparisons (spec P1.0, decision 8). `P1.0` acceptance is the owner's call.
+comparisons (spec P1.0, decision 8). `test` runs are now allowed, once per
+frozen configuration, on the combined root.
 `P1.1` (spec `docs/specs/p1-1-baseline.md`, accepted; models in
 `docs/adr/0002-model-family.md`): the prediction harness `drawing-predict`
 (ollama teacher, PyTorch BF16 students via `uv run --extra gpu`) and the
