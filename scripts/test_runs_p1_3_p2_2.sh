@@ -20,7 +20,9 @@ mkdir -p "$servers"
 say() { echo "$(date -u +%FT%TZ) $*" | tee -a "$log"; }
 gpu_idle() {
   for _ in $(seq 120); do
-    [ -z "$(nvidia-smi --query-compute-apps=pid --format=csv,noheader)" ] && return 0; sleep 1
+    # Busy = a process holding >= 1 GiB; a desktop browser's few MiB do not count.
+    [ -z "$(nvidia-smi --query-compute-apps=used_memory --format=csv,noheader,nounits \
+      | awk '$1 >= 1024')" ] && return 0; sleep 1
   done
   say "GPU still busy"; return 1
 }

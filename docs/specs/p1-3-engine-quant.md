@@ -468,3 +468,8 @@ multi-GPU, the 0.8B and 9B. The unit-economics calculator (`P1.4`).
   with the frozen flags, on the combined `test` root (540 sheets), with
   `--timed 540` so that each sheet gets exactly one scored answer
   (`scripts/test_runs_p1_3_p2_2.sh`).
+- 2026-12-04 deviation: the first `test` start stopped before any request
+  because the GPU-idle check counted a desktop browser's 27 MiB GPU process
+  as busy. The check in `scripts/test_runs_p1_3_p2_2.sh` and
+  `scripts/p2_2_serve_run.sh` now counts only processes holding >= 1 GiB.
+  Nothing was scored; the measured setup is unchanged.

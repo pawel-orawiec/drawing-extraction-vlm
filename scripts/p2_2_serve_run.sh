@@ -13,7 +13,7 @@ bench="${DX_BENCH:-build/benchmarks/p1.0-dev}"
 split="${DX_SPLIT:-dev}"  # test: also pass --split test --allow-test --timed N
 plugin=/data/drawing-extraction-vlm/p2.2/plugin
 [ -e "$out" ] && { echo "$out exists"; exit 1; }
-[ -z "$(nvidia-smi --query-compute-apps=pid --format=csv,noheader)" ] || { echo "GPU busy"; exit 1; }
+[ -z "$(nvidia-smi --query-compute-apps=used_memory --format=csv,noheader,nounits | awk '$1 >= 1024')" ] || { echo "GPU busy"; exit 1; }
 export UV_NO_SYNC=1
 export PYTHONPATH="$PWD/src:$plugin" VLLM_PLUGINS=dx_int8_vitattn DX_VIT_ATTN="$mode"
 srv="build/p2.2/servers/$(basename "$out")-$(date +%s)"
@@ -25,7 +25,7 @@ uv run drawing-serve-bench --engine vllm --checkpoint "$ckpt" --benchmark "$benc
   --concurrency "$c" --server-info "$srv/server.json" --output "$out" "$@" || rc=$?
 kill -- "-$pid" 2>/dev/null || kill "$pid" 2>/dev/null || true
 for _ in $(seq 120); do
-  [ -z "$(nvidia-smi --query-compute-apps=pid --format=csv,noheader)" ] && break; sleep 1
+  [ -z "$(nvidia-smi --query-compute-apps=used_memory --format=csv,noheader,nounits | awk '$1 >= 1024')" ] && break; sleep 1
 done
 [ -d "$out" ] || { echo "bench failed (rc $rc)"; tail -30 "$srv/server.log"; exit 1; }
 cp "$srv/server.log" "$out/"
