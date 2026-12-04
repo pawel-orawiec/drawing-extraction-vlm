@@ -1,0 +1,141 @@
+FAIL human-zenodo24167336-p065: missing: /title_block/units 'mm' — found 0, need 1
+FAIL human-zenodo24167336-p065: missing: /title_block/general_tolerance 'X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125' — found 0, need 1
+FAIL human-zenodo24167336-p045: missing: /title_block/units 'mm' — found 0, need 1
+FAIL human-zenodo24167336-p045: missing: /title_block/general_tolerance 'X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125' — found 0, need 1
+FAIL human-zenodo24167336-p045: missing: /dimensions/23 thread 'M8x1.25 6H' — found 0, need 1
+FAIL human-zenodo24167336-p045: missing: /dimensions/25 limit max 6.322 — found 0, need 1
+FAIL human-zenodo24167336-p066: missing: /title_block/units 'mm' — found 0, need 1
+FAIL human-zenodo24167336-p066: missing: /title_block/general_tolerance 'X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125' — found 0, need 1
+FAIL human-zenodo24167336-p066: missing: /dimensions/11 thread 'M6x1 6g' — found 0, need 1
+FAIL human-zenodo24167336-p068: missing: /title_block/units 'mm' — found 0, need 1
+FAIL human-zenodo24167336-p068: missing: /title_block/general_tolerance 'X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125' — found 0, need 1
+FAIL human-zenodo24167336-p068: missing: /gdt/0 symbol perpendicularity — found 0, need 1
+FAIL human-zenodo24167336-p068: missing: /gdt/1 symbol position — found 0, need 1
+FAIL human-zenodo24167336-p049: missing: /title_block/units 'mm' — found 0, need 1
+FAIL human-zenodo24167336-p049: missing: /title_block/general_tolerance 'X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125' — found 0, need 1
+FAIL human-zenodo24167336-p049: missing: /dimensions/11 limit max 13.029 — found 0, need 1
+FAIL human-zenodo24167336-p049: missing: /dimensions/17 thread 'M8x1.25 6H'; /dimensions/20 thread 'M8x1.25 6H' — found 0, need 2
+FAIL human-zenodo24167336-p075: missing: /title_block/general_tolerance 'X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125' — found 0, need 1
+FAIL human-zenodo24167336-p084: missing: /title_block/units 'mm' — found 0, need 1
+FAIL human-zenodo24167336-p084: missing: /gdt/0 symbol position; /gdt/2 symbol position — found 0, need 2
+FAIL human-zenodo24167336-p084: missing: /gdt/1 symbol cylindricity — found 0, need 1
+FAIL human-zenodo24167336-p084: missing: /gdt/3 symbol parallelism — found 0, need 1
+FAIL human-zenodo24167336-p084: missing: /gdt/4 symbol flatness — found 0, need 1
+FAIL human-zenodo24167336-p084: inconsistent label: /dimensions/32: nominal 12 does not match 'M12 x 1.75 - 6H'
+FAIL human-zenodo24167336-p025: missing: /title_block/units 'mm' — found 0, need 1
+FAIL human-zenodo24167336-p025: missing: /title_block/general_tolerance 'X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125' — found 0, need 1
+FAIL human-zenodo24167336-p025: missing: /dimensions/24 thread 'M8x1.5' — found 0, need 1
+FAIL human-zenodo24167336-p025: missing: /dimensions/37 thread 'M10x1.5' — found 0, need 1
+FAIL human-zenodo24167336-p025: missing: /gdt/0 symbol concentricity; /gdt/1 symbol concentricity — found 0, need 2
+FAIL human-zenodo24167336-p046: missing: /title_block/units 'mm' — found 0, need 1
+FAIL human-zenodo24167336-p046: missing: /title_block/general_tolerance 'X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125' — found 0, need 1
+FAIL human-zenodo24167336-p004: missing: /title_block/units 'mm' — found 0, need 1
+FAIL human-zenodo24167336-p004: missing: /title_block/general_tolerance 'X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125' — found 0, need 1
+FAIL human-zenodo24167336-p023: missing: /title_block/units 'mm' — found 0, need 1
+FAIL human-zenodo24167336-p023: missing: /title_block/general_tolerance 'X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125' — found 0, need 1
+FAIL human-zenodo24167336-p023: missing: /dimensions/51 thread 'M12.00x1.5 - 6G' — found 0, need 1
+FAIL human-zenodo24167336-p023: missing: /dimensions/52 thread 'M8x1.25 - 6H' — found 0, need 1
+FAIL human-zenodo24167336-p023: missing: /dimensions/53 thread 'Ø8.00x1.25 - 6H' — found 0, need 1
+FAIL human-zenodo24167336-p023: missing: /dimensions/54 thread 'Ø8.00x1.25' — found 0, need 1
+FAIL human-zenodo24167336-p023: missing: /dimensions/55 thread 'M38x1.5' — found 0, need 1
+FAIL human-zenodo24167336-p023: missing: /dimensions/56 thread 'Ø12.00x1.5 - 6G' — found 0, need 1
+FAIL human-zenodo24167336-p023: missing: /dimensions/57 thread 'M8x1.25 - 6H' — found 0, need 1
+FAIL human-zenodo24167336-p023: missing: /gdt/0 symbol concentricity — found 0, need 1
+FAIL human-zenodo24167336-p051: missing: /title_block/title 'brake disc part 1 - Outer Ring' — found 0, need 1
+FAIL human-zenodo24167336-p051: missing: /title_block/units 'mm' — found 0, need 1
+FAIL human-zenodo24167336-p059: missing: /title_block/units 'mm' — found 0, need 1
+FAIL human-zenodo24167336-p059: missing: /title_block/general_tolerance 'X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125' — found 0, need 1
+FAIL human-zenodo24167336-p053: missing: /title_block/units 'mm' — found 0, need 1
+FAIL human-zenodo24167336-p053: missing: /title_block/general_tolerance 'X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125' — found 0, need 1
+FAIL human-zenodo24167336-p076: missing: /title_block/units 'mm' — found 0, need 1
+FAIL human-zenodo24167336-p076: missing: /title_block/general_tolerance 'X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125' — found 0, need 1
+FAIL human-zenodo24167336-p069: missing: /title_block/units 'mm' — found 0, need 1
+FAIL human-zenodo24167336-p069: missing: /title_block/general_tolerance 'X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125' — found 0, need 1
+FAIL human-zenodo24167336-p069: missing: /gdt/0 symbol position — found 0, need 1
+FAIL human-zenodo24167336-p069: missing: /gdt/1 symbol perpendicularity — found 0, need 1
+FAIL human-zenodo24167336-p067: missing: /title_block/units 'mm' — found 0, need 1
+FAIL human-zenodo24167336-p067: missing: /title_block/general_tolerance 'X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125' — found 0, need 1
+FAIL human-zenodo24167336-p018: missing: /title_block/units 'mm' — found 0, need 1
+FAIL human-zenodo24167336-p018: missing: /title_block/general_tolerance 'X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125' — found 0, need 1
+FAIL human-zenodo24167336-p018: missing: /dimensions/23 thread 'M10x1.5 6H' — found 0, need 1
+FAIL human-zenodo24167336-p043: missing: /title_block/units 'mm' — found 0, need 1
+FAIL human-zenodo24167336-p043: missing: /title_block/general_tolerance 'X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125' — found 0, need 1
+FAIL human-zenodo24167336-p098: missing: /title_block/units 'mm' — found 0, need 1
+FAIL human-zenodo24167336-p098: missing: /dimensions/13 thread 'M9x1.25 - 6g'; /dimensions/28 thread 'M9x1.25 - 6g' — found 0, need 2
+FAIL human-zenodo24167336-p003: missing: /title_block/units 'mm' — found 0, need 1
+FAIL human-zenodo24167336-p003: missing: /title_block/general_tolerance 'X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125' — found 0, need 1
+FAIL human-zenodo24167336-p003: missing: /dimensions/0 thread 'M4x0.7 6H' — found 0, need 1
+FAIL human-zenodo24167336-p003: missing: /dimensions/6 thread 'M14x2 6H'; /dimensions/7 thread 'M14x2 6H' — found 0, need 2
+FAIL human-zenodo24167336-p040: missing: /title_block/units 'mm' — found 0, need 1
+FAIL human-zenodo24167336-p040: missing: /title_block/general_tolerance 'X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125' — found 0, need 1
+FAIL human-zenodo24167336-p040: missing: /dimensions/6 diameter 12.00 (count 1); /dimensions/7 diameter 12.00 (count 1); /dimensions/8 diameter 12.00 (count 1) — found 1, need 3
+FAIL human-zenodo24167336-p036: missing: /title_block/units 'mm' — found 0, need 1
+FAIL human-zenodo24167336-p036: missing: /title_block/general_tolerance 'X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125' — found 0, need 1
+FAIL human-zenodo24167336-p073: missing: /title_block/units 'mm' — found 0, need 1
+FAIL human-zenodo24167336-p073: missing: /title_block/general_tolerance 'X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125' — found 0, need 1
+FAIL human-zenodo24167336-p073: missing: /dimensions/6 diameter 6.00 H7 (count 4) — found 0, need 1
+FAIL human-zenodo24167336-p073: missing: /gdt/0 symbol position; /gdt/2 symbol position — found 0, need 2
+FAIL human-zenodo24167336-p073: missing: /gdt/1 symbol perpendicularity; /gdt/3 symbol perpendicularity — found 0, need 2
+FAIL human-zenodo24167336-p073: missing: /surface_finish/0 Ra 0.8 — found 0, need 1
+FAIL human-zenodo24167336-p024: missing: /title_block/units 'mm' — found 0, need 1
+FAIL human-zenodo24167336-p024: missing: /title_block/general_tolerance 'X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125' — found 0, need 1
+FAIL human-zenodo24167336-p026: missing: /title_block/units 'mm' — found 0, need 1
+FAIL human-zenodo24167336-p026: missing: /title_block/general_tolerance 'X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125' — found 0, need 1
+FAIL human-zenodo24167336-p042: missing: /title_block/units 'mm' — found 0, need 1
+FAIL human-zenodo24167336-p042: missing: /title_block/general_tolerance 'X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125' — found 0, need 1
+FAIL human-zenodo24167336-p055: missing: /title_block/units 'mm' — found 0, need 1
+FAIL human-zenodo24167336-p055: missing: /title_block/general_tolerance 'X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125' — found 0, need 1
+FAIL human-zenodo24167336-p035: missing: /title_block/units 'mm' — found 0, need 1
+FAIL human-zenodo24167336-p035: missing: /title_block/general_tolerance 'X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125' — found 0, need 1
+FAIL human-zenodo24167336-p038: missing: /title_block/units 'mm' — found 0, need 1
+FAIL human-zenodo24167336-p038: missing: /title_block/general_tolerance 'X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125' — found 0, need 1
+FAIL human-zenodo24167336-p100: missing: /title_block/title 'brake disc Part 2 - Inner Hat' — found 0, need 1
+FAIL human-zenodo24167336-p100: missing: /title_block/units 'mm' — found 0, need 1
+FAIL human-zenodo24167336-p074: missing: /title_block/general_tolerance 'X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125' — found 0, need 1
+FAIL human-zenodo24167336-p074: missing: /surface_finish/0 Ra 0.8 — found 0, need 1
+FAIL human-zenodo24167336-p005: missing: /title_block/units 'mm' — found 0, need 1
+FAIL human-zenodo24167336-p005: missing: /title_block/general_tolerance 'X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125' — found 0, need 1
+FAIL human-zenodo24167336-p005: missing: /dimensions/2 thread 'M8x1.25 6H' — found 0, need 1
+FAIL human-zenodo24167336-p005: missing: /dimensions/3 thread 'M12x1.75 6H' — found 0, need 1
+FAIL human-zenodo24167336-p005: missing: /dimensions/4 thread 'M8x1.25 6H' — found 0, need 1
+FAIL human-zenodo24167336-p015: missing: /title_block/units 'mm' — found 0, need 1
+FAIL human-zenodo24167336-p015: missing: /title_block/general_tolerance 'X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125' — found 0, need 1
+FAIL human-zenodo24167336-p054: missing: /title_block/units 'mm' — found 0, need 1
+FAIL human-zenodo24167336-p054: missing: /title_block/general_tolerance 'X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125' — found 0, need 1
+FAIL human-zenodo24167336-p014: missing: /title_block/units 'mm' — found 0, need 1
+FAIL human-zenodo24167336-p014: missing: /title_block/general_tolerance 'X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125' — found 0, need 1
+FAIL human-zenodo24167336-p009: missing: /title_block/units 'mm' — found 0, need 1
+FAIL human-zenodo24167336-p009: missing: /title_block/general_tolerance 'X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125' — found 0, need 1
+FAIL human-zenodo24167336-p041: missing: /title_block/units 'mm' — found 0, need 1
+FAIL human-zenodo24167336-p041: missing: /title_block/general_tolerance 'X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125' — found 0, need 1
+FAIL human-zenodo24167336-p061: missing: /title_block/units 'mm' — found 0, need 1
+FAIL human-zenodo24167336-p061: missing: /title_block/general_tolerance 'X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125' — found 0, need 1
+FAIL human-zenodo24167336-p039: missing: /title_block/units 'mm' — found 0, need 1
+FAIL human-zenodo24167336-p039: missing: /title_block/general_tolerance 'X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125' — found 0, need 1
+FAIL human-zenodo24167336-p039: missing: /dimensions/0 radius 6.00 (count 1); /dimensions/1 radius 6.00 (count 1); /dimensions/2 radius 6.00 (count 1) — found 2, need 3
+FAIL human-zenodo24167336-p001: missing: /title_block/units 'mm' — found 0, need 1
+FAIL human-zenodo24167336-p001: missing: /title_block/general_tolerance 'X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125' — found 0, need 1
+FAIL human-zenodo24167336-p063: missing: /title_block/units 'mm' — found 0, need 1
+FAIL human-zenodo24167336-p063: missing: /title_block/general_tolerance 'X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125' — found 0, need 1
+FAIL human-zenodo24167336-p063: missing: /dimensions/12 diameter 6.00 (count 20) — found 0, need 1
+FAIL human-zenodo24167336-p031: missing: /title_block/units 'mm' — found 0, need 1
+FAIL human-zenodo24167336-p031: missing: /title_block/general_tolerance 'X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125' — found 0, need 1
+FAIL human-zenodo24167336-p031: missing: /dimensions/0 thread 'M39x2 6g' — found 0, need 1
+FAIL human-zenodo24167336-p031: missing: /dimensions/2 thread 'M10x1.5 6H'; /dimensions/6 thread 'M10x1.5 6H' — found 0, need 2
+FAIL human-zenodo24167336-p031: missing: /surface_finish/0 Ra 0.74 — found 0, need 1
+FAIL human-zenodo24167336-p058: missing: /title_block/units 'mm' — found 0, need 1
+FAIL human-zenodo24167336-p058: missing: /title_block/general_tolerance 'X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125' — found 0, need 1
+FAIL human-zenodo24167336-p082: missing: /title_block/units 'mm' — found 0, need 1
+FAIL human-zenodo24167336-p082: missing: /dimensions/5 thread 'M14x1.25' — found 0, need 1
+FAIL human-zenodo24167336-p082: missing: /dimensions/6 diameter 6.000 (count 8) — found 0, need 1
+FAIL human-zenodo24167336-p082: missing: /dimensions/7 thread 'M6x1' — found 0, need 1
+FAIL human-zenodo24167336-p082: missing: /gdt/0 symbol position; /gdt/1 symbol position — found 0, need 2
+FAIL human-zenodo24167336-p082: missing: /gdt/2 symbol cylindricity — found 0, need 1
+FAIL human-zenodo24167336-p082: missing: /gdt/3 symbol perpendicularity — found 0, need 1
+FAIL human-zenodo24167336-p072: missing: /title_block/units 'mm' — found 0, need 1
+FAIL human-zenodo24167336-p072: missing: /title_block/general_tolerance 'X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125' — found 0, need 1
+FAIL human-zenodo24167336-p072: missing: /gdt/0 symbol profile_of_a_surface — found 0, need 1
+FAIL human-zenodo24167336-p056: missing: /title_block/units 'mm' — found 0, need 1
+FAIL human-zenodo24167336-p056: missing: /title_block/general_tolerance 'X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125' — found 0, need 1
+FAIL human-zenodo24167336-p056: missing: /dimensions/10 thread 'M8x1.25 6H' — found 0, need 1
+objects    (gate): 482/529 sheets pass

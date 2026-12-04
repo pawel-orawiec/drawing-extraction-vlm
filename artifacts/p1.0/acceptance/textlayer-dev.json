@@ -1,0 +1,135 @@
+{
+  "git_commit": "346c3ff17d55ecc657e1f699aa0d43b1f230a2fe",
+  "git_dirty": false,
+  "command": [
+    "drawing-textlayer-check",
+    "--benchmark",
+    "build/benchmarks/p1.0-combined-dev",
+    "--output",
+    "artifacts/p1.0/acceptance/textlayer-dev.json"
+  ],
+  "benchmark": "build/benchmarks/p1.0-combined-dev",
+  "checked": 218,
+  "passed": {
+    "objects": 201
+  },
+  "failures": {
+    "human-zenodo24167336-p008": {
+      "objects": [
+        "missing: /title_block/units 'mm' — found 0, need 1",
+        "missing: /title_block/general_tolerance 'X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125' — found 0, need 1",
+        "missing: /gdt/0 symbol profile_of_a_surface — found 0, need 1",
+        "missing: /gdt/1 symbol position — found 0, need 1"
+      ]
+    },
+    "human-zenodo24167336-p010": {
+      "objects": [
+        "missing: /title_block/units 'mm' — found 0, need 1",
+        "missing: /title_block/general_tolerance 'X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125' — found 0, need 1"
+      ]
+    },
+    "human-zenodo24167336-p047": {
+      "objects": [
+        "missing: /title_block/units 'mm' — found 0, need 1",
+        "missing: /title_block/general_tolerance 'X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125' — found 0, need 1"
+      ]
+    },
+    "human-zenodo24167336-p037": {
+      "objects": [
+        "missing: /title_block/units 'mm' — found 0, need 1",
+        "missing: /title_block/general_tolerance 'X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125' — found 0, need 1"
+      ]
+    },
+    "human-zenodo24167336-p064": {
+      "objects": [
+        "missing: /title_block/units 'mm' — found 0, need 1",
+        "missing: /title_block/general_tolerance 'X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125' — found 0, need 1",
+        "missing: /dimensions/13 diameter 6.00 (count 20) — found 0, need 1"
+      ]
+    },
+    "human-zenodo24167336-p062": {
+      "objects": [
+        "missing: /title_block/units 'mm' — found 0, need 1",
+        "missing: /title_block/general_tolerance 'X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125' — found 0, need 1"
+      ]
+    },
+    "human-zenodo24167336-p070": {
+      "objects": [
+        "missing: /title_block/general_tolerance 'X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125' — found 0, need 1",
+        "missing: /dimensions/31 diameter 6.00 H7 (count 4) — found 0, need 1",
+        "missing: /dimensions/34 thread 'M45x2 6g' — found 0, need 1",
+        "missing: /gdt/0 symbol position; /gdt/2 symbol position; /gdt/3 symbol position — found 0, need 3",
+        "missing: /gdt/1 symbol perpendicularity; /gdt/4 symbol perpendicularity — found 0, need 2",
+        "missing: /surface_finish/0 Ra 0.5 — found 0, need 1",
+        "missing: /surface_finish/1 Ra 0.8 — found 0, need 1"
+      ]
+    },
+    "human-zenodo24167336-p006": {
+      "objects": [
+        "missing: /title_block/units 'mm' — found 0, need 1",
+        "missing: /title_block/general_tolerance 'X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125' — found 0, need 1"
+      ]
+    },
+    "human-zenodo24167336-p007": {
+      "objects": [
+        "missing: /title_block/units 'mm' — found 0, need 1",
+        "missing: /title_block/general_tolerance 'X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125' — found 0, need 1",
+        "missing: /dimensions/22 limit max 8.0015 — found 0, need 1",
+        "missing: /gdt/0 symbol position — found 0, need 1",
+        "missing: /gdt/1 symbol profile_of_a_surface — found 0, need 1"
+      ]
+    },
+    "human-zenodo24167336-p012": {
+      "objects": [
+        "missing: /title_block/units 'mm' — found 0, need 1",
+        "missing: /title_block/general_tolerance 'X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125' — found 0, need 1",
+        "missing: /dimensions/27 thread 'M4x0.7 6H' — found 0, need 1",
+        "missing: /surface_finish/0 Ra 1.6 — found 0, need 1"
+      ]
+    },
+    "human-zenodo24167336-p096": {
+      "objects": [
+        "missing: /title_block/units 'mm' — found 0, need 1",
+        "missing: /dimensions/10 thread 'M5x0.8 - 6H' — found 0, need 1"
+      ]
+    },
+    "human-zenodo24167336-p060": {
+      "objects": [
+        "missing: /title_block/units 'mm' — found 0, need 1",
+        "missing: /title_block/general_tolerance 'X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125' — found 0, need 1"
+      ]
+    },
+    "human-zenodo24167336-p029": {
+      "objects": [
+        "missing: /title_block/units 'mm' — found 0, need 1",
+        "missing: /title_block/general_tolerance 'X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125' — found 0, need 1",
+        "missing: /surface_finish/0 Ra 0.8 — found 0, need 1"
+      ]
+    },
+    "human-zenodo24167336-p052": {
+      "objects": [
+        "missing: /title_block/units 'mm' — found 0, need 1",
+        "missing: /title_block/general_tolerance 'X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125' — found 0, need 1"
+      ]
+    },
+    "human-zenodo24167336-p044": {
+      "objects": [
+        "missing: /title_block/units 'mm' — found 0, need 1",
+        "missing: /title_block/general_tolerance 'X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125' — found 0, need 1"
+      ]
+    },
+    "human-zenodo24167336-p027": {
+      "objects": [
+        "missing: /title_block/units 'mm' — found 0, need 1",
+        "missing: /title_block/general_tolerance 'X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125' — found 0, need 1",
+        "missing: /dimensions/8 diameter 12 (count 1) — found 0, need 1"
+      ]
+    },
+    "human-zenodo24167336-p095": {
+      "objects": [
+        "missing: /title_block/units 'mm' — found 0, need 1",
+        "missing: /dimensions/12 thread 'M5x0.8 - 6H' — found 0, need 1"
+      ]
+    }
+  }
+}

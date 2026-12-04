@@ -228,18 +228,27 @@ data alone does not prove the labels are right. Independent evidence:
 
 ## Acceptance (gate P1.0)
 
-- [ ] `test` ≥ 500 sheets: ≥ 450 synthetic (≥ 25% held-out templates) and
-      ≥ 50 human-drafted; `dev` as specified.
-- [ ] Every ground-truth record validates against `drawing-extraction/v1`.
-- [ ] Text-layer check passes for 100% of synthetic sheets.
+- [x] `test` ≥ 500 sheets: ≥ 450 synthetic (≥ 25% held-out templates) and
+      ≥ 50 human-drafted; `dev` as specified. (2026-12-04, combined roots:
+      `test` 540 = 240 seen + 240 held-out synthetic + 60 human; `dev` 220 =
+      200 synthetic + 20 human.)
+- [x] Every ground-truth record validates against `drawing-extraction/v1`.
+      (2026-12-04: `load_benchmark` refuses any invalid or non-canonical
+      record and loads both combined roots.)
+- [x] Text-layer check passes for 100% of synthetic sheets. (2026-12-04,
+      `artifacts/p1.0/acceptance/textlayer-*.json`: 0 of 680 synthetic
+      sheets fail; the human sheets' misses are resolved in P1.0f.)
 - [x] Human spot-check of 30 sheets committed with zero unresolved label errors.
       (2026-11-30, `benchmarks/spot-check/`; model-assisted for 20 of 30,
       see `p1-0e-spot-check.md`.)
-- [ ] Evaluator self-tests and determinism test pass in CI-equivalent local run.
-- [ ] A trivial reference predictor (empty output) and an oracle predictor
+- [x] Evaluator self-tests and determinism test pass in CI-equivalent local run.
+      (2026-12-04, commit b65eaaa: 412 passed, 9 skipped.)
+- [x] A trivial reference predictor (empty output) and an oracle predictor
       (ground truth) produce the expected metric extremes on the full `test`
-      split.
-- [ ] Python toolchain defined (`uv`, `ruff`, `mypy`, `pytest`) and recorded in
+      split. (2026-12-04, `artifacts/p1.0/acceptance/test-{empty,oracle}.json`,
+      540 sheets: empty gives every recall and F1 0, FPR 0; oracle gives 1.0
+      everywhere, for both sources.)
+- [x] Python toolchain defined (`uv`, `ruff`, `mypy`, `pytest`) and recorded in
       `AGENTS.md`.
 
 ## Out of scope for P1.0
