@@ -1,0 +1,30 @@
+{
+ "claude": [
+  "Thread depth symbol '↧25' on both M8x1 6H thread callouts (section A-A)",
+  "Leader note 'Ø12 TUBE, 2.0 WALL': the 2.0 wall thickness is note text",
+  "Leader note 'Ø18 ROD' (only the Ø18 is labelled)",
+  "Leader notes 'TURNING' (2x) and 'WELD' (2x) in the right-hand view",
+  "Title block cell 'SURFACE FINISH 3.2' with no Ra/Rz parameter",
+  "Title block note 'FIRST ANGLE PROJECTION' with its projection symbol",
+  "Title block sheet size 'A3'",
+  "Datum feature A is shown twice (section A-A and detail B (3:2))"
+ ],
+ "gpt": [
+  "Depth symbol and value 25 in the left M8x1 6H callout in section A-A",
+  "Depth symbol and value 25 in the right M8x1 6H callout in section A-A",
+  "TUBE and WALL descriptors in the Ø12 TUBE, 2.0 WALL callout",
+  "ROD descriptor in the Ø18 ROD callout",
+  "TURNING note at the upper left end of the right-hand view",
+  "TURNING note at the upper right end of the right-hand view",
+  "WELD note at the upper right joint",
+  "WELD note at the lower junction",
+  "Section A-A label and scale (1:3), with A cutting-plane indicators",
+  "Detail B label and scale (3:2), with circled B reference",
+  "ISOMETRIC VIEW label and scale (1:5)",
+  "FIRST ANGLE PROJECTION note and symbol",
+  "SURFACE FINISH 3.2 without an Ra or Rz parameter",
+  "Title-block sheet size A3",
+  "Sheet border zone labels 1–8 and A–F",
+  "Small mark and short horizontal line above the FIRST ANGLE PROJECTION note"
+ ]
+}

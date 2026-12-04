@@ -1,0 +1,15 @@
+{
+ "claude": [
+  "General note 'All fillets 1mm unless otherwise specified'",
+  "Title-block surface finish cell 'SURFACE FINISH: Ra 3.2 µm (N8)': the roughness grade N8 and the unit µm cannot be expressed",
+  "Title-block note 'DIMENSIONS ARE IN MM UNLESS OTHERWISE SPECIFIED (UOS)'",
+  "First-angle projection symbol in the title block",
+  "Isometric view of the bolt with no annotations"
+ ],
+ "gpt": [
+  "General note: All fillets 1mm unless otherwise specified",
+  "Units qualifier: UNLESS OTHERWISE SPECIFIED (UOS)",
+  "Surface finish unit and grade: µm (N8)",
+  "Title-block projection symbol"
+ ]
+}

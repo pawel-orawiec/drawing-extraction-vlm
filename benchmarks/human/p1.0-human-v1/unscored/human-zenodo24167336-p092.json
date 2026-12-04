@@ -1,0 +1,29 @@
+{
+ "claude": [
+  "Hole note '8 × Ø8.20 THROUGH EQ SPACED ON Ø80.00 PCD': THROUGH and the Ø80.00 PCD pitch-circle location are note text",
+  "Hole note '5X Ø8 H7 THROUGH REAMED EQ SPACED ON Ø30.8 PCD': THROUGH REAMED and the Ø30.8 PCD pitch-circle location are note text",
+  "Thread callout 'M12 × 1.75 - 6H THRU': the THRU depth specification",
+  "Title block 'SURFACE FINISH: Ra 3.2 µm (N8)': unit µm and the roughness grade N8",
+  "Title block 'DIMENSIONS ARE IN MM UNLESS OTHERWISE SPECIFIED (UOS)'",
+  "Title block projection symbol (first-angle projection)",
+  "Note: Manufacturing process: 3-axis CNC machining",
+  "Note: Weight: 0.789 kg",
+  "Note: All fillets R3 unless stated otherwise",
+  "Note: Dowel holes to be drilled and reamed to final size",
+  "Note: Break sharp edges and deburr"
+ ],
+ "gpt": [
+  "8 × Ø8.20 THROUGH, EQ SPACED ON Ø80.00 PCD",
+  "5X Ø8 H7 THROUGH REAMED, EQ SPACED ON Ø30.8 PCD",
+  "THRU specification on the M12 × 1.75 - 6H thread callout",
+  "Section A and its cutting-plane markers, scale 1:1.5",
+  "Detail B and its detail marker, scale 2:1",
+  "Manufacturing process: 3-axis CNC machining",
+  "Weight: 0.789 kg",
+  "All fillets R3 unless stated otherwise",
+  "Dowel holes to be drilled and reamed to final size",
+  "Break sharp edges and deburr",
+  "Surface finish unit µm and grade N8",
+  "Title-block projection symbol"
+ ]
+}

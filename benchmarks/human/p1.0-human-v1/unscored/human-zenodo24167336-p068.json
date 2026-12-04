@@ -1,0 +1,24 @@
+{
+ "claude": [
+  "Title-block cell 'SURFACE FINISH 3.2' with no Ra/Rz parameter",
+  "Note: 'Material: Low alloy steel, 300M (high carbon), quenched and tempered'",
+  "Note: 'Brake Rotor Manufactured by CNC milling. machined to CAD data following tolerances in the table U.O.S'",
+  "Note: 'Design of groove is mirrored at rear.'",
+  "Note: 'Depth of grooves: 0.3mm'",
+  "Title block: 'UNLESS OTHERWISE SPECIFIED' and third angle projection symbol",
+  "Detail view label 'Detailed View: A (1:1)' and detail circle A on the front view"
+ ],
+ "gpt": [
+  "Material note: Low alloy steel, 300M (high carbon), quenched and tempered.",
+  "Manufacturing note: CNC mill the brake rotor to CAD data, following the table tolerances U.O.S.",
+  "Groove design note: Design of groove is mirrored at rear.",
+  "Groove depth note: Depth of grooves: 0.3mm.",
+  "Title-block surface finish 3.2 without an Ra or Rz parameter.",
+  "Third angle projection label and symbol.",
+  "Front View label.",
+  "Detail callout A and Detailed View label A (1:1).",
+  "Side View label.",
+  "Isometric View label.",
+  "Sheet border grid labels 1–8 and A–F."
+ ]
+}

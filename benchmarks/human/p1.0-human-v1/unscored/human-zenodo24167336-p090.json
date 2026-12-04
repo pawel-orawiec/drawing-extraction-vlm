@@ -1,0 +1,21 @@
+{
+ "claude": [
+  "Hole note '5X Ø8.00 THROUGH EQ SPACED ON Ø145.00 PCD' (THROUGH depth and the Ø145.00 pitch circle are note text)",
+  "Hole note '5X Ø6.00 THROUGH EQ SPACED ON Ø114.00 PCD' (THROUGH depth and the Ø114.00 pitch circle are note text)",
+  "Title block: 'DIMENSIONS ARE IN MM UNLESS OTHERWISE SPECIFIED (UOS)'",
+  "Title block: surface finish cell 'Ra 3.2 µm (N8)': the µm unit and the N8 roughness grade are not expressible",
+  "Notes: 'Manufacturing: 3-Axis CNC'",
+  "Notes: 'Non-Functional Cutouts for weightsaving defined by 3D CAD model'",
+  "Projection symbol in the title block",
+  "Isometric pictorial view, no dimensions"
+ ],
+ "gpt": [
+  "5X Ø8.00 THROUGH, EQ SPACED ON Ø145.00 PCD",
+  "5X Ø6.00 THROUGH, EQ SPACED ON Ø114.00 PCD",
+  "Manufacturing: 3-Axis CNC",
+  "Non-Functional Cutouts for weightsaving defined by 3D CAD model",
+  "Units note qualifier: UNLESS OTHERWISE SPECIFIED (UOS)",
+  "Surface finish callout includes the unit µm and grade (N8)",
+  "Title-block projection symbol with concentric circles to the left of the truncated cone"
+ ]
+}

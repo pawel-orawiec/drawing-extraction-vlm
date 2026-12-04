@@ -1,0 +1,16 @@
+{
+ "claude": [
+  "Title-block note 'DIMENSIONS ARE IN MM UNLESS OTHERWISE SPECIFIED'",
+  "Surface finish note 'Ra 3.2 µm (N8)': the roughness grade '(N8)' cannot be expressed",
+  "Projection symbol in the title block (first-angle projection)",
+  "Title-block fields hidden by black boxes: logo area, DRAWN BY / CHECKED BY / APPROVED BY, GROUP No, DRAWING NUMBER, DATE"
+ ],
+ "gpt": [
+  "Detail callout A in the side view",
+  "DETAIL A view label and its SCALE 1:1",
+  "Title-block projection symbol",
+  "UNLESS OTHERWISE SPECIFIED qualifier in the units note",
+  "µm unit and N8 grade in the Ra 3.2 µm (N8) surface finish note",
+  "Title-block labels DRAWN BY, CHECKED BY, APPROVED BY and GROUP No with redacted entries"
+ ]
+}

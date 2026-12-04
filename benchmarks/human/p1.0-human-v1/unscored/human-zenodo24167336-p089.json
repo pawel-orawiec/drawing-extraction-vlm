@@ -1,0 +1,25 @@
+{
+ "claude": [
+  "Hole note '5X Ø8.00 THROUGH EQ SPACED ON Ø145.00 PCD': THROUGH and the equal spacing on the Ø145.00 PCD are not expressible; the Ø145.00 inside the note is note text",
+  "Hole note '4 XØ2.00 THROUGH EQ SPACED ON ARC' in Detail A: THROUGH and the equal spacing on an arc are not expressible",
+  "Surface finish symbol with value 0.8 and no Ra/Rz parameter, on the edge view of the disc",
+  "Title block cell 'SURFACE FINISH: Ra 3.2 µm (N8)': the N8 roughness grade and the µm unit",
+  "Title block note 'DIMENSIONS ARE IN MM UNLESS OTHERWISE SPECIFIED (UOS)'",
+  "General note 'Manufacturing: Moulded + 3-Axis CNC'",
+  "General note 'Slots drilled to depth 0.25mm'",
+  "General note 'All Surface Finishes in µm'",
+  "Detail view label 'DETAIL A SCALE 1:1'",
+  "Projection symbol in the title block (first-angle style)"
+ ],
+ "gpt": [
+  "Ø8.00 hole callout specifies THROUGH and EQ SPACED ON Ø145.00 PCD.",
+  "Ø2.00 hole callout specifies THROUGH and EQ SPACED ON ARC.",
+  "Side-view surface finish symbol gives 0.8 without Ra or Rz.",
+  "Detail callout A and view label DETAIL A, SCALE 1:1.",
+  "Manufacturing: Moulded + 3-Axis CNC.",
+  "Slots drilled to depth 0.25mm.",
+  "All Surface Finishes in µm.",
+  "Title-block surface finish includes grade N8.",
+  "Title-block projection symbol."
+ ]
+}

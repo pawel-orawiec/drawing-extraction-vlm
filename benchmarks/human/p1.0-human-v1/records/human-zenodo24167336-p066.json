@@ -1,0 +1,132 @@
+{
+ "schema_version": "drawing-extraction/v1",
+ "title_block": {
+  "drawing_number": "2",
+  "title": "12 point head screw",
+  "revision": null,
+  "material": null,
+  "scale": "6:1",
+  "units": "mm",
+  "general_tolerance": "X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125",
+  "sheet": null,
+  "date": null
+ },
+ "dimensions": [
+  {
+   "kind": "linear",
+   "nominal": "5.79",
+   "count": 1,
+   "tolerance": null,
+   "thread_designation": null,
+   "angle": null
+  },
+  {
+   "kind": "linear",
+   "nominal": "6.70",
+   "count": 1,
+   "tolerance": null,
+   "thread_designation": null,
+   "angle": null
+  },
+  {
+   "kind": "diameter",
+   "nominal": "9.77",
+   "count": 1,
+   "tolerance": null,
+   "thread_designation": null,
+   "angle": null
+  },
+  {
+   "kind": "diameter",
+   "nominal": "5.59",
+   "count": 1,
+   "tolerance": null,
+   "thread_designation": null,
+   "angle": null
+  },
+  {
+   "kind": "angular",
+   "nominal": "150.00",
+   "count": 1,
+   "tolerance": null,
+   "thread_designation": null,
+   "angle": null
+  },
+  {
+   "kind": "angular",
+   "nominal": "150.00",
+   "count": 1,
+   "tolerance": null,
+   "thread_designation": null,
+   "angle": null
+  },
+  {
+   "kind": "linear",
+   "nominal": "1.70",
+   "count": 1,
+   "tolerance": null,
+   "thread_designation": null,
+   "angle": null
+  },
+  {
+   "kind": "linear",
+   "nominal": "0.40",
+   "count": 1,
+   "tolerance": null,
+   "thread_designation": null,
+   "angle": null
+  },
+  {
+   "kind": "linear",
+   "nominal": "0.28",
+   "count": 1,
+   "tolerance": null,
+   "thread_designation": null,
+   "angle": null
+  },
+  {
+   "kind": "linear",
+   "nominal": "6.00",
+   "count": 1,
+   "tolerance": null,
+   "thread_designation": null,
+   "angle": null
+  },
+  {
+   "kind": "linear",
+   "nominal": "15.00",
+   "count": 1,
+   "tolerance": null,
+   "thread_designation": null,
+   "angle": null
+  },
+  {
+   "kind": "thread",
+   "nominal": "6",
+   "count": 1,
+   "tolerance": null,
+   "thread_designation": "M6x1 6g",
+   "angle": null
+  },
+  {
+   "kind": "angular",
+   "nominal": "55.00",
+   "count": 1,
+   "tolerance": null,
+   "thread_designation": null,
+   "angle": null
+  },
+  {
+   "kind": "linear",
+   "nominal": "5.88",
+   "count": 1,
+   "tolerance": null,
+   "thread_designation": null,
+   "angle": null
+  }
+ ],
+ "gdt": [],
+ "datums": [],
+ "surface_finish": [],
+ "bom": []
+}

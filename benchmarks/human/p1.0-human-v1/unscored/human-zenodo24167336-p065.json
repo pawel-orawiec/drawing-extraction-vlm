@@ -1,0 +1,22 @@
+{
+ "claude": [
+  "Title-block cell 'SURFACE FINISH 3.2' with no Ra/Rz parameter",
+  "Title-block note 'UNLESS OTHERWISE SPECIFIED DIMENSIONS ARE IN MILLIMETRES'",
+  "Title-block field 'SIZE A3'",
+  "First angle projection symbol",
+  "Note 'MATERIAL: ALUMINIUM 7075' below the isometric view (used as the material)",
+  "Section view label 'CROSS-SECTION VIEW A-A (1:1)' and section cutting-plane markers A-A in the front view",
+  "Title-block fields DRAWN BY, USED ON, NEXT ASSY, PROJECT, DATE CREATED and the logo area are hidden by black boxes; ISS. field is empty",
+  "Sheet heading 'WHEEL SIDE SHAFT SEAL RETAINER DRAWING'"
+ ],
+ "gpt": [
+  "Sheet heading WHEEL SIDE SHAFT SEAL RETAINER DRAWING",
+  "View labels RIGHT VIEW, FRONT VIEW, and ISOMETRIC VIEW",
+  "View label CROSS-SECTION VIEW A-A (1:1), with A cutting-plane markers in the front view",
+  "Cross-section item balloons 1 and 2",
+  "Title-block SURFACE FINISH 3.2 with no Ra or Rz parameter",
+  "FIRST ANGLE PROJECTION note and symbol",
+  "Title-block sheet size A3",
+  "Sheet border zones 1–8 and A–F"
+ ]
+}

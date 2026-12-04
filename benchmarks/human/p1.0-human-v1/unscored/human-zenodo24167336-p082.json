@@ -1,0 +1,40 @@
+{
+ "claude": [
+  "Hole callout 'M14x1.25 THRU / 5 off x 75° Ø85.00 BCD': THRU, 75° angular spacing and Ø85.00 bolt circle are note text",
+  "Hole callout 'Ø6.000 -0.001/-0.009 38 DEEP / 8 off 45° Ø29.00 BCD': 38 depth, 45° spacing and Ø29.00 bolt circle are note text",
+  "Hole callout 'M6x1 THRU / 4 off x 90° Ø91.80 BCD': THRU, 90° spacing and Ø91.80 bolt circle are note text",
+  "General note 1: MATERIAL: MEDIUM CARBON STEEL AISI 1045 HT",
+  "General note 2: GENERAL TOLERANCE: ISO 2768-FH (conflicts with title block ISO 2768-mK)",
+  "General note 3: ALL DIMENSIONS IN MM UNLESS OTHERWISE STATED",
+  "General note 4: DO NOT SCALE DRAWING",
+  "General note 5: BEARING SEAT Ø50 TO BE FINISH GROUND TO ISO 286 k5: Ø50.000–Ø50.013 MM",
+  "General note 6: BEARING SEAT SURFACE FINISH: Ra 0.8 µm MAX",
+  "General note 7: DOWEL PIN HOLES Ø6 MM TO ISO 286 m6: Ø5.991–Ø5.999 MM",
+  "General note 8: DYNAMIC BALANCE AFTER FINAL MACHINING",
+  "General note 9: INSPECT BEARING SEAT DIAMETER AND RUNOUT BEFORE ASSEMBLY",
+  "Title block surface finish cell 'Ra 3.2 µm (N8)': the N8 roughness grade cannot be expressed",
+  "Title block GROUP No 5",
+  "Title block projection symbol (first-angle)",
+  "Sheet heading 'Shaft Design / Detailed drawing'"
+ ],
+ "gpt": [
+  "Sheet headings: Shaft Design and Detailed drawing.",
+  "M14x1.25 callout: THRU, 5 off x 75° Ø85.00 BCD.",
+  "Ø6.000 hole callout: 38 DEEP, 8 off 45° Ø29.00 BCD.",
+  "M6x1 callout: THRU, 4 off x 90° Ø91.80 BCD.",
+  "View labels: FRONT VIEW and SECTION VIEW, with A-A (1:1) on the section.",
+  "Circled detail locations A and B in the section view.",
+  "General note 2: GENERAL TOLERANCE: ISO 2768-FH.",
+  "General note 3: ALL DIMENSIONS IN MM UNLESS OTHERWISE STATED. The title block repeats the millimetre convention.",
+  "General note 4: DO NOT SCALE DRAWING.",
+  "General note 5: BEARING SEAT Ø50 TO BE FINISH GROUND TO ISO 286 k5: Ø50.000–Ø50.013 MM.",
+  "General note 6: BEARING SEAT SURFACE FINISH: Ra 0.8 µm MAX.",
+  "General note 7: DOWEL PIN HOLES Ø6 MM TO ISO 286 m6: Ø5.991–Ø5.999 MM.",
+  "General note 8: DYNAMIC BALANCE AFTER FINAL MACHINING.",
+  "General note 9: INSPECT BEARING SEAT DIAMETER AND RUNOUT BEFORE ASSEMBLY.",
+  "Title-block surface finish grade N8.",
+  "Title-block projection symbol.",
+  "Title-block GROUP No 5.",
+  "Sheet border grid numbered 1–8 and lettered A–F."
+ ]
+}

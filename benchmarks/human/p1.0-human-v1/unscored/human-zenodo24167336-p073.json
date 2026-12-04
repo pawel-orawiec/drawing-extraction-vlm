@@ -1,0 +1,22 @@
+{
+ "claude": [
+  "Title-block cell 'SURFACE FINISH 3.2' (value without Ra/Rz parameter)",
+  "General notes: Material: Carbon Steel, AISI 1080, Oil Quenched & Temperatured at 205°c; Machining: Hard Machining - CNC Hard turning - CNC Lathe - CBN Inserts, Machined to CAD data following tolerances in the table U.O.S.; Coating Protection: Zinc Coating; Surface Roughness: Same as the Hub",
+  "Title-block note 'UNLESS OTHERWISE SPECIFIED DIMENSIONS ARE IN MILLIMETRES' and 'THIRD ANGLE PROJECTION' symbol",
+  "Feature control frames are two-row stacked frames sharing one datum cell (C or A) spanning both rows, with an extra datum B cell beside the top row only; the datum assignment per row cannot be expressed exactly",
+  "Fit designation for 4x Ø6.00 is printed in parentheses as '(H7)'"
+ ],
+ "gpt": [
+  "Material note specifies oil quenching and tempering at 205°c for AISI 1080 carbon steel.",
+  "Machining note specifies CNC hard turning on a CNC lathe with CBN inserts, using CAD data and the table tolerances unless otherwise specified.",
+  "Coating protection note specifies zinc coating.",
+  "Surface roughness note specifies the same roughness as the hub.",
+  "Title-block SURFACE FINISH value 3.2 has no Ra or Rz parameter.",
+  "The stacked GD&T frames share datum C at the M8 thread callout and datum A at the Ø6.00 hole callout.",
+  "Third-angle projection label and symbol.",
+  "Front View, Rear View, Side View and Isometric View labels.",
+  "Section A-A cutting-plane labels and section view scale 5:4.",
+  "Drawing border zone labels.",
+  "Small background-image filename in the projection block."
+ ]
+}

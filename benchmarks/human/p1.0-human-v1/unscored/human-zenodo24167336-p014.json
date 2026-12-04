@@ -1,0 +1,16 @@
+{
+ "claude": [
+  "Title-block cell 'SURFACE FINISH 3.2' with no Ra/Rz parameter",
+  "Note 'UNLESS OTHERWISE SPECIFIED' above the general-tolerance table",
+  "Third angle projection symbol and label",
+  "Title-block cell SIZE A3",
+  "Unidentified small hand-drawn mark ('\\' and a short line) in the title-block projection cell"
+ ],
+ "gpt": [
+  "Title-block SURFACE FINISH value 3.2 without an Ra or Rz parameter.",
+  "THIRD ANGLE PROJECTION note and symbol.",
+  "Title-block sheet size A3.",
+  "Section view label A-A (1) and matching A cutting-plane letters.",
+  "Sheet border grid labels 1–8 and A–F."
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "claude": [
+  "Thread depth '14.00/14.00' on the 2x M8x1.25 6H callout (Back View)",
+  "Thread depth '300.00/300.00' on the M12x1.75 6H callout (Back View)",
+  "Thread depth '14.00/14.00' on the 4x M8x1.25 6H callout (Back View)",
+  "Hole depth 'x 38.00' on the 8x Ø5.00 callout (Back View)",
+  "Title-block cell 'SURFACE FINISH 3.2' with no Ra/Rz parameter",
+  "Title-block note 'UNLESS OTHERWISE SPECIFIED DIMENSIONS ARE IN MILLIMETRES'",
+  "Third angle projection symbol",
+  "Title block: USED ON 'Assignment name', PROJECT 'Admin Project', SIZE 'A3'; NEXT ASSY is the placeholder '<Next assembly>'; TITLE is the placeholder '< >'",
+  "Separate view scales: Back View 1:0.75, Left View 1:0.75, A-A (1:0.75), Isometric view 1:1.5 (these differ from the title-block scale 1:0.5)"
+ ],
+ "gpt": [
+  "2x M8x1.25 6H callout suffix x 14.00/14.00",
+  "M12x1.75 6H callout suffix x 300.00/300.00",
+  "4x M8x1.25 6H callout suffix x 14.00/14.00",
+  "8x Ø5.00 hole callout suffix x 38.00",
+  "SURFACE FINISH 3.2 without a parameter",
+  "Back View: 1:0.75",
+  "Left View: 1:0.75",
+  "A-A (1:0.75) Cross section view and A cutting-plane markers",
+  "Isometric view: 1:1.5",
+  "THIRD ANGLE PROJECTION note and symbol",
+  "USED ON field reads Assignment name",
+  "NEXT ASSY field shows <Next assembly>",
+  "PROJECT field reads Admin Project",
+  "SIZE field reads A3",
+  "Border grid labels 1–8 and A–F"
+ ]
+}

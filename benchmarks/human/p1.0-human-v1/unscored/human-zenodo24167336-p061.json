@@ -1,0 +1,20 @@
+{
+ "claude": [
+  "'Thru' depth qualifier on the M3x0.5 thread callout (side view)",
+  "Title-block cell 'SURFACE FINISH 3.2' without Ra/Rz parameter",
+  "Title-block note 'UNLESS OTHERWISE SPECIFIED'",
+  "First angle projection symbol and text in title block",
+  "Sheet size 'A3' in title block",
+  "General heading 'UPRIGHT DRAWING' and view titles (SECTION VIEW, SIDE VIEW, FRONT VIEW, ISOMETRIC VIEW)"
+ ],
+ "gpt": [
+  "Sheet heading UPRIGHT DRAWING.",
+  "View labels SECTION VIEW A-A (1:2), SIDE VIEW, FRONT VIEW and ISOMETRIC VIEW.",
+  "Section A-A cutting-plane arrows in the side view.",
+  "Thru suffix on the M3x0.5 thread callout.",
+  "Title-block SURFACE FINISH 3.2 without a roughness parameter.",
+  "FIRST ANGLE PROJECTION note and symbol.",
+  "Title-block sheet size A3.",
+  "Sheet border grid labels 1 through 8 and A through F."
+ ]
+}

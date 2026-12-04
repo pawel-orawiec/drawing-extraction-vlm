@@ -1,0 +1,18 @@
+{
+ "claude": [
+  "Thread callout 'M10x1.5 6Hx10.00' in section A-A: the thread depth 10.00 cannot be expressed",
+  "Title-block cell 'SURFACE FINISH 3.2' gives a surface value without a parameter (Ra/Rz)",
+  "Note 'CV Adapter in assembly (Scale 1:2)' with a leader to the isometric assembly view",
+  "Title-block note 'UNLESS OTHERWISE SPECIFIED DIMENSIONS ARE IN MILLIMETRES'",
+  "Title-block cell 'SIZE A3'; projection symbol 'THIRD ANGLE PROJECTION'",
+  "Redacted or blank title-block fields: DRAWN BY, USED ON, CHECKED BY, PROJECT, DATE CREATED (black boxes); ISS. empty"
+ ],
+ "gpt": [
+  "Section label A-A (1) and corresponding cutting-plane labels A.",
+  "Thread depth suffix x10.00 in the callout M10x1.5 6Hx10.00.",
+  "Assembly view note CV Adapter in assembly (Scale 1:2).",
+  "THIRD ANGLE PROJECTION note and symbol.",
+  "Title-block SURFACE FINISH 3.2 without an Ra or Rz parameter.",
+  "Title-block sheet size A3."
+ ]
+}

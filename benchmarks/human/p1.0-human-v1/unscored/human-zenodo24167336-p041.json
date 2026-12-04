@@ -1,0 +1,17 @@
+{
+ "claude": [
+  "Title block cell 'SURFACE FINISH 3.2' (value without Ra/Rz parameter)",
+  "Note 'UNLESS OTHERWISE SPECIFIED'",
+  "Third angle projection symbol",
+  "Title block size cell 'A3'"
+ ],
+ "gpt": [
+  "Title-block entry SURFACE FINISH 3.2, with no Ra or Rz parameter",
+  "THIRD ANGLE PROJECTION note and symbol",
+  "Sheet size A3",
+  "Section View A-A (1.5:1) and corresponding cutting-plane labels and arrows",
+  "Drawing border zone labels A–F and 1–8",
+  "Small cross mark in zone A8",
+  "Faint V-shaped mark and short horizontal line above the third-angle projection note"
+ ]
+}

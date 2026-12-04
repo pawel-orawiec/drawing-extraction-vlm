@@ -1,0 +1,21 @@
+{
+ "claude": [
+  "Title-block cell 'SURFACE FINISH 3.2' with no Ra/Rz parameter",
+  "Note: 'Manufactured with Aluminium 6016.'",
+  "Note: 'Average Surface roughness of 0.8 micro mm required for face tolerance for correct bearing tolerance.' (no Ra/Rz parameter printed, no surface symbol)",
+  "Note: 'The tolerance of the inner bearing face is J6.' (fit class given in a note, not attached to a dimension)",
+  "Note: 'Manufactured using CNC milling.'",
+  "Third angle projection symbol",
+  "Title-block 'UNLESS OTHERWISE SPECIFIED / TOLERANCES ARE:' header text"
+ ],
+ "gpt": [
+  "Manufacturing note repeats Aluminium 6016.",
+  "Note specifies average surface roughness of 0.8 micro mm and J6 tolerance for the inner bearing face.",
+  "Manufacturing note specifies CNC milling.",
+  "Title-block SURFACE FINISH 3.2 has no Ra or Rz designation.",
+  "THIRD ANGLE PROJECTION text and symbol.",
+  "Front View and Side View labels.",
+  "Sheet border zones 1–8 and A–F.",
+  "Redacted DRAWN BY, CHECKED BY and PROJECT - Group No fields."
+ ]
+}

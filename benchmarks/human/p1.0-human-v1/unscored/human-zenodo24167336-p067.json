@@ -1,0 +1,25 @@
+{
+ "claude": [
+  "Title-block cell 'SURFACE FINISH 3.2' (value without Ra/Rz parameter)",
+  "Alternate inch value '[20.0in]' printed with the 508.00 wheel diameter dimension",
+  "Notes: 'TYPE 3 TYRE - MASS: 5.202kg'; 'DIMENSIONS MET CRITERIA WHERE APPLICABLE - TREAD WAS ADJUSTED TO FIT SECTION WIDTH WHILST MAINTAINING DESIGN'",
+  "Feature labels: TREAD WIDTH, SECTION WIDTH, WHEEL DIAMETER, CIRCUMFERENTIAL GROOVE, LATERAL GROOVE, TREAD PATTERN",
+  "Third angle projection symbol",
+  "Title block field 'PROJECT - Group No' (value blacked out)"
+ ],
+ "gpt": [
+  "SIDE VIEW caption.",
+  "Back VIEW and SECTION VIEW captions, A-A (1:6) label and A-A cutting-plane markers.",
+  "B (1:3) TREAD PATTERN detail and its B callout.",
+  "C (1:1) CIRCUMFERENTIAL GROOVE detail and its C callout.",
+  "D (1:1) LATERAL GROOVE detail.",
+  "TREAD WIDTH, SECTION WIDTH and WHEEL DIAMETER dimension captions.",
+  "Alternate inch value [20.0in] on the 508.00 wheel diameter dimension.",
+  "TYPE 3 TYRE - MASS: 5.202kg.",
+  "DIMENSIONS MET CRITERIA WHERE APPLICABLE - TREAD WAS ADJUSTED TO FIT SECTION WIDTH WHILST MAINTAINING DESIGN.",
+  "Title-block SURFACE FINISH 3.2 without an Ra or Rz parameter.",
+  "THIRD ANGLE PROJECTION notation and symbol.",
+  "Redacted DRAWN BY, CHECKED BY and PROJECT - Group No fields.",
+  "Sheet-border grid labels 1–8 and A–F."
+ ]
+}

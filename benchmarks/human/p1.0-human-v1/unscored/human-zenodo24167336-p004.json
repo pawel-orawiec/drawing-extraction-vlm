@@ -1,0 +1,21 @@
+{
+ "claude": [
+  "Title-block cell 'SURFACE FINISH 3.2' (value without Ra/Rz parameter)",
+  "Large free-text part name 'Bearing Retaining Ring' printed outside the title block (lower left of sheet)",
+  "Note 'UNLESS OTHERWISE SPECIFIED' and 'THIRD ANGLE PROJECTION' symbol in title block",
+  "Title-block size field 'A3'",
+  "View labels with view scales: 'NE Isometric View (3:2)', 'Side View (3:2)', 'Front View (2:3)'"
+ ],
+ "gpt": [
+  "View label NE Isometric View (3:2)",
+  "View label Side View (3:2)",
+  "View label Front View (2:3)",
+  "Standalone caption Bearing Retaining Ring below the views",
+  "THIRD ANGLE PROJECTION label and symbol",
+  "SURFACE FINISH 3.2 without an Ra or Rz parameter",
+  "Title-block sheet size A3",
+  "NEXT ASSY field with the <Next assembly> placeholder",
+  "DRAWN BY, USED ON, and PROJECT field labels with redacted values",
+  "Sheet border zones numbered 1–8 and lettered A–F"
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "claude": [
+  "Title-block cell 'SURFACE FINISH 3.2' with no Ra/Rz parameter",
+  "Note 'UNLESS OTHERWISE SPECIFIED'",
+  "Third angle projection symbol"
+ ],
+ "gpt": [
+  "Title-block SURFACE FINISH value 3.2 without an Ra or Rz parameter",
+  "THIRD ANGLE PROJECTION note and symbol",
+  "Section View A-A (2:1) label and corresponding A cutting-plane arrows",
+  "Title-block sheet size A3",
+  "Partly redacted USED ON entry with a visible final e",
+  "Sheet-border grid labels 1 through 8 and A through F"
+ ]
+}

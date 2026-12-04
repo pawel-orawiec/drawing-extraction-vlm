@@ -1,0 +1,17 @@
+{
+ "claude": [
+  "Position feature control frame in section A-A reads '⌖ | 52 | H7 | A' — an extra 'H7' cell that the schema cannot express",
+  "Title-block surface finish note 'SURFACE FINISH: Ra 3.2 µm (N8)' — the N8 roughness grade cannot be expressed",
+  "General note 'Manufactoring: forged/cast'",
+  "Title-block note 'DIMENSIONS ARE IN MM UNLESS OTHERWISE SPECIFIED'",
+  "Projection symbol in the title block",
+  "View label 'SECTION A-A SCALE 1:3' (view scale, not a title-block scale)"
+ ],
+ "gpt": [
+  "H7 in a separate cell of the section-view position frame",
+  "Section A-A identification and view scale 1:3",
+  "Manufacturing note specifies forged/cast",
+  "N8 grade accompanying the Ra 3.2 µm surface finish",
+  "Projection symbol in the title block"
+ ]
+}

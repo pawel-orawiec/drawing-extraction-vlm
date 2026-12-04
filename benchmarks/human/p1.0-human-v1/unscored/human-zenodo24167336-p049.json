@@ -1,0 +1,24 @@
+{
+ "claude": [
+  "Thread callout depth 'x 35.00' on M8x1.25 6H at the left end of section A-A",
+  "Thread callout depth 'x 35.00' on M8x1.25 6H at the right end of section A-A",
+  "Fit class 'F7' printed after the limit dimension Ø13.029/12.979 in section A-A (only the limits are labelled)",
+  "Note 'Circular pattern used' with a leader on the end view",
+  "Title block cell 'SURFACE FINISH 3.2' with no Ra/Rz parameter",
+  "Title block: FIRST ANGLE PROJECTION symbol",
+  "Title block: NEXT ASSY 'N/A', SIZE 'A3'"
+ ],
+ "gpt": [
+  "The diameter callout in section A-A includes fit designation F7 and prints 12.979 above 13.029.",
+  "Left-end thread callout suffix x 35.00.",
+  "Right-end thread callout suffix x 35.00.",
+  "End-view note “Circular pattern used”.",
+  "Section A-A and its view scale 1:2.",
+  "Detail B and its view scale 1:1.",
+  "FIRST ANGLE PROJECTION note and symbol.",
+  "Title-block SURFACE FINISH 3.2 without an Ra or Rz parameter.",
+  "Title-block NEXT ASSY value N/A.",
+  "Title-block SIZE value A3.",
+  "Sheet border grid references 1–8 and A–F."
+ ]
+}

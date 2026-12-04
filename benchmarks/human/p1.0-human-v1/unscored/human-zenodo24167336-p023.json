@@ -1,0 +1,24 @@
+{
+ "claude": [
+  "Title-block cell 'SURFACE FINISH 3.2' with no Ra/Rz parameter",
+  "Note in A-A view: '(All external fillets are R2.00)'",
+  "Hole-count notes '5 holes' (front view, D-D view) and '3 holes' (back view), each with the deviation (+0.015 / -0.000) printed in parentheses",
+  "Title-block 'FIRST ANGLE PROJECTION' symbol and 'SIZE A3'",
+  "Thread callouts in C-C and A-A views written with a Ø prefix instead of M (Ø8.00 x1.25 - 6H, Ø8.00 x 1.25, Ø12.00 x 1.5 - 6G)"
+ ],
+ "gpt": [
+  "A-A note: All external fillets are R2.00.",
+  "Title-block SURFACE FINISH 3.2, with no Ra or Rz parameter.",
+  "FIRST ANGLE PROJECTION label and symbol.",
+  "Title-block paper size A3.",
+  "3:4 Front view of Hub caption.",
+  "3:4 Side view of Hub caption.",
+  "D-D (3:4) Disc brake connection caption and section markers.",
+  "C-C (3:4) Cross section of CVJ bolt holes caption and section markers.",
+  "B-B (3:4) Inside view of CVJ bolt holes caption and section markers.",
+  "A-A (3:4) Hub cross section caption and section markers.",
+  "3:4 Back view of Hub caption.",
+  "3:4 Isometric view of Hub caption.",
+  "Sheet border grid labels 1–8 and A–F."
+ ]
+}

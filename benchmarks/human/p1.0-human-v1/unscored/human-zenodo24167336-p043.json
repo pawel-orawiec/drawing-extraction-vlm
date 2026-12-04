@@ -1,0 +1,18 @@
+{
+ "claude": [
+  "Title-block cell 'SURFACE FINISH 3.2' (value with no Ra/Rz parameter)",
+  "Third angle projection symbol and note 'THIRD ANGLE PROJECTION'",
+  "Title-block sheet size 'A3'",
+  "Small mark resembling a partial surface-texture symbol (a tick and a line) above the projection symbol in the title block, with no value"
+ ],
+ "gpt": [
+  "Section View A-A (1:2) label and corresponding A-A cutting-plane markers.",
+  "THIRD ANGLE PROJECTION legend and symbol.",
+  "UNLESS OTHERWISE SPECIFIED qualifier above the units and tolerance table.",
+  "SURFACE FINISH 3.2, with no Ra or Rz parameter printed.",
+  "Sheet size A3.",
+  "Redacted title-block fields DRAWN BY, USED ON, NEXT ASSY, and PROJECT.",
+  "Sheet border zone labels 1–8 and A–F.",
+  "Small check-shaped mark and short horizontal line above the projection legend."
+ ]
+}

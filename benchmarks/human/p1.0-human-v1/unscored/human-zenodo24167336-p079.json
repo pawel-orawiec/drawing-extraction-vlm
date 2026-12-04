@@ -1,0 +1,15 @@
+{
+ "claude": [
+  "Cylindricity feature control frame has a third cell 'Ø28 H7' (a size with fit designation inside the frame, not a datum reference)",
+  "Note: 'Material: steel 300M alloy steel / Manufactoring: CNC Machining'",
+  "Title block note 'DIMENSIONS ARE IN MM UNLESS OTHERWISE SPECIFIED'",
+  "Title block surface finish cell 'Ra 3.2 µm (N8)': the N8 roughness grade has no place in the schema",
+  "Projection symbol in the title block (circles on the left, frustum on the right)"
+ ],
+ "gpt": [
+  "Manufacturing note specifying CNC Machining.",
+  "Projection symbol in the title block.",
+  "Surface finish grade (N8) printed after Ra 3.2 µm.",
+  "Ø28 H7 appears in the final compartment of the lower-right cylindricity frame."
+ ]
+}

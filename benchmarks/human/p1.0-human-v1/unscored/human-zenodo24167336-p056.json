@@ -1,0 +1,19 @@
+{
+ "claude": [
+  "Thread depth 'x 12.00' in the callout '6x M8x1.25 6H x 12.00' (front view)",
+  "Title-block cell 'SURFACE FINISH 3.2' with no Ra/Rz parameter",
+  "Title-block note 'UNLESS OTHERWISE SPECIFIED / DIMENSIONS ARE IN MILLIMETRES'",
+  "Symbol for first angle projection in the title block",
+  "Sheet size 'A3' in the title block",
+  "Sheet heading 'CV JOINT ADAPTER DRAWING' and view titles (SIDE VIEW, FRONT VIEW, ISOMETRIC VIEW, SECTION VIEW A-A (1:1))"
+ ],
+ "gpt": [
+  "The front-view callout 6x M8x1.25 6H x 12.00 includes a thread depth of 12.00.",
+  "Title-block SURFACE FINISH 3.2 has no Ra or Rz parameter.",
+  "FIRST ANGLE PROJECTION note and symbol.",
+  "Title-block sheet size A3.",
+  "Sheet heading CV JOINT ADAPTER DRAWING.",
+  "View labels SIDE VIEW, FRONT VIEW, ISOMETRIC VIEW and SECTION VIEW A-A (1:1), with A-A cutting-plane labels.",
+  "Sheet border grid labels 1–8 and A–F."
+ ]
+}

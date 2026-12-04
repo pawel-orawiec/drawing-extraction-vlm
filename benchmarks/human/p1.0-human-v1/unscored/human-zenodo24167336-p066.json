@@ -1,0 +1,17 @@
+{
+ "claude": [
+  "Thread length 'x 9.00' in the thread callout 'M6x1 6g x 9.00' (side view)",
+  "Title-block cell 'SURFACE FINISH 3.2' with no Ra/Rz parameter",
+  "Note: 'NOTES: Custom M6 Steel Bolt for use in rim assembly'",
+  "Title-block text 'THIRD ANGLE PROJECTION' with projection symbol",
+  "Title-block field 'PROJECT - Group No' (value covered by a black box)"
+ ],
+ "gpt": [
+  "Thread length suffix x 9.00 in the M6x1 6g x 9.00 callout",
+  "Title-block SURFACE FINISH 3.2 without an Ra or Rz parameter",
+  "General note: Custom M6 Steel Bolt for use in rim assembly",
+  "THIRD ANGLE PROJECTION label and symbol",
+  "View labels: Top View:, Side View:, Isometric View:",
+  "Drawing border zone labels 1 through 8 and A through F"
+ ]
+}

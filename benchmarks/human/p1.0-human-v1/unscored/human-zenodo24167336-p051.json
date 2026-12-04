@@ -1,0 +1,17 @@
+{
+ "claude": [
+  "Title-block note 'DIMENSIONS ARE IN MM UNLESS OTHERWISE SPECIFIED'",
+  "Surface finish title-block cell also gives roughness grade '(N8)' after 'Ra 3.2 µm'",
+  "Projection symbol in title block",
+  "Drawn by, checked by, approved by, group no, date fields and logo area are hidden by black boxes"
+ ],
+ "gpt": [
+  "Detail callout A and DETAIL A caption with SCALE 2:1",
+  "Detail callout B and DETAIL B caption with SCALE 2:1",
+  "Cutting-plane arrows marked C and SECTION C-C caption with SCALE 1:2",
+  "Title-block projection symbol",
+  "Title-block units qualifier UNLESS OTHERWISE SPECIFIED",
+  "Surface finish unit µm and grade (N8)",
+  "Title-block fields DRAWN BY, CHECKED BY, APPROVED BY and GROUP No with obscured entries"
+ ]
+}

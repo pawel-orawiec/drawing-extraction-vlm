@@ -1,0 +1,17 @@
+{
+ "claude": [
+  "Title-block cell 'SURFACE FINISH 3.2' with no Ra/Rz parameter",
+  "Note: 'The strut bell crank will be made from Aluminium 7075 T6 an will be CNC milled.'",
+  "Note: 'A bearing will be press fit into the 30mm bore and the tolerance for the bearing fit is m6' (the fit is only in note text, not on the dimension)",
+  "Third angle projection symbol in title block",
+  "Title-block note 'UNLESS OTHERWISE SPECIFIED DIMENSIONS ARE IN MILLIMETRES'"
+ ],
+ "gpt": [
+  "Manufacturing note specifies Aluminium 7075 T6 and CNC milling.",
+  "Bearing note specifies a press fit into the 30mm bore and gives m6 as the bearing fit tolerance.",
+  "Title-block cell reads SURFACE FINISH 3.2 without an Ra or Rz parameter.",
+  "THIRD ANGLE PROJECTION text and symbol.",
+  "View labels read Front View, Side View and Isometric View.",
+  "Sheet border carries zone numbers 1 through 8 and letters A through F."
+ ]
+}

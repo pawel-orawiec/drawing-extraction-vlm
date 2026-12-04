@@ -1,0 +1,19 @@
+{
+ "claude": [
+  "Title-block cell 'SURFACE FINISH 3.2' with no Ra/Rz parameter",
+  "Note: 'Material: Stainless steel, martensitic, AISI 410, annealed'",
+  "Note: 'Pin manufactured by turning and bending. Machined to CAD data following tolerances in the table U.O.S.'",
+  "Third angle projection symbol in title block",
+  "Title-block fields DRAWN BY, CHECKED BY, DATE CREATED and PROJECT - Group No are hidden by black boxes; VERSION is empty"
+ ],
+ "gpt": [
+  "Material note: Stainless steel, martensitic, AISI 410, annealed",
+  "Manufacturing note: Pin manufactured by turning and bending. Machined to CAD data following tolerances in the table U.O.S.",
+  "Title-block SURFACE FINISH 3.2 without an Ra or Rz parameter",
+  "THIRD ANGLE PROJECTION label and symbol",
+  "Side View label",
+  "Front View label",
+  "Isometric View label",
+  "Border grid labels 1–8 and A–F"
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "claude": [
+  "Title-block cell 'SURFACE FINISH 3.2' (value printed without Ra/Rz)",
+  "Note 'UNLESS OTHERWISE SPECIFIED' in the title block",
+  "'FIRST ANGLE PROJECTION' symbol in the title block",
+  "Title-block size field 'A3'",
+  "Title-block cell NEXT ASSY with the unfilled placeholder '<Next assembly>'",
+  "Title-block fields DRAWN BY, USED ON, PROJECT and DATE CREATED are covered by black boxes"
+ ],
+ "gpt": [
+  "Title-block entry SURFACE FINISH 3.2 without an Ra or Rz parameter.",
+  "FIRST ANGLE PROJECTION note and projection symbol.",
+  "Small V-shaped mark and short horizontal line above the projection note.",
+  "Sheet size A3.",
+  "Drawing border zone labels 1–8 and A–F."
+ ]
+}

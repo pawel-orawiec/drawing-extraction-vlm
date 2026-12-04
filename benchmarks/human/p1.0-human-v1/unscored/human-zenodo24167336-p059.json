@@ -1,0 +1,16 @@
+{
+ "claude": [
+  "Title-block cell 'SURFACE FINISH 3.2' (value without Ra/Rz parameter)",
+  "Note 'FIRST ANGLE PROJECTION' with projection symbol",
+  "Sheet heading 'M14 X 1.25 LUG BOLT' and view labels SIDE VIEW, FRONT VIEW, PLAN VIEW, ISOMETRIC VIEW",
+  "Title-block size cell 'A3'"
+ ],
+ "gpt": [
+  "SURFACE FINISH 3.2 in the title block, with no printed Ra or Rz parameter",
+  "FIRST ANGLE PROJECTION label and symbol",
+  "A3 sheet size",
+  "Main sheet heading M14 X 1.25 LUG BOLT",
+  "View labels ISOMETRIC VIEW, SIDE VIEW, FRONT VIEW and PLAN VIEW",
+  "Sheet border grid references 1 through 8 and A through F"
+ ]
+}

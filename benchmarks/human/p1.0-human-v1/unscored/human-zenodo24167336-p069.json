@@ -1,0 +1,21 @@
+{
+ "claude": [
+  "Title-block cell 'SURFACE FINISH 3.2' with no Ra/Rz parameter",
+  "Note: 'Material: Aluminium 8009'",
+  "Note: 'Inner Brake Manufactured by CNC milling. machined to CAD data following tolerances in the table U.O.S'",
+  "Note: 'Interal structural geometric designed with fillets of R3.00 for triangular section and R3.77 for diamond section' (fillet radii in a general note)",
+  "Title-block note 'UNLESS OTHERWISE SPECIFIED DIMENSIONS ARE IN MILLIMETRES'",
+  "Third angle projection symbol"
+ ],
+ "gpt": [
+  "Manufacturing note specifying CNC milling to CAD data with the tabulated tolerances unless otherwise specified.",
+  "General note specifying R3.00 fillets for the triangular section and R3.77 fillets for the diamond section.",
+  "Title-block surface finish 3.2 with no Ra or Rz parameter.",
+  "THIRD ANGLE PROJECTION label and symbol.",
+  "Front View label.",
+  "Detailed View A label with scale 3:2 and matching detail callout A.",
+  "Side View label.",
+  "Isometric View label.",
+  "Drawing border grid labels 1 through 8 and A through F."
+ ]
+}

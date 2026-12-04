@@ -1,0 +1,76 @@
+{
+ "schema_version": "drawing-extraction/v1",
+ "title_block": {
+  "drawing_number": "1",
+  "title": "< RETAINING RING DIN472-1 130x4 36050 >",
+  "revision": null,
+  "material": null,
+  "scale": "1:2",
+  "units": "mm",
+  "general_tolerance": "X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125",
+  "sheet": "1/1",
+  "date": null
+ },
+ "dimensions": [
+  {
+   "kind": "diameter",
+   "nominal": "118.70",
+   "count": 1,
+   "tolerance": null,
+   "thread_designation": null,
+   "angle": null
+  },
+  {
+   "kind": "diameter",
+   "nominal": "134.00",
+   "count": 1,
+   "tolerance": null,
+   "thread_designation": null,
+   "angle": null
+  },
+  {
+   "kind": "diameter",
+   "nominal": "4",
+   "count": 1,
+   "tolerance": null,
+   "thread_designation": null,
+   "angle": null
+  },
+  {
+   "kind": "radius",
+   "nominal": "4",
+   "count": 1,
+   "tolerance": null,
+   "thread_designation": null,
+   "angle": null
+  },
+  {
+   "kind": "angular",
+   "nominal": "17.5",
+   "count": 1,
+   "tolerance": null,
+   "thread_designation": null,
+   "angle": null
+  },
+  {
+   "kind": "linear",
+   "nominal": "2.55",
+   "count": 1,
+   "tolerance": null,
+   "thread_designation": null,
+   "angle": null
+  },
+  {
+   "kind": "linear",
+   "nominal": "4",
+   "count": 1,
+   "tolerance": null,
+   "thread_designation": null,
+   "angle": null
+  }
+ ],
+ "gdt": [],
+ "datums": [],
+ "surface_finish": [],
+ "bom": []
+}

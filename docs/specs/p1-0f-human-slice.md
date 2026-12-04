@@ -463,3 +463,10 @@ on a random sample.
   the two spellings score as different strings. The owner decides it on
   the review page; making the normalization ignore spaces would be an
   evaluator change, so it is not done here.
+- 2026-12-04 result: the owner decided all 31 questions on the `test`
+  review page, which had the Neon hints. Pairs of A-only and B-only items
+  of one field were shown as one question. 42 adjudication entries cover
+  all 42 disagreement entries. The owner confirmed the 4 text-layer
+  misses (pages 39, 40, 51, 100) as correct labels, recorded in
+  `textlayer-resolutions.jsonl`. `finalize` wrote the 60 `test` records;
+  all are canonical ground truth.

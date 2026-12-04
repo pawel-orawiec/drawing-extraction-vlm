@@ -1,0 +1,19 @@
+{
+ "claude": [
+  "Angularity frame tolerance printed with a degree symbol: '0.2°' (schema cannot express the angular unit)",
+  "Note: 'Manufacturing: 3-Axis CNC'",
+  "Title block: surface finish 'Ra 3.2 µm (N8)' — N8 roughness grade not expressible",
+  "Title block: 'DIMENSIONS ARE IN MM UNLESS OTHERWISE SPECIFIED'",
+  "Title block: GROUP No 1",
+  "Title block: projection symbol (first-angle)",
+  "Viewer tab text 'Upright Drawing v4' (partially cut off) at top left, outside the drawing frame"
+ ],
+ "gpt": [
+  "Manufacturing note: 3-Axis CNC.",
+  "Degree symbol in the 0.2° angularity frame at the left view.",
+  "Surface finish unit and grade: µm (N8).",
+  "Units note qualifier: UNLESS OTHERWISE SPECIFIED.",
+  "Projection symbol in the title block.",
+  "Title-block group number: 1."
+ ]
+}

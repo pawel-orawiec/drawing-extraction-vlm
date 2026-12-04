@@ -1,0 +1,24 @@
+{
+ "claude": [
+  "Title-block cell 'SURFACE FINISH: Ra 3.2 µm (N8)': a general surface finish note, not a symbol on a surface; the N8 roughness grade is not expressible",
+  "Title-block text 'DIMENSIONS ARE IN MM UNLESS OTHERWISE SPECIFIED (UOS)'",
+  "Title-block general tolerance cell is printed 'ISO 2768-fH (UOS)'",
+  "Note 'Notes:' heading followed by 'Material: Stainless Steel AISI 304'",
+  "Note 'All Chamfers at 45°'",
+  "Note 'Break all sharp edges 0.1 x 45°'",
+  "Note 'Adjusted general tolerance to fH'",
+  "Note 'Bobbins to be secured with standard retaining ring 90967A115 and Washer 90965A190_316'",
+  "Projection symbol (first-angle) in title block",
+  "Section view label 'SECTION A-A SCALE 8:1' and section cutting-plane arrows A-A"
+ ],
+ "gpt": [
+  "A-A cutting-plane labels and section view scale 8:1",
+  "General note: All Chamfers at 45°",
+  "General note: Break all sharp edges 0.1 x 45°",
+  "General note: Adjusted general tolerance to fH",
+  "General note: Bobbins to be secured with standard retaining ring 90967A115 and Washer 90965A190_316",
+  "Title-block units qualifier: UNLESS OTHERWISE SPECIFIED (UOS)",
+  "Title-block surface finish unit µm and grade (N8)",
+  "Title-block projection symbol"
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "claude": [
+  "Title-block cell 'SURFACE FINISH 3.2' (value without Ra/Rz parameter)",
+  "Title-block 'USED ON: Rear Suspension Assembly'",
+  "Title-block 'NEXT ASSY' holds the unfilled placeholder '<Next assembly>'",
+  "Title-block sheet size 'A3'",
+  "Third angle projection symbol",
+  "View labels with view scales (2:5) for the Left, Front, Right, Bottom and NE Isometric views"
+ ],
+ "gpt": [
+  "SURFACE FINISH 3.2, with no Ra or Rz parameter",
+  "THIRD ANGLE PROJECTION notation and symbol",
+  "Faint V-shaped mark and short horizontal line above the projection notation",
+  "USED ON field reading Rear Suspension Assembly",
+  "NEXT ASSY field showing the <Next assembly> placeholder",
+  "DRAWN BY field obscured by a black box",
+  "PROJECT field obscured by a black box",
+  "SIZE field reading A3",
+  "Left View of Upright (2:5)",
+  "Front View of Upright (2:5)",
+  "Right View of Upright (2:5)",
+  "NE Isometric View of Upright (2:5)",
+  "Bottom View of Upright (2:5)",
+  "Sheet border grid with columns 1–8 and rows A–F"
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "claude": [
+  "Hole callout 'Ø6.00 x 20 Thru' in front view: 'Thru' (through-hole) cannot be expressed; '20' labelled as count",
+  "Title-block cell 'SURFACE FINISH 3.2' with no Ra/Rz parameter",
+  "Note 'UNLESS OTHERWISE SPECIFIED DIMENSIONS ARE IN MILLIMETRES'",
+  "Title-block cell 'FIRST ANGLE PROJECTION' with projection symbol",
+  "Title-block size 'A3'",
+  "Scale cell reads '1:2.5 (From parent)'"
+ ],
+ "gpt": [
+  "Sheet heading WHEEL INNER RIM DRAWING.",
+  "View labels SIDE VIEW, FRONT VIEW, ISOMETRIC VIEW and PLAN VIEW.",
+  "Sheet border zones 1–8 and A–F.",
+  "Thru in the front-view Ø6.00 x 20 Thru hole callout.",
+  "FIRST ANGLE PROJECTION note and symbol.",
+  "Title-block SURFACE FINISH 3.2 without an Ra or Rz parameter.",
+  "Title-block sheet size A3."
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "claude": [
+  "Thread depth 'x 8.00/8.00' on the 4x M4x0.7 6H hole callout (front view)",
+  "Hole depth 'x 300.00' on the Ø13.00 hole callout (front view)",
+  "Hole depth 'x 38.00' on the 8x Ø5.00 hole callout (front view)",
+  "Thread depth 'x 30.00/30.00' on both 2x M14x2 6H callouts (section view and upper right of the front view)",
+  "Surface texture symbol with value 0.8 and no Ra/Rz parameter (left view, top edge of the small cylinder)",
+  "Title-block cell 'SURFACE FINISH 3.2' with no Ra/Rz parameter",
+  "View scale labels: Front View 1:1.2, Left View 1:1.2, Isometric View 1:2, A-A (1:1.2)",
+  "Title-block notes 'UNLESS OTHERWISE SPECIFIED' and 'THIRD ANGLE PROJECTION', sheet size A3"
+ ],
+ "gpt": [
+  "Front-view M4 thread callout suffix x 8.00/8.00",
+  "Front-view Ø13.00 hole callout suffix x 300.00",
+  "Front-view 8x Ø5.00 hole callout suffix x 38.00",
+  "Left-view surface finish symbol with 0.8 and no printed Ra or Rz",
+  "Left M14 thread callout suffix x 30.00/30.00 in section A-A",
+  "Right M14 thread callout suffix x 30.00/30.00 in section A-A",
+  "Title-block SURFACE FINISH 3.2 with no printed Ra or Rz",
+  "Front View: 1:1.2",
+  "Left View: 1:1.2",
+  "Front-view A-A cutting-plane marks",
+  "Cross section View, A-A (1:1.2)",
+  "Isometric View: 1:2",
+  "THIRD ANGLE PROJECTION note and symbol",
+  "Title-block sheet size A3",
+  "Sheet-border grid labels 1–8 and A–F"
+ ]
+}

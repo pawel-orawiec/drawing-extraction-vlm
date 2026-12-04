@@ -1,0 +1,31 @@
+{
+ "claude": [
+  "Depth 7.50 on the 3X M12x1.5 - 6H thread callout",
+  "Note 'EQ SPACED ON Ø75.00 PCD' on the 3X M12 thread callout",
+  "Depth 7.50 on the 5X M6x1 - 6H thread callout",
+  "Note 'EQ SPACED ON Ø114.00 PCD' on the 5X M6 thread callout",
+  "Depth 27.00 on the 5X Ø8.00 H7 hole callout",
+  "Note 'EQ SPACED ON Ø30.80 PCD' on the 5X Ø8.00 H7 hole callout",
+  "Depth 95.00 on the Ø12.0225 hole callout",
+  "Depth 11.50 on the M14x2 - 6H thread callout",
+  "Surface finish symbol with value 0.8 and no Ra/Rz parameter, on the Ø50 k6 journal",
+  "Title-block note 'SURFACE FINISH: Ra 3.2 µm (N8)' (general surface finish, N8 grade)",
+  "Note: Manufacturing Process: CNC Turning followed by 3-axis CNC",
+  "Note: Break Sharp Edges and Deburr",
+  "Title-block note 'DIMENSIONS ARE IN MM UNLESS OTHERWISE SPECIFIED (UOS)'",
+  "First-angle projection symbol in the title block"
+ ],
+ "gpt": [
+  "3X M12x1.5 - 6H thread depth 7.50, EQ SPACED ON Ø75.00 PCD",
+  "5X M6x1 - 6H thread depth 7.50, EQ SPACED ON Ø114.00 PCD",
+  "5X Ø8.00 H7 hole depth 27.00, EQ SPACED ON Ø30.80 PCD",
+  "Ø12.0225 hole depth 95.00 and M14x2 - 6H thread depth 11.50",
+  "Surface finish symbol marked 0.8 without Ra or Rz",
+  "N8 grade in the title-block surface finish requirement",
+  "Manufacturing Process: CNC Turning followed by 3-axis CNC",
+  "Break Sharp Edges and Deburr",
+  "A-A cutting-plane labels and SECTION A-A view label with SCALE 1:1",
+  "Projection symbol in the title block",
+  "Unless otherwise specified qualifier on the title-block units statement"
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "claude": [
+  "Title-block cell 'SURFACE FINISH 3.2' with no Ra/Rz parameter",
+  "Note 'FIRST ANGLE PROJECTION' with projection symbol in title block",
+  "Sheet heading 'HUB SIDE SHAFT SEAL RETAINER DRAWING' (differs from title-block title 'HUB SIDE SEAL RETAINER')",
+  "Title-block field 'SIZE A3'",
+  "Title-block fields DRAWN BY, USED ON, NEXT ASSY, PROJECT, DATE CREATED and the logo area are hidden by black boxes; ISS. field is empty"
+ ],
+ "gpt": [
+  "Sheet heading HUB SIDE SHAFT SEAL RETAINER DRAWING",
+  "RIGHT VIEW label",
+  "FRONT VIEW label",
+  "ISOMETRIC VIEW label",
+  "CROSS-SECTION VIEW label",
+  "Pair of A cutting-plane labels and arrows in the front view",
+  "Section label A-A (1:1)",
+  "Cross-section item balloons 1 and 2",
+  "FIRST ANGLE PROJECTION note and symbol",
+  "SURFACE FINISH 3.2 without an Ra or Rz parameter",
+  "Title-block sheet size A3",
+  "Border zone labels 1 through 8 and A through F"
+ ]
+}

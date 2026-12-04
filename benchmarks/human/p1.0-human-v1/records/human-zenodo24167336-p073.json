@@ -1,0 +1,232 @@
+{
+ "schema_version": "drawing-extraction/v1",
+ "title_block": {
+  "drawing_number": "10",
+  "title": "CVJ Adapter",
+  "revision": null,
+  "material": "Carbon Steel, AISI 1080",
+  "scale": "5:4",
+  "units": "mm",
+  "general_tolerance": "X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125",
+  "sheet": null,
+  "date": null
+ },
+ "dimensions": [
+  {
+   "kind": "diameter",
+   "nominal": "96.00",
+   "count": 1,
+   "tolerance": null,
+   "thread_designation": null,
+   "angle": null
+  },
+  {
+   "kind": "diameter",
+   "nominal": "64.00",
+   "count": 1,
+   "tolerance": null,
+   "thread_designation": null,
+   "angle": null
+  },
+  {
+   "kind": "diameter",
+   "nominal": "52.00",
+   "count": 1,
+   "tolerance": null,
+   "thread_designation": null,
+   "angle": null
+  },
+  {
+   "kind": "angular",
+   "nominal": "60.00",
+   "count": 1,
+   "tolerance": null,
+   "thread_designation": null,
+   "angle": null
+  },
+  {
+   "kind": "thread",
+   "nominal": "18",
+   "count": 1,
+   "tolerance": null,
+   "thread_designation": "M18x2.5 6H",
+   "angle": null
+  },
+  {
+   "kind": "thread",
+   "nominal": "8",
+   "count": 6,
+   "tolerance": null,
+   "thread_designation": "M8x1 6H",
+   "angle": null
+  },
+  {
+   "kind": "diameter",
+   "nominal": "6.00",
+   "count": 4,
+   "tolerance": {
+    "type": "fit",
+    "designation": "H7"
+   },
+   "thread_designation": null,
+   "angle": null
+  },
+  {
+   "kind": "linear",
+   "nominal": "40.00",
+   "count": 1,
+   "tolerance": null,
+   "thread_designation": null,
+   "angle": null
+  },
+  {
+   "kind": "angular",
+   "nominal": "90.00",
+   "count": 1,
+   "tolerance": null,
+   "thread_designation": null,
+   "angle": null
+  },
+  {
+   "kind": "radius",
+   "nominal": "25.26",
+   "count": 1,
+   "tolerance": null,
+   "thread_designation": null,
+   "angle": null
+  },
+  {
+   "kind": "linear",
+   "nominal": "57.80",
+   "count": 1,
+   "tolerance": null,
+   "thread_designation": null,
+   "angle": null
+  },
+  {
+   "kind": "linear",
+   "nominal": "50.00",
+   "count": 1,
+   "tolerance": null,
+   "thread_designation": null,
+   "angle": null
+  },
+  {
+   "kind": "linear",
+   "nominal": "19.00",
+   "count": 1,
+   "tolerance": null,
+   "thread_designation": null,
+   "angle": null
+  },
+  {
+   "kind": "linear",
+   "nominal": "100.00",
+   "count": 1,
+   "tolerance": null,
+   "thread_designation": null,
+   "angle": null
+  },
+  {
+   "kind": "linear",
+   "nominal": "40.80",
+   "count": 1,
+   "tolerance": null,
+   "thread_designation": null,
+   "angle": null
+  },
+  {
+   "kind": "radius",
+   "nominal": "1.00",
+   "count": 1,
+   "tolerance": null,
+   "thread_designation": null,
+   "angle": null
+  },
+  {
+   "kind": "radius",
+   "nominal": "0.50",
+   "count": 1,
+   "tolerance": null,
+   "thread_designation": null,
+   "angle": null
+  },
+  {
+   "kind": "radius",
+   "nominal": "5.00",
+   "count": 1,
+   "tolerance": null,
+   "thread_designation": null,
+   "angle": null
+  },
+  {
+   "kind": "radius",
+   "nominal": "1.50",
+   "count": 1,
+   "tolerance": null,
+   "thread_designation": null,
+   "angle": null
+  },
+  {
+   "kind": "angular",
+   "nominal": "30.00",
+   "count": 1,
+   "tolerance": null,
+   "thread_designation": null,
+   "angle": null
+  }
+ ],
+ "gdt": [
+  {
+   "characteristic": "position",
+   "tolerance": "0.01",
+   "diameter_zone": true,
+   "material_condition": "M",
+   "datums": [
+    "C",
+    "B"
+   ]
+  },
+  {
+   "characteristic": "perpendicularity",
+   "tolerance": "0",
+   "diameter_zone": true,
+   "material_condition": "M",
+   "datums": [
+    "C"
+   ]
+  },
+  {
+   "characteristic": "position",
+   "tolerance": "0.01",
+   "diameter_zone": true,
+   "material_condition": "M",
+   "datums": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "characteristic": "perpendicularity",
+   "tolerance": "0",
+   "diameter_zone": true,
+   "material_condition": "M",
+   "datums": [
+    "A"
+   ]
+  }
+ ],
+ "datums": [
+  "A",
+  "B",
+  "C"
+ ],
+ "surface_finish": [
+  {
+   "parameter": "Ra",
+   "value": "0.8",
+   "count": 1
+  }
+ ],
+ "bom": []
+}

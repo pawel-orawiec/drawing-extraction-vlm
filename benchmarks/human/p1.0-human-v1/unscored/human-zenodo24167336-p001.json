@@ -1,0 +1,20 @@
+{
+ "claude": [
+  "Title-block cell 'SURFACE FINISH 3.2' with no Ra/Rz parameter",
+  "Title-block note 'UNLESS OTHERWISE SPECIFIED DIMENSIONS ARE IN MILLIMETRES'",
+  "Third angle projection symbol in title block",
+  "Sheet size 'A3' in title block",
+  "Next assembly field holds the unfilled placeholder '<Next assembly>'",
+  "View labels with view scales: 'Left View 1:1.2', 'Front View 1:1.2', 'Isometric View 1:2'"
+ ],
+ "gpt": [
+  "Left View 1:1.2 view label and scale",
+  "Front View 1:1.2 view label and scale",
+  "Isometric View 1:2 view label and scale",
+  "THIRD ANGLE PROJECTION note and symbol",
+  "SURFACE FINISH 3.2 without an Ra or Rz parameter",
+  "A3 sheet size",
+  "NEXT ASSY field with the <Next assembly> placeholder",
+  "Sheet border zones 1–8 and A–F"
+ ]
+}

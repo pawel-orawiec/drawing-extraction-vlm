@@ -1,0 +1,17 @@
+{
+ "claude": [
+  "Title-block cell 'SURFACE FINISH 3.2' with no Ra/Rz parameter",
+  "Hole callout '6 HOLES Ø6.322/6.300 H8' has both limit values and an H8 fit class; only the limits are recorded",
+  "'UNLESS OTHERWISE SPECIFIED' / 'FIRST ANGLE PROJECTION' title-block notes with projection symbol",
+  "Title block: NEXT ASSY 'N/A', SIZE 'A3'; DRAWN BY, USED ON, PROJECT and DATE CREATED fields blacked out"
+ ],
+ "gpt": [
+  "H8 fit designation printed alongside the 6.322 and 6.300 limits for the six holes.",
+  "SURFACE FINISH 3.2.",
+  "FIRST ANGLE PROJECTION note and symbol.",
+  "A section arrows and A-A (1:2) section label.",
+  "C detail marker and C (1:1) detail label.",
+  "Title-block fields NEXT ASSY N/A and SIZE A3.",
+  "Sheet border grid references 1–8 and A–F."
+ ]
+}

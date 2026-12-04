@@ -1,0 +1,16 @@
+{
+ "claude": [
+  "Title-block cell 'SURFACE FINISH 3.2' with no Ra/Rz parameter",
+  "Title-block note 'UNLESS OTHERWISE SPECIFIED' and 'FIRST ANGLE PROJECTION' with projection symbol"
+ ],
+ "gpt": [
+  "Sheet heading BRAKE DISC DRAWING",
+  "View labels ISOMETRIC VIEW, SIDE VIEW, FRONT VIEW and SECTION VIEW",
+  "Section label A-A (1:2) and the two A cutting-plane markers",
+  "FIRST ANGLE PROJECTION note and symbol",
+  "SURFACE FINISH 3.2 without an Ra or Rz parameter",
+  "Title-block sheet size A3",
+  "Redacted title-block fields DRAWN BY, USED ON, NEXT ASSY and PROJECT",
+  "Sheet border zones 1–8 and A–F"
+ ]
+}

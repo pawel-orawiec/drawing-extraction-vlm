@@ -1,0 +1,39 @@
+{
+ "claude": [
+  "Thread callout '2 x M12 x 1.75 - 6H THRU' in the top view: THRU depth not expressible",
+  "Title block cell 'SURFACE FINISH: Ra 3.2 µm (N8)': a general text requirement with N8 roughness grade, not a symbol",
+  "Title block 'DIMENSIONS ARE IN MILLIMETRES UNLESS OTHERWISE SPECIFIED'",
+  "Note 2 'GENERAL TOLERANCE: ISO 2768-MK' (repeats the title-block general tolerance with different capitalisation)",
+  "Note 3 'ALL DIMENSIONS IN MM UNLESS OTHERWISE STATED'",
+  "Note 4 'DO NOT SCALE DRAWING'",
+  "Note 5 'BREAK ALL SHARP EDGES 0.2–0.5MM UNLESS OTHERWISE STATED'",
+  "Note 6 'REMOVE ALL BURRS AND SWARF'",
+  "Note 7 'BEARING HOUSING BORE Ø101 TOLERANCE CRITICAL INSPECT BEFORE BEARING INSTALLATION'",
+  "Note 8 'ALL INTERNAL RADII MINIMUM R4.25'",
+  "Note 9 'ANODISE AFTER MACHINING - HARD ANODISE 25 MICRONS'",
+  "Note 10 'CALIPER MOUNTING FACE FLATNESS CRITICAL - INSPECT BEFORE CALIPER INSTALLATION'",
+  "Third-angle projection symbol in the title block",
+  "Title block: GROUP No 5; COURSE: ES3C2 - ADVANCED MECHANICAL ENGINEERING DESIGN"
+ ],
+ "gpt": [
+  "Sheet heading Upright Design / Detailed Drawing.",
+  "Sheet border grid labels 1–8 and A–F.",
+  "Top View, Front View and Side View labels.",
+  "Detail A and Detail B callouts and view scales of 3:5.",
+  "Section C-C callout and view scale of 2:5.",
+  "THRU qualifier on the M12 thread callout.",
+  "Note 2 prints ISO 2768-MK, while the title block prints ISO 2768-mK.",
+  "Note 3 and the title block state that dimensions are in millimetres unless otherwise specified.",
+  "Note 4 says do not scale drawing.",
+  "Note 5 requires breaking sharp edges 0.2–0.5 mm unless otherwise stated.",
+  "Note 6 requires removing all burrs and swarf.",
+  "Note 7 identifies the Ø101 bearing housing bore tolerance as critical and requires inspection before bearing installation.",
+  "Note 8 specifies a minimum R4.25 for all internal radii.",
+  "Note 9 calls for 25-micron hard anodising after machining.",
+  "Note 10 identifies caliper mounting face flatness as critical and requires inspection before caliper installation.",
+  "The title-block surface finish specifies µm and grade N8.",
+  "Title-block projection symbol.",
+  "Group No 5.",
+  "Course ES3C2 - Advanced Mechanical Engineering Design."
+ ]
+}

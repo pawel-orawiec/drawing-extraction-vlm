@@ -1,0 +1,28 @@
+{
+ "claude": [
+  "Thread callout length 'x 35.00' after M39x2 6g (external thread length)",
+  "Thread callout depths 'x 35.00/137.00' after M10x1.5 6H, printed in the front view and again in the bottom view",
+  "Hole callout depth 'x 30.00' after 4x Ø6.00",
+  "Depth symbol printed before the 20.00 and 15.00 dimensions",
+  "General note 'Manufacture: Lathe and Mill'",
+  "Title block cell 'SURFACE FINISH 3.2' with no Ra/Rz parameter",
+  "Title block note 'UNLESS OTHERWISE SPECIFIED DIMENSIONS ARE IN MILLIMETRES'",
+  "Third angle projection symbol",
+  "Title block sheet size 'A3'",
+  "Isometric shaded view of the part with no annotations",
+  "Most linear dimensions are ordinate (baseline) dimensions from two 0.00 datums"
+ ],
+ "gpt": [
+  "Thread length suffix x 35.00 on M39x2 6g.",
+  "Suffix x 35.00/137.00 on the central M10x1.5 6H callout in the upper orthographic view.",
+  "Depth symbol beside 20.00.",
+  "Depth symbol beside 15.00.",
+  "Depth suffix x 30.00 on the 4x Ø6.00 hole callout.",
+  "Suffix x 35.00/137.00 on the central M10x1.5 6H callout in the circular view.",
+  "Manufacture: Lathe and Mill.",
+  "THIRD ANGLE PROJECTION label and symbol.",
+  "Small V-shaped mark and short horizontal line above the projection label.",
+  "Title-block SURFACE FINISH 3.2 without an Ra or Rz parameter.",
+  "Title-block sheet size A3."
+ ]
+}

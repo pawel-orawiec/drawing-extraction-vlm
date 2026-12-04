@@ -1,0 +1,15 @@
+{
+ "claude": [
+  "Title-block surface finish cell 'SURFACE FINISH: Ra 3.2 µm (N8)' is a general note, not a symbol; the N8 roughness grade cannot be expressed",
+  "Title-block note 'DIMENSIONS ARE IN MM UNLESS OTHERWISE SPECIFIED'",
+  "Projection symbol in the title block (first-angle)",
+  "Section view label 'SECTION A-A SCALE 1:1.2' and section cutting-plane arrows 'A'",
+  "Fields hidden by black boxes: drawn by, checked by, approved by, group no, drawing number, date"
+ ],
+ "gpt": [
+  "A-A cutting-plane labels and SECTION A-A caption with view scale 1:1.2.",
+  "Title-block projection symbol.",
+  "Title-block surface finish unit and grade, µm (N8).",
+  "UNLESS OTHERWISE SPECIFIED qualifier in the title block."
+ ]
+}
