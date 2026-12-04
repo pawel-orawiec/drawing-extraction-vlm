@@ -1,0 +1,30 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "PL-4764",
+    "title": "Adapter plate",
+    "revision": "A",
+    "material": "C45E",
+    "scale": "1:1",
+    "units": "mm",
+    "general_tolerance": null,
+    "sheet": "1/1",
+    "date": "2024-03-21"
+  },
+  "dimensions": [
+    { "kind": "linear", "nominal": "115", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "57,5", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "67,5", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "135", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "20", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "diameter", "nominal": "30", "count": 1, "tolerance": { "type": "fit", "designation": "H7" }, "thread_designation": null, "angle": null },
+    { "kind": "chamfer", "nominal": "0,5", "count": 1, "tolerance": null, "thread_designation": null, "angle": "30" }
+  ],
+  "gdt": [],
+  "datums": [],
+  "surface_finish": [
+    { "parameter": "Ra", "value": "0,4", "count": 1 },
+    { "parameter": "Ra", "value": "12,5", "count": 1 }
+  ],
+  "bom": []
+}

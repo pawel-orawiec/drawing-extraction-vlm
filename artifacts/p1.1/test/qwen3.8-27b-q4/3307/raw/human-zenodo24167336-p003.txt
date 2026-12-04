@@ -1,0 +1,46 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "1",
+    "title": "< >",
+    "revision": null,
+    "material": "Steel AISI 4130 259 QT normalised",
+    "scale": "1:1.2",
+    "units": "mm",
+    "general_tolerance": null,
+    "sheet": "1/1",
+    "date": null
+  },
+  "dimensions": [
+    { "kind": "thread", "nominal": "4", "count": 4, "tolerance": {"type": "fit", "designation": "6H"}, "thread_designation": "M4x0.7", "angle": null },
+    { "kind": "linear", "nominal": "8.00", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "diameter", "nominal": "50.00", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "diameter", "nominal": "90.00", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "diameter", "nominal": "13.00", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "300.00", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "diameter", "nominal": "5.00", "count": 8, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "38.00", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "diameter", "nominal": "54.64", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "thread", "nominal": "14", "count": 2, "tolerance": {"type": "fit", "designation": "6H"}, "thread_designation": "M14x2", "angle": null },
+    { "kind": "linear", "nominal": "30.00", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "107.74", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "angular", "nominal": "76.72", "count": 1, "tolerance": null, "thread_designation": null, "angle": "76.72" },
+    { "kind": "radius", "nominal": "10.00", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "radius", "nominal": "10.33", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "136.77", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "86.22", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "97.18", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "111.77", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "50.00", "count": 1, "tolerance": {"type": "deviation", "upper": "0.11", "lower": "-0.05"}, "thread_designation": null, "angle": null },
+    { "kind": "chamfer", "nominal": "0.8", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "136.77", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "107.70", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "diameter", "nominal": "139.73", "count": 1, "tolerance": null, "thread_designation": null, "angle": null }
+  ],
+  "gdt": [],
+  "datums": ["A"],
+  "surface_finish": [
+    { "parameter": "Ra", "value": "3.2", "count": 1 }
+  ],
+  "bom": []
+}

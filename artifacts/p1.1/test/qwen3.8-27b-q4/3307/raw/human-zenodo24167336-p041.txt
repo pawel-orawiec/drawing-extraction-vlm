@@ -1,0 +1,34 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "1",
+    "title": "< >",
+    "revision": null,
+    "material": null,
+    "scale": "1.5:1",
+    "units": "mm",
+    "general_tolerance": null,
+    "sheet": "1/1",
+    "date": null
+  },
+  "dimensions": [
+    { "kind": "linear", "nominal": "16.00", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "2.00", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "1.00", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "26.00", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "1.00", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "12.68", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "angular", "nominal": "40.15", "count": 1, "tolerance": null, "thread_designation": null, "angle": "40.15" },
+    { "kind": "linear", "nominal": "25.03", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "2.00", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "22.00", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "2.00", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "18.01", "count": 1, "tolerance": null, "thread_designation": null, "angle": null }
+  ],
+  "gdt": [],
+  "datums": ["A"],
+  "surface_finish": [
+    { "parameter": "Ra", "value": "3.2", "count": 1 }
+  ],
+  "bom": []
+}

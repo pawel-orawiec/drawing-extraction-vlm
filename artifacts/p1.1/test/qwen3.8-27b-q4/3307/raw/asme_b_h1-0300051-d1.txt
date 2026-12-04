@@ -1,0 +1,131 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "SK-35946-15",
+    "title": "BASE PLATE",
+    "revision": "C",
+    "material": "AISI 1018",
+    "scale": "1:1",
+    "units": "in",
+    "general_tolerance": null,
+    "sheet": "1 OF 1",
+    "date": "2023-08-09"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "5.500",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.020"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "4.000",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.002"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "2.750",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "3.875",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "0.005",
+        "lower": "0.000"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "6.250",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "7.750",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.010"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "chamfer",
+      "nominal": "0.125",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": "45"
+    },
+    {
+      "kind": "diameter",
+      "nominal": "0.453",
+      "count": 4,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.005"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "0.750",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "0.002",
+        "lower": "0.000"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "0.250",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    }
+  ],
+  "gdt": [],
+  "datums": [],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "16",
+      "count": 1
+    },
+    {
+      "parameter": "Ra",
+      "value": "63",
+      "count": 2
+    }
+  ],
+  "bom": []
+}

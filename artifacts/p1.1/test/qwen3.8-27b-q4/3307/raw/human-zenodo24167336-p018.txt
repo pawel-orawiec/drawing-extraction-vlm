@@ -1,0 +1,46 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "1",
+    "title": "CV Adapter",
+    "revision": null,
+    "material": null,
+    "scale": "1",
+    "units": "mm",
+    "general_tolerance": null,
+    "sheet": "1/1",
+    "date": null
+  },
+  "dimensions": [
+    { "kind": "radius", "nominal": "18.91", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "radius", "nominal": "35.00", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "radius", "nominal": "49.00", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "radius", "nominal": "4.00", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "radius", "nominal": "4.00", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "radius", "nominal": "4.00", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "radius", "nominal": "4.20", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "4.00", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "7.70", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "diameter", "nominal": "106.00", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "diameter", "nominal": "104.00", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "diameter", "nominal": "46.36", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "diameter", "nominal": "51.57", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "34.00", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "radius", "nominal": "20.10", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "radius", "nominal": "45.93", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "radius", "nominal": "49.00", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "radius", "nominal": "8.00", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "20.00", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "34.64", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "5.69", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "8.37", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "6.50", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "thread", "nominal": "10", "count": 1, "tolerance": null, "thread_designation": "M10x1.5 6Hx10.00", "angle": null }
+  ],
+  "gdt": [],
+  "datums": [],
+  "surface_finish": [
+    { "parameter": "Ra", "value": "3.2", "count": 1 }
+  ],
+  "bom": []
+}

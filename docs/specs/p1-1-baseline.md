@@ -310,3 +310,9 @@ model's own processor.
   root. Tonight: the teacher (ollama 0.40.16, `qwen3.8:27b` digest
   `aaee06c3…`, the same as on `dev`) and the raw 2B (the P1.2 gate's
   reference). The raw 9B and 4B follow in a later window.
+- 2026-12-04 decision: teacher scored once on the combined `test` root
+  (540 sheets, 18:32–20:48, 540 parsed, 0 failed; evaluator 1.2.0):
+  critical F1 0.904 [0.887, 0.921]; synthetic (480) 0.919 [0.903, 0.934],
+  real (60) 0.484 [0.349, 0.603]; schema valid 0.956, absent-field FPR
+  0.027. Artifacts `artifacts/p1.1/test/qwen3.8-27b-q4/3307/`. Reported as
+  measured; nothing changes because of it (frozen `test`).

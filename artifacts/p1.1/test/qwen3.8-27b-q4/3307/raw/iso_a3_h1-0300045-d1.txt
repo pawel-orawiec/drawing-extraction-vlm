@@ -1,0 +1,34 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "PL-13331",
+    "title": "Mounting plate",
+    "revision": "B",
+    "material": "S235JR",
+    "scale": "2:1",
+    "units": "mm",
+    "general_tolerance": "ISO 2768-m",
+    "sheet": "1/1",
+    "date": "2026-01-04"
+  },
+  "dimensions": [
+    { "kind": "linear", "nominal": "40", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "20", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "32,5", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "40", "count": 1, "tolerance": { "type": "symmetric", "value": "0,02" }, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "65", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "10", "count": 1, "tolerance": { "type": "symmetric", "value": "0,05" }, "thread_designation": null, "angle": null },
+    { "kind": "diameter", "nominal": "10", "count": 1, "tolerance": { "type": "fit", "designation": "H8" }, "thread_designation": null, "angle": null },
+    { "kind": "thread", "nominal": "10", "count": 2, "tolerance": null, "thread_designation": "M10", "angle": null },
+    { "kind": "chamfer", "nominal": "0,5", "count": 1, "tolerance": null, "thread_designation": null, "angle": "45" }
+  ],
+  "gdt": [
+    { "characteristic": "perpendicularity", "tolerance": "0,05", "diameter_zone": true, "material_condition": null, "datums": ["A"] }
+  ],
+  "datums": ["A"],
+  "surface_finish": [
+    { "parameter": "Ra", "value": "1,6", "count": 1 },
+    { "parameter": "Ra", "value": "12,5", "count": 1 }
+  ],
+  "bom": []
+}

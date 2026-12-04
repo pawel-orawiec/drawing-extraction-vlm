@@ -1,0 +1,40 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "MP-99436-13",
+    "title": "Sensor bracket plate",
+    "revision": "E",
+    "material": "C45E",
+    "scale": "1:1",
+    "units": "mm",
+    "general_tolerance": "ISO 2768-fH",
+    "sheet": "1/1",
+    "date": "2023-04-09"
+  },
+  "dimensions": [
+    { "kind": "linear", "nominal": "75", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "51", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "150", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "126", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "20", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "15", "count": 1, "tolerance": { "type": "symmetric", "value": "0,02" }, "thread_designation": null, "angle": null },
+    { "kind": "radius", "nominal": "3", "count": 4, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "diameter", "nominal": "9", "count": 4, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "thread", "nominal": "5", "count": 2, "tolerance": null, "thread_designation": "M5", "angle": null }
+  ],
+  "gdt": [
+    { "characteristic": "parallelism", "tolerance": "0,05", "diameter_zone": false, "material_condition": null, "datums": ["A"] },
+    { "characteristic": "position", "tolerance": "0,2", "diameter_zone": true, "material_condition": null, "datums": ["A", "B"] }
+  ],
+  "datums": ["A", "B"],
+  "surface_finish": [
+    { "parameter": "Ra", "value": "3,2", "count": 1 }
+  ],
+  "bom": [
+    { "item": "1", "part_number": "MP-99436-13", "description": "Sensor bracket plate", "quantity": 1, "material": "C45E" },
+    { "item": "2", "part_number": null, "description": "Deep groove ball bearing", "quantity": 6, "material": null },
+    { "item": "3", "part_number": "ISO 4762 M6x20", "description": "Socket head cap screw", "quantity": 8, "material": null },
+    { "item": "4", "part_number": "ISO 4762 M8x25", "description": "Socket head cap screw", "quantity": 2, "material": null },
+    { "item": "5", "part_number": "ISO 8734 6x20", "description": "Dowel pin", "quantity": 1, "material": null }
+  ]
+}

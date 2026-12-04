@@ -1,0 +1,35 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "MFG-18024",
+    "title": "END PLATE",
+    "revision": "D",
+    "material": "ASTM A36",
+    "scale": "1:1",
+    "units": "in",
+    "general_tolerance": "X.XX ±.02 X.XXX ±.010",
+    "sheet": "1 OF 1",
+    "date": "2025-04-12"
+  },
+  "dimensions": [
+    { "kind": "linear", "nominal": "5.500", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "4.000", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "2.750", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "5.000", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "6.500", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "0.750", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "diameter", "nominal": "0.257", "count": 4, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "diameter", "nominal": "1.250", "count": 1, "tolerance": { "type": "limits", "max": "1.252", "min": "1.250" }, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "3.248", "count": 1, "tolerance": { "type": "limits", "max": "3.252", "min": "3.248" }, "thread_designation": null, "angle": null }
+  ],
+  "gdt": [
+    { "characteristic": "position", "tolerance": "0.020", "diameter_zone": true, "material_condition": "M", "datums": ["A", "B", "C"] },
+    { "characteristic": "flatness", "tolerance": "0.005", "diameter_zone": false, "material_condition": null, "datums": [] },
+    { "characteristic": "perpendicularity", "tolerance": "0.005", "diameter_zone": true, "material_condition": null, "datums": ["A"] }
+  ],
+  "datums": ["A", "B", "C"],
+  "surface_finish": [
+    { "parameter": "Ra", "value": "63", "count": 2 }
+  ],
+  "bom": []
+}

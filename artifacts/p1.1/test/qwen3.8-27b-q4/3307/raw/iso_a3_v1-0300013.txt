@@ -1,0 +1,37 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "AP-19808",
+    "title": "Adapter plate",
+    "revision": "D",
+    "material": "S235JR",
+    "scale": "1:1",
+    "units": "mm",
+    "general_tolerance": "ISO 2768-fH",
+    "sheet": "1/1",
+    "date": "2023-12-01"
+  },
+  "dimensions": [
+    { "kind": "linear", "nominal": "100", "count": 1, "tolerance": { "type": "symmetric", "value": "0.05" }, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "60", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "50", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "95", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "75", "count": 1, "tolerance": { "type": "deviation", "upper": "0.2", "lower": "0" }, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "150", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "190", "count": 1, "tolerance": { "type": "deviation", "upper": "0.1", "lower": "0.05" }, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "20", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "radius", "nominal": "6", "count": 4, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "diameter", "nominal": "4.5", "count": 4, "tolerance": { "type": "fit", "designation": "H12" }, "thread_designation": null, "angle": null },
+    { "kind": "diameter", "nominal": "32", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "thread", "nominal": "6", "count": 2, "tolerance": null, "thread_designation": "M6x1", "angle": null }
+  ],
+  "gdt": [
+    { "characteristic": "parallelism", "tolerance": "0.1", "diameter_zone": false, "material_condition": null, "datums": ["A"] },
+    { "characteristic": "position", "tolerance": "0.1", "diameter_zone": true, "material_condition": null, "datums": ["A", "B", "C"] }
+  ],
+  "datums": ["A", "B", "C"],
+  "surface_finish": [
+    { "parameter": "Rz", "value": "25", "count": 1 }
+  ],
+  "bom": []
+}
