@@ -1,0 +1,223 @@
+{
+ "sheet_id": "human-zenodo24167336-p001",
+ "checker": "neon",
+ "record_sha256": "ee9e766ccad56442dceceecdfe825fc2afbd5e83e93f0147319a46d7056ef3fe",
+ "prompt_sha256": "2d533d9836051bae73079f2307d2897a6eae67f2a1b2fc7cf8020c9f0c4c0ec8",
+ "images": {
+  "overview.png": "d1d857a5e26a72aa51815044b974da4844c1b9c78a1f6f3393339d464854a39e",
+  "tile-r1-c1.png": "82e2827e2a7f969c635b097dd0668e23b971d054cdef1efa842f82d9121ebb91",
+  "tile-r1-c2.png": "18c750a8f39623cd0a80e8fb8bbee6b7a1d1192e61000a72c8ae9755b2f61f4f",
+  "tile-r1-c3.png": "130e6eb23415be33d9b60a955d22fc50a510bc678b97d294d3030c647d103f83",
+  "tile-r2-c1.png": "a3e292022168f96131f1db37b3fe80c33de5bae9191b0068a86a171732ad1978",
+  "tile-r2-c2.png": "bb96b288af55a241fb7b545f8c5c484b199fda869bd9d7eb778796fc7df8bb56",
+  "tile-r2-c3.png": "2b26c86ee28f462c53bb7e00cc820c3860620959d97bac409af81735343281de"
+ },
+ "run": {
+  "model": "gemini-4-neon-medium",
+  "effort": "medium",
+  "started": "2026-12-04T16:59:54+00:00",
+  "argv": [
+   "agy",
+   "-p",
+   "--model",
+   "gemini-4-neon-medium",
+   "--mode",
+   "plan",
+   "--sandbox",
+   "--output-format",
+   "json",
+   "--print-timeout",
+   "1700s"
+  ],
+  "usage": {
+   "input_tokens": 23024,
+   "output_tokens": 6236,
+   "thinking_tokens": 5324,
+   "cache_read_tokens": 30959,
+   "total_tokens": 29260
+  }
+ },
+ "lines": [
+  "title block drawing_number: 1",
+  "title block title: not on sheet",
+  "title block revision: not on sheet",
+  "title block material: Grey Cast Iron (grade 60)",
+  "title block scale: 1:1.2",
+  "title block units: mm",
+  "title block general_tolerance: X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125",
+  "title block sheet: 1/1",
+  "title block date: not on sheet",
+  "dimension (diameter): Ø225.00",
+  "dimension (linear): 4.00",
+  "dimension (linear): 199.40",
+  "dimension (linear): 23.75",
+  "dimension (linear): 24.02",
+  "dimension (linear): 13.68",
+  "dimension (linear): 24.02",
+  "dimension (diameter): Ø7.50",
+  "dimension (diameter): Ø9.00",
+  "dimension (linear): 204.15",
+  "dimension (linear): 211.26",
+  "dimension (radius): R4.30",
+  "dimension (radius): R3.95",
+  "dimension (diameter): Ø4.50",
+  "dimension (linear): 23.75",
+  "dimension (linear): 199.40",
+  "dimension (linear): 198.25",
+  "dimension (diameter): Ø92.50",
+  "dimension (linear): 204.15",
+  "dimension (linear): 211.26"
+ ],
+ "raw": "{\"items\": [{\"n\": 1, \"verdict\": \"correct\", \"note\": \"\"}, {\"n\": 2, \"verdict\": \"correct\", \"note\": \"\"}, {\"n\": 3, \"verdict\": \"correct\", \"note\": \"\"}, {\"n\": 4, \"verdict\": \"correct\", \"note\": \"\"}, {\"n\": 5, \"verdict\": \"correct\", \"note\": \"\"}, {\"n\": 6, \"verdict\": \"correct\", \"note\": \"\"}, {\"n\": 7, \"verdict\": \"correct\", \"note\": \"\"}, {\"n\": 8, \"verdict\": \"correct\", \"note\": \"\"}, {\"n\": 9, \"verdict\": \"correct\", \"note\": \"\"}, {\"n\": 10, \"verdict\": \"correct\", \"note\": \"\"}, {\"n\": 11, \"verdict\": \"correct\", \"note\": \"\"}, {\"n\": 12, \"verdict\": \"correct\", \"note\": \"\"}, {\"n\": 13, \"verdict\": \"correct\", \"note\": \"\"}, {\"n\": 14, \"verdict\": \"correct\", \"note\": \"\"}, {\"n\": 15, \"verdict\": \"correct\", \"note\": \"\"}, {\"n\": 16, \"verdict\": \"correct\", \"note\": \"\"}, {\"n\": 17, \"verdict\": \"correct\", \"note\": \"\"}, {\"n\": 18, \"verdict\": \"correct\", \"note\": \"\"}, {\"n\": 19, \"verdict\": \"correct\", \"note\": \"\"}, {\"n\": 20, \"verdict\": \"correct\", \"note\": \"\"}, {\"n\": 21, \"verdict\": \"correct\", \"note\": \"\"}, {\"n\": 22, \"verdict\": \"correct\", \"note\": \"\"}, {\"n\": 23, \"verdict\": \"correct\", \"note\": \"\"}, {\"n\": 24, \"verdict\": \"correct\", \"note\": \"\"}, {\"n\": 25, \"verdict\": \"correct\", \"note\": \"\"}, {\"n\": 26, \"verdict\": \"correct\", \"note\": \"\"}, {\"n\": 27, \"verdict\": \"correct\", \"note\": \"\"}, {\"n\": 28, \"verdict\": \"correct\", \"note\": \"\"}, {\"n\": 29, \"verdict\": \"correct\", \"note\": \"\"}], \"missing\": [], \"notes\": \"\"}\n",
+ "answer": {
+  "items": [
+   {
+    "n": 1,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 2,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 3,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 4,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 5,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 6,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 7,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 8,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 9,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 10,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 11,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 12,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 13,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 14,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 15,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 16,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 17,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 18,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 19,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 20,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 21,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 22,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 23,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 24,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 25,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 26,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 27,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 28,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 29,
+    "verdict": "correct",
+    "note": ""
+   }
+  ],
+  "missing": [],
+  "notes": ""
+ }
+}

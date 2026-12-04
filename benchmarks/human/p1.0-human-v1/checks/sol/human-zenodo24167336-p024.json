@@ -1,0 +1,158 @@
+{
+ "sheet_id": "human-zenodo24167336-p024",
+ "checker": "sol",
+ "record_sha256": "ea75f63bfbd190de919089d9ec066b4b1adb94afbb3a7000b795d36a5d44becc",
+ "prompt_sha256": "9084c84c2a90a3145f459fc1b646e3905edee594e0f7f40a3f2efae93d099131",
+ "images": {
+  "overview.png": "f34a5303eb9f8c33021f929230083bc3ad2365df581642a511ecf88d2f3f3a7e",
+  "tile-r1-c1.png": "0423a08c1f00448d3d73e799797edf9ee19dad324347057820f32b92322ef35f",
+  "tile-r1-c2.png": "b20853ad35f0e7ad7972f4d1672853a9ad78343d2ade5dd4bffa44ba274d0589",
+  "tile-r1-c3.png": "cb53664ddd0aa4b35d31144ee93e77410e5f5605aa466da2ef9b53009a2d41cb",
+  "tile-r2-c1.png": "82d81336f690dfae351d9053ecf483ba5dafdad87d45a927285b9c6dba046a79",
+  "tile-r2-c2.png": "ffe79374a6eff93022f5389db759bfecbaa1650b7d84707402979e6966990fb3",
+  "tile-r2-c3.png": "4d7fe6e84f8b7421559dcf1bd79191745ad1c65c909059cb0551bb48a72f77ca"
+ },
+ "run": {
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "started": "2026-12-04T16:59:54+00:00",
+  "argv": [
+   "codex",
+   "exec",
+   "-m",
+   "gpt-6.2-sol",
+   "-c",
+   "model_reasoning_effort=\"medium\"",
+   "-s",
+   "read-only",
+   "-C",
+   "<workdir>",
+   "--skip-git-repo-check",
+   "--ephemeral",
+   "--json",
+   "-o",
+   "<workdir>/answer.txt",
+   "-i",
+   "<workdir>/overview.png",
+   "-i",
+   "<workdir>/tile-r1-c1.png",
+   "-i",
+   "<workdir>/tile-r1-c2.png",
+   "-i",
+   "<workdir>/tile-r1-c3.png",
+   "-i",
+   "<workdir>/tile-r2-c1.png",
+   "-i",
+   "<workdir>/tile-r2-c2.png",
+   "-i",
+   "<workdir>/tile-r2-c3.png",
+   "--"
+  ],
+  "commands_run": 0
+ },
+ "lines": [
+  "title block drawing_number: 1",
+  "title block title: < RETAINING RING DIN472-1 130x4 36050 >",
+  "title block revision: not on sheet",
+  "title block material: not on sheet",
+  "title block scale: 1:2",
+  "title block units: mm",
+  "title block general_tolerance: X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125",
+  "title block sheet: 1/1",
+  "title block date: not on sheet",
+  "dimension (diameter): Ø118.70",
+  "dimension (diameter): Ø134.00",
+  "dimension (diameter): Ø4",
+  "dimension (radius): R4",
+  "dimension (angular): 17.5°",
+  "dimension (linear): 2.55",
+  "dimension (linear): 4"
+ ],
+ "raw": "{\n  \"items\": [\n    {\"n\": 1, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 2, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 3, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 4, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 5, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 6, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 7, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 8, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 9, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 10, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 11, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 12, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 13, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 14, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 15, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 16, \"verdict\": \"correct\", \"note\": \"\"}\n  ],\n  \"missing\": [],\n  \"notes\": \"\"\n}",
+ "answer": {
+  "items": [
+   {
+    "n": 1,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 2,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 3,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 4,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 5,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 6,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 7,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 8,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 9,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 10,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 11,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 12,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 13,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 14,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 15,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 16,
+    "verdict": "correct",
+    "note": ""
+   }
+  ],
+  "missing": [],
+  "notes": ""
+ }
+}

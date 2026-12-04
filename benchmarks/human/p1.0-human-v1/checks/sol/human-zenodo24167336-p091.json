@@ -1,0 +1,245 @@
+{
+ "sheet_id": "human-zenodo24167336-p091",
+ "checker": "sol",
+ "record_sha256": "646f2ab267079117179cd1ed7352c0532489aeb4642865040db601d0e3355295",
+ "prompt_sha256": "3f0fa9ede8b3dd6f040da63010314ae0ba0ee09d2ad54e48828d985c9c08400b",
+ "images": {
+  "overview.png": "ab1798ffdc25685ac883e609ce4fdf611a95a86f78c2722c5ca82759d799a5d0",
+  "tile-r1-c1.png": "f1f996afc2f3f7c1f48c648c345ec5894bc5905bbed6dfd44916714ba844eb26",
+  "tile-r1-c2.png": "3083959949e914b3a24bc9d95137f5913b748dc6993eeeb0baf0a86a92632630",
+  "tile-r1-c3.png": "b1ff3f2e2c1ad5a795ea9ff551ff054042904743b206f8835c9a3f9fdb1781c2",
+  "tile-r1-c4.png": "971ebf8a3e8f0722a69c2ffe3d140770e3a1e7057c0879017ced686934c20e5e",
+  "tile-r1-c5.png": "d01fa2004d6eb7082a69c60e97c2521082b4d4ea5d765763a8a19b6cadc5ad61",
+  "tile-r2-c1.png": "ba307ac170603de1a9b31ec14353617f940cf4940767df6017a6efb675061827",
+  "tile-r2-c2.png": "a33998798d82c3bdb685298a1dc13cc5a17a8ca83147c4a456aae2bcabbd3c39",
+  "tile-r2-c3.png": "bd1b64a886ad3ea7c4b7c632652fd0911578aadb3d603a6c83c28f6a123064f7",
+  "tile-r2-c4.png": "2ee03baae634ccc9e5711e52fa02eee3deee3a8878386bdb1432824660e19ec0",
+  "tile-r2-c5.png": "7bcf3f45eeffa0c05f75faeb13e7d4712b239883e3b320b7df7c2f3dc2466337",
+  "tile-r3-c1.png": "4b4a9562b342a17c3a962025183526cbb773ef47b13d5db8e058e013a1cbfdfa",
+  "tile-r3-c2.png": "64bd897ec3ea3f6f168c2fb172e91c96697efaaa448d18bec7b03e5bf29da386",
+  "tile-r3-c3.png": "7cc37b68a910a18631108869693a198f98d7eb0df919423ceeb57ac1fd188e30",
+  "tile-r3-c4.png": "45a44ae7a5c398445d7f415db5d27490897b678ee1be9da3fed4176ae7805fb5",
+  "tile-r3-c5.png": "31ce52905ce3c328cf6a1b30be96f567906af8a744e84c1dabebeb2313295b5a"
+ },
+ "run": {
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "started": "2026-12-04T17:00:17+00:00",
+  "argv": [
+   "codex",
+   "exec",
+   "-m",
+   "gpt-6.2-sol",
+   "-c",
+   "model_reasoning_effort=\"medium\"",
+   "-s",
+   "read-only",
+   "-C",
+   "<workdir>",
+   "--skip-git-repo-check",
+   "--ephemeral",
+   "--json",
+   "-o",
+   "<workdir>/answer.txt",
+   "-i",
+   "<workdir>/overview.png",
+   "-i",
+   "<workdir>/tile-r1-c1.png",
+   "-i",
+   "<workdir>/tile-r1-c2.png",
+   "-i",
+   "<workdir>/tile-r1-c3.png",
+   "-i",
+   "<workdir>/tile-r1-c4.png",
+   "-i",
+   "<workdir>/tile-r1-c5.png",
+   "-i",
+   "<workdir>/tile-r2-c1.png",
+   "-i",
+   "<workdir>/tile-r2-c2.png",
+   "-i",
+   "<workdir>/tile-r2-c3.png",
+   "-i",
+   "<workdir>/tile-r2-c4.png",
+   "-i",
+   "<workdir>/tile-r2-c5.png",
+   "-i",
+   "<workdir>/tile-r3-c1.png",
+   "-i",
+   "<workdir>/tile-r3-c2.png",
+   "-i",
+   "<workdir>/tile-r3-c3.png",
+   "-i",
+   "<workdir>/tile-r3-c4.png",
+   "-i",
+   "<workdir>/tile-r3-c5.png",
+   "--"
+  ],
+  "commands_run": 0
+ },
+ "lines": [
+  "title block drawing_number: not on sheet",
+  "title block title: Bobbin for Brake Assembly",
+  "title block revision: not on sheet",
+  "title block material: Stainless Steel AISI 304",
+  "title block scale: 8:1",
+  "title block units: mm",
+  "title block general_tolerance: ISO 2768-fH (UOS)",
+  "title block sheet: not on sheet",
+  "title block date: not on sheet",
+  "dimension (linear): 1.00",
+  "dimension (linear): 7.90",
+  "dimension (linear): 2.50",
+  "dimension (linear): 1.00",
+  "dimension (linear): 0.28 ±0.01",
+  "dimension (diameter): Ø12.00",
+  "dimension (diameter): Ø8.00",
+  "dimension (diameter): Ø4.50",
+  "dimension (linear): 6.38",
+  "dimension (linear): 1.42",
+  "dimension (linear): 0.14 ±0.01",
+  "dimension (linear): 0.71 ±0.01",
+  "dimension (linear): 0.90",
+  "tolerance frame: circular runout (one arrow) | 0.05 | A",
+  "datum feature symbol: A",
+  "datum feature symbol: B",
+  "surface finish: Ra 3.2"
+ ],
+ "raw": "{\n  \"items\": [\n    {\"n\": 1, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 2, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 3, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 4, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 5, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 6, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 7, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 8, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 9, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 10, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 11, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 12, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 13, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 14, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 15, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 16, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 17, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 18, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 19, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 20, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 21, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 22, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 23, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 24, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 25, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 26, \"verdict\": \"correct\", \"note\": \"\"}\n  ],\n  \"missing\": [],\n  \"notes\": \"\"\n}",
+ "answer": {
+  "items": [
+   {
+    "n": 1,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 2,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 3,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 4,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 5,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 6,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 7,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 8,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 9,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 10,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 11,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 12,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 13,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 14,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 15,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 16,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 17,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 18,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 19,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 20,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 21,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 22,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 23,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 24,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 25,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 26,
+    "verdict": "correct",
+    "note": ""
+   }
+  ],
+  "missing": [],
+  "notes": ""
+ }
+}

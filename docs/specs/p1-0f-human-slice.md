@@ -476,3 +476,22 @@ on a random sample.
   P1.0, decision 8). The `test` records keep the spelling the owner chose,
   which is no longer consistent across pages (pages 23 and 80 use label
   A's style, page 84 label B's) and no longer matters for scoring.
+- 2026-12-04 result: three-model check (Opus, Sol, Neon at medium
+  effort) of the final records of `test` pages 1, 24, 31, 39, 81, 86
+  and 91. All three call 205 of 208 lines correct; no checker claims a
+  missing item. The owner decided the 3 flagged lines, all correct:
+  - page 81 title `Uprignt`: the drafter's typo, as printed (flagged by
+    Sol).
+  - page 86 `ISO 2768-mK (UOS)`: flagged by Opus and Sol. Both were misled
+    by a stale unscored note from label A saying "(UOS)" was left out.
+    The owner removed it on pages 86 and 91; a re-run of `finalize` would
+    bring it back.
+  - page 91 `Ra 3.2`: flagged by Opus. The title-block cell
+    "SURFACE FINISH: Ra 3.2 µm (N8)" carries `Ra`. It is labelled
+    (count 1) on all 20 sheets with this cell; the cell without `Ra` is
+    never labelled (56 sheets).
+
+  The sample check is complete: 10 sheets, 0 errors in agreed items
+  (`owner-check.json`). Limit: Opus used only 2 turns on pages 24 and 31,
+  so it opened few of the tiles there. Sol and Neon do not report which
+  images they opened.

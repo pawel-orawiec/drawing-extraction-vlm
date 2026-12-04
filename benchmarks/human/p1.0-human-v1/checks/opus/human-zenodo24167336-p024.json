@@ -1,0 +1,176 @@
+{
+ "sheet_id": "human-zenodo24167336-p024",
+ "checker": "opus",
+ "record_sha256": "ea75f63bfbd190de919089d9ec066b4b1adb94afbb3a7000b795d36a5d44becc",
+ "prompt_sha256": "9084c84c2a90a3145f459fc1b646e3905edee594e0f7f40a3f2efae93d099131",
+ "images": {
+  "overview.png": "f34a5303eb9f8c33021f929230083bc3ad2365df581642a511ecf88d2f3f3a7e",
+  "tile-r1-c1.png": "0423a08c1f00448d3d73e799797edf9ee19dad324347057820f32b92322ef35f",
+  "tile-r1-c2.png": "b20853ad35f0e7ad7972f4d1672853a9ad78343d2ade5dd4bffa44ba274d0589",
+  "tile-r1-c3.png": "cb53664ddd0aa4b35d31144ee93e77410e5f5605aa466da2ef9b53009a2d41cb",
+  "tile-r2-c1.png": "82d81336f690dfae351d9053ecf483ba5dafdad87d45a927285b9c6dba046a79",
+  "tile-r2-c2.png": "ffe79374a6eff93022f5389db759bfecbaa1650b7d84707402979e6966990fb3",
+  "tile-r2-c3.png": "4d7fe6e84f8b7421559dcf1bd79191745ad1c65c909059cb0551bb48a72f77ca"
+ },
+ "run": {
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "started": "2026-12-04T16:59:54+00:00",
+  "argv": [
+   "claude",
+   "-p",
+   "--model",
+   "claude-opus-5-5",
+   "--effort",
+   "medium",
+   "--tools",
+   "Read",
+   "--strict-mcp-config",
+   "--setting-sources",
+   "",
+   "--no-session-persistence",
+   "--output-format",
+   "json"
+  ],
+  "usage": {
+   "input_tokens": 4,
+   "cache_creation_input_tokens": 9152,
+   "cache_read_input_tokens": 10138,
+   "output_tokens": 1014,
+   "output_tokens_details": {
+    "thinking_tokens": 370
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 9152,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 919,
+     "cache_read_input_tokens": 8468,
+     "cache_creation_input_tokens": 2354,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 2354
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "num_turns": 2
+ },
+ "lines": [
+  "title block drawing_number: 1",
+  "title block title: < RETAINING RING DIN472-1 130x4 36050 >",
+  "title block revision: not on sheet",
+  "title block material: not on sheet",
+  "title block scale: 1:2",
+  "title block units: mm",
+  "title block general_tolerance: X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125",
+  "title block sheet: 1/1",
+  "title block date: not on sheet",
+  "dimension (diameter): Ø118.70",
+  "dimension (diameter): Ø134.00",
+  "dimension (diameter): Ø4",
+  "dimension (radius): R4",
+  "dimension (angular): 17.5°",
+  "dimension (linear): 2.55",
+  "dimension (linear): 4"
+ ],
+ "raw": "{\"items\": [{\"n\": 1, \"verdict\": \"correct\", \"note\": \"\"}, {\"n\": 2, \"verdict\": \"correct\", \"note\": \"\"}, {\"n\": 3, \"verdict\": \"correct\", \"note\": \"\"}, {\"n\": 4, \"verdict\": \"correct\", \"note\": \"\"}, {\"n\": 5, \"verdict\": \"correct\", \"note\": \"\"}, {\"n\": 6, \"verdict\": \"correct\", \"note\": \"\"}, {\"n\": 7, \"verdict\": \"correct\", \"note\": \"\"}, {\"n\": 8, \"verdict\": \"correct\", \"note\": \"\"}, {\"n\": 9, \"verdict\": \"correct\", \"note\": \"\"}, {\"n\": 10, \"verdict\": \"correct\", \"note\": \"\"}, {\"n\": 11, \"verdict\": \"correct\", \"note\": \"\"}, {\"n\": 12, \"verdict\": \"correct\", \"note\": \"\"}, {\"n\": 13, \"verdict\": \"correct\", \"note\": \"\"}, {\"n\": 14, \"verdict\": \"correct\", \"note\": \"\"}, {\"n\": 15, \"verdict\": \"correct\", \"note\": \"\"}, {\"n\": 16, \"verdict\": \"correct\", \"note\": \"\"}], \"missing\": [], \"notes\": \"Checked against overview.png only. I did not open the tiles because I did not know their file names, so the small title-block text was read from the scaled-down image. The title is printed as '< RETAINING RING DIN472-1 130x4 36050 >'. The angle brackets are template delimiters, but the field is filled in, so the label is right to keep the text. The ISS. (revision) cell is blank, and there is no material field or material note. The title block has no date apart from DATE CREATED, which is covered by a black box. Line 16, '4', is the thickness of the right side view, drawn at about E6.\"}",
+ "answer": {
+  "items": [
+   {
+    "n": 1,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 2,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 3,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 4,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 5,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 6,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 7,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 8,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 9,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 10,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 11,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 12,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 13,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 14,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 15,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 16,
+    "verdict": "correct",
+    "note": ""
+   }
+  ],
+  "missing": [],
+  "notes": "Checked against overview.png only. I did not open the tiles because I did not know their file names, so the small title-block text was read from the scaled-down image. The title is printed as '< RETAINING RING DIN472-1 130x4 36050 >'. The angle brackets are template delimiters, but the field is filled in, so the label is right to keep the text. The ISS. (revision) cell is blank, and there is no material field or material note. The title block has no date apart from DATE CREATED, which is covered by a black box. Line 16, '4', is the thickness of the right side view, drawn at about E6."
+ }
+}

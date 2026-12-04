@@ -1,0 +1,215 @@
+{
+ "sheet_id": "human-zenodo24167336-p086",
+ "checker": "sol",
+ "record_sha256": "703ab06185b20033235601dbe9d8f97885b2a61548a8c89269fc4a4efec30b00",
+ "prompt_sha256": "60a62af8e9568a535aa7d500f723f33d84744130ef5ee34a347961e2d443de98",
+ "images": {
+  "overview.png": "49e8010821a48e8b5d2c13031cb2a279eb7c36b0fc512b3283c8d131a533fefc",
+  "tile-r1-c1.png": "ebfa9cddd6c63ea90f99a611791e9d4d1da67f8da7e35a1a8b7860846186f9c4",
+  "tile-r1-c2.png": "aaffb56f7f1e47806aa4b5d649d774bf7d6511a9b18fad82f838c9b9d6e9eb89",
+  "tile-r1-c3.png": "dcecbbf6041ae6e9615c3ada11ea7faae950ff669b5aaac9bfccf4d0b3d553af",
+  "tile-r1-c4.png": "c312b980840577640ee0b3d1a164dd72a171818bfcead8aa67c8f315ef9a4daa",
+  "tile-r1-c5.png": "9487cd85c486bd25e2b2a9f73ed5e389f88a69881c6f0555decfa668426a7f89",
+  "tile-r2-c1.png": "0772bbc0e59edb2f7661cb6e43d0845d6b3af572d399f7572d6da3b05b241e09",
+  "tile-r2-c2.png": "19fb138713537053dc97e8e12c5878721492a5726c8838c90749d2c6d3f91c6f",
+  "tile-r2-c3.png": "1e79ee2ed6b13defa324ebd60be24769f16224d82e7a2c3078ee8453e05b468f",
+  "tile-r2-c4.png": "6562d35af64458a4a421549fd5582e5702b33d550ae2a6d6e72eff4aa462fb87",
+  "tile-r2-c5.png": "5f617e6b7d7a835591c992416d2da0423ccc6e0fca7573c9530f1dc136ffda2b",
+  "tile-r3-c1.png": "e1a7d6d379d54ffa5443de7928bbb81096e848c05828a497f1acac5a196c5ed2",
+  "tile-r3-c2.png": "3e52e2b3ebf2bf26948b15bc274837255ae1191e68f1749852831643215f8f1b",
+  "tile-r3-c3.png": "275eed3a197682b91b342f4eaf384c0c196031b096b0d29b7018e4e830724070",
+  "tile-r3-c4.png": "8d6de94936d28a9e7ed3e987d6e388d2ca92623261545a2ec988530850422c14",
+  "tile-r3-c5.png": "313721e14635b72456e0b7164f413a7b84f2a6ce6406d194bc67c8dcde8f6ecc"
+ },
+ "run": {
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "started": "2026-12-04T17:00:12+00:00",
+  "argv": [
+   "codex",
+   "exec",
+   "-m",
+   "gpt-6.2-sol",
+   "-c",
+   "model_reasoning_effort=\"medium\"",
+   "-s",
+   "read-only",
+   "-C",
+   "<workdir>",
+   "--skip-git-repo-check",
+   "--ephemeral",
+   "--json",
+   "-o",
+   "<workdir>/answer.txt",
+   "-i",
+   "<workdir>/overview.png",
+   "-i",
+   "<workdir>/tile-r1-c1.png",
+   "-i",
+   "<workdir>/tile-r1-c2.png",
+   "-i",
+   "<workdir>/tile-r1-c3.png",
+   "-i",
+   "<workdir>/tile-r1-c4.png",
+   "-i",
+   "<workdir>/tile-r1-c5.png",
+   "-i",
+   "<workdir>/tile-r2-c1.png",
+   "-i",
+   "<workdir>/tile-r2-c2.png",
+   "-i",
+   "<workdir>/tile-r2-c3.png",
+   "-i",
+   "<workdir>/tile-r2-c4.png",
+   "-i",
+   "<workdir>/tile-r2-c5.png",
+   "-i",
+   "<workdir>/tile-r3-c1.png",
+   "-i",
+   "<workdir>/tile-r3-c2.png",
+   "-i",
+   "<workdir>/tile-r3-c3.png",
+   "-i",
+   "<workdir>/tile-r3-c4.png",
+   "-i",
+   "<workdir>/tile-r3-c5.png",
+   "--"
+  ],
+  "commands_run": 0
+ },
+ "lines": [
+  "title block drawing_number: not on sheet",
+  "title block title: Tyre",
+  "title block revision: not on sheet",
+  "title block material: SBR / Natural Rubber Blend",
+  "title block scale: 1:3",
+  "title block units: mm",
+  "title block general_tolerance: ISO 2768-mK (UOS)",
+  "title block sheet: not on sheet",
+  "title block date: not on sheet",
+  "dimension (linear): 29.19",
+  "dimension (linear): 8.11",
+  "dimension (linear): 4.05",
+  "dimension (linear): 14.60",
+  "dimension (linear): 6.00",
+  "dimension (linear): 183.22",
+  "dimension (linear): 154.00",
+  "dimension (linear): 25.61",
+  "dimension (linear): 6.31",
+  "dimension (linear): 4.04",
+  "dimension (diameter): Ø508.00",
+  "surface finish: Ra 3.2"
+ ],
+ "raw": "{\n  \"items\": [\n    {\"n\": 1, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 2, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 3, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 4, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 5, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 6, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 7, \"verdict\": \"wrong\", \"note\": \"The general tolerances cell in the lower-right title block prints ISO 2768-mK (UOS). The label should contain only the standard reference ISO 2768-mK because the qualifier is explicitly excluded.\"},\n    {\"n\": 8, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 9, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 10, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 11, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 12, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 13, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 14, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 15, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 16, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 17, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 18, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 19, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 20, \"verdict\": \"correct\", \"note\": \"\"},\n    {\"n\": 21, \"verdict\": \"correct\", \"note\": \"\"}\n  ],\n  \"missing\": [],\n  \"notes\": \"\"\n}",
+ "answer": {
+  "items": [
+   {
+    "n": 1,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 2,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 3,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 4,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 5,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 6,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 7,
+    "verdict": "wrong",
+    "note": "The general tolerances cell in the lower-right title block prints ISO 2768-mK (UOS). The label should contain only the standard reference ISO 2768-mK because the qualifier is explicitly excluded."
+   },
+   {
+    "n": 8,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 9,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 10,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 11,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 12,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 13,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 14,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 15,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 16,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 17,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 18,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 19,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 20,
+    "verdict": "correct",
+    "note": ""
+   },
+   {
+    "n": 21,
+    "verdict": "correct",
+    "note": ""
+   }
+  ],
+  "missing": [],
+  "notes": ""
+ }
+}

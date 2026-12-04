@@ -2,7 +2,6 @@
  "claude": [
   "Title-block cell 'SURFACE FINISH: Ra 3.2 µm (N8)': a general surface finish note, not a symbol on a surface; the N8 roughness grade is not expressible",
   "Title-block text 'DIMENSIONS ARE IN MM UNLESS OTHERWISE SPECIFIED (UOS)'",
-  "Title-block general tolerance cell is printed 'ISO 2768-fH (UOS)'",
   "Note 'Notes:' heading followed by 'Material: Stainless Steel AISI 304'",
   "Note 'All Chamfers at 45°'",
   "Note 'Break all sharp edges 0.1 x 45°'",

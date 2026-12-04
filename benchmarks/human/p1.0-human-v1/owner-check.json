@@ -45,18 +45,95 @@
      "owner_lines": [],
      "missing_claims": 0,
      "errors": 0
+    },
+    "1": {
+     "lines": 29,
+     "all_correct": 29,
+     "owner_lines": [],
+     "missing_claims": 0,
+     "errors": 0,
+     "opus_num_turns": 5
+    },
+    "24": {
+     "lines": 16,
+     "all_correct": 16,
+     "owner_lines": [],
+     "missing_claims": 0,
+     "errors": 0,
+     "opus_num_turns": 2
+    },
+    "31": {
+     "lines": 46,
+     "all_correct": 46,
+     "owner_lines": [],
+     "missing_claims": 0,
+     "errors": 0,
+     "opus_num_turns": 2
+    },
+    "39": {
+     "lines": 30,
+     "all_correct": 30,
+     "owner_lines": [],
+     "missing_claims": 0,
+     "errors": 0,
+     "opus_num_turns": 7
+    },
+    "81": {
+     "lines": 40,
+     "all_correct": 39,
+     "owner_lines": [
+      {
+       "line": 2,
+       "text": "title block title: Uprignt",
+       "flagged_by": [
+        "sol"
+       ],
+       "owner": "correct: the sheet prints the drafter's typo 'Uprignt'; drafting errors are labelled as printed (owner 2026-12-04)"
+      }
+     ],
+     "missing_claims": 0,
+     "errors": 0,
+     "opus_num_turns": 6
+    },
+    "86": {
+     "lines": 21,
+     "all_correct": 20,
+     "owner_lines": [
+      {
+       "line": 7,
+       "text": "title block general_tolerance: ISO 2768-mK (UOS)",
+       "flagged_by": [
+        "opus",
+        "sol"
+       ],
+       "owner": "correct: the cell prints 'ISO 2768-mK (UOS)' (owner adjudication 2026-12-04, kept 2026-12-04); opus and sol were misled by a stale unscored note from label A saying '(UOS)' was left out, now removed on pages 86 and 91"
+      }
+     ],
+     "missing_claims": 0,
+     "errors": 0,
+     "opus_num_turns": 6
+    },
+    "91": {
+     "lines": 26,
+     "all_correct": 25,
+     "owner_lines": [
+      {
+       "line": 26,
+       "text": "surface finish: Ra 3.2",
+       "flagged_by": [
+        "opus"
+       ],
+       "owner": "correct: the title-block cell 'SURFACE FINISH: Ra 3.2 µm (N8)' carries Ra and is labelled, as on all 20 sheets with this cell; only a value without Ra/Rz is left out (owner 2026-12-04)"
+      }
+     ],
+     "missing_claims": 0,
+     "errors": 0,
+     "opus_num_turns": 3
     }
    },
-   "pending_test_pages": [
-    1,
-    24,
-    31,
-    39,
-    81,
-    86,
-    91
-   ],
-   "errors_so_far": 0
+   "pending_test_pages": [],
+   "errors_so_far": 0,
+   "result": "10 sheets, 0 errors in agreed items (2026-12-04)"
   }
  },
  "evidence": "checks/<checker>/<sheet_id>.json"
