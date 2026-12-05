@@ -101,3 +101,18 @@ once on `test`.
 - 2026-12-05 decision: phase 1 uses a root built from the human lock alone,
   so `drawing-predict` runs only the 20 real `dev` sheets; the frozen
   `dev` results on `p1.0-synthetic-v1` are unchanged.
+- 2026-12-05 question (phase 2, source search; nothing downloaded): four
+  candidates read. (1) MechAtlas (Hugging Face `XUXU666/MechAtlas`):
+  CC BY 4.0, 49,662 PDF + 600 dpi PNG mechanical drawings "manually created
+  by professional CAD engineers" and "used in real-world industrial
+  production"; gated (manual approval, login, affiliation, research
+  purpose); no company, date, rights statement or redaction note on the
+  card. (2) Zenodo `10.5281/zenodo.22307743` (2D drawing collection, CC BY
+  4.0, 2026-09-04): files restricted, contents not visible. (3) Hugging
+  Face `jcrzd/engineering-drawings-as1100` (CC BY 4.0): 5 parts with
+  injected title-block faults, no GD&T; too narrow. (4) Kaggle "Two
+  Dimensional Engineering Drawings": page not readable without a browser.
+  Only (1) is large and open enough. Its access request is the owner's
+  (an outward-facing account action), and its unclear rights chain is the
+  owner's call. If used, it would be `dev` only and screened like P1.0f
+  (personal data excluded).
