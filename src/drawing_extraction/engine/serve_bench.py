@@ -10,8 +10,10 @@ which includes image decode and the model's processor for every engine. The
 PyTorch engine synchronizes CUDA before it hands back an answer; an HTTP
 answer only exists after the GPU work, so client-side `perf_counter` is valid.
 
-Any request error or truncated answer aborts the run (rule 1: no silent
-gaps). The first timed answer of each sheet is kept and parsed, so the
+Any request error aborts the run (rule 1: no silent gaps). A truncated
+answer aborts it too, unless `allow_truncated` is set (owner, 2026-12-05,
+for the `test` accuracy runs): then it is kept, parsed like any other and
+counted. The first timed answer of each sheet is kept and parsed, so the
 accuracy of a configuration comes from the same run that gives its speed.
 """
 
@@ -94,6 +96,7 @@ def closed_loop(
     clock: Callable[[], float] = time.perf_counter,
     progress: Callable[[str], None] | None = None,
     on_timed_done: Callable[[int], None] | None = None,
+    allow_truncated: bool = False,
 ) -> list[Request]:
     """Run the closed loop; returns every finished request sorted by index.
 
@@ -126,7 +129,7 @@ def closed_loop(
                 stop.set()
                 return
             end = clock()
-            if generation.truncated:
+            if generation.truncated and not allow_truncated:
                 errors.append(f"request {i} ({sheet_id}): answer truncated")
                 stop.set()
                 return
@@ -185,6 +188,18 @@ def first_timed_answers(records: Sequence[Request], sheet_ids: Sequence[str]) ->
     if missing:
         raise ServeBenchError(f"{len(missing)} sheets have no timed answer, e.g. {missing[0]}")
     return answers
+
+
+def truncated_first_answers(records: Sequence[Request]) -> list[str]:
+    """Sheets whose scored (first timed) answer was cut off at the token limit."""
+    seen: set[str] = set()
+    cut: list[str] = []
+    for r in records:
+        if r.phase == "timed" and r.sheet_id not in seen:
+            seen.add(r.sheet_id)
+            if r.generation.truncated:
+                cut.append(r.sheet_id)
+    return sorted(cut)
 
 
 # --- GPU memory -----------------------------------------------------------------
@@ -416,6 +431,7 @@ class BenchConfig:
     timed: int | None = None
     allow_test: bool = False
     trace: TraceWindow | None = None
+    allow_truncated: bool = False  # spec P1.3, failure behaviour (owner, 2026-12-05)
 
 
 @dataclass
@@ -530,6 +546,7 @@ def run_bench(
             timed=timed,
             progress=progress,
             on_timed_done=config.trace,
+            allow_truncated=config.allow_truncated,
         )
     finally:
         sampler.stop()
@@ -546,6 +563,8 @@ def run_bench(
     )
     summary["other_gpu_processes"] = sorted(sampler.others)
     answers = first_timed_answers(records, sheet_ids)
+    summary["truncated_sheets"] = truncated_first_answers(records)
+    summary["truncated_scored_answers"] = len(summary["truncated_sheets"])
 
     (out / "raw").mkdir(parents=True)
     (out / "predictions").mkdir()

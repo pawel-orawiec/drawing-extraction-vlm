@@ -44,7 +44,12 @@
      "n_sheets": 480
     }
    },
-   "documents_per_second": null
+   "documents_per_second": null,
+   "truncated": {
+    "n": 0,
+    "by_source": {},
+    "sheets": []
+   }
   },
   "raw-2b": {
    "dir": "artifacts/p1.1/test/qwen3.5-2b/2560",
@@ -90,7 +95,57 @@
      "n_sheets": 480
     }
    },
-   "documents_per_second": null
+   "documents_per_second": null,
+   "truncated": {
+    "n": 41,
+    "by_source": {
+     "human": 32,
+     "synthetic": 9
+    },
+    "sheets": [
+     "asme_b_h1-0300024-d1",
+     "asme_b_h1-0300035-d3",
+     "human-zenodo24167336-p001",
+     "human-zenodo24167336-p003",
+     "human-zenodo24167336-p015",
+     "human-zenodo24167336-p020",
+     "human-zenodo24167336-p021",
+     "human-zenodo24167336-p023",
+     "human-zenodo24167336-p025",
+     "human-zenodo24167336-p031",
+     "human-zenodo24167336-p035",
+     "human-zenodo24167336-p038",
+     "human-zenodo24167336-p040",
+     "human-zenodo24167336-p045",
+     "human-zenodo24167336-p046",
+     "human-zenodo24167336-p049",
+     "human-zenodo24167336-p054",
+     "human-zenodo24167336-p055",
+     "human-zenodo24167336-p056",
+     "human-zenodo24167336-p061",
+     "human-zenodo24167336-p067",
+     "human-zenodo24167336-p068",
+     "human-zenodo24167336-p069",
+     "human-zenodo24167336-p074",
+     "human-zenodo24167336-p078",
+     "human-zenodo24167336-p079",
+     "human-zenodo24167336-p081",
+     "human-zenodo24167336-p082",
+     "human-zenodo24167336-p084",
+     "human-zenodo24167336-p087",
+     "human-zenodo24167336-p090",
+     "human-zenodo24167336-p092",
+     "human-zenodo24167336-p098",
+     "human-zenodo24167336-p100",
+     "iso_a3_h1-0300059",
+     "iso_a3_v1-0300012",
+     "iso_a3_v1-0300064",
+     "iso_a3_v1-0300075",
+     "iso_a3_v1-0300091",
+     "iso_a3_v1-0300092-d3",
+     "iso_a3_v1-0300093-d1"
+    ]
+   }
   },
   "student-2b": {
    "dir": "artifacts/p1.2/test/qwen3.5-2b-r1-merged/2560",
@@ -136,7 +191,17 @@
      "n_sheets": 480
     }
    },
-   "documents_per_second": null
+   "documents_per_second": null,
+   "truncated": {
+    "n": 2,
+    "by_source": {
+     "human": 2
+    },
+    "sheets": [
+     "human-zenodo24167336-p023",
+     "human-zenodo24167336-p056"
+    ]
+   }
   },
   "e0-c32": null,
   "e2-c32": null,

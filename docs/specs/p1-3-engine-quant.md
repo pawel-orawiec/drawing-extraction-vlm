@@ -187,7 +187,13 @@ timing is not tuning.
 - Out-of-memory at a concurrency: recorded as "does not fit", no CPU
   offload.
 - A request error or truncation during timing aborts the run. An existing
-  result file is never overwritten.
+  result file is never overwritten. Exception (owner, 2026-12-05): the
+  `test` accuracy runs pass `--allow-truncated`. A cut-off answer is then
+  kept and parsed like any other, as `drawing-predict` does. One that does
+  not parse is scored as invalid. The run records how many timed requests
+  and how many scored answers were cut off, and which sheets
+  (`summary.truncated`, `truncated_scored_answers`, `truncated_sheets`).
+  Without the flag the rule is unchanged.
 - Non-determinism: 10 sheets at C = 1 run twice per engine. Different text
   is investigated before any result is reported.
 
@@ -485,3 +491,16 @@ multi-GPU, the 0.8B and 9B. The unit-economics calculator (`P1.4`).
   scored as invalid (as in `drawing-predict`) and counted under
   "truncations", instead of aborting. Decoding and `max_tokens` stay
   frozen.
+- 2026-12-05 decision (owner, in session): the truncation question of
+  2026-12-04 is answered. A cut-off answer is scored as a wrong answer
+  instead of stopping the run, and the number of cut-off answers is
+  recorded so its size can be judged ("Failure behaviour", exception).
+  Decoding and the 4096-token limit stay frozen; `dev` results are
+  unchanged (no `dev` run had a cut-off answer). The P1.3 and P2.2b `test`
+  runs use `--allow-truncated`.
+- 2026-12-05 deviation: an automatic system update at 06:54 installed
+  NVIDIA driver 580.196.07 while 580.178.04 was loaded; every CUDA call
+  fails until the machine restarts (owner). The night's `test` runs ended
+  at 04:21 on 580.178.04. The remaining `test` runs (E0, E2, INT8) all run
+  after the restart, on one driver, so the P1.3 and P2.2b comparisons
+  stay like-for-like; each artifact records its driver.

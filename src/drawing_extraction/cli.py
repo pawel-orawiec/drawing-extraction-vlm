@@ -752,6 +752,11 @@ def serve_bench_main(argv: list[str] | None = None) -> int:
     parser.add_argument("--url", default="http://127.0.0.1:8013", help="vllm server")
     parser.add_argument("--server-info", type=Path, help="vllm: server.json from p1_3_serve.sh")
     parser.add_argument("--allow-test", action="store_true")
+    parser.add_argument(
+        "--allow-truncated",
+        action="store_true",
+        help="keep and score cut-off answers instead of aborting (spec P1.3, test accuracy runs)",
+    )
     parser.add_argument("--trace-after", type=int, help="P2.1: start the trace after N timed")
     parser.add_argument("--trace-requests", type=int, help="P2.1: stop it after M more")
     parser.add_argument("--trace-start", help="P2.1: command run at the window start")
@@ -795,6 +800,7 @@ def serve_bench_main(argv: list[str] | None = None) -> int:
         warmup=args.warmup,
         timed=args.timed,
         allow_test=args.allow_test,
+        allow_truncated=args.allow_truncated,
         trace=None
         if args.trace_after is None
         else TraceWindow(

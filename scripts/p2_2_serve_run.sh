@@ -42,6 +42,6 @@ json.dump(s, open(sys.argv[2], "w"), indent=1)
 PY
 grep -q "DX vision attention: mode=$mode" "$out/server.log" || { echo "plugin not active in server.log"; exit 1; }
 [ "$rc" = 0 ] || exit "$rc"
-uv run drawing-eval --benchmark "$bench" --predictions "$out/predictions" --split "$split" \
+uv run drawing-eval --benchmark "$bench" --predictions "$out/predictions" --split "$split" --per-sheet "$out/per_sheet.jsonl" \
   --output "$out/metrics.json" > /dev/null
 grep "DX vision attention" "$out/server.log" | head -3

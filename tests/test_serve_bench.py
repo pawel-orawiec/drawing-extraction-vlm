@@ -28,6 +28,7 @@ from drawing_extraction.engine.serve_bench import (
     process_tree,
     run_bench,
     summarize_run,
+    truncated_first_answers,
 )
 from drawing_extraction.evaluate import load_benchmark
 
@@ -94,6 +95,17 @@ def test_closed_loop_aborts_on_error_or_truncation() -> None:
         closed_loop(SlowSend(truncate_at=3), ITEMS, concurrency=2, warmup=2, timed=20)
     with pytest.raises(ServeBenchError, match="concurrency"):
         closed_loop(SlowSend(), ITEMS, concurrency=0, warmup=2, timed=20)
+
+
+def test_closed_loop_keeps_truncated_answers_when_allowed() -> None:
+    # one client, so call 3 is request 2: the first timed answer of sheet s2
+    records = closed_loop(
+        SlowSend(truncate_at=3), ITEMS, concurrency=1, warmup=2, timed=20, allow_truncated=True
+    )
+    assert sum(r.phase == "timed" for r in records) == 20
+    assert [r.index for r in records if r.generation.truncated] == [2]
+    assert truncated_first_answers(records) == ["s2"]
+    assert summarize_run(records)["truncated"] == 1
 
 
 def _req(i: int, phase: str, start: float, end: float, sid: str = "a", tokens: int = 10) -> Request:
@@ -249,6 +261,7 @@ def test_run_bench_writes_timing_vram_and_predictions(bench: Path, tmp_path: Pat
     assert header["warmup_requests"] == 20 and header["timed_requests"] == 200
     assert s["timed_requests"] == 200 and s["peak_vram_mib"] == 4096
     assert s["unparseable_answers"] == 0 and header["git_commit"] == "x"
+    assert s["truncated_scored_answers"] == 0 and s["truncated_sheets"] == []
     sheets = [x.sheet_id for x in load_benchmark(bench, split="dev").sheets]
     assert sorted(p.stem for p in (out / "predictions").iterdir()) == sorted(sheets)
     rows = [json.loads(line) for line in (out / "requests.jsonl").read_text().splitlines()]

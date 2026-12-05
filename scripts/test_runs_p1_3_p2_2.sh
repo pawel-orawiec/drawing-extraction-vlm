@@ -27,19 +27,19 @@ gpu_idle() {
   say "GPU still busy"; return 1
 }
 score() {
-  uv run drawing-eval --benchmark "$bench" --predictions "$1/predictions" --split test \
+  uv run drawing-eval --benchmark "$bench" --predictions "$1/predictions" --split test --per-sheet "$1/per_sheet.jsonl" \
     --output "$1/metrics.json" > /dev/null
 }
 attempt() { # name dir
   local name="$1" dir="$2" rc=0
   case "$name" in
     e0) uv run drawing-serve-bench --engine torch --checkpoint "$bf16" --benchmark "$bench" \
-          --split test --allow-test --concurrency 32 --max-batch 19 --timed "$n" \
+          --split test --allow-test --allow-truncated --concurrency 32 --max-batch 19 --timed "$n" \
           --output "$dir" && score "$dir" ;;
     e2) local srv="$servers/test-e2-c32-$(date +%s)"
         scripts/p1_3_serve.sh "$w4" 32 "$srv" || return 1
         uv run drawing-serve-bench --engine vllm --checkpoint "$w4" --benchmark "$bench" \
-          --split test --allow-test --concurrency 32 --timed "$n" \
+          --split test --allow-test --allow-truncated --concurrency 32 --timed "$n" \
           --server-info "$srv/server.json" --output "$dir" || rc=$?
         cp "$srv/server.json" "$srv/server.log" "$dir/" 2>/dev/null || true
         local pid; pid=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['pid'])" "$srv/server.json")
@@ -48,7 +48,7 @@ attempt() { # name dir
         [ "$rc" = 0 ] && score "$dir" ;;
     int8-c1|int8-c32)
         DX_BENCH="$bench" DX_SPLIT=test scripts/p2_2_serve_run.sh int8 "${name#int8-c}" "$dir" \
-          --split test --allow-test --timed "$n" ;;
+          --split test --allow-test --allow-truncated --timed "$n" ;;
   esac
 }
 dir_of() {
