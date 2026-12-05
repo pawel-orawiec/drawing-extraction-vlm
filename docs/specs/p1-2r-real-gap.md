@@ -131,3 +131,9 @@ once on `test`.
   `test` score (P1.1, 0.511 on the real sheets, the best of all setups)
   makes it the reference for "what a larger raw model reads"; about 10 GPU
   minutes, `dev` only. Within the brief's "phase 1 order and look".
+- 2026-12-05 deviation: the first phase-1 pass scored only the teacher;
+  the five local models ran out of GPU memory at load, because ollama
+  kept the teacher loaded (19 GB) after its run. The script now unloads
+  it (`keep_alive` 0) before each local model; the five are rerun with
+  the same commands (no answer had been produced, so nothing is scored
+  twice).

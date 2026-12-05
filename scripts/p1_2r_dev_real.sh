@@ -30,6 +30,9 @@ for name in ${@:-teacher raw-2b student-2b raw-4b student-4b raw-9b}; do
   dir=$out/$name
   [ -f "$dir/metrics.json" ] && { say "skip $name (scored)"; continue; }
   read -ra a <<< "$(args_of "$name")"
+  # ollama keeps the teacher in GPU memory for minutes; free it before a local model.
+  [ "$name" != teacher ] && curl -s localhost:11434/api/generate \
+    -d '{"model":"qwen3.8:27b","keep_alive":0}' > /dev/null || true
   for try in 1 2; do
     resume=(); [ -f "$dir/run.json" ] && resume=(--resume)
     say "start $name try $try"
