@@ -39,6 +39,7 @@ build/benchmarks/p1.0-human-dev`; every hash checked).
 | `student-2b` | the same + `build/p1.2/r1-2B/adapter`, merged |
 | `raw-4b` | Qwen3.5-4B rev `851bf6e8…`, 2560 px |
 | `student-4b` | the same + `build/p1.2/r1/adapter`, merged |
+| `raw-9b` | Qwen3.5-9B rev `c2022362…`, 2560 px (added 2026-12-05) |
 
 Output: `artifacts/p1.2r/dev-real/<name>/`.
 
@@ -85,7 +86,7 @@ once on `test`.
 
 ## Acceptance
 
-- [ ] Phase 1: five setups scored on the 20 real `dev` sheets; diagnosis
+- [ ] Phase 1: six setups scored on the 20 real `dev` sheets; diagnosis
       written; decision log names what it shows.
 - [ ] Phase 2: second real `dev` source, licence approved by the owner,
       screened, labelled, frozen.
@@ -126,3 +127,7 @@ once on `test`.
   Hugging Face login are planned for Monday 2026-12-07 (HQ backlog
   `dx-p1.2r-mechatlas-access`). Phase 2 waits; phase 1 and candidate (a)
   go ahead meanwhile.
+- 2026-12-05 decision: the raw 9B joins phase 1 as a sixth setup. Its one
+  `test` score (P1.1, 0.511 on the real sheets, the best of all setups)
+  makes it the reference for "what a larger raw model reads"; about 10 GPU
+  minutes, `dev` only. Within the brief's "phase 1 order and look".

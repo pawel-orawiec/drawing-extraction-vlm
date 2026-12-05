@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Spec P1.2r phase 1: five frozen setups on the 20 real `dev` sheets only (a root
+# Spec P1.2r phase 1: six frozen setups on the 20 real `dev` sheets only (a root
 # built from the human lock alone). Each setup is skipped when scored, resumed when
-# interrupted. Usage: scripts/p1_2r_dev_real.sh [teacher|raw-2b|student-2b|raw-4b|student-4b ...]
+# interrupted. Usage: scripts/p1_2r_dev_real.sh [teacher|raw-2b|student-2b|raw-4b|student-4b|raw-9b ...]
 set -euo pipefail
 cd "$(dirname "$0")/.."
 bench=build/benchmarks/p1.0-human-dev
@@ -10,6 +10,7 @@ log=build/p1_2r-dev-real.log
 export UV_NO_SYNC=1
 R2=15852e8c16360a2fea060d615a32b45270f8a8fc
 R4=851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a
+R9=c202236235762e1c871ad0ccb60c8ee5ba337b9a
 U=(uv run --extra gpu --extra train)
 say() { echo "$(date -u +%FT%TZ) $*" | tee -a "$log"; }
 [ -f "$bench/manifest.jsonl" ] || uv run drawing-build-benchmark \
@@ -21,10 +22,11 @@ args_of() {
     student-2b) echo "--backend transformers --model Qwen/Qwen3.5-2B --revision $R2 --long-side 2560 --adapter build/p1.2/r1-2B/adapter --merge-adapter" ;;
     raw-4b) echo "--backend transformers --model Qwen/Qwen3.5-4B --revision $R4 --long-side 2560" ;;
     student-4b) echo "--backend transformers --model Qwen/Qwen3.5-4B --revision $R4 --long-side 2560 --adapter build/p1.2/r1/adapter --merge-adapter" ;;
+    raw-9b) echo "--backend transformers --model Qwen/Qwen3.5-9B --revision $R9 --long-side 2560" ;;
     *) echo "unknown setup $1" >&2; return 1 ;;
   esac
 }
-for name in ${@:-teacher raw-2b student-2b raw-4b student-4b}; do
+for name in ${@:-teacher raw-2b student-2b raw-4b student-4b raw-9b}; do
   dir=$out/$name
   [ -f "$dir/metrics.json" ] && { say "skip $name (scored)"; continue; }
   read -ra a <<< "$(args_of "$name")"
