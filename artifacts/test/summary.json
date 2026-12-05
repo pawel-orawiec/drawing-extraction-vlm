@@ -203,8 +203,114 @@
     ]
    }
   },
-  "raw-4b": null,
-  "student-4b": null,
+  "raw-4b": {
+   "dir": "artifacts/p1.1/test/qwen3.5-4b/2560",
+   "benchmark_version": "p1.0-synthetic-v1+p1.0-human-v1",
+   "evaluator_version": "1.2.0",
+   "git_commit": "b5406e98d951ad93d20e0be6be50d7348149c875",
+   "platform": "rtx3090_server",
+   "overall": {
+    "critical.f1": 0.6584627799072019,
+    "schema_validity_rate": 0.7722222222222223,
+    "absent_field_fpr": 0.058823529411764705,
+    "tolerance_fit.f1": 0.6187961985216474,
+    "critical.f1_ci95": {
+     "low": 0.6251784864131584,
+     "high": 0.6896523468041262,
+     "defined_resamples": 1000
+    },
+    "n_sheets": 540
+   },
+   "by_source": {
+    "human": {
+     "critical.f1": 0.40358744394618834,
+     "schema_validity_rate": 0.85,
+     "absent_field_fpr": 0.17195767195767195,
+     "tolerance_fit.f1": 0.2777777777777778,
+     "critical.f1_ci95": {
+      "low": 0.31335604087357244,
+      "high": 0.5026995444642504,
+      "defined_resamples": 1000
+     },
+     "n_sheets": 60
+    },
+    "synthetic": {
+     "critical.f1": 0.670468948035488,
+     "schema_validity_rate": 0.7625,
+     "absent_field_fpr": 0.01673228346456693,
+     "tolerance_fit.f1": 0.6276634163958108,
+     "critical.f1_ci95": {
+      "low": 0.6365799991555569,
+      "high": 0.702328666350261,
+      "defined_resamples": 1000
+     },
+     "n_sheets": 480
+    }
+   },
+   "documents_per_second": null,
+   "truncated": {
+    "n": 0,
+    "by_source": {},
+    "sheets": []
+   }
+  },
+  "student-4b": {
+   "dir": "artifacts/p1.2/test/qwen3.5-4b-r1-merged/2560",
+   "benchmark_version": "p1.0-synthetic-v1+p1.0-human-v1",
+   "evaluator_version": "1.2.0",
+   "git_commit": "2a54099a18acce706546e21d3ae86ec72719740a",
+   "platform": "rtx3090_server",
+   "overall": {
+    "critical.f1": 0.9133574007220217,
+    "schema_validity_rate": 0.9518518518518518,
+    "absent_field_fpr": 0.025107604017216643,
+    "tolerance_fit.f1": 0.8738170347003155,
+    "critical.f1_ci95": {
+     "low": 0.8906064654207699,
+     "high": 0.9366747188874452,
+     "defined_resamples": 1000
+    },
+    "n_sheets": 540
+   },
+   "by_source": {
+    "human": {
+     "critical.f1": 0.34972677595628415,
+     "schema_validity_rate": 0.6,
+     "absent_field_fpr": 0.09259259259259259,
+     "tolerance_fit.f1": 0.11320754716981132,
+     "critical.f1_ci95": {
+      "low": 0.22469552918991123,
+      "high": 0.47502976190476187,
+      "defined_resamples": 1000
+     },
+     "n_sheets": 60
+    },
+    "synthetic": {
+     "critical.f1": 0.9326115363076348,
+     "schema_validity_rate": 0.9958333333333333,
+     "absent_field_fpr": 0.0,
+     "tolerance_fit.f1": 0.8867500802053256,
+     "critical.f1_ci95": {
+      "low": 0.9109176760047398,
+      "high": 0.9514487999351628,
+      "defined_resamples": 1000
+     },
+     "n_sheets": 480
+    }
+   },
+   "documents_per_second": null,
+   "truncated": {
+    "n": 3,
+    "by_source": {
+     "human": 3
+    },
+    "sheets": [
+     "human-zenodo24167336-p021",
+     "human-zenodo24167336-p023",
+     "human-zenodo24167336-p025"
+    ]
+   }
+  },
   "e0-c32": {
    "dir": "artifacts/p1.3/test/e0-torch-bf16/2b/c32",
    "benchmark_version": "p1.0-synthetic-v1+p1.0-human-v1",
@@ -445,9 +551,9 @@
    "pass": true
   },
   "4B": {
-   "student_4b_over_raw_4b_pp": null,
-   "student_2b_over_raw_4b_pp": null,
-   "student_2b_minus_student_4b_pp": null
+   "student_4b_over_raw_4b_pp": 25.489462081481975,
+   "student_2b_over_raw_4b_pp": 23.39058306039572,
+   "student_2b_minus_student_4b_pp": -2.098879021086253
   },
   "P1.3_accuracy": {
    "decided": true,

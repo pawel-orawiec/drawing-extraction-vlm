@@ -1,0 +1,190 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "PL-79407",
+    "title": "Mounting plate",
+    "revision": "C",
+    "material": "X5CrNi18-10",
+    "scale": "1:1",
+    "units": "mm",
+    "general_tolerance": null,
+    "sheet": "1/1",
+    "date": "2026-08-18"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "105",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "+0,05",
+        "lower": "-0,02"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "81",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "+0,05",
+        "lower": "-0,02"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "52,5",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "87,5",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "60",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0,3"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "151",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0,05"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "175",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0,02"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "25",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "chamfer",
+      "nominal": "2",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": "45"
+    },
+    {
+      "kind": "diameter",
+      "nominal": "4,5",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "25",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "10",
+      "count": 2,
+      "tolerance": null,
+      "thread_designation": "M10x1.5",
+      "angle": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "perpendicularity",
+      "tolerance": "0,05",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": [
+        "A"
+      ]
+    },
+    {
+      "characteristic": "surface_roughness",
+      "tolerance": "6,3",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": []
+    },
+    {
+      "characteristic": "surface_roughness",
+      "tolerance": "25",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": []
+    }
+  ],
+  "datums": [
+    "A"
+  ],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "0,4",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "6,3",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "25",
+      "count": 1
+    }
+  ],
+  "bom": [
+    {
+      "item": "2",
+      "part_number": null,
+      "description": "Socket head cap screw",
+      "quantity": 2,
+      "material": null
+    },
+    {
+      "item": "1",
+      "part_number": "PL-79407",
+      "description": "Mounting plate",
+      "quantity": 1,
+      "material": "X5CrNi18-10"
+    }
+  ]
+}

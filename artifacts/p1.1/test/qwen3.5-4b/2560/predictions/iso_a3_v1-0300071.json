@@ -1,0 +1,210 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "MP-68459-05",
+    "title": "Base plate",
+    "revision": "01",
+    "material": "EN AW-6082-T6",
+    "scale": "1:1",
+    "units": "mm",
+    "general_tolerance": "ISO 2768-c",
+    "sheet": "1/1",
+    "date": "2024-11-08"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "140",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "124",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "70.2",
+      "count": 1,
+      "tolerance": {
+        "type": "limits",
+        "max": "70.2",
+        "min": "69.8"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "100",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "184",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "200",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "radius",
+      "nominal": "2",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "4.5",
+      "count": 4,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.1"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "20",
+      "count": 1,
+      "tolerance": {
+        "type": "fit",
+        "designation": "K7"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "20",
+      "count": 1,
+      "tolerance": {
+        "type": "limits",
+        "max": "0.02",
+        "min": "0"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "20",
+      "count": 1,
+      "tolerance": {
+        "type": "limits",
+        "max": "0.01",
+        "min": "0"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "20",
+      "count": 1,
+      "tolerance": {
+        "type": "limits",
+        "max": "0.05",
+        "min": "0"
+      },
+      "thread_designation": null,
+      "angle": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "flatness",
+      "tolerance": "0.05",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": [
+        "A"
+      ]
+    },
+    {
+      "characteristic": "flatness",
+      "tolerance": "0.01",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": [
+        "A"
+      ]
+    },
+    {
+      "characteristic": "perpendicularity",
+      "tolerance": "0.02",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A"
+      ]
+    },
+    {
+      "characteristic": "position",
+      "tolerance": "0.1",
+      "diameter_zone": true,
+      "material_condition": "M",
+      "datums": [
+        "A",
+        "B",
+        "C"
+      ]
+    }
+  ],
+  "datums": [
+    "A",
+    "B",
+    "C"
+  ],
+  "surface_finish": [],
+  "bom": [
+    {
+      "item": "4",
+      "part_number": "ISO 7089 8",
+      "description": "Plain washer",
+      "quantity": 8,
+      "material": null
+    },
+    {
+      "item": "3",
+      "part_number": "ISO 4762 M8x25",
+      "description": "Socket head cap screw",
+      "quantity": 6,
+      "material": "10.9"
+    },
+    {
+      "item": "2",
+      "part_number": "DIN 472 32x1.2",
+      "description": "Retaining ring",
+      "quantity": 4,
+      "material": null
+    },
+    {
+      "item": "1",
+      "part_number": "MP-68459-05",
+      "description": "Base plate",
+      "quantity": 1,
+      "material": "EN AW-6082-T6"
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "BP-25948",
+    "title": "Guide rail end plate",
+    "revision": "02",
+    "material": null,
+    "scale": "2:1",
+    "units": "mm",
+    "general_tolerance": "ISO 2768-mK",
+    "sheet": "1/1",
+    "date": "2024-12-21"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "110",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.05"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "60",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "15",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "0",
+        "lower": "-0.1"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "chamfer",
+      "nominal": "2",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": "45"
+    },
+    {
+      "kind": "diameter",
+      "nominal": "5.5",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "80",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "20",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "12",
+      "count": 1,
+      "tolerance": {
+        "type": "limits",
+        "max": "12.030",
+        "min": "12.000"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "55",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.1"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "30",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.05"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "chamfer",
+      "nominal": "2",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": "45"
+    },
+    {
+      "kind": "thread",
+      "nominal": "5",
+      "count": 2,
+      "tolerance": null,
+      "thread_designation": "M5x0.8",
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "70",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "flatness",
+      "tolerance": "0.1",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": []
+    },
+    {
+      "characteristic": "parallelism",
+      "tolerance": "0.1",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": [
+        "A"
+      ]
+    },
+    {
+      "characteristic": "perpendicularity",
+      "tolerance": "0.02",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A"
+      ]
+    }
+  ],
+  "datums": [
+    "A"
+  ],
+  "surface_finish": [],
+  "bom": []
+}

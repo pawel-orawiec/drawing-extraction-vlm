@@ -1,0 +1,163 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "DWG-13892",
+    "title": "SENSOR BRACKET",
+    "revision": "A",
+    "material": "ACETAL",
+    "scale": "2:1",
+    "units": "in",
+    "general_tolerance": "X.XX +/-0.01 X.XXX +/-0.003",
+    "sheet": "1 OF 1",
+    "date": "2025-08-20"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "4",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "2.5",
+      "count": 1,
+      "tolerance": {
+        "type": "limits",
+        "max": "2.502",
+        "min": "2.498"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "0.5",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "0.281",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "3.25",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "1.75",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "0.625",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.01"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "2",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "0.005",
+        "lower": "0.002"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "1.25",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "chamfer",
+      "nominal": "0.06",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": "45"
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "flatness",
+      "tolerance": "0.003",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": []
+    },
+    {
+      "characteristic": "parallelism",
+      "tolerance": "0.010",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": [
+        "A"
+      ]
+    },
+    {
+      "characteristic": "perpendicularity",
+      "tolerance": "0.002",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A"
+      ]
+    },
+    {
+      "characteristic": "position",
+      "tolerance": "0.010",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A",
+        "B",
+        "C"
+      ]
+    }
+  ],
+  "datums": [
+    "A",
+    "B",
+    "C"
+  ],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "125",
+      "count": 1
+    },
+    {
+      "parameter": "Ra",
+      "value": "250",
+      "count": 1
+    }
+  ],
+  "bom": []
+}

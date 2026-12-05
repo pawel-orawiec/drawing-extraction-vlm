@@ -1,0 +1,404 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "1",
+    "title": "Upright",
+    "revision": null,
+    "material": null,
+    "scale": "1:2",
+    "units": "mm",
+    "general_tolerance": null,
+    "sheet": "1/1",
+    "date": null
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "64.00",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "60.70",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "2.70",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "4.15",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "115.00",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "130.00",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "134.00",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "angular",
+      "nominal": "32.38",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": "32.38"
+    },
+    {
+      "kind": "angular",
+      "nominal": "9.6",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": "9.6"
+    },
+    {
+      "kind": "angular",
+      "nominal": "2.65",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": "2.65"
+    },
+    {
+      "kind": "angular",
+      "nominal": "25.89",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": "25.89"
+    },
+    {
+      "kind": "angular",
+      "nominal": "20.11",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": "20.11"
+    },
+    {
+      "kind": "angular",
+      "nominal": "19.66",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": "19.66"
+    },
+    {
+      "kind": "angular",
+      "nominal": "12.8",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": "12.8"
+    },
+    {
+      "kind": "angular",
+      "nominal": "13.21",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": "13.21"
+    },
+    {
+      "kind": "radius",
+      "nominal": "4.00",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "radius",
+      "nominal": "5.00",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "radius",
+      "nominal": "2.30",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "radius",
+      "nominal": "8.00",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "radius",
+      "nominal": "10.00",
+      "count": 2,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "8",
+      "count": 2,
+      "tolerance": null,
+      "thread_designation": "M8 x 1.5 x 12.57",
+      "angle": null
+    },
+    {
+      "kind": "radius",
+      "nominal": "10.00",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "radius",
+      "nominal": "30.00",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "radius",
+      "nominal": "10.00",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "51.85",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "12.37",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "136.00",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "115.50",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "134.00",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "47.65",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "48.35",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "25.00",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "+0.015",
+        "lower": "-0.000"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "10",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": "M10 x 1.5 x 17",
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "9.30",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "angular",
+      "nominal": "30",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": "30"
+    },
+    {
+      "kind": "radius",
+      "nominal": "12.50",
+      "count": 2,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "angular",
+      "nominal": "23",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": "23"
+    },
+    {
+      "kind": "angular",
+      "nominal": "20",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": "20"
+    },
+    {
+      "kind": "linear",
+      "nominal": "33.50",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "30.50",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "radius",
+      "nominal": "30.00",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "16.00",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "20.63",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "21.37",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "position",
+      "tolerance": "Ø25.00 G",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "G"
+      ]
+    },
+    {
+      "characteristic": "position",
+      "tolerance": "Ø16.00 H",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "H"
+      ]
+    }
+  ],
+  "datums": [
+    "G",
+    "H"
+  ],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "3.2",
+      "count": 1
+    }
+  ],
+  "bom": []
+}

@@ -1,0 +1,170 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "MFG-72878",
+    "title": "ADAPTER PLATE",
+    "revision": "D",
+    "material": "AL 7075-T6",
+    "scale": "1:1",
+    "units": "in",
+    "general_tolerance": "X.XX ±.02 X.XXX ±.010",
+    "sheet": "1 OF 1",
+    "date": "2023-08-13"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "2.500",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "1.750",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "1.250",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "4.000",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "+.000",
+        "lower": "-.005"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "7.250",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "8.000",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": ".005"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "1.000",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "+.001",
+        "lower": "-.000"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "chamfer",
+      "nominal": ".125",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": "45"
+    },
+    {
+      "kind": "diameter",
+      "nominal": ".281",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "chamfer",
+      "nominal": ".030",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": "45"
+    },
+    {
+      "kind": "linear",
+      "nominal": ".625",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "+.003",
+        "lower": "-.001"
+      },
+      "thread_designation": null,
+      "angle": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "position",
+      "tolerance": ".010",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A",
+        "B"
+      ]
+    }
+  ],
+  "datums": [
+    "A",
+    "B"
+  ],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "32",
+      "count": 1
+    },
+    {
+      "parameter": "Ra",
+      "value": "250",
+      "count": 1
+    }
+  ],
+  "bom": [
+    {
+      "item": "6",
+      "part_number": "6204-2RS",
+      "description": "BALL BEARING",
+      "quantity": 3,
+      "material": null
+    },
+    {
+      "item": "4",
+      "part_number": null,
+      "description": "RETAINING RING",
+      "quantity": 2,
+      "material": "SPRING STEEL"
+    },
+    {
+      "item": "1",
+      "part_number": "MFG-72878",
+      "description": "ADAPTER PLATE",
+      "quantity": 1,
+      "material": "AL 7075-T6"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "MP-68557",
+    "title": "Cover plate",
+    "revision": "C",
+    "material": "C45E",
+    "scale": "1:1",
+    "units": "mm",
+    "general_tolerance": "ISO 2768-fH",
+    "sheet": "1/1",
+    "date": "2023-08-17"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "80",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "190",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "radius",
+      "nominal": "8",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "12.2",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "12.2",
+        "lower": "11.8"
+      },
+      "thread_designation": null,
+      "angle": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "flatness",
+      "tolerance": "0.01",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": []
+    }
+  ],
+  "datums": [],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "1.6",
+      "count": 1
+    },
+    {
+      "parameter": "Ra",
+      "value": "6.3",
+      "count": 1
+    }
+  ],
+  "bom": [
+    {
+      "item": "3",
+      "part_number": null,
+      "description": "Socket head cap screw",
+      "quantity": 8,
+      "material": "8.8"
+    },
+    {
+      "item": "2",
+      "part_number": "ISO 4762 M8x25",
+      "description": "Socket head cap screw",
+      "quantity": 8,
+      "material": "10.9"
+    },
+    {
+      "item": "1",
+      "part_number": "MP-68557",
+      "description": "Cover plate",
+      "quantity": 1,
+      "material": "C45E"
+    }
+  ]
+}

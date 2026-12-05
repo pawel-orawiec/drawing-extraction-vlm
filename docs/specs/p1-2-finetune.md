@@ -378,3 +378,25 @@ quantization and engines (`P1.3`).
   --allow-test`); both with `fla-core` 0.6.0 installed, as the raw 2B and
   the student on `test` (raw 4B with and without it on `dev`: critical F1
   0.735 vs 0.738, 2026-11-22).
+- 2026-12-05 decision: fine-tuned 4B (run 1, merged) scored once on the
+  combined `test` root (540 sheets, 10:44–13:21, 537 parsed, 3 invalid,
+  all 3 cut off at 4096 tokens on real sheets; evaluator 1.2.0): critical
+  F1 0.913 [0.891, 0.937]; synthetic (480) 0.933 [0.911, 0.951], real
+  (60) 0.350 [0.225, 0.475]; schema valid 0.952 (real 0.600), absent-field
+  FPR 0.025. Artifacts `artifacts/p1.2/test/qwen3.5-4b-r1-merged/2560/`.
+  The 4B comparison promised on 2026-11-28 (no threshold), against the raw
+  4B (0.659, P1.1 decision log): fine-tuning gains +25.5 pp on the 4B; the
+  frozen 2B student is +23.4 pp over the raw 4B (dev: +25.6 pp) and 2.1 pp
+  below the fine-tuned 4B (intervals overlap). On the 60 real sheets the
+  order is reversed: raw 4B 0.404, fine-tuned 4B 0.350, frozen 2B 0.282
+  (teacher 0.484). The intervals overlap, so this does not show that
+  fine-tuning hurts on real drawings. It does show that it does not help
+  there. Schema validity on real sheets falls from 0.850 (raw 4B) to 0.600
+  (fine-tuned 4B).
+- 2026-12-05 deviation: the fine-tuned 4B `test` run records `git_dirty:
+  true`. `scripts/test_summary.py` had rewritten `artifacts/test/summary.*`
+  (generated, tracked) ten seconds before the run started. Code and locks
+  were those of `2a54099`; `git diff 2a54099 b5406e9` outside `artifacts/`
+  and `docs/` is empty. The run is kept and not repeated (scoring it twice
+  would need the owner). From now on the summary is regenerated only when
+  no `test` run is about to start.

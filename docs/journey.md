@@ -8,8 +8,8 @@ committed artifact; nothing here is a new claim. Status on 2026-11-29:
 the `P2.2b` 8-bit vision attention served and scored on `dev`, and the
 `P2.2a` image-preparation kernel measured on `dev`.
 Since 2026-12-05 the `test` split is open: the teacher, the raw 2B, the
-frozen student, P1.3's engines and P2.2b's 8-bit attention are scored on
-it (see "The first `test` scores").
+frozen student, the raw and fine-tuned 4B, P1.3's engines and P2.2b's
+8-bit attention are scored on it (see "The first `test` scores").
 
 The research question: **can a small open model, fine-tuned on one RTX 3090,
 read engineering drawings (dimensions, tolerances, fits, title block, parts
@@ -276,7 +276,9 @@ because of what it shows.
 | Setup | All 540 | Generated (480) | Real (60) |
 |---|---|---|---|
 | Teacher `qwen3.8:27b` | 0.904 | 0.919 | 0.484 |
+| Fine-tuned 4B (the comparison) | 0.913 | 0.933 | 0.350 |
 | Fine-tuned 2B (the frozen student) | 0.892 | 0.916 | 0.282 |
+| Raw 4B | 0.659 | 0.671 | 0.404 |
 | Raw 2B | 0.040 | 0.041 | 0.016 |
 
 Critical-field F1. The 95 % intervals are in
@@ -289,6 +291,16 @@ Critical-field F1. The 95 % intervals are in
   teacher's 0.48, and even the teacher is below 0.5. The likely reason:
   the generated training sheets taught the format and this project's
   templates, not real drafting habits. That is the next gap.
+- **Fine-tuning gains about 25 points on the 4B too** (0.659 to 0.913),
+  and the frozen 2B is 23 points above the raw 4B. The fine-tuned 4B is 2
+  points above the 2B, with overlapping intervals, at about 40 % more time
+  per sheet; the choice of the 2B (2026-11-28) holds.
+- **On real drawings fine-tuning does not help.** The raw 4B scores 0.40
+  on the 60 real sheets, the fine-tuned 4B 0.35 and the fine-tuned 2B
+  0.28. The intervals overlap, so this does not prove that fine-tuning
+  hurts, but the training on generated sheets clearly did not carry over.
+  The fine-tuned 4B also gives a valid answer on fewer real sheets (60 %
+  against 85 % raw).
 - **The raw 2B still fails the format**, as on `dev`: only 5 % of its
   answers are valid. That is why the gate's "+20 points" was easy for the
   2B. The harder half of the gate was the teacher.
@@ -338,8 +350,7 @@ Critical-field F1. The 95 % intervals are in
   (student 0.19–0.38). They say the student is weak on real drawings, not
   by exactly how much on drawings in general. The synthetic labels were
   checked on 30 random sheets (2026-11-30, no errors found).
-- **The raw 9B and 4B have no `test` score yet**, so the gain over the raw
-  4B (the comparison student) is not known on `test`.
+- **The raw 9B has no `test` score yet.** It waits for a later window.
 - **The P1.3 gate is missed on throughput and memory.** The targets stay
   as written (owner decision); only its accuracy part is met, on `dev`
   and on `test`.

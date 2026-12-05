@@ -37,19 +37,21 @@ frozen configuration, on the combined root.
 (ollama teacher, PyTorch BF16 students via `uv run --extra gpu`) and the
 timing tool `drawing-latency` are built; the `dev` sweep is done and its
 results are in the spec and `artifacts/p1.1/dev/`. On `test` (2026-12-05)
-the teacher and the raw 2B are scored; the raw 9B and 4B are not yet. `P1.2` (spec `docs/specs/p1-2-finetune.md`, accepted) fine-tunes the
+the teacher, the raw 2B and the raw 4B are scored; the raw 9B is not yet. `P1.2` (spec `docs/specs/p1-2-finetune.md`, accepted) fine-tunes the
 students; the frozen student is Qwen3.5-2B with its LoRA merged (decision
 log 2026-11-28), the 4B is the comparison. The gate is met on `test`
 (2026-12-05, `artifacts/test/summary.md`); on the 60 real sheets the
-student stays well below the teacher. `docs/journey.md` is the
+student stays well below the teacher. The fine-tuned 4B (merged) is scored
+on `test` too: +25.5 pp over the raw 4B, 2.1 pp above the 2B; on real
+sheets the raw 4B scores higher than either fine-tuned model. `docs/journey.md` is the
 plain-language story of the route; update it when a gate part ends.
 `P1.3` (spec `docs/specs/p1-3-engine-quant.md`, accepted; engine and
 quantization in `docs/adr/0003-engine-and-quantization.md`): PyTorch BF16
 vs vLLM BF16 vs vLLM W4A16 on the merged 2B (4B secondary); built and
 measured on `dev` (`artifacts/p1.3/`): accuracy passes, throughput and VRAM
-miss and are recorded as missed (owner, 2026-11-29); configuration frozen. The `test` runs
-aborted under the "truncation aborts the run" rule on real sheets and wait
-for an owner decision (decision log 2026-12-04).
+miss and are recorded as missed (owner, 2026-11-29); configuration frozen.
+On `test` (2026-12-05, cut-off answers scored as wrong and counted, owner
+decision) the accuracy criterion is met: E2 loses 0.33 % against E0.
 `P2.1` (spec `docs/specs/p2-1-nsys-audit.md`, accepted): Nsight Systems
 traces of E2 at C = 1 and 32 and E0 at C = 1 on `dev`, analysed
 (`artifacts/p2.1/`): all seven gate points met. C = 32 is GPU-bound
@@ -61,8 +63,9 @@ P2.2b INT8 vision-encoder attention served through a vLLM plugin. P2.2b is
 built and measured on `dev` (`artifacts/p2.2/`, kernel in
 `src/drawing_extraction/kernels/`, plugin entry point in
 `plugins/vllm-int8-vitattn/`): all four gate points met; it is opt-in
-(`DX_VIT_ATTN=int8`), not part of the frozen configuration; `test` waits
-for the same owner decision as P1.3. P2.2a (kernel `src/drawing_extraction/kernels/image_prep.py`,
+(`DX_VIT_ATTN=int8`), not part of the frozen configuration; on `test`
+(2026-12-05) its accuracy point is met too (0.13 % / 0.20 % loss at C = 1 /
+32). P2.2a (kernel `src/drawing_extraction/kernels/image_prep.py`,
 bench backend `--engine gpu`) is built and measured on `dev`
 (`artifacts/p2.2/prep/`): all three gate points met (bit-exact, 80.8 ms for
 8 sheets, 1.75× less GPU-side DRAM traffic in `ncu`); not served (owner,

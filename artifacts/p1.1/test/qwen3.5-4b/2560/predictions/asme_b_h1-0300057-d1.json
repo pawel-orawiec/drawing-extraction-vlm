@@ -1,0 +1,155 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "SK-41753-15",
+    "title": "MOTOR MOUNT PLATE",
+    "revision": "F",
+    "material": "BRASS C360",
+    "scale": "1:1",
+    "units": "in",
+    "general_tolerance": "X.XX ±.02 X.XXX ±.010",
+    "sheet": "1 OF 1",
+    "date": "2023-03-08"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "1.500",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": ".750",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "3.375",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "6.750",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": ".502",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": ".502",
+        "lower": ".500"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "radius",
+      "nominal": ".062",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": ".005",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": ".002",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "chamfer",
+      "nominal": ".060",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": "30"
+    },
+    {
+      "kind": "linear",
+      "nominal": "1.000",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "parallelism",
+      "tolerance": ".005",
+      "diameter_zone": false,
+      "material_condition": "A",
+      "datums": [
+        "A"
+      ]
+    },
+    {
+      "characteristic": "perpendicularity",
+      "tolerance": ".002",
+      "diameter_zone": true,
+      "material_condition": "A",
+      "datums": [
+        "A"
+      ]
+    },
+    {
+      "characteristic": "flatness",
+      "tolerance": ".060",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": [
+        null
+      ]
+    }
+  ],
+  "datums": [
+    "A"
+  ],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "63",
+      "count": 2
+    }
+  ],
+  "bom": [
+    {
+      "item": "4",
+      "part_number": "FW-0.25",
+      "description": "FLAT WASHER",
+      "quantity": 2,
+      "material": null
+    },
+    {
+      "item": "1",
+      "part_number": "SK-41753-15",
+      "description": "MOTOR MOUNT PLATE",
+      "quantity": 1,
+      "material": "BRASS C360"
+    }
+  ]
+}

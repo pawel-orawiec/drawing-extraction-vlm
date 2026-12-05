@@ -1,0 +1,149 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "DWG-25371-19",
+    "title": "MOTOR MOUNT PLATE",
+    "revision": "A",
+    "material": "SST 303",
+    "scale": "1:1",
+    "units": "in",
+    "general_tolerance": "X.XX +/-0.02 X.XXX +/-0.010",
+    "sheet": "1 OF 1",
+    "date": "2025-12-25"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "6.750",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "4.750",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "0.750",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "radius",
+      "nominal": "0.062",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "0.332",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "5.250",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "3.250",
+      "count": 1,
+      "tolerance": {
+        "type": "limits",
+        "max": "3.255",
+        "min": "3.245"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "1.000",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "3.375",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "2.375",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.002"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "chamfer",
+      "nominal": "0.020",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": "45"
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "perpendicularity",
+      "tolerance": "0.001",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A"
+      ]
+    }
+  ],
+  "datums": [
+    "A"
+  ],
+  "surface_finish": [],
+  "bom": [
+    {
+      "item": "1",
+      "part_number": "DWG-25371-19",
+      "description": "MOTOR MOUNT PLATE",
+      "quantity": 1,
+      "material": "SST 303"
+    },
+    {
+      "item": "2",
+      "part_number": "DP-0.250X1.00",
+      "description": "DOWEL PIN",
+      "quantity": 2,
+      "material": "SST 416"
+    },
+    {
+      "item": "8",
+      "part_number": "6204-2RS",
+      "description": "BALL BEARING",
+      "quantity": 3,
+      "material": null
+    }
+  ]
+}

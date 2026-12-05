@@ -1,0 +1,87 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "PL-98252",
+    "title": "Spacer plate",
+    "revision": "B",
+    "material": "EN AW-6082-T6",
+    "scale": "2:1",
+    "units": "mm",
+    "general_tolerance": "ISO 2768-fH",
+    "sheet": "1/1",
+    "date": "2026-02-03"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "85",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "45",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "15",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "flatness",
+      "tolerance": "0.02",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": []
+    }
+  ],
+  "datums": [],
+  "surface_finish": [
+    {
+      "parameter": "Rz",
+      "value": "25",
+      "count": 1
+    }
+  ],
+  "bom": [
+    {
+      "item": "1",
+      "part_number": "PL-98252",
+      "description": "Spacer plate",
+      "quantity": 1,
+      "material": "EN AW-6082-T6"
+    },
+    {
+      "item": "2",
+      "part_number": null,
+      "description": "Socket head cap screw",
+      "quantity": 2,
+      "material": "8.8"
+    },
+    {
+      "item": "3",
+      "part_number": null,
+      "description": "Retaining ring",
+      "quantity": 4,
+      "material": "C75S"
+    },
+    {
+      "item": "4",
+      "part_number": null,
+      "description": "Socket head cap screw",
+      "quantity": 1,
+      "material": "10.9"
+    }
+  ]
+}

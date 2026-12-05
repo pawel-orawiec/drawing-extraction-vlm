@@ -323,3 +323,14 @@ model's own processor.
   FPR 0.012. Artifacts `artifacts/p1.1/test/qwen3.5-2b/2560/`. The raw 9B
   and 4B wait for `dx-p1.1-test-students`.
 
+- 2026-12-05 decision (window 2026-12-05): raw Qwen3.5-4B scored once on
+  the combined `test` root with its `dev` command plus `--split test
+  --allow-test` (540 sheets, 13:21–17:56, 540 parsed, 0 truncated;
+  `fla-core` 0.6.0 installed, as for the raw 2B; driver 580.196.07;
+  evaluator 1.2.0): critical F1 0.659 [0.625, 0.690]; synthetic (480)
+  0.671 [0.637, 0.702], real (60) 0.404 [0.313, 0.503]; schema valid
+  0.772 (real 0.850), absent-field FPR 0.059. Artifacts
+  `artifacts/p1.1/test/qwen3.5-4b/2560/`. On the real sheets it is the
+  second best setup after the teacher (0.484). The acceptance box stays
+  open: the raw 9B has no `test` score yet, and the students' latency
+  question is the owner's.
