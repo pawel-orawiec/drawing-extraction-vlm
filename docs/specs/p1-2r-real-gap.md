@@ -1,0 +1,103 @@
+# Spec P1.2r — the real-drawing gap
+
+**Status:** accepted 2026-12-05 (owner; plan "dx-real-gap", all four
+questions answered with the recommended option).
+
+## Problem
+
+On the combined `test` root (2026-12-05) the fine-tuned students match the
+teacher on the 480 generated sheets (2B 0.916, 4B 0.933, teacher 0.919
+critical F1) but not on the 60 real ones (2B 0.282, 4B 0.350, teacher 0.484),
+where the raw 4B scores 0.404. Schema validity on real sheets is 0.600 for
+the fine-tuned 4B against 0.850 for the raw 4B. Fine-tuning on generated
+sheets did not carry over to real drawings.
+
+The work was prompted by `test` results. To keep `test` clean:
+
+- Nothing in this spec reads `test` sheets, `test` predictions, `test`
+  per-sheet rows or `test` errors again. Only the published aggregate
+  numbers above are known.
+- Every choice is made on `dev`.
+- A new student is scored on `test` once, as a new frozen configuration,
+  next to the current one; the report states that the motivation came from
+  `test`.
+
+## Phase 1 — diagnosis on the real `dev` sheets
+
+**Input.** The 20 real `dev` sheets of `p1.0-human-v1`, built alone from
+the frozen lock (`drawing-build-benchmark --lock
+benchmarks/frozen/p1.0-human-v1.lock.json --split dev --output
+build/benchmarks/p1.0-human-dev`; every hash checked).
+
+**Setups**, each at its frozen configuration, run with `drawing-predict
+--split dev` on that root (`scripts/p1_2r_dev_real.sh`):
+
+| Name | Configuration |
+|---|---|
+| `teacher` | ollama `qwen3.8:27b` (digest `aaee06c3…`), 3307 px |
+| `raw-2b` | Qwen3.5-2B rev `15852e8c…`, 2560 px |
+| `student-2b` | the same + `build/p1.2/r1-2B/adapter`, merged |
+| `raw-4b` | Qwen3.5-4B rev `851bf6e8…`, 2560 px |
+| `student-4b` | the same + `build/p1.2/r1/adapter`, merged |
+
+Output: `artifacts/p1.2r/dev-real/<name>/`.
+
+**Analysis** (`scripts/p1_2r_diagnosis.py`, from the saved runs only) writes
+`artifacts/p1.2r/dev-real/diagnosis.{md,json}`:
+
+1. Per setup: critical F1 with its interval, schema validity, cut-off
+   answers, output tokens.
+2. Where the loss comes from: invalid answers (each scores as an empty
+   record) against wrong or missing items in valid answers. The critical F1
+   on the valid answers only is reported as a diagnostic, never as a score.
+3. Invalid answers grouped by the parser's or schema's error.
+4. Per field (dimensions, toleranced dimensions, GD&T, datums, surface
+   texture, parts list, title block): precision, recall, F1.
+5. Sheets with and without a text layer.
+6. Ten example misses or wrong items of the fine-tuned students, with
+   the label and the prediction side by side.
+
+With 20 sheets the intervals are wide (about ±0.15). Phase 1 looks for
+patterns, not a verdict.
+
+## Phases 2–4
+
+Written into this spec when they start (brief `dx-real-gap`): a second
+real source for `dev` only (licence shown to the owner before any
+download); two candidates trained on generated sheets only, (a) more varied
+generated drawings and (b) lighter fine-tuning; one frozen candidate scored
+once on `test`.
+
+## Constraints
+
+- Training data stays generated (spec P1.0f, "Terms"). No real drawing,
+  no real label, no GPT or Neon output in training.
+- No change to the schema, evaluator, answer keys, locks or gates.
+- Decoding, prompt (`extract-v3`) and the 4096-token limit unchanged.
+
+## Failure behaviour
+
+- A setup that crashes is resumed once with the same command; a second
+  failure is recorded and the analysis runs without it.
+- If the diagnosis shows no clear pattern, that is the result; phase 3
+  still runs, as approved, but the report says the candidates were not
+  chosen from a diagnosed cause.
+
+## Acceptance
+
+- [ ] Phase 1: five setups scored on the 20 real `dev` sheets; diagnosis
+      written; decision log names what it shows.
+- [ ] Phase 2: second real `dev` source, licence approved by the owner,
+      screened, labelled, frozen.
+- [ ] Phase 3: candidates (a) and (b) trained and scored on `dev`; one frozen.
+- [ ] Phase 4: the frozen candidate scored once on `test`.
+- [ ] `ruff`, `mypy --strict`, `pytest` pass.
+
+## Decision log
+
+- 2026-12-05 decision (owner): plan `dx-real-gap` approved with all four
+  recommended answers: diagnose now, search a second real source for
+  `dev`, try both candidates, score the chosen one once on `test`.
+- 2026-12-05 decision: phase 1 uses a root built from the human lock alone,
+  so `drawing-predict` runs only the 20 real `dev` sheets; the frozen
+  `dev` results on `p1.0-synthetic-v1` are unchanged.
