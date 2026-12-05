@@ -51,6 +51,10 @@ class DataConfig:
     first_seed: int = FIRST_TRAIN_SEED
     prompt: str = DEFAULT_PROMPT
     jobs: int = 1
+    # Spec P1.2r candidate (a): a train-only template mixed into `train` (not `val`),
+    # its seeds starting at `first_seed` like the main template's.
+    extra_template: str | None = None
+    extra_drawings: int = 0
 
 
 def target_text(record: dict[str, Any]) -> str:
@@ -64,19 +68,29 @@ def seed_ranges(config: DataConfig) -> dict[str, range]:
     return {"train": train, "val": val}
 
 
-def _jobs(config: DataConfig) -> Iterator[tuple[str, int, tuple[int, ...]]]:
-    """(part, seed, levels) per drawing; the level rule restarts in each part."""
+def extra_seeds(config: DataConfig) -> range:
+    return range(config.first_seed, config.first_seed + config.extra_drawings)
+
+
+def _jobs(config: DataConfig) -> Iterator[tuple[str, str, int, tuple[int, ...]]]:
+    """(part, template, seed, levels) per drawing; the level rule restarts in each part."""
     for part, seeds in seed_ranges(config).items():
         for i, seed in enumerate(seeds):
-            yield part, seed, (0, 1 + i % 3)
+            yield part, TEMPLATE, seed, (0, 1 + i % 3)
+    if config.extra_template is not None:
+        for i, seed in enumerate(extra_seeds(config)):
+            yield "train", config.extra_template, seed, (0, 1 + i % 3)
 
 
-def _make(part: str, seed: int, levels: tuple[int, ...], output: str) -> dict[str, Any]:
+def _make(
+    part: str, template: str, seed: int, levels: tuple[int, ...], output: str
+) -> dict[str, Any]:
+    base = {"part": part, "template": template, "seed": seed}
     try:
-        rows = _produce("train", TEMPLATE, seed, levels, output)
+        rows = _produce("train", template, seed, levels, output)
     except FreezeError as exc:  # a text-layer failure drops the drawing, recorded
-        return {"part": part, "seed": seed, "failed": str(exc), "rows": []}
-    return {"part": part, "seed": seed, "failed": None, "rows": rows}
+        return {**base, "failed": str(exc), "rows": []}
+    return {**base, "failed": None, "rows": rows}
 
 
 def contamination(lock: dict[str, Any], results: list[dict[str, Any]]) -> list[str]:
@@ -85,8 +99,9 @@ def contamination(lock: dict[str, Any], results: list[dict[str, Any]]) -> list[s
     frozen_hashes = {h for s in lock["sheets"] for h in s["sha256"].values()}
     problems = []
     for result in results:
-        if (TEMPLATE, result["seed"]) in frozen_seeds:
-            problems.append(f"seed {result['seed']} of {TEMPLATE} is in the frozen lock")
+        template = result.get("template", TEMPLATE)
+        if (template, result["seed"]) in frozen_seeds:
+            problems.append(f"seed {result['seed']} of {template} is in the frozen lock")
         for row in result["rows"]:
             for kind, digest in row["sha256"].items():
                 if digest in frozen_hashes:
@@ -97,6 +112,8 @@ def contamination(lock: dict[str, Any], results: list[dict[str, Any]]) -> list[s
 def build(config: DataConfig, provenance: dict[str, Any] | None = None) -> dict[str, Any]:
     if config.drawings < 1 or config.val_drawings < 1:
         raise DataError("need at least one train and one val drawing")
+    if (config.extra_template is None) != (config.extra_drawings == 0):
+        raise DataError("an extra template needs extra drawings, and the reverse")
     if (config.output / "dataset.json").exists():
         raise DataError(f"{config.output} already holds a dataset")
     lock = json.loads(config.lock.read_text())
@@ -147,7 +164,7 @@ def build(config: DataConfig, provenance: dict[str, Any] | None = None) -> dict[
         "target_format": TARGET_FORMAT,
         "sheets": counts,
         "failed_drawings": [
-            {"part": r["part"], "seed": r["seed"], "error": r["failed"]}
+            {"part": r["part"], "template": r["template"], "seed": r["seed"], "error": r["failed"]}
             for r in results
             if r["failed"]
         ],
@@ -157,6 +174,18 @@ def build(config: DataConfig, provenance: dict[str, Any] | None = None) -> dict[
             "seed_overlap": 0,
             "hash_overlap": 0,
         },
+        **(
+            {
+                "extra_template": {
+                    "template": config.extra_template,
+                    "part": "train",
+                    "seeds": [extra_seeds(config).start, extra_seeds(config).stop],
+                    "level_rule": "as above, counted within the extra template",
+                }
+            }
+            if config.extra_template is not None
+            else {}
+        ),
         **(provenance or {}),
     }
     (config.output / "dataset.json").write_text(

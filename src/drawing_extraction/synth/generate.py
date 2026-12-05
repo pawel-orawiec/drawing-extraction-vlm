@@ -28,12 +28,18 @@ from drawing_extraction.synth import GENERATOR_VERSION
 from drawing_extraction.synth.degrade import DegradationError, degrade
 from drawing_extraction.synth.fonts import font_hashes
 from drawing_extraction.synth.plate import density, hard_cases, plate_record, sample_plate, tier
-from drawing_extraction.synth.templates import asme_b_h1, iso_a3_h1, iso_a3_s1, iso_a3_v1
+from drawing_extraction.synth.templates import (
+    asme_b_h1,
+    iso_a3_h1,
+    iso_a3_s1,
+    iso_a3_t1,
+    iso_a3_v1,
+)
 
 REFERENCE_DPI = 200
 MAX_ATTEMPTS = 20
 TEMPLATES: dict[str, ModuleType] = {
-    t.TEMPLATE_ID: t for t in (iso_a3_v1, iso_a3_h1, asme_b_h1, iso_a3_s1)
+    t.TEMPLATE_ID: t for t in (iso_a3_v1, iso_a3_h1, asme_b_h1, iso_a3_s1, iso_a3_t1)
 }
 
 # Seed ranges per split, [low, high); high None = unbounded.
@@ -71,7 +77,8 @@ def check_seed(split: str, seed: int) -> None:
 
 def check_template(split: str, template_id: str) -> None:
     """Held-out templates produce `test` sheets only (spec P1.0b); selection
-    templates produce `dev` sheets only (spec P1.2a)."""
+    templates produce `dev` sheets only (spec P1.2a); train-only templates
+    produce `train` sheets only (spec P1.2r)."""
     template = TEMPLATES.get(template_id)
     if template is None:
         raise GenerationError(
@@ -79,6 +86,8 @@ def check_template(split: str, template_id: str) -> None:
         )
     if template.TEMPLATE_GROUP == "held_out" and split != "test":
         raise GenerationError(f"template {template_id} is held out: test split only, not {split}")
+    if template.TEMPLATE_GROUP == "train_only" and split != "train":
+        raise GenerationError(f"template {template_id} is train only, not {split}")
     if template.TEMPLATE_GROUP == "selection" and split != "dev":
         raise GenerationError(
             f"template {template_id} is a selection template: dev split only, not {split}"
@@ -128,6 +137,9 @@ def generate_sheet(template_id: str, seed: int, *, png: bool = True) -> Generate
     failures = []
     for attempt in range(MAX_ATTEMPTS):
         plate = sample_plate(rng_for(template_id, seed, attempt), template.VOCABULARY)
+        restyle = getattr(template, "restyle", None)
+        if restyle is not None:  # train-only conventions (spec P1.2r); own random stream
+            plate = restyle(plate, rng_for(f"{template_id}:restyle", seed, attempt))
         try:
             pdf, scale = template.render(plate)
         except template.LayoutError as exc:

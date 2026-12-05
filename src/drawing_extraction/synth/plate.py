@@ -107,6 +107,7 @@ class Plate:
     title_block: dict[str, str | None] = field(default_factory=dict)
     bom: list[dict[str, Any]] = field(default_factory=list)
     absent: list[str] = field(default_factory=list)
+    redacted: list[str] = field(default_factory=list)  # title-block cells blacked out
 
     def dimensions(self) -> list[Dim]:
         dims = [

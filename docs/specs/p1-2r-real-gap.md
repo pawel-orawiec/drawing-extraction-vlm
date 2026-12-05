@@ -180,3 +180,15 @@ once on `test`.
   500 seeds) and half `iso_a3_t1`, same hyperparameters (250 steps).
   Candidate (b): run 1's data and settings with a quarter of the steps
   (`--max-steps 63`). Both on the 2B; selection rule as in the brief.
+- 2026-12-06 result (candidate (a) code): template `iso_a3_t1` built
+  (`src/drawing_extraction/synth/templates/iso_a3_t1.py`), refused for
+  `dev` and `test`; its conventions are drawn from a separate random
+  stream after sampling, so values never change, only how they print.
+  `drawing-train-data --extra-template iso_a3_t1 --extra-drawings N` adds
+  it to `train` (not `val`). 40 sheets pass the text-layer gate. Existing
+  templates are unchanged: 12 sampled frozen sheets of `iso_a3_v1`,
+  `iso_a3_h1` and `asme_b_h1` regenerate with their locked record and PDF
+  hashes, so `GENERATOR_VERSION` stays 0.3.0. `pytest` 463 passed.
+- 2026-12-06 decision (candidate (b) run detail): `--eval-every 21`
+  instead of 50, so the 63-step run has three validation points to pick
+  its adapter from (run 1 had five).

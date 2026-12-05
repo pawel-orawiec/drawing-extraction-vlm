@@ -171,3 +171,28 @@ def test_answer_loss_equals_full_logits_loss() -> None:
     )
     got = answer_loss(model, {"input_ids": ids, "labels": labels})
     assert torch.allclose(got, expected)
+
+
+# ---------------------------------------------------------------- train-only template (P1.2r)
+
+
+def test_extra_template_goes_to_train_only(tmp_path: Path) -> None:
+    out = tmp_path / "mixed"
+    card = build(
+        DataConfig(
+            output=out,
+            lock=LOCK,
+            drawings=1,
+            val_drawings=1,
+            extra_template="iso_a3_t1",
+            extra_drawings=2,
+        )
+    )
+    train = _jsonl(out / "train.jsonl")
+    val = _jsonl(out / "val.jsonl")
+    assert sum(r["sheet_id"].startswith("iso_a3_t1-") for r in train) == 4
+    assert sum(r["sheet_id"].startswith("iso_a3_v1-") for r in train) == 2
+    assert all(r["sheet_id"].startswith("iso_a3_v1-") for r in val)
+    assert card["extra_template"]["seeds"] == [1_000_000, 1_000_002]
+    with pytest.raises(DataError, match="extra"):
+        build(DataConfig(output=tmp_path / "bad", lock=LOCK, drawings=1, extra_template="x"))

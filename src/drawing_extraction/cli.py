@@ -1019,6 +1019,10 @@ def train_data_main(argv: list[str] | None = None) -> int:
     parser.add_argument("--first-seed", type=int, default=FIRST_TRAIN_SEED)
     parser.add_argument("--prompt", default="extract-v3")
     parser.add_argument("--jobs", type=int, default=os.cpu_count() or 1)
+    parser.add_argument(
+        "--extra-template", help="train-only template mixed into train (spec P1.2r)"
+    )
+    parser.add_argument("--extra-drawings", type=int, default=0)
     args = parser.parse_args(argv)
     config = DataConfig(
         output=args.output,
@@ -1028,6 +1032,8 @@ def train_data_main(argv: list[str] | None = None) -> int:
         first_seed=args.first_seed,
         prompt=args.prompt,
         jobs=args.jobs,
+        extra_template=args.extra_template,
+        extra_drawings=args.extra_drawings,
     )
     provenance = {
         **_git_provenance(),
