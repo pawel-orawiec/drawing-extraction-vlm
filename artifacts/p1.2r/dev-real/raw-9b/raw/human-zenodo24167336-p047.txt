@@ -1,0 +1,123 @@
+```json
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "1",
+    "title": "Retainer Ring Engineering Drawing",
+    "revision": null,
+    "material": null,
+    "scale": "1:2",
+    "units": "mm",
+    "general_tolerance": "+/- 0.5",
+    "sheet": "1/1",
+    "date": null
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "2.09",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "140.84",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "120.12",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "radius",
+      "nominal": "0.50",
+      "count": 2,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "0.67",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "140.84",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "4.50",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "130.24",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "108.48",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "121.11",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "position",
+      "tolerance": "0.50",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": []
+    },
+    {
+      "characteristic": "position",
+      "tolerance": "0.50",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": []
+    }
+  ],
+  "datums": [],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "3.2",
+      "count": 1
+    }
+  ],
+  "bom": []
+}
+```

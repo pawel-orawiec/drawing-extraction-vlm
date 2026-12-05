@@ -1,0 +1,251 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "1",
+    "title": "Hub",
+    "revision": null,
+    "material": "Wrought Aluminium 7075 T6",
+    "scale": "1:2",
+    "units": "mm",
+    "general_tolerance": null,
+    "sheet": "A3",
+    "date": null
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "137.20",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "77.94",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "45",
+      "count": 1,
+      "tolerance": {
+        "type": "limits",
+        "max": "45",
+        "min": "45"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "24",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "45",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": false
+    },
+    {
+      "kind": "linear",
+      "nominal": "60.20",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "26",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "51",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": false
+    },
+    {
+      "kind": "linear",
+      "nominal": "15",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "43.84",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "radius",
+      "nominal": "12.5",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": false
+    },
+    {
+      "kind": "diameter",
+      "nominal": "53",
+      "count": 1,
+      "tolerance": {
+        "type": "limits",
+        "max": "53.69",
+        "min": "53"
+      },
+      "thread_designation": null,
+      "angle": false
+    },
+    {
+      "kind": "linear",
+      "nominal": "31",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "radius",
+      "nominal": "17",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": false
+    },
+    {
+      "kind": "linear",
+      "nominal": "19",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "50",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": false
+    },
+    {
+      "kind": "linear",
+      "nominal": "26",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "radius",
+      "nominal": "4.65",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": false
+    },
+    {
+      "kind": "thread",
+      "nominal": "12",
+      "count": 3,
+      "tolerance": {
+        "type": "fit",
+        "designation": "6H"
+      },
+      "thread_designation": "M12x1.5",
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "17",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "45",
+      "count": 1,
+      "tolerance": {
+        "type": "limits",
+        "max": "45",
+        "min": "45"
+      },
+      "thread_designation": null,
+      "angle": false
+    },
+    {
+      "kind": "radius",
+      "nominal": "8",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": false
+    },
+    {
+      "kind": "linear",
+      "nominal": "6",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "6",
+      "count": 4,
+      "tolerance": {
+        "type": "fit",
+        "designation": "6H"
+      },
+      "thread_designation": "M6x0.75",
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "7.5",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    }
+  ],
+  "gdt": [],
+  "datums": [
+    "A"
+  ],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "0.8",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": null,
+      "count": 0
+    }
+  ],
+  "bom": []
+}

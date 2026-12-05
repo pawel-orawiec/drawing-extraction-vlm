@@ -1,0 +1,45 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "1",
+    "title": "WHEEL FACE PLATE",
+    "revision": null,
+    "material": "MAGNESIUM T6",
+    "scale": "1:3.5",
+    "units": "mm",
+    "general_tolerance": null,
+    "sheet": "1/1",
+    "date": null
+  },
+  "dimensions": [
+    { "kind": "linear", "nominal": "6.00", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "8.00", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "23.00", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "radius", "nominal": "219.75", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "7.00", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "14.00", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "134.00", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "6.00", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "angular", "nominal": "60.00", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "angular", "nominal": "45.00", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "diameter", "nominal": "6.00", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "radius", "nominal": "2.50", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "diameter", "nominal": "290.00", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "diameter", "nominal": "288.00", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "diameter", "nominal": "264.00", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "radius", "nominal": "4.00", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "angular", "nominal": "80.00", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "radius", "nominal": "4.00", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "diameter", "nominal": "14.00", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "diameter", "nominal": "134.00", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "angular", "nominal": "90.00", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "1.00", "count": 1, "tolerance": null, "thread_designation": null, "angle": null },
+    { "kind": "linear", "nominal": "1.00", "count": 1, "tolerance": null, "thread_designation": null, "angle": null }
+  ],
+  "gdt": [],
+  "datums": ["A"],
+  "surface_finish": [
+    { "parameter": "Ra", "value": "3.2", "count": 1 }
+  ],
+  "bom": []
+}

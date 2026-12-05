@@ -1,0 +1,111 @@
+{
+  "harness_version": "0.1.0",
+  "benchmark": "build/benchmarks/p1.0-human-dev",
+  "benchmark_version": "p1.0-human-v1",
+  "benchmark_info": {
+    "benchmark_version": "p1.0-human-v1",
+    "split": "dev",
+    "schema_version": "drawing-extraction/v1",
+    "source": {
+      "doi": "10.5281/zenodo.24167336",
+      "record": "https://zenodo.org/records/24167336",
+      "version": "V1.0",
+      "published": "2026-11-12",
+      "file": "1- 100 2D orthographic drawings.pdf",
+      "url": "https://zenodo.org/records/24167336/files/1-%20100%202D%20orthographic%20drawings.pdf?download=1",
+      "bytes": 35513665,
+      "sha256": "aede14d63e4831b547f4e2180e231c766beec3796051d14100d83e648edc02d6",
+      "pages": 100,
+      "licence": "CC-BY-4.0"
+    },
+    "lock_sha256": "d27fac5bf019f3baab163fe34805b12f4917d5725eea150bcb79c86a381080b8",
+    "libraries": {
+      "reportlab": "5.1.0",
+      "pypdfium2": "5.15.2",
+      "pdfium": "159.0.8149.0@sourcebuild-toolchained",
+      "pillow": "13.0.0",
+      "libjpeg": "6.2",
+      "numpy": "2.5.5"
+    },
+    "git_commit": "9bdf7ea65959531690dbe8c0254fcf2f9728b79e",
+    "git_dirty": false,
+    "host": {
+      "machine": "x86_64",
+      "python": "3.12.3"
+    },
+    "command": [
+      "drawing-build-benchmark",
+      "--lock",
+      "benchmarks/frozen/p1.0-human-v1.lock.json",
+      "--split",
+      "dev",
+      "--output",
+      "build/benchmarks/p1.0-human-dev"
+    ]
+  },
+  "split": "dev",
+  "sheets_planned": 20,
+  "long_side_px": 2560,
+  "prompt": "extract-v3",
+  "prompt_sha256": "691731e737d743a0949d5dbb5ea935aa4832146191dce640f409ba365c7a124c",
+  "backend": {
+    "engine": "pytorch",
+    "engine_version": {
+      "torch": "2.10.0+cu128",
+      "cuda": "12.8",
+      "transformers": "5.5.0",
+      "flash-linear-attention": null,
+      "fla-core": "0.6.0",
+      "causal-conv1d": null
+    },
+    "model": "Qwen/Qwen3.5-2B",
+    "model_digest": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+    "adapter": null,
+    "adapter_merged": false,
+    "architecture": [
+      "Qwen3_5ForConditionalGeneration"
+    ],
+    "license_first_line": "apache-2.0",
+    "dtype": "bfloat16",
+    "attn_implementation": "sdpa",
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "processor_size": {
+      "longest_edge": 16777216,
+      "shortest_edge": 65536
+    },
+    "patch_size": 16,
+    "merge_size": 2,
+    "options": {
+      "do_sample": false,
+      "max_new_tokens": 4096
+    },
+    "precision": "bfloat16"
+  },
+  "git_commit": "490433583c6df766e5e5eb26b1591ecc5bcaaaa4",
+  "git_dirty": false,
+  "platform": "rtx3090_server",
+  "gpus": [
+    "NVIDIA GeForce RTX 3090, 580.196.07"
+  ],
+  "host": {
+    "machine": "x86_64",
+    "python": "3.12.3"
+  },
+  "command": [
+    "drawing-predict",
+    "--benchmark",
+    "build/benchmarks/p1.0-human-dev",
+    "--split",
+    "dev",
+    "--output",
+    "artifacts/p1.2r/dev-real/raw-2b",
+    "--backend",
+    "transformers",
+    "--model",
+    "Qwen/Qwen3.5-2B",
+    "--revision",
+    "15852e8c16360a2fea060d615a32b45270f8a8fc",
+    "--long-side",
+    "2560"
+  ]
+}

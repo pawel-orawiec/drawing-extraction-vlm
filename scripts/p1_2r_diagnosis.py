@@ -9,10 +9,12 @@ Usage: uv run python scripts/p1_2r_diagnosis.py [runs-dir]   (default artifacts/
 
 from __future__ import annotations
 
+import contextlib
 import json
 import re
 import sys
 from collections import Counter
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from typing import Any
 
@@ -49,6 +51,34 @@ def _error_kind(message: str) -> str:
     text = re.sub(r"'[^']*'", "'…'", text)
     text = re.sub(r"\d+(\.\d+)?", "N", text)
     return text[:90]
+
+
+def _nominal(d: dict[str, Any], strip: bool) -> tuple[Any, Any]:
+    n = d.get("nominal") or ""
+    if strip:
+        with contextlib.suppress(InvalidOperation):
+            n = str(Decimal(n).normalize())
+    return d.get("kind"), n
+
+
+def trailing_zero_probe(name: str) -> dict[str, Any]:
+    """Diagnostic only, never a score: dimension F1 (kind + nominal) on the valid
+    answers, as printed and with trailing zeros ignored ("96" vs "96.00")."""
+    out: dict[str, Any] = {}
+    rows = _jsonl(RUNS / name / "per_sheet.jsonl")
+    for strip in (False, True):
+        tp = fp = fn = 0
+        for r in rows:
+            if not r["counts"]["valid"]:
+                continue
+            pred = json.loads((RUNS / name / "predictions" / f"{r['sheet_id']}.json").read_text())
+            gt = json.loads((BENCH / "records" / f"{r['sheet_id']}.json").read_text())
+            a = Counter(_nominal(d, strip) for d in pred["dimensions"])
+            b = Counter(_nominal(d, strip) for d in gt["dimensions"])
+            t = sum((a & b).values())
+            tp, fp, fn = tp + t, fp + sum(a.values()) - t, fn + sum(b.values()) - t
+        out["ignoring_trailing_zeros" if strip else "as_printed"] = _f1(tp, fp, fn)
+    return out
 
 
 def setup_summary(name: str) -> dict[str, Any] | None:
@@ -104,6 +134,7 @@ def setup_summary(name: str) -> dict[str, Any] | None:
         "critical_on_valid_only": sums(valid, "critical"),
         "critical_on_all": sums(rows, "critical"),
         "fields": {f: sums(rows, f) for f in FIELDS},
+        "dimension_nominal_f1_valid": trailing_zero_probe(name),
         "title_block_exact_match": title,
         "by_text_layer": by_text_layer,
     }
@@ -178,6 +209,24 @@ def markdown(result: dict[str, Any]) -> str:
             f"| {r['n_sheets'] - r['invalid']} / {r['n_sheets']} | {r['truncated']} "
             f"| {fmt(r['critical_on_valid_only']['f1'])} | {r['output_tokens_median']} |"
         )
+    lines += [
+        "",
+        "## Trailing zeros (diagnostic, not a score)",
+        "",
+        "Dimension F1 by kind and nominal on each setup's valid answers, as printed "
+        "and with trailing zeros ignored (`96` = `96.00`). The evaluator keeps them "
+        "significant (spec P1.0, decision 3).",
+        "",
+        "| Setup | As printed | Trailing zeros ignored |",
+        "|---|---|---|",
+    ]
+    for name in SETUPS:
+        r = s.get(name)
+        if r:
+            z = r["dimension_nominal_f1_valid"]
+            lines.append(
+                f"| {name} | {fmt(z['as_printed'])} | {fmt(z['ignoring_trailing_zeros'])} |"
+            )
     lines += ["", "## Invalid answers by kind", ""]
     for name in SETUPS:
         r = s.get(name)

@@ -86,8 +86,9 @@ once on `test`.
 
 ## Acceptance
 
-- [ ] Phase 1: six setups scored on the 20 real `dev` sheets; diagnosis
-      written; decision log names what it shows.
+- [x] Phase 1: six setups scored on the 20 real `dev` sheets; diagnosis
+      written; decision log names what it shows. (2026-12-06,
+      `artifacts/p1.2r/dev-real/diagnosis.md`.)
 - [ ] Phase 2: second real `dev` source, licence approved by the owner,
       screened, labelled, frozen.
 - [ ] Phase 3: candidates (a) and (b) trained and scored on `dev`; one frozen.
@@ -137,3 +138,45 @@ once on `test`.
   it (`keep_alive` 0) before each local model; the five are rerun with
   the same commands (no answer had been produced, so nothing is scored
   twice).
+- 2026-12-06 result (phase 1, `artifacts/p1.2r/dev-real/diagnosis.md`;
+  20 real `dev` sheets, wide intervals): critical F1 teacher 0.590,
+  raw 4B 0.479, raw 9B 0.377, fine-tuned 4B 0.228, fine-tuned 2B 0.095,
+  raw 2B 0.000 (no valid answer). Valid answers: teacher 15, raw 4B 18,
+  raw 9B 14, fine-tuned 4B 12, fine-tuned 2B 11 of 20. Two causes stand
+  out, both habits taught by the generated training sheets:
+  1. **Trailing zeros dropped.** The students write `96` where the sheet
+     prints `96.00`; the evaluator keeps trailing zeros significant (spec
+     P1.0, decision 3). In the training data 86 % of dimension nominals
+     are integers and none has a trailing zero; real CAD sheets print two
+     decimals almost everywhere. Diagnostic on each setup's valid answers,
+     dimension F1 by kind and nominal: fine-tuned 4B 0.294 as printed,
+     0.799 with trailing zeros ignored; fine-tuned 2B 0.191 / 0.508; raw
+     4B 0.910 / 0.918; teacher 0.958 / 0.958. Most of the students'
+     dimension loss is this one habit, not misreading.
+  2. **Thread class as a fit.** 5 of the 8–9 invalid answers of each
+     student (and all 5 of the teacher's) put a thread class (`6H`) into
+     `tolerance` as a fit, which the schema rejects, so the whole sheet
+     scores as empty. The training sheets never print a thread class.
+  Also seen: GD&T is weak for every setup (F1 0.07–0.33); the general-
+  tolerance block is rarely copied exactly (0.05–0.21); the raw 9B is
+  below the raw 4B here, unlike on `test` (20 sheets, overlapping
+  intervals).
+- 2026-12-06 decision (phase 3 design, from the phase-1 causes; brief
+  autonomy "generator code within the approved candidates"): candidate (a)
+  is a train-only template `iso_a3_t1` (group `train_only`, refused for
+  `dev` and `test`): the `iso_a3_v1` sheet with content in the real
+  sheets' conventions, labelled as printed:
+  - each sheet prints its values with 0, 1, 2 or 3 decimals (2 most
+    often), trailing zeros kept, tolerance values too;
+  - thread callouts with a tolerance class in the designation
+    (`M8x1.25 6H`, `M5x0.8 - 6H`), as the owner's rule of 2026-11-30;
+  - fits on decimal nominals (`Ø6.60 H8`);
+  - general tolerance as an ISO 2768 reference or an inch-style decimal
+    table (`X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125`), labelled verbatim in
+    reading order;
+  - redacted (black) title-block cells, labelled `null`.
+  The lettering stays DejaVu Sans, so no held-out font reaches training.
+  Training: 1 000 drawings as in run 1, half `iso_a3_v1` (run 1's first
+  500 seeds) and half `iso_a3_t1`, same hyperparameters (250 steps).
+  Candidate (b): run 1's data and settings with a quarter of the steps
+  (`--max-steps 63`). Both on the 2B; selection rule as in the brief.

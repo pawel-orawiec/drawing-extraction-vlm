@@ -1,0 +1,938 @@
+{
+ "benchmark": "build/benchmarks/p1.0-human-dev",
+ "setups": {
+  "teacher": {
+   "n_sheets": 20,
+   "critical.f1": 0.5897435897435898,
+   "critical.f1_ci95": {
+    "low": 0.40739171374764593,
+    "high": 0.783797032326444,
+    "defined_resamples": 1000
+   },
+   "schema_validity_rate": 0.75,
+   "absent_field_fpr": 0.13008130081300814,
+   "truncated": 0,
+   "output_tokens_median": 1283,
+   "invalid": 5,
+   "invalid_kinds": {
+    "schema: /dimensions/#/tolerance: {'\u2026': '\u2026', '\u2026': '\u2026'} is not valid under any of the given schemas": 5
+   },
+   "critical_on_valid_only": {
+    "tp": 23,
+    "fp": 13,
+    "fn": 15,
+    "f1": 0.6216216216216216
+   },
+   "critical_on_all": {
+    "tp": 23,
+    "fp": 13,
+    "fn": 19,
+    "f1": 0.5897435897435898
+   },
+   "fields": {
+    "critical": {
+     "tp": 23,
+     "fp": 13,
+     "fn": 19,
+     "f1": 0.5897435897435898
+    },
+    "dimensions": {
+     "tp": 360,
+     "fp": 15,
+     "fn": 128,
+     "f1": 0.8342989571263036
+    },
+    "tolerance_fit": {
+     "tp": 13,
+     "fp": 0,
+     "fn": 4,
+     "f1": 0.8666666666666667
+    },
+    "gdt": {
+     "tp": 4,
+     "fp": 13,
+     "fn": 13,
+     "f1": 0.23529411764705882
+    },
+    "datums": {
+     "tp": 10,
+     "fp": 5,
+     "fn": 3,
+     "f1": 0.7142857142857143
+    },
+    "surface_finish": {
+     "tp": 4,
+     "fp": 11,
+     "fn": 4,
+     "f1": 0.34782608695652173
+    },
+    "bom": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "f1": null
+    }
+   },
+   "dimension_nominal_f1_valid": {
+    "as_printed": 0.958005249343832,
+    "ignoring_trailing_zeros": 0.958005249343832
+   },
+   "title_block_exact_match": {
+    "drawing_number": 0.6875,
+    "title": 0.75,
+    "revision": 1.0,
+    "material": 0.75,
+    "scale": 0.7222222222222222,
+    "units": 0.7368421052631579,
+    "general_tolerance": 0.10526315789473684,
+    "sheet": 0.7857142857142857,
+    "date": null
+   },
+   "by_text_layer": {
+    "False": {
+     "n_sheets": 2,
+     "critical.f1": 0.4,
+     "schema_validity_rate": 1.0
+    },
+    "True": {
+     "n_sheets": 18,
+     "critical.f1": 0.6792452830188679,
+     "schema_validity_rate": 0.7222222222222222
+    }
+   }
+  },
+  "raw-2b": {
+   "n_sheets": 20,
+   "critical.f1": 0.0,
+   "critical.f1_ci95": {
+    "low": 0.0,
+    "high": 0.0,
+    "defined_resamples": 1000
+   },
+   "schema_validity_rate": 0.0,
+   "absent_field_fpr": 0.0,
+   "truncated": 10,
+   "output_tokens_median": 4096,
+   "invalid": 20,
+   "invalid_kinds": {
+    "cut off at the token limit": 10,
+    "schema: /dimensions/#/nominal: '\u2026' does not match '\u2026'": 5,
+    "schema: /: '\u2026' is a required property": 4,
+    "schema: /dimensions/#/angle: '\u2026' is not valid under any of the given schemas": 1
+   },
+   "critical_on_valid_only": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "f1": null
+   },
+   "critical_on_all": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 42,
+    "f1": 0.0
+   },
+   "fields": {
+    "critical": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 42,
+     "f1": 0.0
+    },
+    "dimensions": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 488,
+     "f1": 0.0
+    },
+    "tolerance_fit": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 17,
+     "f1": 0.0
+    },
+    "gdt": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 17,
+     "f1": 0.0
+    },
+    "datums": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 13,
+     "f1": 0.0
+    },
+    "surface_finish": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 8,
+     "f1": 0.0
+    },
+    "bom": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "f1": null
+    }
+   },
+   "dimension_nominal_f1_valid": {
+    "as_printed": null,
+    "ignoring_trailing_zeros": null
+   },
+   "title_block_exact_match": {
+    "drawing_number": 0.0,
+    "title": 0.0,
+    "revision": 0.0,
+    "material": 0.0,
+    "scale": 0.0,
+    "units": 0.0,
+    "general_tolerance": 0.0,
+    "sheet": 0.0,
+    "date": null
+   },
+   "by_text_layer": {
+    "False": {
+     "n_sheets": 2,
+     "critical.f1": 0.0,
+     "schema_validity_rate": 0.0
+    },
+    "True": {
+     "n_sheets": 18,
+     "critical.f1": 0.0,
+     "schema_validity_rate": 0.0
+    }
+   }
+  },
+  "student-2b": {
+   "n_sheets": 20,
+   "critical.f1": 0.09523809523809523,
+   "critical.f1_ci95": {
+    "low": 0.0,
+    "high": 0.18752948113207543,
+    "defined_resamples": 1000
+   },
+   "schema_validity_rate": 0.55,
+   "absent_field_fpr": 0.13008130081300814,
+   "truncated": 2,
+   "output_tokens_median": 743,
+   "invalid": 9,
+   "invalid_kinds": {
+    "schema: /dimensions/#/tolerance: {'\u2026': '\u2026', '\u2026': '\u2026'} is not valid under any of the given schemas": 5,
+    "cut off at the token limit": 2,
+    "schema: /surface_finish/#/parameter: '\u2026' is not one of ['\u2026', '\u2026']": 1,
+    "schema: /dimensions/#/angle: False is not valid under any of the given schemas": 1
+   },
+   "critical_on_valid_only": {
+    "tp": 3,
+    "fp": 18,
+    "fn": 16,
+    "f1": 0.15
+   },
+   "critical_on_all": {
+    "tp": 3,
+    "fp": 18,
+    "fn": 39,
+    "f1": 0.09523809523809523
+   },
+   "fields": {
+    "critical": {
+     "tp": 3,
+     "fp": 18,
+     "fn": 39,
+     "f1": 0.09523809523809523
+    },
+    "dimensions": {
+     "tp": 38,
+     "fp": 160,
+     "fn": 450,
+     "f1": 0.11078717201166181
+    },
+    "tolerance_fit": {
+     "tp": 0,
+     "fp": 12,
+     "fn": 17,
+     "f1": 0.0
+    },
+    "gdt": {
+     "tp": 0,
+     "fp": 5,
+     "fn": 17,
+     "f1": 0.0
+    },
+    "datums": {
+     "tp": 4,
+     "fp": 4,
+     "fn": 9,
+     "f1": 0.38095238095238093
+    },
+    "surface_finish": {
+     "tp": 2,
+     "fp": 8,
+     "fn": 6,
+     "f1": 0.2222222222222222
+    },
+    "bom": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "f1": null
+    }
+   },
+   "dimension_nominal_f1_valid": {
+    "as_printed": 0.19114219114219114,
+    "ignoring_trailing_zeros": 0.5081585081585082
+   },
+   "title_block_exact_match": {
+    "drawing_number": 0.4375,
+    "title": 0.55,
+    "revision": 0.0,
+    "material": 0.375,
+    "scale": 0.4444444444444444,
+    "units": 0.5263157894736842,
+    "general_tolerance": 0.10526315789473684,
+    "sheet": 0.2857142857142857,
+    "date": null
+   },
+   "by_text_layer": {
+    "False": {
+     "n_sheets": 2,
+     "critical.f1": 0.16666666666666666,
+     "schema_validity_rate": 1.0
+    },
+    "True": {
+     "n_sheets": 18,
+     "critical.f1": 0.05128205128205128,
+     "schema_validity_rate": 0.5
+    }
+   }
+  },
+  "raw-4b": {
+   "n_sheets": 20,
+   "critical.f1": 0.4788732394366197,
+   "critical.f1_ci95": {
+    "low": 0.2902073732718895,
+    "high": 0.6923469387755101,
+    "defined_resamples": 1000
+   },
+   "schema_validity_rate": 0.9,
+   "absent_field_fpr": 0.16260162601626016,
+   "truncated": 1,
+   "output_tokens_median": 1649,
+   "invalid": 2,
+   "invalid_kinds": {
+    "schema: /dimensions/#/kind: '\u2026' is not one of ['\u2026', '\u2026', '\u2026', '\u2026', '\u2026', '\u2026']": 1,
+    "cut off at the token limit": 1
+   },
+   "critical_on_valid_only": {
+    "tp": 17,
+    "fp": 12,
+    "fn": 15,
+    "f1": 0.5573770491803278
+   },
+   "critical_on_all": {
+    "tp": 17,
+    "fp": 12,
+    "fn": 25,
+    "f1": 0.4788732394366197
+   },
+   "fields": {
+    "critical": {
+     "tp": 17,
+     "fp": 12,
+     "fn": 25,
+     "f1": 0.4788732394366197
+    },
+    "dimensions": {
+     "tp": 334,
+     "fp": 42,
+     "fn": 154,
+     "f1": 0.7731481481481481
+    },
+    "tolerance_fit": {
+     "tp": 4,
+     "fp": 4,
+     "fn": 13,
+     "f1": 0.32
+    },
+    "gdt": {
+     "tp": 5,
+     "fp": 8,
+     "fn": 12,
+     "f1": 0.3333333333333333
+    },
+    "datums": {
+     "tp": 11,
+     "fp": 9,
+     "fn": 2,
+     "f1": 0.6666666666666666
+    },
+    "surface_finish": {
+     "tp": 8,
+     "fp": 12,
+     "fn": 0,
+     "f1": 0.5714285714285714
+    },
+    "bom": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "f1": null
+    }
+   },
+   "dimension_nominal_f1_valid": {
+    "as_printed": 0.910039113428944,
+    "ignoring_trailing_zeros": 0.9178617992177314
+   },
+   "title_block_exact_match": {
+    "drawing_number": 0.875,
+    "title": 0.9,
+    "revision": 0.0,
+    "material": 1.0,
+    "scale": 0.8888888888888888,
+    "units": 0.8947368421052632,
+    "general_tolerance": 0.21052631578947367,
+    "sheet": 0.7142857142857143,
+    "date": null
+   },
+   "by_text_layer": {
+    "False": {
+     "n_sheets": 2,
+     "critical.f1": 0.5217391304347826,
+     "schema_validity_rate": 1.0
+    },
+    "True": {
+     "n_sheets": 18,
+     "critical.f1": 0.4583333333333333,
+     "schema_validity_rate": 0.8888888888888888
+    }
+   }
+  },
+  "student-4b": {
+   "n_sheets": 20,
+   "critical.f1": 0.22784810126582278,
+   "critical.f1_ci95": {
+    "low": 0.08325000000000007,
+    "high": 0.4068252232549663,
+    "defined_resamples": 1000
+   },
+   "schema_validity_rate": 0.6,
+   "absent_field_fpr": 0.13008130081300814,
+   "truncated": 1,
+   "output_tokens_median": 832,
+   "invalid": 8,
+   "invalid_kinds": {
+    "schema: /dimensions/#/tolerance: {'\u2026': '\u2026', '\u2026': '\u2026'} is not valid under any of the given schemas": 5,
+    "schema: /dimensions/#/tolerance: '\u2026' is not valid under any of the given schemas": 1,
+    "schema: /dimensions/#: Additional properties are not allowed ('\u2026', '\u2026', '\u2026' were unexpected)": 1,
+    "cut off at the token limit": 1
+   },
+   "critical_on_valid_only": {
+    "tp": 9,
+    "fp": 28,
+    "fn": 14,
+    "f1": 0.3
+   },
+   "critical_on_all": {
+    "tp": 9,
+    "fp": 28,
+    "fn": 33,
+    "f1": 0.22784810126582278
+   },
+   "fields": {
+    "critical": {
+     "tp": 9,
+     "fp": 28,
+     "fn": 33,
+     "f1": 0.22784810126582278
+    },
+    "dimensions": {
+     "tp": 76,
+     "fp": 173,
+     "fn": 412,
+     "f1": 0.2062415196743555
+    },
+    "tolerance_fit": {
+     "tp": 1,
+     "fp": 15,
+     "fn": 16,
+     "f1": 0.06060606060606061
+    },
+    "gdt": {
+     "tp": 4,
+     "fp": 13,
+     "fn": 13,
+     "f1": 0.23529411764705882
+    },
+    "datums": {
+     "tp": 7,
+     "fp": 8,
+     "fn": 6,
+     "f1": 0.5
+    },
+    "surface_finish": {
+     "tp": 2,
+     "fp": 7,
+     "fn": 6,
+     "f1": 0.23529411764705882
+    },
+    "bom": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "f1": null
+    }
+   },
+   "dimension_nominal_f1_valid": {
+    "as_printed": 0.2944550669216061,
+    "ignoring_trailing_zeros": 0.7992351816443595
+   },
+   "title_block_exact_match": {
+    "drawing_number": 0.5,
+    "title": 0.6,
+    "revision": 0.0,
+    "material": 0.5,
+    "scale": 0.5,
+    "units": 0.5789473684210527,
+    "general_tolerance": 0.10526315789473684,
+    "sheet": 0.5714285714285714,
+    "date": null
+   },
+   "by_text_layer": {
+    "False": {
+     "n_sheets": 2,
+     "critical.f1": 0.32,
+     "schema_validity_rate": 1.0
+    },
+    "True": {
+     "n_sheets": 18,
+     "critical.f1": 0.18518518518518517,
+     "schema_validity_rate": 0.5555555555555556
+    }
+   }
+  },
+  "raw-9b": {
+   "n_sheets": 20,
+   "critical.f1": 0.37681159420289856,
+   "critical.f1_ci95": {
+    "low": 0.1817171717171718,
+    "high": 0.5853868797308662,
+    "defined_resamples": 1000
+   },
+   "schema_validity_rate": 0.7,
+   "absent_field_fpr": 0.15447154471544716,
+   "truncated": 2,
+   "output_tokens_median": 1659,
+   "invalid": 6,
+   "invalid_kinds": {
+    "cut off at the token limit": 2,
+    "schema: /surface_finish/#/value: '\u2026' does not match '\u2026'": 2,
+    "schema: /dimensions/#/tolerance: {'\u2026': '\u2026', '\u2026': '\u2026'} is not valid under any of the given schemas": 1,
+    "schema: /dimensions/#/nominal: '\u2026' does not match '\u2026'": 1
+   },
+   "critical_on_valid_only": {
+    "tp": 13,
+    "fp": 14,
+    "fn": 13,
+    "f1": 0.49056603773584906
+   },
+   "critical_on_all": {
+    "tp": 13,
+    "fp": 14,
+    "fn": 29,
+    "f1": 0.37681159420289856
+   },
+   "fields": {
+    "critical": {
+     "tp": 13,
+     "fp": 14,
+     "fn": 29,
+     "f1": 0.37681159420289856
+    },
+    "dimensions": {
+     "tp": 269,
+     "fp": 25,
+     "fn": 219,
+     "f1": 0.6879795396419437
+    },
+    "tolerance_fit": {
+     "tp": 6,
+     "fp": 3,
+     "fn": 11,
+     "f1": 0.46153846153846156
+    },
+    "gdt": {
+     "tp": 1,
+     "fp": 11,
+     "fn": 16,
+     "f1": 0.06896551724137931
+    },
+    "datums": {
+     "tp": 12,
+     "fp": 6,
+     "fn": 1,
+     "f1": 0.7741935483870968
+    },
+    "surface_finish": {
+     "tp": 4,
+     "fp": 12,
+     "fn": 4,
+     "f1": 0.3333333333333333
+    },
+    "bom": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "f1": null
+    }
+   },
+   "dimension_nominal_f1_valid": {
+    "as_printed": 0.9117647058823529,
+    "ignoring_trailing_zeros": 0.9313725490196079
+   },
+   "title_block_exact_match": {
+    "drawing_number": 0.75,
+    "title": 0.7,
+    "revision": 0.3333333333333333,
+    "material": 0.75,
+    "scale": 0.7222222222222222,
+    "units": 0.6842105263157895,
+    "general_tolerance": 0.05263157894736842,
+    "sheet": 0.7857142857142857,
+    "date": null
+   },
+   "by_text_layer": {
+    "False": {
+     "n_sheets": 2,
+     "critical.f1": 0.3157894736842105,
+     "schema_validity_rate": 0.5
+    },
+    "True": {
+     "n_sheets": 18,
+     "critical.f1": 0.4,
+     "schema_validity_rate": 0.7222222222222222
+    }
+   }
+  }
+ },
+ "examples": {
+  "student-2b": [
+   {
+    "sheet_id": "human-zenodo24167336-p007",
+    "field": "dimensions",
+    "label": {
+     "kind": "diameter",
+     "nominal": "8",
+     "count": 6,
+     "tolerance": {
+      "type": "limits",
+      "max": "8.0015",
+      "min": "8.0000"
+     },
+     "thread_designation": null,
+     "angle": null
+    },
+    "prediction": {
+     "kind": "diameter",
+     "nominal": "8",
+     "count": 1,
+     "tolerance": {
+      "type": "symmetric",
+      "value": "0.001"
+     },
+     "thread_designation": null,
+     "angle": null
+    }
+   },
+   {
+    "sheet_id": "human-zenodo24167336-p044",
+    "field": "dimensions",
+    "label": {
+     "kind": "diameter",
+     "nominal": "6.60",
+     "count": 1,
+     "tolerance": {
+      "type": "fit",
+      "designation": "H8"
+     },
+     "thread_designation": null,
+     "angle": null
+    },
+    "prediction": null
+   },
+   {
+    "sheet_id": "human-zenodo24167336-p077",
+    "field": "dimensions",
+    "label": {
+     "kind": "diameter",
+     "nominal": "99.43",
+     "count": 1,
+     "tolerance": {
+      "type": "fit",
+      "designation": "H7"
+     },
+     "thread_designation": null,
+     "angle": null
+    },
+    "prediction": null
+   },
+   {
+    "sheet_id": "human-zenodo24167336-p093",
+    "field": "dimensions",
+    "label": {
+     "kind": "linear",
+     "nominal": "90.00",
+     "count": 1,
+     "tolerance": {
+      "type": "fit",
+      "designation": "J6"
+     },
+     "thread_designation": null,
+     "angle": null
+    },
+    "prediction": null
+   },
+   {
+    "sheet_id": "human-zenodo24167336-p010",
+    "field": "dimensions",
+    "label": {
+     "kind": "diameter",
+     "nominal": "3.00",
+     "count": 1,
+     "tolerance": null,
+     "thread_designation": null,
+     "angle": null
+    },
+    "prediction": null
+   },
+   {
+    "sheet_id": "human-zenodo24167336-p047",
+    "field": "dimensions",
+    "label": {
+     "kind": "diameter",
+     "nominal": "140.84",
+     "count": 1,
+     "tolerance": null,
+     "thread_designation": null,
+     "angle": null
+    },
+    "prediction": null
+   },
+   {
+    "sheet_id": "human-zenodo24167336-p019",
+    "field": "dimensions",
+    "label": {
+     "kind": "linear",
+     "nominal": "60.54",
+     "count": 1,
+     "tolerance": null,
+     "thread_designation": null,
+     "angle": null
+    },
+    "prediction": null
+   },
+   {
+    "sheet_id": "human-zenodo24167336-p037",
+    "field": "dimensions",
+    "label": {
+     "kind": "radius",
+     "nominal": "2448.00",
+     "count": 1,
+     "tolerance": null,
+     "thread_designation": null,
+     "angle": null
+    },
+    "prediction": null
+   },
+   {
+    "sheet_id": "human-zenodo24167336-p064",
+    "field": "dimensions",
+    "label": {
+     "kind": "linear",
+     "nominal": "62.80",
+     "count": 1,
+     "tolerance": null,
+     "thread_designation": null,
+     "angle": null
+    },
+    "prediction": null
+   },
+   {
+    "sheet_id": "human-zenodo24167336-p006",
+    "field": "dimensions",
+    "label": {
+     "kind": "diameter",
+     "nominal": "89.70",
+     "count": 1,
+     "tolerance": null,
+     "thread_designation": null,
+     "angle": null
+    },
+    "prediction": null
+   }
+  ],
+  "student-4b": [
+   {
+    "sheet_id": "human-zenodo24167336-p008",
+    "field": "gdt",
+    "label": {
+     "characteristic": "profile_of_a_surface",
+     "tolerance": "0.01",
+     "diameter_zone": false,
+     "material_condition": null,
+     "datums": [
+      "B"
+     ]
+    },
+    "prediction": {
+     "characteristic": "flatness",
+     "tolerance": "0.01",
+     "diameter_zone": false,
+     "material_condition": null,
+     "datums": []
+    }
+   },
+   {
+    "sheet_id": "human-zenodo24167336-p007",
+    "field": "dimensions",
+    "label": {
+     "kind": "diameter",
+     "nominal": "8",
+     "count": 6,
+     "tolerance": {
+      "type": "limits",
+      "max": "8.0015",
+      "min": "8.0000"
+     },
+     "thread_designation": null,
+     "angle": null
+    },
+    "prediction": {
+     "kind": "diameter",
+     "nominal": "8",
+     "count": 1,
+     "tolerance": {
+      "type": "limits",
+      "max": "8.015",
+      "min": "8.000"
+     },
+     "thread_designation": null,
+     "angle": null
+    }
+   },
+   {
+    "sheet_id": "human-zenodo24167336-p044",
+    "field": "dimensions",
+    "label": {
+     "kind": "diameter",
+     "nominal": "6.60",
+     "count": 1,
+     "tolerance": {
+      "type": "fit",
+      "designation": "H8"
+     },
+     "thread_designation": null,
+     "angle": null
+    },
+    "prediction": null
+   },
+   {
+    "sheet_id": "human-zenodo24167336-p077",
+    "field": "dimensions",
+    "label": {
+     "kind": "diameter",
+     "nominal": "99.43",
+     "count": 1,
+     "tolerance": {
+      "type": "fit",
+      "designation": "H7"
+     },
+     "thread_designation": null,
+     "angle": null
+    },
+    "prediction": null
+   },
+   {
+    "sheet_id": "human-zenodo24167336-p093",
+    "field": "dimensions",
+    "label": {
+     "kind": "linear",
+     "nominal": "90.00",
+     "count": 1,
+     "tolerance": {
+      "type": "fit",
+      "designation": "J6"
+     },
+     "thread_designation": null,
+     "angle": null
+    },
+    "prediction": null
+   },
+   {
+    "sheet_id": "human-zenodo24167336-p010",
+    "field": "dimensions",
+    "label": {
+     "kind": "diameter",
+     "nominal": "3.00",
+     "count": 1,
+     "tolerance": null,
+     "thread_designation": null,
+     "angle": null
+    },
+    "prediction": null
+   },
+   {
+    "sheet_id": "human-zenodo24167336-p047",
+    "field": "dimensions",
+    "label": {
+     "kind": "diameter",
+     "nominal": "140.84",
+     "count": 1,
+     "tolerance": null,
+     "thread_designation": null,
+     "angle": null
+    },
+    "prediction": null
+   },
+   {
+    "sheet_id": "human-zenodo24167336-p019",
+    "field": "dimensions",
+    "label": {
+     "kind": "diameter",
+     "nominal": "48.04",
+     "count": 1,
+     "tolerance": null,
+     "thread_designation": null,
+     "angle": null
+    },
+    "prediction": null
+   },
+   {
+    "sheet_id": "human-zenodo24167336-p037",
+    "field": "dimensions",
+    "label": {
+     "kind": "radius",
+     "nominal": "2448.00",
+     "count": 1,
+     "tolerance": null,
+     "thread_designation": null,
+     "angle": null
+    },
+    "prediction": null
+   },
+   {
+    "sheet_id": "human-zenodo24167336-p064",
+    "field": "dimensions",
+    "label": {
+     "kind": "linear",
+     "nominal": "62.80",
+     "count": 1,
+     "tolerance": null,
+     "thread_designation": null,
+     "angle": null
+    },
+    "prediction": null
+   }
+  ]
+ }
+}
