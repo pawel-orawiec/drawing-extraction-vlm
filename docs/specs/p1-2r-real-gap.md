@@ -122,3 +122,7 @@ once on `test`.
   identifiers and the licence are committed, as in P1.0f); about 80
   drawings are screened first, and the work stops for the owner if any
   shows a company name, a confidentiality mark or personal data.
+- 2026-12-05 decision (owner): the access request and the machine's
+  Hugging Face login are planned for Monday 2026-12-07 (HQ backlog
+  `dx-p1.2r-mechatlas-access`). Phase 2 waits; phase 1 and candidate (a)
+  go ahead meanwhile.
