@@ -1,0 +1,70 @@
+{
+  "title_block": {
+    "drawing_number": 1,
+    "title": "Bearing Retaining Ring",
+    "revision": null,
+    "material": null,
+    "scale": "1:2",
+    "units": "mm",
+    "general_tolerance": null,
+    "sheet": "A3",
+    "date": null
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "4.00",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "110.00",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "82.10",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "4.50",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "angular",
+      "nominal": "72.00",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    }
+  ],
+  "gdt": [],
+  "datums": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "3.2",
+      "count": 1
+    }
+  ],
+  "bom": []
+}

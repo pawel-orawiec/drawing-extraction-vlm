@@ -1,0 +1,157 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": null,
+    "title": "ADAPTER PLATE",
+    "revision": "B",
+    "material": "AISI 4140",
+    "scale": "1:1",
+    "units": "in",
+    "general_tolerance": "X.XX ±.01 X.XXX ±.005",
+    "sheet": "1 OF 1",
+    "date": "2024-11-29"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "5.000",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "3.750",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "2.500",
+      "count": 1,
+      "tolerance": "±.020",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "5.250",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "4.000",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "2.625",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "0.281",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "radius",
+      "nominal": "0.250",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": ".750",
+      "count": 1,
+      "tolerance": "+.005 /+.002",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": ".751",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": ".750",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "position",
+      "tolerance": ".014",
+      "diameter_zone": true,
+      "material_condition": "M",
+      "datums": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "characteristic": "profile_of_a_line",
+      "tolerance": ".005",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": [
+        "A"
+      ]
+    },
+    {
+      "characteristic": "circularity",
+      "tolerance": ".751 / .750",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A"
+      ]
+    },
+    {
+      "characteristic": "perpendicularity",
+      "tolerance": ".005",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": [
+        "A"
+      ]
+    }
+  ],
+  "datums": [
+    "A",
+    "B",
+    "C"
+  ],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "63",
+      "count": 2
+    }
+  ],
+  "bom": []
+}

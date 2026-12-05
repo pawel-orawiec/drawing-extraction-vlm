@@ -265,6 +265,37 @@ not" and one the other way round; the owner noticed and the page was
 rebuilt with each pair as one question. Every step is in the
 [P1.0f decision log](specs/p1-0f-human-slice.md#decision-log).
 
+## The first `test` scores
+
+With P1.0 accepted, the `test` split opened: 540 sheets, 480 generated and
+60 real. Each frozen setup is scored on it once, and nothing is changed
+because of what it shows.
+
+| Setup | All 540 | Generated (480) | Real (60) |
+|---|---|---|---|
+| Teacher `qwen3.8:27b` | 0.904 | 0.919 | 0.484 |
+| Fine-tuned 2B (the frozen student) | 0.892 | 0.916 | 0.282 |
+| Raw 2B | 0.040 | 0.041 | 0.016 |
+
+Critical-field F1. The 95 % intervals are in
+[`../artifacts/test/summary.md`](../artifacts/test/summary.md).
+
+- **The fine-tuning gate (P1.2) is met.** The student gains 85 points over
+  the raw 2B (20 needed) and reaches 0.987 of the teacher (0.97 needed).
+- **Real drawings are much harder.** On the generated sheets the student
+  is as good as the teacher. On the real ones it scores 0.28 against the
+  teacher's 0.48, and even the teacher is below 0.5. The likely reason:
+  the generated training sheets taught the format and this project's
+  templates, not real drafting habits. That is the next gap.
+- **The raw 2B still fails the format**, as on `dev`: only 5 % of its
+  answers are valid. That is why the gate's "+20 points" was easy for the
+  2B. The harder half of the gate was the teacher.
+- **P1.3 and P2.2b were not scored.** On a few real sheets the student
+  repeats itself until the 4096-token answer limit, in the PyTorch and in
+  the 4-bit vLLM server. The P1.3 rule says a cut-off answer aborts the
+  run, so both runs stopped before they wrote a result. Changing that rule
+  is the owner's decision.
+
 ## What went wrong, and how it was caught
 
 - **A silently broken adapter load.** transformers' `load_adapter` renamed
@@ -286,22 +317,23 @@ rebuilt with each pair as one question. Every step is in the
 
 ## What this does not show yet
 
-- **Every number above is synthetic.** The synthetic labels were checked
-  on 30 random sheets (2026-11-30, no errors found; the first 20 with a
-  model's pre-check as a guide, the last 10 by eye alone). The real
-  drawings of P1.0f are labelled, but no model has been scored on them yet,
-  so nothing here says how the student reads a real drawing.
-- **No `test` number yet.** The gate (`P1.2`: +20 points over the raw
-  student and within 3 % of the teacher) is judged on `test`, scored once
-  per frozen configuration.
+- **Only 60 real drawings.** The real-sheet numbers come from 60 `test`
+  sheets from one source (students' part drawings), so their intervals are wide
+  (student 0.19–0.38). They say the student is weak on real drawings, not
+  by exactly how much on drawings in general. The synthetic labels were
+  checked on 30 random sheets (2026-11-30, no errors found).
+- **The raw 9B and 4B have no `test` score yet**, so the gain over the raw
+  4B (the comparison student) is not known on `test`.
 - **The P1.3 gate is missed on throughput and memory.** The targets stay
-  as written (owner decision); the accuracy part is still judged on `test`.
+  as written (owner decision); the accuracy part is still judged on
+  `test`, which waits for the decision about cut-off answers.
 
 ## Where to look
 
 | What | Where |
 |---|---|
 | Gates | [`roadmap.md`](roadmap.md) |
+| `test` results and gate verdicts | [`../artifacts/test/summary.md`](../artifacts/test/summary.md) (from `scripts/test_summary.py`) |
 | Benchmark, generator, scan damage, frozen splits | [`specs/p1-0-*.md`](specs/) |
 | Baselines and their decision log | [`specs/p1-1-baseline.md`](specs/p1-1-baseline.md), [`../artifacts/p1.1/dev/summary.md`](../artifacts/p1.1/dev/summary.md) |
 | Fine-tuning, every run and decision | [`specs/p1-2-finetune.md`](specs/p1-2-finetune.md) |

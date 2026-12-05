@@ -1,0 +1,98 @@
+{
+  "title_block": {
+    "drawing_number": null,
+    "title": "Base plate",
+    "revision": "B",
+    "material": null,
+    "scale": "2:1",
+    "units": "mm",
+    "general_tolerance": "ISO 2768-fH",
+    "sheet": "1/1",
+    "date": "2026-07-10"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "65",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.1"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "25",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "+0.1",
+        "lower": "0"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "40",
+      "count": 1,
+      "tolerance": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "80",
+      "count": 1,
+      "tolerance": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "5.5",
+      "count": 1,
+      "tolerance": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "8",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.1"
+      }
+    },
+    {
+      "kind": "radius",
+      "nominal": "6",
+      "count": 1,
+      "tolerance": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "straightness",
+      "tolerance": "0.05",
+      "diameter_zone": true,
+      "material_condition": "A",
+      "datums": [
+        "A"
+      ]
+    },
+    {
+      "characteristic": "flatness",
+      "tolerance": "0.02",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A"
+      ]
+    }
+  ],
+  "datums": [
+    "A"
+  ],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "3.2",
+      "count": 1
+    }
+  ],
+  "bom": []
+}

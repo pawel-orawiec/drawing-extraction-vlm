@@ -1,0 +1,138 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": null,
+    "title": "Cover plate",
+    "revision": "03",
+    "material": "42CrMo4",
+    "scale": "2:1",
+    "units": "mm",
+    "general_tolerance": "ISO 2768-m",
+    "sheet": "1/1",
+    "date": "2024-04-12"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "55",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "39",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "27,5",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "35",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "45",
+      "count": 1,
+      "tolerance": "±0,05",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "54",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "70",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "4,5",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "22",
+      "count": 1,
+      "tolerance": "+0,021_0",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "8",
+      "count": 2,
+      "tolerance": null,
+      "thread_designation": "M8",
+      "angle": null
+    },
+    {
+      "kind": "radius",
+      "nominal": "4",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "straightness",
+      "tolerance": "0,02",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "characteristic": "circularity",
+      "tolerance": "0,2",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A",
+        "B"
+      ]
+    }
+  ],
+  "datums": [
+    "A",
+    "B"
+  ],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "6,3",
+      "count": 1
+    }
+  ],
+  "bom": []
+}

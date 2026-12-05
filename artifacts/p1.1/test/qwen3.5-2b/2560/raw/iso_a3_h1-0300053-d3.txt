@@ -1,0 +1,206 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": null,
+    "title": "Adapter plate",
+    "revision": null,
+    "material": "42CrMo4",
+    "scale": "1:1",
+    "units": "mm",
+    "general_tolerance": "ISO 2768-f",
+    "sheet": "1/1",
+    "date": "2024-01-19"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "105",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "89",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "52.5",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "169",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "185",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "20",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "92.5",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.1"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "115",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "0",
+        "lower": "-0.1"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "6",
+      "count": 1,
+      "tolerance": {
+        "type": "limits",
+        "max": "6.005",
+        "min": "6.000"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "chamfer",
+      "nominal": "0.5",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": "45"
+    },
+    {
+      "kind": "thread",
+      "nominal": "10",
+      "count": 2,
+      "tolerance": null,
+      "thread_designation": "M10x1.5",
+      "angle": null
+    },
+    {
+      "kind": "radius",
+      "nominal": "4",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "4.5",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "flatness",
+      "nominal": "0.05",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "parallelism",
+      "nominal": "0.02",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "surface_finish",
+      "parameter": "Ra",
+      "value": "3.2",
+      "count": 1
+    },
+    {
+      "kind": "surface_finish",
+      "parameter": "Rz",
+      "value": "25",
+      "count": 1
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "⌀0,05",
+      "tolerance": "0.05",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "characteristic": "Ⓜ0,02",
+      "tolerance": "0.02",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": [
+        "A"
+      ]
+    },
+    {
+      "characteristic": "Ⓛ20",
+      "tolerance": "JS7",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": []
+    }
+  ],
+  "datums": [
+    "A",
+    "B",
+    "C"
+  ],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "3.2",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "25",
+      "count": 1
+    }
+  ],
+  "bom": []
+}

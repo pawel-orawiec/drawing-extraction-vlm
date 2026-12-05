@@ -1,0 +1,181 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "PL-65714-12",
+    "title": "Sensor bracket plate",
+    "revision": null,
+    "material": "X5CrNi18-10",
+    "scale": "2:1",
+    "units": "mm",
+    "general_tolerance": "ISO 2768-f",
+    "sheet": "1/1",
+    "date": "2025-06-11"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "40",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "20",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.2"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "40",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "20",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "+0.021",
+        "lower": "0"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "chamfer",
+      "nominal": "45",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": "45"
+    },
+    {
+      "kind": "chamfer",
+      "nominal": "45",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": "45"
+    },
+    {
+      "kind": "linear",
+      "nominal": "10",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.1"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "80.05",
+      "count": 1,
+      "tolerance": {
+        "type": "limits",
+        "max": "80.05",
+        "min": "79.95"
+      },
+      "thread_designation": null,
+      "angle": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "straightness",
+      "tolerance": "0.05",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": []
+    },
+    {
+      "characteristic": "surface roughness",
+      "tolerance": "Ra 1.6",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": []
+    },
+    {
+      "characteristic": "surface roughness",
+      "tolerance": "Rz 6.3",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": []
+    },
+    {
+      "characteristic": "surface roughness",
+      "tolerance": "Ra 6.3",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": []
+    }
+  ],
+  "datums": [
+    "A"
+  ],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "1.6",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "6.3",
+      "count": 1
+    },
+    {
+      "parameter": "Ra",
+      "value": "6.3",
+      "count": 1
+    }
+  ],
+  "bom": [
+    {
+      "item": "5",
+      "part_number": "ISO 4762 M6x20",
+      "description": "Socket head cap screw",
+      "quantity": 4,
+      "material": "8.8"
+    },
+    {
+      "item": "4",
+      "part_number": null,
+      "description": "Hex nut",
+      "quantity": 4,
+      "material": "8"
+    },
+    {
+      "item": "3",
+      "part_number": "ISO 7089 8",
+      "description": "Plain washer",
+      "quantity": 8,
+      "material": "St"
+    },
+    {
+      "item": "2",
+      "part_number": "DIN 472 32x1.2",
+      "description": "Retaining ring",
+      "quantity": 8,
+      "material": null
+    },
+    {
+      "item": "1",
+      "part_number": "PL-65714-12",
+      "description": "Sensor bracket plate",
+      "quantity": 1,
+      "material": "X5CrNi18-10"
+    }
+  ]
+}

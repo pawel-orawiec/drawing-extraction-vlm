@@ -1,0 +1,145 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": null,
+    "title": "Motor mounting plate",
+    "revision": null,
+    "material": null,
+    "scale": "2:1",
+    "units": "mm",
+    "general_tolerance": null,
+    "sheet": "1/1",
+    "date": "2026-01-09"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "60",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "36",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.1"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "30",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.2"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "60",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "5.5",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "22",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "0.030",
+        "lower": "0"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "30",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "36",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "16.2",
+      "count": 1,
+      "tolerance": {
+        "type": "limits",
+        "max": "16.2",
+        "min": "15.8"
+      },
+      "thread_designation": null,
+      "angle": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "straightness",
+      "tolerance": "0.05",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A"
+      ]
+    },
+    {
+      "characteristic": "Ra",
+      "tolerance": "0.8",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": [
+        "A"
+      ]
+    },
+    {
+      "characteristic": "Ra",
+      "tolerance": "12.5",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": []
+    }
+  ],
+  "datums": [
+    "A"
+  ],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "0.8",
+      "count": 1
+    },
+    {
+      "parameter": "Ra",
+      "value": "12.5",
+      "count": 1
+    }
+  ],
+  "bom": []
+}

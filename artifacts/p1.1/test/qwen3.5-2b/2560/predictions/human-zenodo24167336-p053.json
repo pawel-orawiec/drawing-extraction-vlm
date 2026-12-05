@@ -1,0 +1,253 @@
+{
+  "title_block": {
+    "drawing_number": null,
+    "title": "BRAKE BOBBIN",
+    "revision": null,
+    "material": "TITANIUM, ALPHA-BETA ALLOY, Ti-6AI-4V",
+    "scale": "5:1",
+    "units": "mm",
+    "general_tolerance": null,
+    "sheet": "A3",
+    "date": null
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "8.50",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "6.50",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "2.50",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "1.50",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "0.50",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "7.50",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "14.00",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "5.00",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "angular",
+      "nominal": "90.00°",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": "90"
+    },
+    {
+      "kind": "chamfer",
+      "nominal": "0.50",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": "45"
+    },
+    {
+      "kind": "linear",
+      "nominal": "10.00",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "9.80",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "8.40",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "angular",
+      "nominal": "90.00°",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": "90"
+    },
+    {
+      "kind": "linear",
+      "nominal": "0.50",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "straightness",
+      "tolerance": "0.020",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": []
+    },
+    {
+      "characteristic": "flatness",
+      "tolerance": "0.020",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": []
+    },
+    {
+      "characteristic": "circularity",
+      "tolerance": "0.020",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": []
+    },
+    {
+      "characteristic": "cylindricity",
+      "tolerance": "0.020",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": []
+    },
+    {
+      "characteristic": "profile_of_a_line",
+      "tolerance": "0.020",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": []
+    },
+    {
+      "characteristic": "profile_of_a_surface",
+      "tolerance": "0.020",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": []
+    },
+    {
+      "characteristic": "parallelism",
+      "tolerance": "0.020",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": []
+    },
+    {
+      "characteristic": "perpendicularity",
+      "tolerance": "0.020",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": []
+    },
+    {
+      "characteristic": "angularity",
+      "tolerance": "0.020",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": []
+    },
+    {
+      "characteristic": "position",
+      "tolerance": "0.020",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": []
+    },
+    {
+      "characteristic": "concentricity",
+      "tolerance": "0.020",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": []
+    },
+    {
+      "characteristic": "coaxiality",
+      "tolerance": "0.020",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": []
+    },
+    {
+      "characteristic": "symmetry",
+      "tolerance": "0.020",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": []
+    },
+    {
+      "characteristic": "circular_runout",
+      "tolerance": "0.020",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": []
+    },
+    {
+      "characteristic": "total_runout",
+      "tolerance": "0.020",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": []
+    }
+  ],
+  "datums": [
+    "A"
+  ],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "3.2",
+      "count": 1
+    }
+  ],
+  "bom": []
+}

@@ -1,0 +1,355 @@
+{
+  "title_block": {
+    "drawing_number": 1,
+    "title": "Hub",
+    "revision": null,
+    "material": null,
+    "scale": "1",
+    "units": "mm",
+    "general_tolerance": null,
+    "sheet": "A3",
+    "date": null
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "25.00",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "34.00",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "4.50",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "50.00",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "48.00",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "40.00",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "30.00",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "54.60",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "27.00",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "43.00",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "38.77",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "27.00",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "31.23",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "radius",
+      "nominal": "28.50",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "radius",
+      "nominal": "26.98",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "radius",
+      "nominal": "7.50",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "M12x1.5",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": "M12x1.5",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "M4x0.7",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": "M4x0.7",
+      "angle": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "straightness",
+      "tolerance": "0.1",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A",
+        "R26.98",
+        "R28.50",
+        "R7.50"
+      ]
+    },
+    {
+      "characteristic": "flatness",
+      "tolerance": "0.1",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A",
+        "R26.98",
+        "R28.50",
+        "R7.50"
+      ]
+    },
+    {
+      "characteristic": "circularity",
+      "tolerance": "0.1",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A",
+        "R26.98",
+        "R28.50",
+        "R7.50"
+      ]
+    },
+    {
+      "characteristic": "cylindricity",
+      "tolerance": "0.1",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A",
+        "R26.98",
+        "R28.50",
+        "R7.50"
+      ]
+    },
+    {
+      "characteristic": "profile_of_a_line",
+      "tolerance": "0.1",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A",
+        "R26.98",
+        "R28.50",
+        "R7.50"
+      ]
+    },
+    {
+      "characteristic": "profile_of_a_surface",
+      "tolerance": "0.1",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A",
+        "R26.98",
+        "R28.50",
+        "R7.50"
+      ]
+    },
+    {
+      "characteristic": "parallelism",
+      "tolerance": "0.1",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A",
+        "R26.98",
+        "R28.50",
+        "R7.50"
+      ]
+    },
+    {
+      "characteristic": "perpendicularity",
+      "tolerance": "0.1",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A",
+        "R26.98",
+        "R28.50",
+        "R7.50"
+      ]
+    },
+    {
+      "characteristic": "angularity",
+      "tolerance": "0.1",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A",
+        "R26.98",
+        "R28.50",
+        "R7.50"
+      ]
+    },
+    {
+      "characteristic": "position",
+      "tolerance": "0.1",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A",
+        "R26.98",
+        "R28.50",
+        "R7.50"
+      ]
+    },
+    {
+      "characteristic": "concentricity",
+      "tolerance": "0.1",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A",
+        "R26.98",
+        "R28.50",
+        "R7.50"
+      ]
+    },
+    {
+      "characteristic": "coaxiality",
+      "tolerance": "0.1",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A",
+        "R26.98",
+        "R28.50",
+        "R7.50"
+      ]
+    },
+    {
+      "characteristic": "symmetry",
+      "tolerance": "0.1",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A",
+        "R26.98",
+        "R28.50",
+        "R7.50"
+      ]
+    },
+    {
+      "characteristic": "circular_runout",
+      "tolerance": "0.1",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A",
+        "R26.98",
+        "R28.50",
+        "R7.50"
+      ]
+    },
+    {
+      "characteristic": "total_runout",
+      "tolerance": "0.1",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A",
+        "R26.98",
+        "R28.50",
+        "R7.50"
+      ]
+    }
+  ],
+  "datums": [
+    "A",
+    "R26.98",
+    "R28.50",
+    "R7.50"
+  ],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "3.2",
+      "count": 1
+    }
+  ],
+  "bom": []
+}

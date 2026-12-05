@@ -1,0 +1,139 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": null,
+    "title": "MOUNTING PLATE",
+    "revision": "E",
+    "material": "AISI 4140",
+    "scale": "2:1",
+    "units": "in",
+    "general_tolerance": "X.XX ±.01 X.XXX ±.003",
+    "sheet": "1 OF 1",
+    "date": "2026-03-15"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "2.000",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.005"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "2.000",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.002"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "1.000",
+      "count": 1,
+      "tolerance": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "1.500",
+      "count": 1,
+      "tolerance": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "3.000",
+      "count": 1,
+      "tolerance": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "1.000",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "+0.020",
+        "lower": "0"
+      }
+    },
+    {
+      "kind": "angular",
+      "nominal": "45",
+      "count": 1,
+      "tolerance": null
+    },
+    {
+      "kind": "chamfer",
+      "nominal": ".060",
+      "count": 1,
+      "tolerance": null,
+      "angle": "45"
+    },
+    {
+      "kind": "linear",
+      "nominal": ".750",
+      "count": 1,
+      "tolerance": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "1.000",
+      "count": 1,
+      "tolerance": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "2.000",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.005"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "2.000",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.002"
+      }
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "straightness",
+      "tolerance": ".003",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": []
+    },
+    {
+      "characteristic": "perpendicularity",
+      "tolerance": ".005",
+      "diameter_zone": true,
+      "material_condition": "A",
+      "datums": [
+        "A"
+      ]
+    }
+  ],
+  "datums": [
+    "A"
+  ],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "63",
+      "count": 1
+    },
+    {
+      "parameter": "Ra",
+      "value": "250",
+      "count": 1
+    }
+  ],
+  "bom": []
+}

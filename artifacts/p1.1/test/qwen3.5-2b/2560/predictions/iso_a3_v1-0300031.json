@@ -1,0 +1,105 @@
+{
+  "title_block": {
+    "drawing_number": "DX-50434-16",
+    "title": "Spacer plate",
+    "revision": "A",
+    "material": "CuZn39Pb3",
+    "scale": "2:1",
+    "units": "mm",
+    "general_tolerance": "Ra 6.3",
+    "sheet": "1/1",
+    "date": "2024-04-12"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "60",
+      "count": 1,
+      "tolerance": {
+        "type": "limits",
+        "max": "+0.05",
+        "min": "-0.02"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "30",
+      "count": 1,
+      "tolerance": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "52.5",
+      "count": 1,
+      "tolerance": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "105",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.3"
+      }
+    },
+    {
+      "kind": "diameter",
+      "nominal": "22",
+      "count": 1,
+      "tolerance": {
+        "type": "limits",
+        "max": "+0.015",
+        "min": "-0.005"
+      }
+    },
+    {
+      "kind": "linear",
+      "nominal": "8",
+      "count": 1,
+      "tolerance": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "straightness",
+      "tolerance": "0.05",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": []
+    },
+    {
+      "characteristic": "flatness",
+      "tolerance": "Ra 1.6",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": [
+        "A"
+      ]
+    },
+    {
+      "characteristic": "circularity",
+      "tolerance": "Ra 1.6",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": [
+        "A"
+      ]
+    }
+  ],
+  "datums": [
+    "A"
+  ],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "Ra 1.6",
+      "count": 2
+    },
+    {
+      "parameter": "Ra",
+      "value": "Ra 6.3",
+      "count": 1
+    }
+  ],
+  "bom": []
+}

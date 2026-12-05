@@ -1,0 +1,261 @@
+{
+  "title_block": {
+    "drawing_number": null,
+    "title": "Motor mounting plate",
+    "revision": "A",
+    "material": "CuZn39Pb3",
+    "scale": "1:1",
+    "units": "mm",
+    "general_tolerance": "ISO 2768-f",
+    "sheet": "1/1",
+    "date": "2024-01-17"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "75",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "59",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "+0.2",
+        "lower": "0"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "37.5",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "175",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "87.7",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "87.3",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "159.1",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "158.9",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "30",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "radius",
+      "nominal": "2",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "M10",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": "M10",
+      "angle": null
+    },
+    {
+      "kind": "chamfer",
+      "nominal": "6",
+      "count": 1,
+      "tolerance": {
+        "type": "limits",
+        "max": "6.02",
+        "min": "6.00"
+      },
+      "thread_designation": null,
+      "angle": "45"
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "straightness",
+      "tolerance": "0.020",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": []
+    },
+    {
+      "characteristic": "flatness",
+      "tolerance": "0.020",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": []
+    },
+    {
+      "characteristic": "circularity",
+      "tolerance": "0.020",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": []
+    },
+    {
+      "characteristic": "cylindricity",
+      "tolerance": "0.020",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": []
+    },
+    {
+      "characteristic": "profile_of_a_line",
+      "tolerance": "0.020",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": []
+    },
+    {
+      "characteristic": "profile_of_a_surface",
+      "tolerance": "0.020",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": []
+    },
+    {
+      "characteristic": "parallelism",
+      "tolerance": "0.020",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": []
+    },
+    {
+      "characteristic": "perpendicularity",
+      "tolerance": "0.020",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": []
+    },
+    {
+      "characteristic": "angularity",
+      "tolerance": "0.020",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": []
+    },
+    {
+      "characteristic": "position",
+      "tolerance": "0.020",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": []
+    },
+    {
+      "characteristic": "concentricity",
+      "tolerance": "0.020",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": []
+    },
+    {
+      "characteristic": "coaxiality",
+      "tolerance": "0.020",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": []
+    },
+    {
+      "characteristic": "symmetry",
+      "tolerance": "0.020",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": []
+    },
+    {
+      "characteristic": "circular_runout",
+      "tolerance": "0.020",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": []
+    },
+    {
+      "characteristic": "total_runout",
+      "tolerance": "0.020",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": []
+    }
+  ],
+  "datums": [
+    "A",
+    "B",
+    "C"
+  ],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "6.3",
+      "count": 1
+    }
+  ],
+  "bom": [
+    {
+      "item": "Hex nut",
+      "part_number": "ISO 4032 M10",
+      "description": null,
+      "quantity": 2,
+      "material": null
+    },
+    {
+      "item": "Plain washer",
+      "part_number": "St",
+      "description": null,
+      "quantity": 2,
+      "material": null
+    },
+    {
+      "item": "Motor mounting plate",
+      "part_number": "DX-43658-12",
+      "description": null,
+      "quantity": 1,
+      "material": "CuZn39Pb3"
+    }
+  ]
+}

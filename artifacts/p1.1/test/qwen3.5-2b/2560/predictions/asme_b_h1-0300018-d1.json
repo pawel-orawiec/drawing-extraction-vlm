@@ -1,0 +1,102 @@
+{
+  "title_block": {
+    "drawing_number": null,
+    "title": "MOTOR MOUNT PLATE",
+    "revision": "F",
+    "material": "AL 7075-T6",
+    "scale": "1:1",
+    "units": "in",
+    "general_tolerance": "X.XX ±.01 X.XXX ±.003",
+    "sheet": "1 OF 1",
+    "date": "2023-04-26"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "3.750",
+      "count": 1,
+      "tolerance": "±0.020",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "5.500",
+      "count": 1,
+      "tolerance": "±.002",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": ".375",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "radius",
+      "nominal": "0.062",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "parallelism",
+      "tolerance": ".002",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A"
+      ]
+    },
+    {
+      "characteristic": "flatness",
+      "tolerance": ".005",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A"
+      ]
+    },
+    {
+      "characteristic": "surface roughness",
+      "tolerance": "Ra 125",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": [
+        "Ra 125"
+      ]
+    }
+  ],
+  "datums": [
+    "A"
+  ],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "125",
+      "count": 1
+    }
+  ],
+  "bom": [
+    {
+      "item": "8",
+      "part_number": null,
+      "description": "FLAT WASHER",
+      "quantity": 2,
+      "material": "STEEL ZN"
+    },
+    {
+      "item": "1",
+      "part_number": "MFG-45760-13",
+      "description": "MOTOR MOUNT PLATE",
+      "quantity": 1,
+      "material": "AL 7075-T6"
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "title_block": {
+    "drawing_number": null,
+    "title": "ADAPTER PLATE",
+    "revision": "C",
+    "material": "SPRING STEEL",
+    "scale": "2:1",
+    "units": "in",
+    "general_tolerance": "X.XX ±.01 X.XXX ±.005",
+    "sheet": "1 OF 1",
+    "date": "2024-08-06"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "1.500",
+      "count": 1,
+      "tolerance": "±0.010",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": ".750",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "1.375",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "2.750",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "6.26",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "angular",
+      "nominal": "45",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": "45"
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "straightness",
+      "tolerance": ".005",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A"
+      ]
+    },
+    {
+      "characteristic": "perpendicularity",
+      "tolerance": ".005",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A"
+      ]
+    },
+    {
+      "characteristic": "circularity",
+      "tolerance": ".020",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A"
+      ]
+    }
+  ],
+  "datums": [
+    "A"
+  ],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "63",
+      "count": 1
+    },
+    {
+      "parameter": "Ra",
+      "value": "250",
+      "count": 1
+    }
+  ],
+  "bom": [
+    {
+      "item": "RR-1.250",
+      "part_number": null,
+      "description": "RETAINING RING",
+      "quantity": 2,
+      "material": null
+    },
+    {
+      "item": "MFG-78525",
+      "part_number": null,
+      "description": "ADAPTER PLATE",
+      "quantity": 1,
+      "material": null
+    }
+  ]
+}

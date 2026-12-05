@@ -1,0 +1,88 @@
+{
+  "title_block": {
+    "drawing_number": null,
+    "title": "COVER PLATE",
+    "revision": "D",
+    "material": "ACETAL",
+    "scale": "1:2",
+    "units": "in",
+    "general_tolerance": "X.XX ±.01 X.XXX ±.003",
+    "sheet": "1 OF 1",
+    "date": "2024-09-30"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "2.250",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "6.255",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "6.245",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": ".500",
+      "count": 1,
+      "tolerance": "+0.005",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "radius",
+      "nominal": "R.375",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "straightness",
+      "tolerance": ".005",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": []
+    }
+  ],
+  "datums": [],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "250",
+      "count": 1
+    }
+  ],
+  "bom": [
+    {
+      "item": "SHCS-1/4-20X0.75",
+      "part_number": "SK-78383",
+      "description": "COVER PLATE",
+      "quantity": 1,
+      "material": "ACETAL"
+    },
+    {
+      "item": "4X R.375",
+      "part_number": null,
+      "description": null,
+      "quantity": 4,
+      "material": null
+    }
+  ]
+}

@@ -1,0 +1,217 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "BP-38455",
+    "title": "Base plate",
+    "revision": "03",
+    "material": "42CrMo4",
+    "scale": "1:1",
+    "units": "mm",
+    "general_tolerance": "ISO 2768-mK",
+    "sheet": "1/1",
+    "date": "2024-05-28"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "110.2",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "80",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "55.05",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "54.95",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "135",
+      "count": 1,
+      "tolerance": "±0.3",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "145",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "175",
+      "count": 1,
+      "tolerance": "±0.3",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "9",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "50",
+      "count": 1,
+      "tolerance": "+0.025_0",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "12",
+      "count": 2,
+      "tolerance": null,
+      "thread_designation": "M12x1.75",
+      "angle": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "⌀0.05",
+      "tolerance": "0.05",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "characteristic": "Ⓜ0.02",
+      "tolerance": "0.02",
+      "diameter_zone": false,
+      "material_condition": "M",
+      "datums": []
+    },
+    {
+      "characteristic": "Ⓛ0.025",
+      "tolerance": "+0.025_0",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A"
+      ]
+    },
+    {
+      "characteristic": "⊥0.05",
+      "tolerance": "0.05",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": [
+        "A"
+      ]
+    },
+    {
+      "characteristic": "Ra 3.2",
+      "tolerance": "Ra 3.2",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": []
+    },
+    {
+      "characteristic": "Ra 0.8",
+      "tolerance": "Ra 0.8",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": []
+    },
+    {
+      "characteristic": "Ra 12.5",
+      "tolerance": "Ra 12.5",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": []
+    }
+  ],
+  "datums": [
+    "A",
+    "B",
+    "C"
+  ],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "3.2",
+      "count": 1
+    },
+    {
+      "parameter": "Ra",
+      "value": "0.8",
+      "count": 1
+    },
+    {
+      "parameter": "Ra",
+      "value": "0.02",
+      "count": 1
+    },
+    {
+      "parameter": "Ra",
+      "value": "0.05",
+      "count": 1
+    },
+    {
+      "parameter": "Ra",
+      "value": "0.025",
+      "count": 1
+    }
+  ],
+  "bom": [
+    {
+      "item": "4",
+      "part_number": null,
+      "description": "Plain washer",
+      "quantity": 8,
+      "material": null
+    },
+    {
+      "item": "3",
+      "part_number": "ISO 4032 M10",
+      "description": "Hex nut",
+      "quantity": 8,
+      "material": null
+    },
+    {
+      "item": "2",
+      "part_number": null,
+      "description": "Socket head cap screw",
+      "quantity": 2,
+      "material": null
+    },
+    {
+      "item": "1",
+      "part_number": "BP-38455",
+      "description": "Base plate",
+      "quantity": 1,
+      "material": "42CrMo4"
+    }
+  ]
+}

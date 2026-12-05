@@ -1,0 +1,162 @@
+{
+  "title_block": {
+    "drawing_number": null,
+    "title": "SPACER PLATE",
+    "revision": "C",
+    "material": "SST 17-4 PH",
+    "scale": "1:1",
+    "units": "in",
+    "general_tolerance": "X.XX ±.01 X.XXX ±.005",
+    "sheet": "1 OF 1",
+    "date": "2026-04-04"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "4.255",
+      "count": 2,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "2.750",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "2.125",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "4.000",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "6.500",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "8.000",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "0.257",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "radius",
+      "nominal": "0.062",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": ".625",
+      "count": 1,
+      "tolerance": ".002",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": ".502",
+      "count": 1,
+      "tolerance": ".500",
+      "thread_designation": null,
+      "angle": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "straightness",
+      "tolerance": ".003",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "characteristic": "parallelism",
+      "tolerance": ".010",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": [
+        "A"
+      ]
+    },
+    {
+      "characteristic": "circularity",
+      "tolerance": ".014",
+      "diameter_zone": true,
+      "material_condition": "M",
+      "datums": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "characteristic": "perpendicularity",
+      "tolerance": ".005",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": [
+        "A"
+      ]
+    }
+  ],
+  "datums": [
+    "A",
+    "B"
+  ],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": ".003",
+      "count": 1
+    }
+  ],
+  "bom": [
+    {
+      "item": "SHCS-1/4-20X0.75",
+      "part_number": null,
+      "description": "SOCKET HEAD CAP SCREW",
+      "quantity": 2,
+      "material": "ALLOY STEEL"
+    },
+    {
+      "item": "DWG-22053",
+      "part_number": null,
+      "description": "SPACER PLATE",
+      "quantity": 1,
+      "material": "SST 17-4 PH"
+    }
+  ]
+}

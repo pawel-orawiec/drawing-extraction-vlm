@@ -113,8 +113,9 @@ weights are kept outside git (`build/`), identified by SHA-256 in
 - [x] First training run and its `dev` evaluation.
 - [ ] Ablations (data size, vision LoRA) on `dev`; configuration frozen in
       the decision log before `test`.
-- [ ] After `P1.0` acceptance and the `P1.1` `test` runs: the adapter scored
-      on `test`; gate met or not, reported either way.
+- [x] After `P1.0` acceptance and the `P1.1` `test` runs: the adapter scored
+      on `test`; gate met or not, reported either way. Met for the frozen
+      2B (decision log 2026-12-05; `artifacts/test/summary.md`).
 - [ ] `ruff`, `mypy --strict`, `pytest` pass.
 
 ## Owner decisions
@@ -356,3 +357,14 @@ quantization and engines (`P1.3`).
   absent-field FPR 0.033. Artifacts
   `artifacts/p1.2/test/qwen3.5-2b-r1-merged/2560/`. The gate verdict waits
   for the raw 2B run.
+- 2026-12-05 decision: **gate P1.2 met on `test`** for the frozen 2B
+  student (combined root, 540 sheets, evaluator 1.2.0, each configuration
+  scored once). Critical F1: student 0.892, raw 2B 0.040 (gain +85.3 pp,
+  needs +20), teacher 0.904 (student / teacher 0.987, needs >= 0.97).
+  Reported separately, as the spec asks: on the 60 real sheets the student
+  scores 0.282 against the teacher's 0.484 (0.58 of the teacher) and the
+  raw 2B's 0.016; on the 480 synthetic sheets 0.916 against 0.919. The
+  gate is defined on the whole `test` split, so it is met; the real-sheet
+  gap is the main weakness. The gain over the raw 4B (the comparison)
+  waits for its `test` run (`dx-p1.1-test-students`). Summary:
+  `scripts/test_summary.py` -> `artifacts/test/`.

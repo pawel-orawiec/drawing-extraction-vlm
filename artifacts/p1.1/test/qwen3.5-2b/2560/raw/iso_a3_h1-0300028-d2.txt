@@ -1,0 +1,253 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": null,
+    "title": "Mounting plate",
+    "revision": "E",
+    "material": null,
+    "scale": "1:1",
+    "units": "mm",
+    "general_tolerance": "ISO 2768-fH",
+    "sheet": "1/1",
+    "date": "2025-10-11"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "90",
+      "count": 1,
+      "tolerance": "0.02",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "66",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "45",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "92.5",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "161",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "185",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "6",
+      "count": 1,
+      "tolerance": "0.2",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "4.5",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "8.021",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "8.000",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "0.1",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "0.02",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "0.8",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "1.6",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "6.3",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "⊥",
+      "tolerance": "0.02",
+      "diameter_zone": true,
+      "material_condition": "A",
+      "datums": [
+        "A"
+      ]
+    },
+    {
+      "characteristic": "⊕",
+      "tolerance": "0.1",
+      "diameter_zone": true,
+      "material_condition": "A",
+      "datums": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "characteristic": "||",
+      "tolerance": "0.02",
+      "diameter_zone": false,
+      "material_condition": "A",
+      "datums": [
+        "A"
+      ]
+    },
+    {
+      "characteristic": "Ra",
+      "tolerance": "0.8",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": [
+        "A"
+      ]
+    },
+    {
+      "characteristic": "Ra",
+      "tolerance": "1.6",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": [
+        "A"
+      ]
+    },
+    {
+      "characteristic": "Ra",
+      "tolerance": "6.3",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": [
+        "A"
+      ]
+    }
+  ],
+  "datums": [
+    "A",
+    "B",
+    "C"
+  ],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "0.8",
+      "count": 1
+    },
+    {
+      "parameter": "Ra",
+      "value": "1.6",
+      "count": 1
+    },
+    {
+      "parameter": "Ra",
+      "value": "6.3",
+      "count": 1
+    }
+  ],
+  "bom": [
+    {
+      "item": "Retaining ring",
+      "part_number": "DIN 472 32x1.2",
+      "description": null,
+      "quantity": 1,
+      "material": "C75S"
+    },
+    {
+      "item": "Hex nut",
+      "part_number": "ISO 4032 M10",
+      "description": null,
+      "quantity": 6,
+      "material": "8"
+    },
+    {
+      "item": "Deep groove ball bearing",
+      "part_number": "6204-2RS",
+      "description": null,
+      "quantity": 1,
+      "material": null
+    },
+    {
+      "item": "Socket head cap screw",
+      "part_number": "ISO 4762 M8x25",
+      "description": null,
+      "quantity": 4,
+      "material": "10.9"
+    },
+    {
+      "item": "Mounting plate",
+      "part_number": "MP-60967",
+      "description": null,
+      "quantity": 1,
+      "material": null
+    }
+  ]
+}

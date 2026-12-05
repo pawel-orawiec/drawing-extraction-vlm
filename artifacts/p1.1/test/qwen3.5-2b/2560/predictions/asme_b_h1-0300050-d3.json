@@ -1,0 +1,136 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": null,
+    "title": "ADAPTER PLATE",
+    "revision": "C",
+    "material": "ACETAL",
+    "scale": "1:1",
+    "units": "in",
+    "general_tolerance": "X.XX ±.02 X.XXX ±.010",
+    "sheet": "1 OF 1",
+    "date": "2025-11-19"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "4.250",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "3.000",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "2.125",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "3.375",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "5.500",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "6.750",
+      "count": 1,
+      "tolerance": {
+        "type": "limits",
+        "max": "+.003",
+        "min": "-.001"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "1.500",
+      "count": 1,
+      "tolerance": {
+        "type": "limits",
+        "max": "+.003",
+        "min": "+.001"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "radius",
+      "nominal": "R.375",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "⌀.014",
+      "tolerance": ".014",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "characteristic": "⌀1.500",
+      "tolerance": {
+        "type": "limits",
+        "max": "+.003",
+        "min": "+.001"
+      },
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A"
+      ]
+    },
+    {
+      "characteristic": "⊥",
+      "tolerance": ".002",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": [
+        "A"
+      ]
+    }
+  ],
+  "datums": [
+    "A",
+    "B",
+    "C"
+  ],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "125",
+      "count": 1
+    }
+  ],
+  "bom": []
+}

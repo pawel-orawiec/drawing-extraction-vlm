@@ -1,0 +1,121 @@
+{
+  "title_block": {
+    "drawing_number": null,
+    "title": "MOTOR MOUNT PLATE",
+    "revision": "A",
+    "material": "AL 7075-T6",
+    "scale": "1:1",
+    "units": "in",
+    "general_tolerance": "Ra 250",
+    "sheet": "1 OF 1",
+    "date": "2026-11-02"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "4.500",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "2.250",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "3.500",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "+0.010",
+        "lower": "-0.000"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "7.000",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": null,
+        "lower": "-0.020"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": ".752",
+      "count": 1,
+      "tolerance": {
+        "type": "limits",
+        "max": ".752",
+        "min": ".750"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "radius",
+      "nominal": "R.375",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": ".505",
+      "count": 1,
+      "tolerance": {
+        "type": "limits",
+        "max": ".505",
+        "min": ".495"
+      },
+      "thread_designation": null,
+      "angle": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "⊥",
+      "tolerance": "0.005",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A"
+      ]
+    },
+    {
+      "characteristic": "Ra",
+      "tolerance": "16",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": []
+    }
+  ],
+  "datums": [
+    "A"
+  ],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "16",
+      "count": 1
+    },
+    {
+      "parameter": "Ra",
+      "value": "250",
+      "count": 1
+    }
+  ],
+  "bom": []
+}

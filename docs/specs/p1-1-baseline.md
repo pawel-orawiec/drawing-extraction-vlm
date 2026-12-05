@@ -316,3 +316,10 @@ model's own processor.
   real (60) 0.484 [0.349, 0.603]; schema valid 0.956, absent-field FPR
   0.027. Artifacts `artifacts/p1.1/test/qwen3.8-27b-q4/3307/`. Reported as
   measured; nothing changes because of it (frozen `test`).
+- 2026-12-05 decision: raw Qwen3.5-2B scored once on the combined `test`
+  root (540 sheets, 00:13–04:21; 499 parsed, 41 unparseable, 41 truncated
+  at 4096 tokens; evaluator 1.2.0): critical F1 0.040 [0.023, 0.057];
+  synthetic (480) 0.041, real (60) 0.016; schema valid 0.050, absent-field
+  FPR 0.012. Artifacts `artifacts/p1.1/test/qwen3.5-2b/2560/`. The raw 9B
+  and 4B wait for `dx-p1.1-test-students`.
+

@@ -1,0 +1,275 @@
+{
+  "title_block": {
+    "drawing_number": "PL-3625",
+    "title": "Base plate",
+    "revision": "01",
+    "material": "S355J2",
+    "scale": "1:1",
+    "units": "mm",
+    "general_tolerance": "ISO 2768-mK",
+    "sheet": "1/1",
+    "date": "2023-06-13"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "135",
+      "count": 1,
+      "tolerance": "0.02",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "105.05",
+      "count": 1,
+      "tolerance": "0.02",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "104.95",
+      "count": 1,
+      "tolerance": "0.02",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "67.5",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "72.5",
+      "count": 1,
+      "tolerance": "+0.1",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "105",
+      "count": 1,
+      "tolerance": "0.1",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "115",
+      "count": 1,
+      "tolerance": "0.3",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "145",
+      "count": 1,
+      "tolerance": "0.02",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "6.6",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "40",
+      "count": 1,
+      "tolerance": "H8",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "5",
+      "count": 2,
+      "tolerance": null,
+      "thread_designation": "M5",
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "20",
+      "count": 1,
+      "tolerance": "+0.05/-0.02",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "Ra",
+      "count": 1,
+      "tolerance": "1.6",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "Rz",
+      "count": 1,
+      "tolerance": "25",
+      "thread_designation": null,
+      "angle": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "straightness",
+      "tolerance": "0.02",
+      "diameter_zone": true,
+      "material_condition": "M",
+      "datums": []
+    },
+    {
+      "characteristic": "flatness",
+      "tolerance": "0.02",
+      "diameter_zone": true,
+      "material_condition": "M",
+      "datums": []
+    },
+    {
+      "characteristic": "circularity",
+      "tolerance": "0.02",
+      "diameter_zone": true,
+      "material_condition": "M",
+      "datums": []
+    },
+    {
+      "characteristic": "cylindricity",
+      "tolerance": "0.02",
+      "diameter_zone": true,
+      "material_condition": "M",
+      "datums": []
+    },
+    {
+      "characteristic": "profile_of_a_line",
+      "tolerance": "0.02",
+      "diameter_zone": true,
+      "material_condition": "M",
+      "datums": []
+    },
+    {
+      "characteristic": "profile_of_a_surface",
+      "tolerance": "0.02",
+      "diameter_zone": true,
+      "material_condition": "M",
+      "datums": []
+    },
+    {
+      "characteristic": "parallelism",
+      "tolerance": "0.02",
+      "diameter_zone": true,
+      "material_condition": "M",
+      "datums": []
+    },
+    {
+      "characteristic": "perpendicularity",
+      "tolerance": "0.02",
+      "diameter_zone": true,
+      "material_condition": "M",
+      "datums": []
+    },
+    {
+      "characteristic": "angularity",
+      "tolerance": "0.02",
+      "diameter_zone": true,
+      "material_condition": "M",
+      "datums": []
+    },
+    {
+      "characteristic": "position",
+      "tolerance": "0.02",
+      "diameter_zone": true,
+      "material_condition": "M",
+      "datums": []
+    },
+    {
+      "characteristic": "concentricity",
+      "tolerance": "0.02",
+      "diameter_zone": true,
+      "material_condition": "M",
+      "datums": []
+    },
+    {
+      "characteristic": "coaxiality",
+      "tolerance": "0.02",
+      "diameter_zone": true,
+      "material_condition": "M",
+      "datums": []
+    },
+    {
+      "characteristic": "symmetry",
+      "tolerance": "0.02",
+      "diameter_zone": true,
+      "material_condition": "M",
+      "datums": []
+    },
+    {
+      "characteristic": "circular_runout",
+      "tolerance": "0.02",
+      "diameter_zone": true,
+      "material_condition": "M",
+      "datums": []
+    },
+    {
+      "characteristic": "total_runout",
+      "tolerance": "0.02",
+      "diameter_zone": true,
+      "material_condition": "M",
+      "datums": []
+    }
+  ],
+  "datums": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "M",
+    "N",
+    "O",
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T",
+    "U",
+    "V",
+    "W",
+    "X",
+    "Y",
+    "Z"
+  ],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "1.6",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "25",
+      "count": 1
+    }
+  ],
+  "bom": []
+}

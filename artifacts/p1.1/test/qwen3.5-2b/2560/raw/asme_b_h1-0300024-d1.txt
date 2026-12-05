@@ -1,0 +1,418 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": null,
+    "title": "CLAMP PLATE",
+    "revision": "C",
+    "material": "SK-93110",
+    "scale": "1:1",
+    "units": "in",
+    "general_tolerance": "X.XX ±.02 X.XXX ±.010",
+    "sheet": "1 OF 1",
+    "date": "2023-07-01"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "3.750",
+      "count": 1,
+      "tolerance": "±0.020",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "2.250",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "1.875",
+      "count": 1,
+      "tolerance": "+0.010/-0.000",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "4.750",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "3.250",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "0.500",
+      "count": 1,
+      "tolerance": "+0.002/-0.000",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "chamfer",
+      "nominal": ".125",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": "45"
+    },
+    {
+      "kind": "chamfer",
+      "nominal": ".391",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "chamfer",
+      "nominal": ".030",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": "45"
+    },
+    {
+      "kind": "thread",
+      "nominal": "0.250",
+      "count": 1,
+      "tolerance": "+0.003/-0.001",
+      "thread_designation": "DP-0.250X1.00",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "0.250",
+      "count": 1,
+      "tolerance": "+0.003/-0.001",
+      "thread_designation": "DN-0.250X1.00",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "0.250",
+      "count": 1,
+      "tolerance": "+0.003/-0.001",
+      "thread_designation": "DN-0.250X1.00",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "0.250",
+      "count": 1,
+      "tolerance": "+0.003/-0.001",
+      "thread_designation": "DN-0.250X1.00",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "0.250",
+      "count": 1,
+      "tolerance": "+0.003/-0.001",
+      "thread_designation": "DN-0.250X1.00",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "0.250",
+      "count": 1,
+      "tolerance": "+0.003/-0.001",
+      "thread_designation": "DN-0.250X1.00",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "0.250",
+      "count": 1,
+      "tolerance": "+0.003/-0.001",
+      "thread_designation": "DN-0.250X1.00",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "0.250",
+      "count": 1,
+      "tolerance": "+0.003/-0.001",
+      "thread_designation": "DN-0.250X1.00",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "0.250",
+      "count": 1,
+      "tolerance": "+0.003/-0.001",
+      "thread_designation": "DN-0.250X1.00",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "0.250",
+      "count": 1,
+      "tolerance": "+0.003/-0.001",
+      "thread_designation": "DN-0.250X1.00",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "0.250",
+      "count": 1,
+      "tolerance": "+0.003/-0.001",
+      "thread_designation": "DN-0.250X1.00",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "0.250",
+      "count": 1,
+      "tolerance": "+0.003/-0.001",
+      "thread_designation": "DN-0.250X1.00",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "0.250",
+      "count": 1,
+      "tolerance": "+0.003/-0.001",
+      "thread_designation": "DN-0.250X1.00",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "0.250",
+      "count": 1,
+      "tolerance": "+0.003/-0.001",
+      "thread_designation": "DN-0.250X1.00",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "0.250",
+      "count": 1,
+      "tolerance": "+0.003/-0.001",
+      "thread_designation": "DN-0.250X1.00",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "0.250",
+      "count": 1,
+      "tolerance": "+0.003/-0.001",
+      "thread_designation": "DN-0.250X1.00",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "0.250",
+      "count": 1,
+      "tolerance": "+0.003/-0.001",
+      "thread_designation": "DN-0.250X1.00",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "0.250",
+      "count": 1,
+      "tolerance": "+0.003/-0.001",
+      "thread_designation": "DN-0.250X1.00",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "0.250",
+      "count": 1,
+      "tolerance": "+0.003/-0.001",
+      "thread_designation": "DN-0.250X1.00",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "0.250",
+      "count": 1,
+      "tolerance": "+0.003/-0.001",
+      "thread_designation": "DN-0.250X1.00",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "0.250",
+      "count": 1,
+      "tolerance": "+0.003/-0.001",
+      "thread_designation": "DN-0.250X1.00",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "0.250",
+      "count": 1,
+      "tolerance": "+0.003/-0.001",
+      "thread_designation": "DN-0.250X1.00",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "0.250",
+      "count": 1,
+      "tolerance": "+0.003/-0.001",
+      "thread_designation": "DN-0.250X1.00",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "0.250",
+      "count": 1,
+      "tolerance": "+0.003/-0.001",
+      "thread_designation": "DN-0.250X1.00",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "0.250",
+      "count": 1,
+      "tolerance": "+0.003/-0.001",
+      "thread_designation": "DN-0.250X1.00",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "0.250",
+      "count": 1,
+      "tolerance": "+0.003/-0.001",
+      "thread_designation": "DN-0.250X1.00",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "0.250",
+      "count": 1,
+      "tolerance": "+0.003/-0.001",
+      "thread_designation": "DN-0.250X1.00",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "0.250",
+      "count": 1,
+      "tolerance": "+0.003/-0.001",
+      "thread_designation": "DN-0.250X1.00",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "0.250",
+      "count": 1,
+      "tolerance": "+0.003/-0.001",
+      "thread_designation": "DN-0.250X1.00",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "0.250",
+      "count": 1,
+      "tolerance": "+0.003/-0.001",
+      "thread_designation": "DN-0.250X1.00",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "0.250",
+      "count": 1,
+      "tolerance": "+0.003/-0.001",
+      "thread_designation": "DN-0.250X1.00",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "0.250",
+      "count": 1,
+      "tolerance": "+0.003/-0.001",
+      "thread_designation": "DN-0.250X1.00",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "0.250",
+      "count": 1,
+      "tolerance": "+0.003/-0.001",
+      "thread_designation": "DN-0.250X1.00",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "0.250",
+      "count": 1,
+      "tolerance": "+0.003/-0.001",
+      "thread_designation": "DN-0.250X1.00",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "0.250",
+      "count": 1,
+      "tolerance": "+0.003/-0.001",
+      "thread_designation": "DN-0.250X1.00",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "0.250",
+      "count": 1,
+      "tolerance": "+0.003/-0.001",
+      "thread_designation": "DN-0.250X1.00",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "0.250",
+      "count": 1,
+      "tolerance": "+0.003/-0.001",
+      "thread_designation": "DN-0.250X1.00",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "0.250",
+      "count": 1,
+      "tolerance": "+0.003/-0.001",
+      "thread_designation": "DN-0.250X1.00",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "0.250",
+      "count": 1,
+      "tolerance": "+0.003/-0.001",
+      "thread_designation": "DN-0.250X1.00",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "0.250",
+      "count": 1,
+      "tolerance": "+0.003/-0.001",
+      "thread_designation": "DN-0.250X1.00",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "0.250",
+      "count": 1,
+      "tolerance": "+0.003/-0.001",
+      "thread_designation": "DN-0.250X1.00",
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "0.250",
+      "count

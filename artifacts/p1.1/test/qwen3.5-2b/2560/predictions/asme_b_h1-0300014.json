@@ -1,0 +1,103 @@
+{
+  "title_block": {
+    "drawing_number": null,
+    "title": "SPACER PLATE",
+    "revision": "C",
+    "material": "SPRING STEEL",
+    "scale": "2:1",
+    "units": "in",
+    "general_tolerance": "X.XX ±.02 X.XXX ±.010",
+    "sheet": "1 OF 1",
+    "date": "2026-01-05"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "3.250",
+      "count": 1,
+      "tolerance": "±.010",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "3.750",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": ".250",
+      "count": 1,
+      "tolerance": "+.003 -.001",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "chamfer",
+      "nominal": "4",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": "45"
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "parallelism",
+      "tolerance": ".010",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A"
+      ]
+    },
+    {
+      "characteristic": "flatness",
+      "tolerance": ".002",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": []
+    },
+    {
+      "characteristic": "angularity",
+      "tolerance": "Ra 63",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": []
+    },
+    {
+      "characteristic": "surface roughness",
+      "tolerance": "Ra 125",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": []
+    }
+  ],
+  "datums": [
+    "A"
+  ],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "63",
+      "count": 1
+    },
+    {
+      "parameter": "Ra",
+      "value": "125",
+      "count": 1
+    }
+  ],
+  "bom": [
+    {
+      "item": "SPACER PLATE",
+      "part_number": "SK-50494",
+      "description": "SPACER PLATE",
+      "quantity": 1,
+      "material": "SPRING STEEL"
+    }
+  ]
+}

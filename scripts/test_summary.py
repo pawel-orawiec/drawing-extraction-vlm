@@ -126,7 +126,7 @@ def markdown(runs: dict[str, dict[str, Any] | None], g: dict[str, Any]) -> str:
     ]
     for name, r in runs.items():
         if r is None:
-            lines.append(f"| {LABELS[name]} | not run | | | | |")
+            lines.append(f"| {LABELS[name]} | not scored | | | | |")
             continue
         o, ci = r["overall"], r["overall"]["critical.f1_ci95"] or {}
         lines.append(
@@ -150,7 +150,7 @@ def markdown(runs: dict[str, dict[str, Any] | None], g: dict[str, Any]) -> str:
         f"loses {100 * p13['loss_rel']:.2f} % (needs < 1.0 %). Throughput and VRAM stay "
         "missed (owner, 2026-11-29)."
         if p13["decided"]
-        else "- **P1.3 accuracy** not decided yet."
+        else "- **P1.3 accuracy** not decided yet (see the P1.3 decision log)."
     )
     for c in ("1", "32"):
         p = g[f"P2.2b_c{c}"]
@@ -158,7 +158,7 @@ def markdown(runs: dict[str, dict[str, Any] | None], g: dict[str, Any]) -> str:
             f"- **P2.2b, C = {c}**: critical F1 {p['int8']:.4f} vs E2 {p['e2_c32']:.4f} "
             f"(change {p['change']:+.4f})."
             if p["decided"]
-            else f"- **P2.2b, C = {c}** not decided yet."
+            else f"- **P2.2b, C = {c}** not decided yet (see the P2.2 decision log)."
         )
     return "\n".join(lines) + "\n"
 

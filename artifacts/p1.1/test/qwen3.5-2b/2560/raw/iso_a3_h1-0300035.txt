@@ -1,0 +1,153 @@
+{
+  "title_block": {
+    "drawing_number": null,
+    "title": "Cover plate",
+    "revision": "B",
+    "material": "CuZn39Pb3",
+    "scale": "1:1",
+    "units": "mm",
+    "general_tolerance": "ISO 2768-m",
+    "sheet": "1/1",
+    "date": "2024-07-14"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "85",
+      "count": 1,
+      "tolerance": "0.1",
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "42.5",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "145",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "40",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "10",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "72.7",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "72.3",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "chamfer",
+      "nominal": "6.3",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": "45"
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "straightness",
+      "tolerance": "0,05",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A"
+      ]
+    },
+    {
+      "characteristic": "perpendicularity",
+      "tolerance": "0,05",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A"
+      ]
+    },
+    {
+      "characteristic": "circularity",
+      "tolerance": "6,3",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A"
+      ]
+    }
+  ],
+  "datums": [
+    "A"
+  ],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "6,3",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "6,3",
+      "count": 1
+    }
+  ],
+  "bom": [
+    {
+      "item": "Hex nut",
+      "part_number": "ISO 4032 M10",
+      "description": null,
+      "quantity": 2,
+      "material": null
+    },
+    {
+      "item": "Retaining ring",
+      "part_number": "DIN 472 32x1.2",
+      "description": null,
+      "quantity": 4,
+      "material": "C75S"
+    },
+    {
+      "item": "Socket head cap screw",
+      "part_number": null,
+      "description": null,
+      "quantity": 4,
+      "material": "10.9"
+    },
+    {
+      "item": "Cover plate",
+      "part_number": "BP-4344-11",
+      "description": null,
+      "quantity": 1,
+      "material": "CuZn39Pb3"
+    }
+  ]
+}
