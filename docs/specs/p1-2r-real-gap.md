@@ -116,3 +116,9 @@ once on `test`.
   (an outward-facing account action), and its unclear rights chain is the
   owner's call. If used, it would be `dev` only and screened like P1.0f
   (personal data excluded).
+- 2026-12-05 decision (owner): MechAtlas is the phase-2 source; the owner
+  requests access with their own account. Conditions: `dev` only, never
+  training; the PDFs and images stay out of git (page hashes, DOI-like
+  identifiers and the licence are committed, as in P1.0f); about 80
+  drawings are screened first, and the work stops for the owner if any
+  shows a company name, a confidentiality mark or personal data.
