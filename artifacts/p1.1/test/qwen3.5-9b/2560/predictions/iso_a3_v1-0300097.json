@@ -1,0 +1,173 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "AP-34796",
+    "title": "Spacer plate",
+    "revision": "E",
+    "material": null,
+    "scale": "1:1",
+    "units": "mm",
+    "general_tolerance": "ISO 2768-mK",
+    "sheet": "1/1",
+    "date": "2026-07-24"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "95",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "0.2",
+        "lower": "0"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "55",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "47.5",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.1"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "87.5",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "115",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "135",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "175",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "6",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "40",
+      "count": 1,
+      "tolerance": {
+        "type": "fit",
+        "designation": "G7"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "13.5",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "8",
+      "count": 2,
+      "tolerance": null,
+      "thread_designation": "M8x1.25",
+      "angle": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "parallelism",
+      "tolerance": "0.02",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": [
+        "A"
+      ]
+    },
+    {
+      "characteristic": "position",
+      "tolerance": "0.2",
+      "diameter_zone": true,
+      "material_condition": "M",
+      "datums": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "characteristic": "flatness",
+      "tolerance": "0.02",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": []
+    },
+    {
+      "characteristic": "perpendicularity",
+      "tolerance": "0.01",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A"
+      ]
+    }
+  ],
+  "datums": [
+    "A",
+    "B"
+  ],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "12.5",
+      "count": 1
+    },
+    {
+      "parameter": "Ra",
+      "value": "1.6",
+      "count": 1
+    },
+    {
+      "parameter": "Ra",
+      "value": "0.8",
+      "count": 1
+    }
+  ],
+  "bom": []
+}

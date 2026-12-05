@@ -1,0 +1,112 @@
+```json
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "PL-29921",
+    "title": "Mounting plate",
+    "revision": null,
+    "material": "EN AW-6082-T6",
+    "scale": "1:1",
+    "units": "mm",
+    "general_tolerance": "ISO 2768-fH",
+    "sheet": "1/1",
+    "date": "2024-02-02"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "200",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "160",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "75",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "0.1",
+        "lower": "0"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "105",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "65",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "6",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "13.5",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "12",
+      "count": 2,
+      "tolerance": null,
+      "thread_designation": "M12",
+      "angle": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "position",
+      "tolerance": "0.2",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A",
+        "B",
+        "C"
+      ]
+    }
+  ],
+  "datums": [
+    "A",
+    "B",
+    "C"
+  ],
+  "surface_finish": [
+    {
+      "parameter": "Rz",
+      "value": "25",
+      "count": 1
+    }
+  ],
+  "bom": []
+}
+```

@@ -1,0 +1,148 @@
+```json
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "AP-56642",
+    "title": "Bearing support plate",
+    "revision": null,
+    "material": "C45E",
+    "scale": "1:1",
+    "units": "mm",
+    "general_tolerance": "ISO 2768-fH",
+    "sheet": "1/1",
+    "date": "2025-06-11"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "120",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "80",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "130.1",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "129.9",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "90",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.1"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "25",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "15",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "radius",
+      "nominal": "10",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "5.5",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "12",
+      "count": 2,
+      "tolerance": null,
+      "thread_designation": "M12",
+      "angle": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "flatness",
+      "tolerance": "0.05",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": []
+    }
+  ],
+  "datums": [],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "3.2",
+      "count": 2
+    }
+  ],
+  "bom": [
+    {
+      "item": "4",
+      "part_number": "6204-2RS",
+      "description": "Deep groove ball bearing",
+      "quantity": 4,
+      "material": null
+    },
+    {
+      "item": "3",
+      "part_number": "ISO 4762 M6x20",
+      "description": "Socket head cap screw",
+      "quantity": 6,
+      "material": "8.8"
+    },
+    {
+      "item": "2",
+      "part_number": "DIN 472 32x1.2",
+      "description": "Retaining ring",
+      "quantity": 2,
+      "material": null
+    },
+    {
+      "item": "1",
+      "part_number": "AP-56642",
+      "description": "Bearing support plate",
+      "quantity": 1,
+      "material": "C45E"
+    }
+  ]
+}
+```

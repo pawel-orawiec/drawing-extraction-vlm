@@ -1,0 +1,126 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "MFG-23776-16",
+    "title": "END PLATE",
+    "revision": "E",
+    "material": "AISI 4140",
+    "scale": "2:1",
+    "units": "in",
+    "general_tolerance": "X.XX ±.01 X.XXX ±.005",
+    "sheet": "1 OF 1",
+    "date": "2025-04-10"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "2.500",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "1.500",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "1.250",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "1.500",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "2.000",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "3.000",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": ".625",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "chamfer",
+      "nominal": ".030",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": "45"
+    },
+    {
+      "kind": "diameter",
+      "nominal": ".201",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "1.000",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": ".003",
+        "lower": ".001"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "chamfer",
+      "nominal": ".030",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": "45"
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "position",
+      "tolerance": ".005",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A",
+        "B"
+      ]
+    }
+  ],
+  "datums": [
+    "A",
+    "B"
+  ],
+  "surface_finish": [],
+  "bom": []
+}

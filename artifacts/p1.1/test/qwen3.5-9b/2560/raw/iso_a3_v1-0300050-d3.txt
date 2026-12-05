@@ -1,0 +1,107 @@
+```json
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "AP-95978-18",
+    "title": "Base plate",
+    "revision": "A",
+    "material": "EN AW-7075-T651",
+    "scale": "1:1",
+    "units": "mm",
+    "general_tolerance": "ISO 2768-c",
+    "sheet": "1/1",
+    "date": "2023-08-18"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "170",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.05"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "140",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "100",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "70",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "5",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "radius",
+      "nominal": "4",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "6.6",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    }
+  ],
+  "gdt": [],
+  "datums": [],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "0.8",
+      "count": 1
+    },
+    {
+      "parameter": "Ra",
+      "value": "12.5",
+      "count": 1
+    }
+  ],
+  "bom": [
+    {
+      "item": "2",
+      "part_number": "6204-2RS",
+      "description": "Deep groove ball bearing",
+      "quantity": 6,
+      "material": null
+    },
+    {
+      "item": "1",
+      "part_number": "AP-95978-18",
+      "description": "Base plate",
+      "quantity": 1,
+      "material": "EN AW-7075-T651"
+    }
+  ]
+}
+```

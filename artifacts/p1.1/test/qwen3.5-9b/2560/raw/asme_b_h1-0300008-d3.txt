@@ -1,0 +1,136 @@
+```json
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "SK-61434",
+    "title": "SENSOR BRACKET",
+    "revision": "A",
+    "material": "AISI 1018",
+    "scale": "2:1",
+    "units": "in",
+    "general_tolerance": "X.XX ±0.01 X.XXX ±0.003",
+    "sheet": "1 OF 1",
+    "date": "2025-11-23"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "1.750",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": ".875",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "2.005",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "1.995",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "4.010",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "3.990",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": ".751",
+      "count": 1,
+      "tolerance": {
+        "type": "limits",
+        "max": ".751",
+        "min": ".750"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": ".750",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": ".375",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": ".005",
+        "lower": ".002"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "chamfer",
+      "nominal": ".030",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": "45"
+    },
+    {
+      "kind": "radius",
+      "nominal": ".062",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "perpendicularity",
+      "tolerance": ".002",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A"
+      ]
+    }
+  ],
+  "datums": [
+    "A"
+  ],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "63",
+      "count": 2
+    }
+  ],
+  "bom": []
+}
+```

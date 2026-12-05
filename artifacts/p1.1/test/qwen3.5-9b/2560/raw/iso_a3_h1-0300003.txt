@@ -1,0 +1,173 @@
+```json
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "DX-67340",
+    "title": "Adapter plate",
+    "revision": null,
+    "material": "C45E",
+    "scale": "1:1",
+    "units": "mm",
+    "general_tolerance": "ISO 2768-c",
+    "sheet": "1/1",
+    "date": "2026-09-14"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "65",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "25",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "32,5",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "72,5",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "105",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "145",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0,1"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "20",
+      "count": 1,
+      "tolerance": {
+        "type": "fit",
+        "designation": "JS7"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "20",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "0,1",
+        "lower": "0"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "chamfer",
+      "nominal": "2",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": "45"
+    },
+    {
+      "kind": "diameter",
+      "nominal": "9",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "chamfer",
+      "nominal": "2",
+      "count": 2,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": "45"
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "position",
+      "tolerance": "0,1",
+      "diameter_zone": true,
+      "material_condition": null,
+      "datums": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "characteristic": "perpendicularity",
+      "tolerance": "0,02",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": [
+        "A"
+      ]
+    }
+  ],
+  "datums": [
+    "A",
+    "B",
+    "C"
+  ],
+  "surface_finish": [
+    {
+      "parameter": "Rz",
+      "value": "25",
+      "count": 1
+    }
+  ],
+  "bom": [
+    {
+      "item": "3",
+      "part_number": "DIN 472 32x1.2",
+      "description": "Retaining ring",
+      "quantity": 1,
+      "material": "C75S"
+    },
+    {
+      "item": "2",
+      "part_number": "ISO 4032 M10",
+      "description": "Hex nut",
+      "quantity": 8,
+      "material": null
+    },
+    {
+      "item": "1",
+      "part_number": "DX-67340",
+      "description": "Adapter plate",
+      "quantity": 1,
+      "material": "C45E"
+    }
+  ]
+}
+```

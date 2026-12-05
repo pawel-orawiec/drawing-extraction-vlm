@@ -1,0 +1,145 @@
+```json
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "MFG-49111",
+    "title": "COVER PLATE",
+    "revision": "A",
+    "material": null,
+    "scale": "2:1",
+    "units": "in",
+    "general_tolerance": "UNLESS OTHERWISE SPECIFIED: DIMENSIONS ARE IN INCHES",
+    "sheet": "1 OF 1",
+    "date": "2025-08-21"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "2.250",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "0.010",
+        "lower": "0.000"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "1.250",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "1.500",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "2.500",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": ".375",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "radius",
+      "nominal": "0.062",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "0.262",
+      "count": 4,
+      "tolerance": {
+        "type": "limits",
+        "max": "0.262",
+        "min": "0.257"
+      },
+      "thread_designation": null,
+      "angle": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "position",
+      "tolerance": "0.020",
+      "diameter_zone": true,
+      "material_condition": "M",
+      "datums": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "characteristic": "flatness",
+      "tolerance": "0.002",
+      "diameter_zone": false,
+      "material_condition": null,
+      "datums": []
+    }
+  ],
+  "datums": [
+    "A",
+    "B",
+    "C"
+  ],
+  "surface_finish": [],
+  "bom": [
+    {
+      "item": "8",
+      "part_number": "6204-2RS",
+      "description": "BALL BEARING",
+      "quantity": 5,
+      "material": null
+    },
+    {
+      "item": "8",
+      "part_number": "SHCS-1/4-20X0.75",
+      "description": "SOCKET HEAD CAP SCREW",
+      "quantity": 4,
+      "material": null
+    },
+    {
+      "item": "2",
+      "part_number": "HN-1/4-20",
+      "description": "HEX NUT",
+      "quantity": 3,
+      "material": "GRADE 5"
+    },
+    {
+      "item": "4",
+      "part_number": "RR-1.250",
+      "description": "RETAINING RING",
+      "quantity": 2,
+      "material": null
+    },
+    {
+      "item": "1",
+      "part_number": "MFG-49111",
+      "description": "COVER PLATE",
+      "quantity": 1,
+      "material": null
+    }
+  ]
+}
+```

@@ -1,6 +1,6 @@
 # Spec P1.1 — teacher vs raw student baseline and visual-token budget
 
-**Status:** accepted 2026-11-21 (owner). `test` runs wait for `P1.0` acceptance.
+**Status:** accepted 2026-11-21 (owner); all acceptance boxes met 2026-12-05 (teacher and raw 2B, 4B, 9B scored on `test`).
 **Parent:** [`docs/roadmap.md`](../roadmap.md) gate `P1.1`; benchmark and
 evaluator from [`p1-0-eval-benchmark.md`](p1-0-eval-benchmark.md).
 
@@ -167,10 +167,11 @@ aborts the run; an existing result file is never overwritten.
       ollama's image cap makes it ≈ 2450 px, see decision log).
 - [x] Decision log names the `test` configuration of each model before any
       `test` run.
-- [ ] After `P1.0` acceptance: teacher and the chosen students scored on `test`,
+- [x] After `P1.0` acceptance: teacher and the chosen students scored on `test`,
       reported with intervals and breakdowns; latency per `AGENTS.md` rule 1
-      for the students.
-- [ ] `ruff`, `mypy --strict`, `pytest` pass.
+      for the students. (2026-12-05: teacher, raw 2B, 4B and 9B scored,
+      `artifacts/test/summary.md`; latency met by the `dev` runs, owner.)
+- [x] `ruff`, `mypy --strict`, `pytest` pass (2026-12-05: 457 passed, 1 skipped).
 
 ## Dev results (2026-11-21)
 
@@ -345,3 +346,14 @@ model's own processor.
   (`scripts/test_runs_4b.sh raw-9b`, window `window-2026-12-05-evening`),
   with `fla-core` 0.6.0 installed, as for the raw 2B and 4B. Its score
   closes this spec's last acceptance box.
+- 2026-12-05 result: raw Qwen3.5-9B on `test`, run once (17:29–22:19 UTC,
+  commit `9bdf7ea`, clean tree, `rtx3090_server`, driver 580.196.07,
+  evaluator 1.2.0; 539 parsed, 1 unparseable, 1 cut off on a real sheet;
+  median 30.2 s per sheet, peak 19.1 GiB): critical F1 0.841 [0.820,
+  0.860]; synthetic (480) 0.855 [0.837, 0.874], real (60) 0.511 [0.410,
+  0.629]; schema valid 0.933 (real 0.800), absent-field FPR 0.060.
+  Artifacts `artifacts/p1.1/test/qwen3.5-9b/2560/`. It is the best setup on
+  the real sheets, above the teacher (0.484; intervals overlap), and
+  4.4 points below its `dev` score (0.895) on the generated ones. With it
+  every acceptance box of this spec but the quality gates is met; the
+  quality gates pass at this commit.

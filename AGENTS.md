@@ -37,7 +37,8 @@ frozen configuration, on the combined root.
 (ollama teacher, PyTorch BF16 students via `uv run --extra gpu`) and the
 timing tool `drawing-latency` are built; the `dev` sweep is done and its
 results are in the spec and `artifacts/p1.1/dev/`. On `test` (2026-12-05)
-the teacher, the raw 2B and the raw 4B are scored; the raw 9B is not yet. `P1.2` (spec `docs/specs/p1-2-finetune.md`, accepted) fine-tunes the
+the teacher and the raw 2B, 4B and 9B are scored, and every acceptance box
+is met; the raw 9B is the best setup on the 60 real sheets (0.511). `P1.2` (spec `docs/specs/p1-2-finetune.md`, accepted) fine-tunes the
 students; the frozen student is Qwen3.5-2B with its LoRA merged (decision
 log 2026-11-28), the 4B is the comparison. The gate is met on `test`
 (2026-12-05, `artifacts/test/summary.md`); on the 60 real sheets the
