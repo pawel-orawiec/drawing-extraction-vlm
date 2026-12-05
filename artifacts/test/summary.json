@@ -203,6 +203,8 @@
     ]
    }
   },
+  "raw-4b": null,
+  "student-4b": null,
   "e0-c32": null,
   "e2-c32": null,
   "int8-c1": null,
@@ -217,6 +219,11 @@
    "teacher_floor": 0.8768985134887135,
    "teacher_pass": true,
    "pass": true
+  },
+  "4B": {
+   "student_4b_over_raw_4b_pp": null,
+   "student_2b_over_raw_4b_pp": null,
+   "student_2b_minus_student_4b_pp": null
   },
   "P1.3_accuracy": {
    "decided": false

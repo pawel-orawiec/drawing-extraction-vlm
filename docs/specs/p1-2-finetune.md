@@ -368,3 +368,13 @@ quantization and engines (`P1.3`).
   gap is the main weakness. The gain over the raw 4B (the comparison)
   waits for its `test` run (`dx-p1.1-test-students`). Summary:
   `scripts/test_summary.py` -> `artifacts/test/`.
+- 2026-12-05 decision (owner, window 2026-12-05): the fine-tuned 4B runs on
+  `test` merged (`--merge-adapter`), as frozen on 2026-11-28, although its
+  `dev` score was measured unmerged. Merged and unmerged are not bit-exact
+  (195 of 200 selection-set answers byte-identical; critical F1 0.9957 vs
+  0.9965); the report notes it. Adapter hashes `bb863176…` and `78a751a5…`
+  equal to the `dev` run's. Script `scripts/test_runs_4b.sh` (fine-tuned 4B,
+  then the raw 4B with its P1.1 `dev` command plus `--split test
+  --allow-test`); both with `fla-core` 0.6.0 installed, as the raw 2B and
+  the student on `test` (raw 4B with and without it on `dev`: critical F1
+  0.735 vs 0.738, 2026-11-22).
