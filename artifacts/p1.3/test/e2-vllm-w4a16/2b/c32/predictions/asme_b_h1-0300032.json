@@ -1,0 +1,124 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "MFG-53040",
+    "title": "ADAPTER PLATE",
+    "revision": "B",
+    "material": "AISI 1018",
+    "scale": "1:1",
+    "units": "in",
+    "general_tolerance": null,
+    "sheet": "1 OF 1",
+    "date": "2026-01-16"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "5.750",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "3.250",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": ".500",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "0.003",
+        "lower": "-0.001"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "radius",
+      "nominal": "188",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "257",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "5.000",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "2.500",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "1.250",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "0.001",
+        "lower": "-0.000"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "2.875",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "1.625",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    }
+  ],
+  "gdt": [
+    {
+      "characteristic": "position",
+      "tolerance": "0.010",
+      "diameter_zone": true,
+      "material_condition": "M",
+      "datums": [
+        "A",
+        "B",
+        "C"
+      ]
+    }
+  ],
+  "datums": [
+    "A",
+    "B",
+    "C"
+  ],
+  "surface_finish": [],
+  "bom": []
+}

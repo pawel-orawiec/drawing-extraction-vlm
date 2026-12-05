@@ -196,10 +196,10 @@ The `P2.2` section of the roadmap is replaced by two parts:
 - [x] Part A: kernel, parity test, prep-bench backend, Nsight Compute
       comparison; the three gate points reported. (2026-11-30: all three
       met on `dev`.)
-- [ ] Part B: probe; kernel with unit parity tests; vLLM plugin;
+- [x] Part B: probe; kernel with unit parity tests; vLLM plugin;
       `dev` runs scored; the four gate points reported; `test` after
       `P1.0`. (2026-11-29: all done on `dev`, four gate points met;
-      `test` open.)
+      2026-12-05: accuracy on `test` met at C = 1 and 32, decision log.)
 - [ ] `docs/journey.md` chapter per part; Milestone Report per part.
 - [ ] `ruff`, `mypy --strict`, `pytest` pass; GPU tests marked and run on
       the 3090.
@@ -529,3 +529,19 @@ the plugin with `DX_VIT_ATTN=int8`.
   and 32) were not started. They use the same benchmark client, whose
   truncation rule aborted both P1.3 `test` runs on real pages (see the P1.3
   decision log, same date). They wait for the owner's decision there.
+- 2026-12-05 decision: the question above is answered in the P1.3 decision
+  log (owner, 2026-12-05: cut-off answers scored as wrong and counted,
+  `--allow-truncated`).
+- 2026-12-05 result: E2 + INT8 vision attention (`DX_VIT_ATTN=int8`) scored
+  once on the combined `test` root at C = 1 and C = 32 (540 timed
+  requests each, driver 580.196.07, `rtx3090_server`, clean tree, first
+  try; 09:56–10:44). Critical F1: C = 1 0.8866 [0.862, 0.910], C = 32
+  0.8860 [0.861, 0.909], against E2 at C = 32 on `test` 0.8878 (P1.3,
+  same session and driver). Relative loss 0.13 % and 0.20 %: **gate point
+  3 (< 1.0 %) is met on `test`**. Synthetic 0.911 / 0.911, real 0.230 /
+  0.234 (E2 0.913 / 0.234). Cut-off answers, all on real sheets: 3 at
+  C = 1 (p023, p025, p056), 3 at C = 32 (p023, p056, p080); E2 had 4.
+  Documents/s on `test` (with real sheets, not the gate's `dev` number):
+  0.338 at C = 1, 0.894 at C = 32 (E2 at C = 32: 0.805). Artifacts
+  `artifacts/p2.2/test/int8-c1/`, `int8-c32/`. The kernel stays opt-in, as
+  decided; serving it by default is the owner's call.

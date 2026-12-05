@@ -13,15 +13,15 @@ sheets), each configuration scored once. Critical F1 with its cluster-bootstrap
 | Frozen student: 2B + run-1 LoRA merged, BF16 | 0.8924 [0.867, 0.916] | 0.9159 | 0.2816 | 0.957 | 0.033 | 2 (0 / 2) |
 | Raw Qwen3.5-4B BF16, 2560 px | not scored | | | | | |
 | Comparison: 4B + run-1 LoRA merged, BF16 | not scored | | | | | |
-| P1.3 E0: PyTorch BF16, batched, C = 32 | not scored | | | | | |
-| P1.3 E2: vLLM W4A16, C = 32 | not scored | | | | | |
-| P2.2b: E2 + INT8 vision attention, C = 1 | not scored | | | | | |
-| P2.2b: E2 + INT8 vision attention, C = 32 | not scored | | | | | |
+| P1.3 E0: PyTorch BF16, batched, C = 32 | 0.8907 [0.865, 0.914] | 0.9163 | 0.2523 | 0.957 | 0.033 | 2 (0 / 2) |
+| P1.3 E2: vLLM W4A16, C = 32 | 0.8878 [0.864, 0.911] | 0.9130 | 0.2341 | 0.943 | 0.032 | 4 (0 / 4) |
+| P2.2b: E2 + INT8 vision attention, C = 1 | 0.8866 [0.862, 0.910] | 0.9114 | 0.2300 | 0.937 | 0.030 | 3 (0 / 3) |
+| P2.2b: E2 + INT8 vision attention, C = 32 | 0.8860 [0.861, 0.909] | 0.9112 | 0.2341 | 0.939 | 0.031 | 3 (0 / 3) |
 
 ## Gates
 
 - **P1.2** met: gain over the raw 2B +85.3 pp (needs +20); student / teacher 0.987 (needs ≥ 0.97).
 - **4B comparison** (no threshold): fine-tuned 4B over the raw 4B not scored yet; frozen 2B student over the raw 4B not scored yet; frozen 2B student minus fine-tuned 4B not scored yet.
-- **P1.3 accuracy** not decided yet (see the P1.3 decision log).
-- **P2.2b, C = 1** not decided yet (see the P2.2 decision log).
-- **P2.2b, C = 32** not decided yet (see the P2.2 decision log).
+- **P1.3 accuracy** met: E2 vs E0 at C = 32 loses 0.33 % (needs < 1.0 %). Throughput and VRAM stay missed (owner, 2026-11-29).
+- **P2.2b, C = 1**: critical F1 0.8866 vs E2 0.8878 (change -0.0012).
+- **P2.2b, C = 32**: critical F1 0.8860 vs E2 0.8878 (change -0.0018).

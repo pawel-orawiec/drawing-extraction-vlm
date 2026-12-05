@@ -6,8 +6,10 @@ on. Every number links back to a decision-log line in a spec and to a
 committed artifact; nothing here is a new claim. Status on 2026-11-29:
 `P1.0`–`P1.3` built and measured on `dev`, the `P2.1` trace audit done, and
 the `P2.2b` 8-bit vision attention served and scored on `dev`, and the
-`P2.2a` image-preparation kernel measured on `dev`;
-the `test` runs wait for the two `P1.0` owner tasks.
+`P2.2a` image-preparation kernel measured on `dev`.
+Since 2026-12-05 the `test` split is open: the teacher, the raw 2B, the
+frozen student, P1.3's engines and P2.2b's 8-bit attention are scored on
+it (see "The first `test` scores").
 
 The research question: **can a small open model, fine-tuned on one RTX 3090,
 read engineering drawings (dimensions, tolerances, fits, title block, parts
@@ -290,11 +292,25 @@ Critical-field F1. The 95 % intervals are in
 - **The raw 2B still fails the format**, as on `dev`: only 5 % of its
   answers are valid. That is why the gate's "+20 points" was easy for the
   2B. The harder half of the gate was the teacher.
-- **P1.3 and P2.2b were not scored.** On a few real sheets the student
-  repeats itself until the 4096-token answer limit, in the PyTorch and in
-  the 4-bit vLLM server. The P1.3 rule says a cut-off answer aborts the
-  run, so both runs stopped before they wrote a result. Changing that rule
-  is the owner's decision.
+- **4-bit and 8-bit attention cost almost nothing on `test` either.**
+  Both P1.3 and P2.2b runs first stopped on a rule: on a few real sheets the
+  student repeats itself until the 4096-token answer limit, and a cut-off
+  answer aborted the run. The owner decided (5 December) that such an
+  answer counts as wrong and that the number of them is recorded. Scored
+  that way, under the same benchmark client at 32 requests in parallel:
+
+  | Setup | All 540 | Generated | Real | Cut-off answers |
+  |---|---|---|---|---|
+  | PyTorch full precision (E0) | 0.891 | 0.916 | 0.252 | 2 |
+  | vLLM 4-bit (E2) | 0.888 | 0.913 | 0.234 | 4 |
+  | E2 + 8-bit vision attention, 1 request at a time | 0.887 | 0.911 | 0.230 | 3 |
+  | E2 + 8-bit vision attention, 32 in parallel | 0.886 | 0.911 | 0.234 | 3 |
+
+  4-bit loses 0.33 % against full precision (P1.3 allows under 1 %), and
+  8-bit attention loses 0.13 % and 0.20 % against 4-bit (P2.2b allows
+  under 1 %). Both accuracy criteria are met on `test`. Every cut-off
+  answer is on a real sheet, two to four of 60 per run, so they are a
+  symptom of the real-drawing gap, not a problem of their own.
 
 ## What went wrong, and how it was caught
 
@@ -325,8 +341,8 @@ Critical-field F1. The 95 % intervals are in
 - **The raw 9B and 4B have no `test` score yet**, so the gain over the raw
   4B (the comparison student) is not known on `test`.
 - **The P1.3 gate is missed on throughput and memory.** The targets stay
-  as written (owner decision); the accuracy part is still judged on
-  `test`, which waits for the decision about cut-off answers.
+  as written (owner decision); only its accuracy part is met, on `dev`
+  and on `test`.
 
 ## Where to look
 

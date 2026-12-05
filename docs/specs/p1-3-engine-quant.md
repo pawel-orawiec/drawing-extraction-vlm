@@ -212,8 +212,9 @@ timing is not tuning.
 - [x] `dev`: E0, E1, E2 at C = 1, 8, 32, timing, VRAM, accuracy, parity;
       secondary 4B run; summary table from the artifacts.
 - [x] Configuration frozen in the decision log before `test`.
-- [ ] After `P1.0` acceptance: E0 and E2 accuracy on `test`; gate met or
+- [x] After `P1.0` acceptance: E0 and E2 accuracy on `test`; gate met or
       not, reported either way.
+      (2026-12-05: accuracy met, E2 loses 0.33 %; decision log.)
 - [x] `ruff`, `mypy --strict`, `pytest` pass.
 
 ## Outputs
@@ -504,3 +505,16 @@ multi-GPU, the 0.8B and 9B. The unit-economics calculator (`P1.4`).
   at 04:21 on 580.178.04. The remaining `test` runs (E0, E2, INT8) all run
   after the restart, on one driver, so the P1.3 and P2.2b comparisons
   stay like-for-like; each artifact records its driver.
+- 2026-12-05 decision: E0 and E2 scored once each on the combined `test`
+  root at C = 32 (540 timed requests, `--allow-truncated`, driver
+  580.196.07, `rtx3090_server`, clean tree; E0 09:10–09:41, E2 09:41–09:56,
+  first try each). Critical F1: E0 0.8907 [0.865, 0.914], E2 0.8878
+  [0.864, 0.911]; synthetic 0.916 / 0.913, real 0.252 / 0.234. Relative
+  loss (E0 − E2) / E0 = 0.33 %: **the accuracy criterion (< 1.0 %) is met
+  on `test`**. Throughput and VRAM stay missed (owner, 2026-11-29).
+  Cut-off answers, all on real sheets: E0 2 (p023, p026), E2 4 (p003,
+  p023, p025, p046). Artifacts `artifacts/p1.3/test/e0-torch-bf16/2b/c32/`
+  and `artifacts/p1.3/test/e2-vllm-w4a16/2b/c32/`; summary
+  `artifacts/test/summary.md`. E0 differs from the P1.2 `drawing-predict`
+  student run (0.8924) by batching (max batch 19 vs 1); the frozen
+  comparison is E0 vs E2 under the same client.
