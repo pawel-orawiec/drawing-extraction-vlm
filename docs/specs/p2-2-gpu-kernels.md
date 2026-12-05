@@ -545,3 +545,12 @@ the plugin with `DX_VIT_ATTN=int8`.
   0.338 at C = 1, 0.894 at C = 32 (E2 at C = 32: 0.805). Artifacts
   `artifacts/p2.2/test/int8-c1/`, `int8-c32/`. The kernel stays opt-in, as
   decided; serving it by default is the owner's call.
+- 2026-12-05 decision (agent, delegated by the owner): the INT8 vision
+  attention stays opt-in (`DX_VIT_ATTN=int8`) and does not become the
+  default serving configuration. Why: (1) its gain on `test` is modest
+  (+11 % documents/s at C = 32; none to measure at C = 1), (2) it relies on
+  a plugin tied to vLLM internals of one version, which makes a published
+  default fragile, and (3) any retrained student (the real-drawing work)
+  would need its accuracy re-checked first. P1.4 reports both
+  configurations in the cost calculator; this can be revisited after a
+  new student is frozen.

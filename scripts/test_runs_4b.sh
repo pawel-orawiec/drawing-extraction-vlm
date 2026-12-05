@@ -4,7 +4,9 @@
 # and the raw 4B (its frozen P1.1 configuration). Each runs once with its dev command,
 # `--split test --allow-test` and the combined root, then is scored. A run with
 # metrics.json is skipped; an interrupted drawing-predict run resumes in place.
-# Usage: scripts/test_runs_4b.sh [student-4b|raw-4b ...]   (default: both)
+# raw-9b (owner, 2026-12-05) is the raw Qwen3.5-9B at its frozen P1.1 configuration,
+# run the same way; it is never part of the default.
+# Usage: scripts/test_runs_4b.sh [student-4b|raw-4b|raw-9b ...]   (default: the two 4B)
 set -euo pipefail
 bench=build/benchmarks/p1.0-combined-test
 model=Qwen/Qwen3.5-4B
@@ -24,10 +26,12 @@ dir_of() {
   case "$1" in
     student-4b) echo artifacts/p1.2/test/qwen3.5-4b-r1-merged/2560 ;;
     raw-4b) echo artifacts/p1.1/test/qwen3.5-4b/2560 ;;
+    raw-9b) echo artifacts/p1.1/test/qwen3.5-9b/2560 ;;
   esac
 }
 run() { # name dir
-  local extra=()
+  local extra=() model=$model rev=$rev
+  [ "$1" = raw-9b ] && { model=Qwen/Qwen3.5-9B; rev=c202236235762e1c871ad0ccb60c8ee5ba337b9a; }
   [ "$1" = student-4b ] && { check_adapter; extra=(--adapter "$adapter" --merge-adapter); }
   uv run --extra gpu drawing-predict --benchmark "$bench" --split test --allow-test \
     --backend transformers --model "$model" --revision "$rev" --long-side 2560 \

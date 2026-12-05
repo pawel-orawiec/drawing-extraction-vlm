@@ -334,3 +334,14 @@ model's own processor.
   second best setup after the teacher (0.484). The acceptance box stays
   open: the raw 9B has no `test` score yet, and the students' latency
   question is the owner's.
+- 2026-12-05 decision (owner): the acceptance box's "latency per
+  `AGENTS.md` rule 1 for the students" is met by the existing `dev`
+  latency runs (`artifacts/p1.1/dev/latency/`, raw 9B and 4B at 2560 px,
+  20 warmup + 200 timed, synchronised). They time the frozen `test`
+  configuration, as planned on 2026-11-21; no `test` latency run.
+- 2026-12-05 decision (owner): the raw Qwen3.5-9B (rev `c2022362…`,
+  2560 px, `extract-v3`) is scored once on the combined `test` root with
+  its `dev` command plus `--split test --allow-test`
+  (`scripts/test_runs_4b.sh raw-9b`, window `window-2026-12-05-evening`),
+  with `fla-core` 0.6.0 installed, as for the raw 2B and 4B. Its score
+  closes this spec's last acceptance box.
