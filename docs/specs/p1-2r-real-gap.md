@@ -61,13 +61,56 @@ Output: `artifacts/p1.2r/dev-real/<name>/`.
 With 20 sheets the intervals are wide (about ±0.15). Phase 1 looks for
 patterns, not a verdict.
 
-## Phases 2–4
+## Phase 2 — a second real `dev` set (MechAtlas)
 
-Written into this spec when they start (brief `dx-real-gap`): a second
-real source for `dev` only (licence shown to the owner before any
-download); two candidates trained on generated sheets only, (a) more varied
-generated drawings and (b) lighter fine-tuning; one frozen candidate scored
-once on `test`.
+**Source.** Hugging Face dataset `XUXU666/MechAtlas`, CC BY 4.0, gated
+(the owner's account), pinned to revision `4df44919…` (2026-10-24).
+49,662 drawing PDFs under `drawings/0000`–`0004`. Published after the
+students' and the teacher's release ([ADR 0002](../adr/0002-model-family.md)),
+though single drawings may be older. **`dev` only, never training.**
+
+**Steps** (`drawing-mechatlas`, `src/drawing_extraction/mechatlas.py`):
+
+1. **Sample** (done before access; the file list is public). All drawing
+   paths at the pinned revision, sorted, shuffled with `random.Random`
+   seeded by the SHA-256 of `"p1.2r-mechatlas-v1:sample"`; the first 200
+   are kept. Committed: `benchmarks/human/p1.2r-mechatlas-v1/sample.json`.
+2. **Fetch** (after access). The 200 PDFs (about 30 MB) go to
+   `build/sources/p1.2r-mechatlas-v1/` (git ignored); each must start with
+   `%PDF-`. Committed: `downloads.jsonl` (path, bytes, SHA-256). The PDFs
+   are never committed.
+3. **Screen** the first 80 in sample order, on the page-1 raster at the
+   reference DPI, before any labelling and without model output. A sheet is
+   excluded under P1.0f rules 1–4 (personal data; more than one part;
+   unreadable value; nothing to score) or rule 5 (company name or
+   confidentiality mark). Text-layer words that may be a company, a mark
+   or a person are flagged for a closer look (`build/…-screen/facts.jsonl`,
+   not committed: it may quote the drawing). **A rule-1 or rule-5 hit stops
+   the work for the owner** (owner condition, 2026-12-05). Committed:
+   `screening.jsonl`, one line per sheet: sheet id, `eligible` or
+   `excluded`, rule and a reason that quotes nothing from the sheet.
+4. **Set.** The first 60 eligible sheets in sample order form the set;
+   later eligible ones are the reserve, used only to replace a sheet
+   dropped during labelling (logged).
+5. **Label** with the P1.0f method and rules: label A (Claude), label B
+   (GPT through `codex exec`, read-only, never sees A), canonical
+   comparison, text-layer check, owner adjudication of every disagreement.
+   GPT output stays evaluation data (P1.0f, "Terms").
+6. **Freeze** `benchmarks/frozen/p1.2r-mechatlas-v1.lock.json` (PNG and
+   record hashes, PDF hashes, revision, licence), built like the human lock;
+   `NOTICE.md` gives the attribution.
+
+**Use.** The current student, candidate (a), the raw 4B and the teacher
+are scored on it; the rule of phase 3 is applied to the 20 + 60 real `dev`
+sheets together. If (a) still wins, phase 4 runs; if not, the report says
+so and the current student stays.
+
+## Phases 3–4
+
+Phase 3: candidates (a) and (b), designed and chosen in the decision log
+below. Phase 4: `scripts/p1_2r_test_cand_a.sh --go`, the frozen candidate's
+`dev` command with `--split test --allow-test` on the combined root, once
+(adapter hashes checked; a scored run is never repeated).
 
 ## Constraints
 
@@ -224,3 +267,9 @@ once on `test`.
   current student on more real `dev` sheets first; if (a) holds, it is
   scored once on `test`. Holding back costs nothing; a `test` run cannot
   be undone. The owner may say otherwise.
+- 2026-12-06 decision (phase 2 preparation, before access): the sample of
+  200 is drawn from the public file list (pool 49,662, the card's count)
+  and committed; tooling `drawing-mechatlas sample|fetch|screen` with
+  tests. Screening adds rule 5 (company name or confidentiality mark),
+  the owner's MechAtlas condition. Phase 4 script prepared and dry-run
+  only (adapter hashes match the `dev` run).

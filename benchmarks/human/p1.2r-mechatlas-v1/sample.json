@@ -1,0 +1,822 @@
+{
+  "version": "p1.2r-mechatlas-v1",
+  "source": {
+    "repo": "XUXU666/MechAtlas",
+    "repo_type": "dataset",
+    "url": "https://huggingface.co/datasets/XUXU666/MechAtlas",
+    "revision": "4df4491915d628b18e092d8d4ffb7528cce64a10",
+    "licence": "CC-BY-4.0",
+    "folders": [
+      "drawings/0000",
+      "drawings/0001",
+      "drawings/0002",
+      "drawings/0003",
+      "drawings/0004"
+    ]
+  },
+  "seed_key": "p1.2r-mechatlas-v1:sample",
+  "pool_size": 49662,
+  "use": "dev only; never training (spec P1.2r)",
+  "sample": [
+    {
+      "sheet_id": "human-mechatlas-00030168",
+      "path": "drawings/0003/00030168.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00045625",
+      "path": "drawings/0004/00045625.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00020864",
+      "path": "drawings/0002/00020864.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00021419",
+      "path": "drawings/0002/00021419.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00009204",
+      "path": "drawings/0000/00009204.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00031268",
+      "path": "drawings/0003/00031268.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00044459",
+      "path": "drawings/0004/00044459.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00026971",
+      "path": "drawings/0002/00026971.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00011426",
+      "path": "drawings/0001/00011426.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00002284",
+      "path": "drawings/0000/00002284.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00041931",
+      "path": "drawings/0004/00041931.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00017739",
+      "path": "drawings/0001/00017739.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00009190",
+      "path": "drawings/0000/00009190.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00029550",
+      "path": "drawings/0002/00029550.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00044941",
+      "path": "drawings/0004/00044941.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00010095",
+      "path": "drawings/0001/00010095.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00007808",
+      "path": "drawings/0000/00007808.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00031995",
+      "path": "drawings/0003/00031995.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00013517",
+      "path": "drawings/0001/00013517.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00024358",
+      "path": "drawings/0002/00024358.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00005485",
+      "path": "drawings/0000/00005485.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00026707",
+      "path": "drawings/0002/00026707.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00006666",
+      "path": "drawings/0000/00006666.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00008706",
+      "path": "drawings/0000/00008706.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00025320",
+      "path": "drawings/0002/00025320.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00031095",
+      "path": "drawings/0003/00031095.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00047237",
+      "path": "drawings/0004/00047237.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00033359",
+      "path": "drawings/0003/00033359.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00039538",
+      "path": "drawings/0003/00039538.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00011793",
+      "path": "drawings/0001/00011793.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00037571",
+      "path": "drawings/0003/00037571.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00041106",
+      "path": "drawings/0004/00041106.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00024526",
+      "path": "drawings/0002/00024526.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00000894",
+      "path": "drawings/0000/00000894.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00019481",
+      "path": "drawings/0001/00019481.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00019295",
+      "path": "drawings/0001/00019295.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00032322",
+      "path": "drawings/0003/00032322.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00045085",
+      "path": "drawings/0004/00045085.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00022025",
+      "path": "drawings/0002/00022025.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00035653",
+      "path": "drawings/0003/00035653.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00011079",
+      "path": "drawings/0001/00011079.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00045713",
+      "path": "drawings/0004/00045713.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00048615",
+      "path": "drawings/0004/00048615.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00007801",
+      "path": "drawings/0000/00007801.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00029791",
+      "path": "drawings/0002/00029791.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00002478",
+      "path": "drawings/0000/00002478.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00006716",
+      "path": "drawings/0000/00006716.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00005245",
+      "path": "drawings/0000/00005245.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00030063",
+      "path": "drawings/0003/00030063.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00040749",
+      "path": "drawings/0004/00040749.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00014274",
+      "path": "drawings/0001/00014274.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00048208",
+      "path": "drawings/0004/00048208.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00031829",
+      "path": "drawings/0003/00031829.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00037079",
+      "path": "drawings/0003/00037079.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00042445",
+      "path": "drawings/0004/00042445.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00028654",
+      "path": "drawings/0002/00028654.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00022462",
+      "path": "drawings/0002/00022462.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00006254",
+      "path": "drawings/0000/00006254.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00011142",
+      "path": "drawings/0001/00011142.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00043208",
+      "path": "drawings/0004/00043208.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00005769",
+      "path": "drawings/0000/00005769.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00036650",
+      "path": "drawings/0003/00036650.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00028113",
+      "path": "drawings/0002/00028113.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00037689",
+      "path": "drawings/0003/00037689.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00018998",
+      "path": "drawings/0001/00018998.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00006385",
+      "path": "drawings/0000/00006385.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00016226",
+      "path": "drawings/0001/00016226.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00047454",
+      "path": "drawings/0004/00047454.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00025832",
+      "path": "drawings/0002/00025832.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00048374",
+      "path": "drawings/0004/00048374.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00006400",
+      "path": "drawings/0000/00006400.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00039763",
+      "path": "drawings/0003/00039763.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00004084",
+      "path": "drawings/0000/00004084.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00023536",
+      "path": "drawings/0002/00023536.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00027644",
+      "path": "drawings/0002/00027644.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00042797",
+      "path": "drawings/0004/00042797.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00043900",
+      "path": "drawings/0004/00043900.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00009627",
+      "path": "drawings/0000/00009627.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00024018",
+      "path": "drawings/0002/00024018.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00004226",
+      "path": "drawings/0000/00004226.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00007811",
+      "path": "drawings/0000/00007811.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00040925",
+      "path": "drawings/0004/00040925.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00008191",
+      "path": "drawings/0000/00008191.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00008494",
+      "path": "drawings/0000/00008494.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00032320",
+      "path": "drawings/0003/00032320.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00044539",
+      "path": "drawings/0004/00044539.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00022919",
+      "path": "drawings/0002/00022919.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00030384",
+      "path": "drawings/0003/00030384.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00013533",
+      "path": "drawings/0001/00013533.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00003526",
+      "path": "drawings/0000/00003526.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00013265",
+      "path": "drawings/0001/00013265.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00031921",
+      "path": "drawings/0003/00031921.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00041995",
+      "path": "drawings/0004/00041995.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00002672",
+      "path": "drawings/0000/00002672.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00006789",
+      "path": "drawings/0000/00006789.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00002854",
+      "path": "drawings/0000/00002854.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00004155",
+      "path": "drawings/0000/00004155.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00042560",
+      "path": "drawings/0004/00042560.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00010730",
+      "path": "drawings/0001/00010730.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00018491",
+      "path": "drawings/0001/00018491.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00026465",
+      "path": "drawings/0002/00026465.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00021824",
+      "path": "drawings/0002/00021824.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00017683",
+      "path": "drawings/0001/00017683.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00021426",
+      "path": "drawings/0002/00021426.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00026854",
+      "path": "drawings/0002/00026854.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00029142",
+      "path": "drawings/0002/00029142.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00009967",
+      "path": "drawings/0000/00009967.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00008780",
+      "path": "drawings/0000/00008780.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00013855",
+      "path": "drawings/0001/00013855.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00047270",
+      "path": "drawings/0004/00047270.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00041767",
+      "path": "drawings/0004/00041767.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00033155",
+      "path": "drawings/0003/00033155.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00028656",
+      "path": "drawings/0002/00028656.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00012768",
+      "path": "drawings/0001/00012768.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00007735",
+      "path": "drawings/0000/00007735.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00004440",
+      "path": "drawings/0000/00004440.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00029944",
+      "path": "drawings/0002/00029944.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00047144",
+      "path": "drawings/0004/00047144.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00040984",
+      "path": "drawings/0004/00040984.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00039651",
+      "path": "drawings/0003/00039651.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00013868",
+      "path": "drawings/0001/00013868.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00015164",
+      "path": "drawings/0001/00015164.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00020349",
+      "path": "drawings/0002/00020349.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00020713",
+      "path": "drawings/0002/00020713.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00012819",
+      "path": "drawings/0001/00012819.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00018161",
+      "path": "drawings/0001/00018161.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00022898",
+      "path": "drawings/0002/00022898.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00032643",
+      "path": "drawings/0003/00032643.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00047338",
+      "path": "drawings/0004/00047338.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00037817",
+      "path": "drawings/0003/00037817.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00002521",
+      "path": "drawings/0000/00002521.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00036268",
+      "path": "drawings/0003/00036268.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00024945",
+      "path": "drawings/0002/00024945.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00043189",
+      "path": "drawings/0004/00043189.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00012446",
+      "path": "drawings/0001/00012446.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00041604",
+      "path": "drawings/0004/00041604.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00040731",
+      "path": "drawings/0004/00040731.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00039609",
+      "path": "drawings/0003/00039609.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00035122",
+      "path": "drawings/0003/00035122.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00048612",
+      "path": "drawings/0004/00048612.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00021380",
+      "path": "drawings/0002/00021380.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00009864",
+      "path": "drawings/0000/00009864.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00048976",
+      "path": "drawings/0004/00048976.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00017104",
+      "path": "drawings/0001/00017104.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00043256",
+      "path": "drawings/0004/00043256.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00010002",
+      "path": "drawings/0001/00010002.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00013745",
+      "path": "drawings/0001/00013745.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00006714",
+      "path": "drawings/0000/00006714.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00035083",
+      "path": "drawings/0003/00035083.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00049320",
+      "path": "drawings/0004/00049320.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00007920",
+      "path": "drawings/0000/00007920.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00034765",
+      "path": "drawings/0003/00034765.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00038258",
+      "path": "drawings/0003/00038258.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00038781",
+      "path": "drawings/0003/00038781.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00046554",
+      "path": "drawings/0004/00046554.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00045542",
+      "path": "drawings/0004/00045542.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00047190",
+      "path": "drawings/0004/00047190.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00014828",
+      "path": "drawings/0001/00014828.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00036150",
+      "path": "drawings/0003/00036150.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00004521",
+      "path": "drawings/0000/00004521.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00049007",
+      "path": "drawings/0004/00049007.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00005113",
+      "path": "drawings/0000/00005113.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00043774",
+      "path": "drawings/0004/00043774.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00017355",
+      "path": "drawings/0001/00017355.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00045662",
+      "path": "drawings/0004/00045662.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00002505",
+      "path": "drawings/0000/00002505.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00022644",
+      "path": "drawings/0002/00022644.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00023029",
+      "path": "drawings/0002/00023029.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00018480",
+      "path": "drawings/0001/00018480.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00048725",
+      "path": "drawings/0004/00048725.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00024431",
+      "path": "drawings/0002/00024431.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00036165",
+      "path": "drawings/0003/00036165.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00008800",
+      "path": "drawings/0000/00008800.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00016558",
+      "path": "drawings/0001/00016558.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00030564",
+      "path": "drawings/0003/00030564.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00005091",
+      "path": "drawings/0000/00005091.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00002836",
+      "path": "drawings/0000/00002836.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00034268",
+      "path": "drawings/0003/00034268.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00034163",
+      "path": "drawings/0003/00034163.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00007826",
+      "path": "drawings/0000/00007826.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00040360",
+      "path": "drawings/0004/00040360.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00005268",
+      "path": "drawings/0000/00005268.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00010597",
+      "path": "drawings/0001/00010597.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00044977",
+      "path": "drawings/0004/00044977.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00007871",
+      "path": "drawings/0000/00007871.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00030194",
+      "path": "drawings/0003/00030194.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00031630",
+      "path": "drawings/0003/00031630.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00018214",
+      "path": "drawings/0001/00018214.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00032403",
+      "path": "drawings/0003/00032403.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00023227",
+      "path": "drawings/0002/00023227.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00026160",
+      "path": "drawings/0002/00026160.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00039361",
+      "path": "drawings/0003/00039361.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00042225",
+      "path": "drawings/0004/00042225.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00022054",
+      "path": "drawings/0002/00022054.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00014670",
+      "path": "drawings/0001/00014670.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00015501",
+      "path": "drawings/0001/00015501.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00048590",
+      "path": "drawings/0004/00048590.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00048028",
+      "path": "drawings/0004/00048028.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00044250",
+      "path": "drawings/0004/00044250.pdf"
+    },
+    {
+      "sheet_id": "human-mechatlas-00005279",
+      "path": "drawings/0000/00005279.pdf"
+    }
+  ]
+}

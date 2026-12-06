@@ -44,6 +44,7 @@ drawing-build-benchmark = "drawing_extraction.cli:build_main"
 drawing-spot-check = "drawing_extraction.cli:spot_check_main"
 drawing-human-slice = "drawing_extraction.cli:human_slice_main"
 drawing-human-label = "drawing_extraction.cli:human_label_main"
+drawing-mechatlas = "drawing_extraction.cli:mechatlas_main"
 drawing-predict = "drawing_extraction.cli:predict_main"
 drawing-latency = "drawing_extraction.cli:latency_main"
 drawing-train-data = "drawing_extraction.cli:train_data_main"
@@ -83,6 +84,11 @@ files = ["src", "tests"]
 [[tool.mypy.overrides]]
 # pypdfium2 ships no type information.
 module = ["pypdfium2", "pypdfium2.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+# huggingface_hub comes with the `gpu` extra (transformers); the base env may lack it.
+module = ["huggingface_hub", "huggingface_hub.*"]
 ignore_missing_imports = true
 
 [[tool.mypy.overrides]]

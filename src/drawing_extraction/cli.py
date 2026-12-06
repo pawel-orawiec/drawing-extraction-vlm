@@ -1104,6 +1104,48 @@ def train_main(argv: list[str] | None = None) -> int:
     return 0
 
 
+def mechatlas_main(argv: list[str] | None = None) -> int:
+    from drawing_extraction import mechatlas as m
+
+    parser = argparse.ArgumentParser(
+        description="Second real dev source, MechAtlas (spec P1.2r phase 2); dev only."
+    )
+    sub = parser.add_subparsers(dest="command", required=True)
+    sub.add_parser("sample", help="list the pinned revision, write the seeded sample")
+    fetch = sub.add_parser("fetch", help="download the sampled PDFs (owner's HF login)")
+    fetch.add_argument("--limit", type=int, default=m.SAMPLE_SIZE)
+    sub.add_parser("screen", help="page-1 images and text-layer flags for the screener")
+    parser.add_argument("--data-dir", type=Path, default=m.DATA_DIR)
+    parser.add_argument("--source-dir", type=Path, default=m.SOURCE_DIR)
+    parser.add_argument("--screen-dir", type=Path, default=m.SCREEN_DIR)
+    args = parser.parse_args(argv)
+    sample_file = args.data_dir / "sample.json"
+    try:
+        if args.command == "sample":
+            listing = m.list_remote()
+            paths = m.sample(listing)
+            doc = m.sample_document(paths, len(m.drawing_paths(listing)))
+            args.data_dir.mkdir(parents=True, exist_ok=True)
+            sample_file.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n")
+            print(f"wrote {sample_file}: {len(paths)} of {doc['pool_size']} drawings")
+            return 0
+        paths = [e["path"] for e in json.loads(sample_file.read_text())["sample"]]
+        if args.command == "fetch":
+            rows = m.fetch(paths[: args.limit], args.source_dir)
+            (args.data_dir / "downloads.jsonl").write_text(m.jsonl(rows))
+            total = sum(r["bytes"] for r in rows)
+            print(f"fetched {len(rows)} PDFs ({total / 1e6:.1f} MB) to {args.source_dir}")
+        else:
+            rows = m.screen(paths, args.source_dir, args.screen_dir)
+            (args.screen_dir / "facts.jsonl").write_text(m.jsonl(rows))
+            flagged = sum(bool(r["flags"]) for r in rows)
+            print(f"screen facts for {len(rows)} sheets in {args.screen_dir}; {flagged} flagged")
+    except m.MechAtlasError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    return 0
+
+
 def human_label_main(argv: list[str] | None = None) -> int:
     """Two-labeller workflow for the human slice (spec P1.0f, "Labelling method")."""
     from drawing_extraction import human, human_label
