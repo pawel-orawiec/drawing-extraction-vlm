@@ -1,0 +1,109 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "AP-79048-02",
+    "title": "Spacer plate",
+    "revision": null,
+    "material": "EN AW-7075-T651",
+    "scale": "2:1",
+    "units": "mm",
+    "general_tolerance": "ISO 2768-f",
+    "sheet": "1/1",
+    "date": "2024-05-05"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "125",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.2"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "70",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "5",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "30",
+      "count": 1,
+      "tolerance": {
+        "type": "fit",
+        "designation": "F7"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "75",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "35",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "thread",
+      "nominal": "5",
+      "count": 2,
+      "tolerance": null,
+      "thread_designation": "M5x0.8",
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "62.5",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.2"
+      },
+      "thread_designation": null,
+      "angle": null
+    }
+  ],
+  "gdt": [],
+  "datums": [],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "0.8",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "25",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "6.3",
+      "count": 1
+    }
+  ],
+  "bom": []
+}

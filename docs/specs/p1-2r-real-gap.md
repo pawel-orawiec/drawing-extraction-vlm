@@ -192,3 +192,11 @@ once on `test`.
 - 2026-12-06 decision (candidate (b) run detail): `--eval-every 21`
   instead of 50, so the 63-step run has three validation points to pick
   its adapter from (run 1 had five).
+- 2026-12-06 result (candidate (b), `build/p1.2r/cand-b-2B`, 63 steps,
+  best val loss 0.0047 at step 63, 32 min): critical F1 on the 20 real
+  `dev` sheets 0.097 (current student 0.095), valid answers 10 of 20
+  (11); on the 200 generated `dev` sheets 0.961 against 0.994 (schema
+  validity 0.955 against 0.995). No gain on real sheets and 3.3 points
+  lost on generated ones, so (b) fails the selection rule. Lighter
+  training did not keep the raw model's reading of real sheets: the
+  habits from phase 1 are learnt within the first steps.
