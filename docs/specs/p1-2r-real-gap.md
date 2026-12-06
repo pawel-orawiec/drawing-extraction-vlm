@@ -200,3 +200,27 @@ once on `test`.
   lost on generated ones, so (b) fails the selection rule. Lighter
   training did not keep the raw model's reading of real sheets: the
   habits from phase 1 are learnt within the first steps.
+- 2026-12-06 result (candidate (a), `build/p1.2r/cand-a-2B`, 250 steps,
+  best val loss 0.00023 at step 200, 2.2 h): critical F1 on the 20 real
+  `dev` sheets 0.305 [0.085, 0.480] against the current student's 0.095
+  [0.000, 0.188]; valid answers 13 of 20 (11); on the 200 generated `dev`
+  sheets 0.997 against 0.994, schema validity 1.000. Both phase-1 causes
+  shrink: dimension F1 on valid answers 0.653 as printed and 0.657 with
+  trailing zeros ignored (student 0.191 / 0.508), and one answer of 20
+  puts a thread class into a fit (student 5). Still below the raw 4B
+  (0.479) and the teacher (0.590) on these sheets. Diagnosis rerun with
+  both candidates (`artifacts/p1.2r/dev-real/diagnosis.md`).
+- 2026-12-06 decision (phase 3 choice): candidate (a) is the only
+  candidate that meets the selection rule (best on real `dev`, generated
+  `dev` not lower), so it is frozen as the phase-3 candidate: Qwen3.5-2B
+  rev `15852e8c…` + `build/p1.2r/cand-a-2B/adapter`, merged, 2560 px,
+  prompt `extract-v3`, the student's decoding. The intervals overlap
+  (student's upper bound 0.188 above (a)'s lower bound 0.085), so on 20
+  sheets this is a likely gain, not a proven one.
+- 2026-12-06 decision (phase 4 timing): the `test` run waits for phase 2.
+  The brief's phase 3 is "scored on … all real `dev` sheets", and its risk
+  note says 20 sheets cannot tell a fix from noise. Phase 2 (MechAtlas,
+  after the owner's access on 2026-12-07) re-checks (a) against the
+  current student on more real `dev` sheets first; if (a) holds, it is
+  scored once on `test`. Holding back costs nothing; a `test` run cannot
+  be undone. The owner may say otherwise.

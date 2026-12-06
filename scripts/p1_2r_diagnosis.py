@@ -22,7 +22,16 @@ from drawing_extraction.evaluate import ITEM_KEYS, load_benchmark, load_predicti
 
 BENCH = Path("build/benchmarks/p1.0-human-dev")
 RUNS = Path(sys.argv[1] if len(sys.argv) > 1 else "artifacts/p1.2r/dev-real")
-SETUPS = ("teacher", "raw-2b", "student-2b", "raw-4b", "student-4b", "raw-9b")
+SETUPS = (
+    "teacher",
+    "raw-2b",
+    "student-2b",
+    "raw-4b",
+    "student-4b",
+    "raw-9b",
+    "cand-b",  # phase 3
+    "cand-a",  # phase 3
+)
 STUDENTS = ("student-2b", "student-4b")
 FIELDS = (
     "critical",

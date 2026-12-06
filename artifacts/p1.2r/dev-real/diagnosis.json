@@ -613,6 +613,214 @@
      "schema_validity_rate": 0.7222222222222222
     }
    }
+  },
+  "cand-b": {
+   "n_sheets": 20,
+   "critical.f1": 0.0967741935483871,
+   "critical.f1_ci95": {
+    "low": 0.0,
+    "high": 0.21688056574122577,
+    "defined_resamples": 1000
+   },
+   "schema_validity_rate": 0.5,
+   "absent_field_fpr": 0.11382113821138211,
+   "truncated": 3,
+   "output_tokens_median": 906,
+   "invalid": 10,
+   "invalid_kinds": {
+    "schema: /dimensions/#/tolerance: {'\u2026': '\u2026', '\u2026': '\u2026'} is not valid under any of the given schemas": 4,
+    "cut off at the token limit": 3,
+    "schema: /dimensions/#/count: '\u2026' is not of type '\u2026'": 1,
+    "schema: /dimensions/#/tolerance: {'\u2026': '\u2026', '\u2026': '\u2026', '\u2026': '\u2026', '\u2026': '\u2026'} is not valid under any o": 1,
+    "schema: /gdt/#/datums/#: '\u2026' does not match '\u2026'": 1
+   },
+   "critical_on_valid_only": {
+    "tp": 3,
+    "fp": 17,
+    "fn": 9,
+    "f1": 0.1875
+   },
+   "critical_on_all": {
+    "tp": 3,
+    "fp": 17,
+    "fn": 39,
+    "f1": 0.0967741935483871
+   },
+   "fields": {
+    "critical": {
+     "tp": 3,
+     "fp": 17,
+     "fn": 39,
+     "f1": 0.0967741935483871
+    },
+    "dimensions": {
+     "tp": 60,
+     "fp": 143,
+     "fn": 428,
+     "f1": 0.1736613603473227
+    },
+    "tolerance_fit": {
+     "tp": 0,
+     "fp": 14,
+     "fn": 17,
+     "f1": 0.0
+    },
+    "gdt": {
+     "tp": 1,
+     "fp": 2,
+     "fn": 16,
+     "f1": 0.1
+    },
+    "datums": {
+     "tp": 4,
+     "fp": 2,
+     "fn": 9,
+     "f1": 0.42105263157894735
+    },
+    "surface_finish": {
+     "tp": 1,
+     "fp": 8,
+     "fn": 7,
+     "f1": 0.11764705882352941
+    },
+    "bom": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "f1": null
+    }
+   },
+   "dimension_nominal_f1_valid": {
+    "as_printed": 0.3170731707317073,
+    "ignoring_trailing_zeros": 0.7121951219512195
+   },
+   "title_block_exact_match": {
+    "drawing_number": 0.4375,
+    "title": 0.5,
+    "revision": 0.0,
+    "material": 0.25,
+    "scale": 0.4444444444444444,
+    "units": 0.47368421052631576,
+    "general_tolerance": 0.05263157894736842,
+    "sheet": 0.07142857142857142,
+    "date": null
+   },
+   "by_text_layer": {
+    "False": {
+     "n_sheets": 2,
+     "critical.f1": 0.2222222222222222,
+     "schema_validity_rate": 0.5
+    },
+    "True": {
+     "n_sheets": 18,
+     "critical.f1": 0.045454545454545456,
+     "schema_validity_rate": 0.5
+    }
+   }
+  },
+  "cand-a": {
+   "n_sheets": 20,
+   "critical.f1": 0.3050847457627119,
+   "critical.f1_ci95": {
+    "low": 0.0850620567375887,
+    "high": 0.480037037037037,
+    "defined_resamples": 1000
+   },
+   "schema_validity_rate": 0.65,
+   "absent_field_fpr": 0.12195121951219512,
+   "truncated": 2,
+   "output_tokens_median": 784,
+   "invalid": 7,
+   "invalid_kinds": {
+    "cut off at the token limit": 2,
+    "schema: /surface_finish/#/count: N is less than the minimum of N": 2,
+    "schema: /dimensions/#/tolerance: {'\u2026': '\u2026', '\u2026': '\u2026'} is not valid under any of the given schemas": 1,
+    "schema: /title_block/drawing_number: N is not valid under any of the given schemas": 1,
+    "schema: /surface_finish/#: Additional properties are not allowed ('\u2026', '\u2026' were unexpected)": 1
+   },
+   "critical_on_valid_only": {
+    "tp": 9,
+    "fp": 8,
+    "fn": 8,
+    "f1": 0.5294117647058824
+   },
+   "critical_on_all": {
+    "tp": 9,
+    "fp": 8,
+    "fn": 33,
+    "f1": 0.3050847457627119
+   },
+   "fields": {
+    "critical": {
+     "tp": 9,
+     "fp": 8,
+     "fn": 33,
+     "f1": 0.3050847457627119
+    },
+    "dimensions": {
+     "tp": 151,
+     "fp": 67,
+     "fn": 337,
+     "f1": 0.42776203966005666
+    },
+    "tolerance_fit": {
+     "tp": 3,
+     "fp": 3,
+     "fn": 14,
+     "f1": 0.2608695652173913
+    },
+    "gdt": {
+     "tp": 2,
+     "fp": 4,
+     "fn": 15,
+     "f1": 0.17391304347826086
+    },
+    "datums": {
+     "tp": 5,
+     "fp": 4,
+     "fn": 8,
+     "f1": 0.45454545454545453
+    },
+    "surface_finish": {
+     "tp": 3,
+     "fp": 9,
+     "fn": 5,
+     "f1": 0.3
+    },
+    "bom": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "f1": null
+    }
+   },
+   "dimension_nominal_f1_valid": {
+    "as_printed": 0.6527196652719666,
+    "ignoring_trailing_zeros": 0.6569037656903766
+   },
+   "title_block_exact_match": {
+    "drawing_number": 0.5625,
+    "title": 0.65,
+    "revision": 0.0,
+    "material": 0.5,
+    "scale": 0.6111111111111112,
+    "units": 0.631578947368421,
+    "general_tolerance": 0.5789473684210527,
+    "sheet": 0.07142857142857142,
+    "date": null
+   },
+   "by_text_layer": {
+    "False": {
+     "n_sheets": 2,
+     "critical.f1": 0.5,
+     "schema_validity_rate": 1.0
+    },
+    "True": {
+     "n_sheets": 18,
+     "critical.f1": 0.17142857142857143,
+     "schema_validity_rate": 0.6111111111111112
+    }
+   }
   }
  },
  "examples": {
