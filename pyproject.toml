@@ -7,6 +7,8 @@ name = "drawing-extraction-vlm"
 version = "0.1.0"
 description = "Benchmark, schema and evaluator for structured extraction from technical drawings"
 readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE.md"]
 requires-python = ">=3.12"
 dependencies = [
     "jsonschema>=4.23",

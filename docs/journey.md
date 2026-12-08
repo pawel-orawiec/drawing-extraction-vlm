@@ -10,6 +10,10 @@ the `P2.2b` 8-bit vision attention served and scored on `dev`, and the
 Since 2026-12-05 the `test` split is open: the teacher, the raw 2B, the
 frozen student, the raw and fine-tuned 4B, the raw 9B, P1.3's engines and P2.2b's
 8-bit attention are scored on it (see "The first `test` scores").
+Since 2026-12-08 the real-drawing follow-up (P1.2r) is closed and `P1.4`,
+the publication, is in its release audit: cost per 100,000 sheets, model
+cards, licences and a privacy and clean-clone check (see "P1.4: what a
+sheet costs").
 
 The research question: **can a small open model, fine-tuned on one RTX 3090,
 read engineering drawings (dimensions, tolerances, fits, title block, parts
@@ -372,6 +376,24 @@ The idea came from the `test` scores above, so every choice was made on
   kept as a documented result, not adopted. No further round, and
   training stays on generated drawings only.
 
+## P1.4: what a sheet costs
+
+GPU power had never been recorded, so both served setups were replayed on
+the 200 `dev` sheets with `nvidia-smi` sampling every 200 ms. The replays
+reproduced the committed runs (0.853 and 1.053 sheets/s, `dev` F1 0.9880
+both), and under load the card sits at its 420 W limit: median 415 W in
+both. With the measured speed, a cited U.S. electricity price and the card's
+launch price written off over three years, 100,000 sheets cost about $5–6
+locally ([`../artifacts/p1.4/unit-economics.md`](../artifacts/p1.4/unit-economics.md)).
+The cheapest API compared costs about $41 at batch prices, flagship APIs
+several thousand dollars; their accuracy on these drawings was not measured,
+so this is a cost comparison only, and it only matters where the student is
+accurate: in-domain sheets.
+
+One measurement choice: the mean power over the replay (369 W) includes the
+start-up and the tail of the last requests, which a long run hardly has, so
+the median is used ([spec P1.4](specs/p1-4-publication.md#decision-log)).
+
 ## What to use, and when
 
 - **A fixed, in-domain CAD template** (drawings like the ones the
@@ -394,6 +416,24 @@ The idea came from the `test` scores above, so every choice was made on
   of 200 outputs were byte-identical to the raw `P1.1` run (0.735 against
   0.738). The loader was replaced by PEFT's, with a hard bit-exact check of
   every tensor, and the invalid run was moved out of `artifacts/`.
+
+  **Upstream status (checked 2026-12-08)**
+  - Claim: `load_adapter` on Qwen3.5 renames adapter keys (drops
+    `language_model`) and only warns when every LoRA weight is missing;
+    made on `huggingface/transformers@v5.5.0` with `peft` 0.22.0.
+  - Newest release checked: `v5.27.0` (2026-12-07); default branch at
+    `eb51461`.
+  - Verdict: **UNVERIFIED**. The behaviour was not re-run on `v5.27.0`
+    (that would mean installing it outside the locked environment). Read
+    from the code: the `qwen3_5_text` rule that strips the
+    `language_model` prefix is still in `conversion_mapping.py` (line 1495
+    at `v5.27.0`; `WeightRenaming` at line 156 of `v5.5.0`), and missing
+    adapter keys still go to `log_state_dict_report`, which warns
+    (`integrations/peft.py` lines 339–349 at `v5.27.0`). No issue or PR
+    found in `transformers` or `peft` for "load_adapter Qwen3.5", "load_adapter
+    renamed keys", "adapter keys not loaded Qwen3.5" and similar searches.
+  - Contribution path: not assessed; no issue or PR is planned.
+  - Re-check before publishing if older than 30 days.
 - **A label check blind to one font.** On the monospaced selection layout,
   the text-layer check could not join `4× ⌀9` into one string, so a wrong
   count went undetected in the mutation test. Fixed by printing `4×⌀9`;
@@ -424,6 +464,8 @@ The idea came from the `test` scores above, so every choice was made on
 | What | Where |
 |---|---|
 | Gates | [`roadmap.md`](roadmap.md) |
+| Cost per 100,000 sheets, its inputs and sources | [`../artifacts/p1.4/unit-economics.md`](../artifacts/p1.4/unit-economics.md), [`p1.4/unit-economics-inputs.json`](p1.4/unit-economics-inputs.json), [`specs/p1-4-publication.md`](specs/p1-4-publication.md) |
+| Model cards | [`model-cards/`](model-cards/) |
 | `test` results and gate verdicts | [`../artifacts/test/summary.md`](../artifacts/test/summary.md) (from `scripts/test_summary.py`) |
 | Benchmark, generator, scan damage, frozen splits | [`specs/p1-0-*.md`](specs/) |
 | Baselines and their decision log | [`specs/p1-1-baseline.md`](specs/p1-1-baseline.md), [`../artifacts/p1.1/dev/summary.md`](../artifacts/p1.1/dev/summary.md) |
