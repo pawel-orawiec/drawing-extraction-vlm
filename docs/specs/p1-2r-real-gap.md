@@ -273,3 +273,12 @@ below. Phase 4: `scripts/p1_2r_test_cand_a.sh --go`, the frozen candidate's
   tests. Screening adds rule 5 (company name or confidentiality mark),
   the owner's MechAtlas condition. Phase 4 script prepared and dry-run
   only (adapter hashes match the `dev` run).
+- 2026-12-08 decision (owner): phase 2 is dropped. MechAtlas access was
+  requested on 2026-12-06 and is still not granted after two days, with no
+  date in sight ("Can we omit this because we can't be sure if we get
+  access to it?"). Phase 3's choice therefore rests on the 20 real `dev`
+  sheets (a likely gain, not a proven one, as logged), and the phase-4
+  `test` run, approved in the brief (question 4), goes ahead now. The
+  MechAtlas sample and tooling stay committed; if access comes later the
+  set may serve later work, never to re-choose this candidate after its
+  `test` score.
