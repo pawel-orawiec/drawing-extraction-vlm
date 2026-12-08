@@ -46,11 +46,11 @@ FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUD
 (APIServer pid=274427) INFO 11-28 15:52:05 [base.py:283] Multi-modal warmup completed in 14.670s
 (EngineCore pid=275072) INFO 11-28 15:52:09 [encoder_runner.py:131] Encoder cache will be initialized with a budget of 16384 tokens, and profiled with 1 image items of the maximum feature size.
 (EngineCore pid=275072) INFO 11-28 15:52:16 [monitor.py:40] [backbone] Starting torch.compile
-(EngineCore pid=275072) INFO 11-28 15:52:19 [backends.py:1125] [backbone] Using cache directory: /home/pawelo/.cache/vllm/torch_compile_cache/1bea778eb5/rank_0_0/backbone for vLLM's torch.compile
+(EngineCore pid=275072) INFO 11-28 15:52:19 [backends.py:1125] [backbone] Using cache directory: ~/.cache/vllm/torch_compile_cache/1bea778eb5/rank_0_0/backbone for vLLM's torch.compile
 (EngineCore pid=275072) INFO 11-28 15:52:19 [backends.py:1187] [backbone] Dynamo bytecode transform time: 3.02 s
 (EngineCore pid=275072) INFO 11-28 15:52:28 [backends.py:417] [backbone] Compiling a graph for compile range (1, 2048) takes 9.15 s
 (EngineCore pid=275072) INFO 11-28 15:52:30 [backends.py:948] collected artifacts: 25 entries, 11 artifacts, 13851897 bytes total
-(EngineCore pid=275072) INFO 11-28 15:52:30 [decorators.py:752] [backbone] saved AOT compiled function to /home/pawelo/.cache/vllm/torch_compile_cache/torch_aot_compile/f57f9182620ed1840cbdb097dc545d5407e1b81bdf0a2d8c3276e9edbdeebf08/rank_0_0/model
+(EngineCore pid=275072) INFO 11-28 15:52:30 [decorators.py:752] [backbone] saved AOT compiled function to ~/.cache/vllm/torch_compile_cache/torch_aot_compile/f57f9182620ed1840cbdb097dc545d5407e1b81bdf0a2d8c3276e9edbdeebf08/rank_0_0/model
 (EngineCore pid=275072) INFO 11-28 15:52:30 [monitor.py:62] [backbone] torch.compile took 14.55 s in total
 (EngineCore pid=275072) INFO 11-28 15:53:20 [monitor.py:91] [backbone] Initial profiling/warmup run took 49.53 s
 (EngineCore pid=275072) INFO 11-28 15:53:24 [gpu_worker.py:676] Initial free memory 23.01 GiB, reserved 1.12 GiB memory for KV Cache as specified by kv_cache_memory_bytes config and skipped memory profiling. This does not respect the gpu_memory_utilization config. Only use kv_cache_memory_bytes config when you want manual control of KV cache memory size. If OOM'ed, check the difference of initial free memory between the current run and the previous run where kv_cache_memory_bytes is suggested and update it correspondingly.

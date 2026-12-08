@@ -48,11 +48,11 @@ FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUD
 (EngineCore pid=97695) INFO 12-05 09:57:06 [encoder_runner.py:131] Encoder cache will be initialized with a budget of 16384 tokens, and profiled with 1 image items of the maximum feature size.
 (EngineCore pid=97695) INFO 12-05 09:57:06 [vllm_plugin.py:56] DX vision attention: mode=int8 backend=AttentionBackendEnum.FLASH_ATTN path=int8
 (EngineCore pid=97695) INFO 12-05 09:57:10 [monitor.py:40] [backbone] Starting torch.compile
-(EngineCore pid=97695) INFO 12-05 09:57:13 [backends.py:1125] [backbone] Using cache directory: /home/pawelo/.cache/vllm/torch_compile_cache/d5dc6d3fb3/rank_0_0/backbone for vLLM's torch.compile
+(EngineCore pid=97695) INFO 12-05 09:57:13 [backends.py:1125] [backbone] Using cache directory: ~/.cache/vllm/torch_compile_cache/d5dc6d3fb3/rank_0_0/backbone for vLLM's torch.compile
 (EngineCore pid=97695) INFO 12-05 09:57:13 [backends.py:1187] [backbone] Dynamo bytecode transform time: 3.04 s
 (EngineCore pid=97695) INFO 12-05 09:57:22 [backends.py:417] [backbone] Compiling a graph for compile range (1, 2048) takes 9.24 s
 (EngineCore pid=97695) INFO 12-05 09:57:25 [backends.py:948] collected artifacts: 25 entries, 11 artifacts, 13851522 bytes total
-(EngineCore pid=97695) INFO 12-05 09:57:25 [decorators.py:752] [backbone] saved AOT compiled function to /home/pawelo/.cache/vllm/torch_compile_cache/torch_aot_compile/2690c09b4fdf413aeb4beb2e8eb8413e81cd21cdfafa8744d59a428a8579f680/rank_0_0/model
+(EngineCore pid=97695) INFO 12-05 09:57:25 [decorators.py:752] [backbone] saved AOT compiled function to ~/.cache/vllm/torch_compile_cache/torch_aot_compile/2690c09b4fdf413aeb4beb2e8eb8413e81cd21cdfafa8744d59a428a8579f680/rank_0_0/model
 (EngineCore pid=97695) INFO 12-05 09:57:25 [monitor.py:62] [backbone] torch.compile took 14.71 s in total
 (EngineCore pid=97695) INFO 12-05 09:58:14 [monitor.py:91] [backbone] Initial profiling/warmup run took 49.69 s
 (EngineCore pid=97695) INFO 12-05 09:58:19 [gpu_worker.py:676] Initial free memory 22.74 GiB, reserved 0.17 GiB memory for KV Cache as specified by kv_cache_memory_bytes config and skipped memory profiling. This does not respect the gpu_memory_utilization config. Only use kv_cache_memory_bytes config when you want manual control of KV cache memory size. If OOM'ed, check the difference of initial free memory between the current run and the previous run where kv_cache_memory_bytes is suggested and update it correspondingly.
