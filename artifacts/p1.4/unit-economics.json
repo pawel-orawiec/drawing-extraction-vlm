@@ -1,0 +1,260 @@
+{
+ "pages": 100000,
+ "currency": "USD",
+ "usd_per_kwh": 0.1427,
+ "inputs": {
+  "docs/p1.4/unit-economics-inputs.json": "2f8826558dcb0f8d3dde4a5ddad512e0545727d2d564308ab957d11b3a2314c7"
+ },
+ "local": {
+  "e2": {
+   "label": "E2: vLLM W4A16, merged 2B, C = 32 (P1.3)",
+   "sheets_per_s": 0.8530865647454305,
+   "replay_sheets_per_s": 0.853091094979759,
+   "power": {
+    "samples": 2522,
+    "mean_w": 368.57512291831875,
+    "median_w": 414.77,
+    "p95_w": 417.46,
+    "idle_mean_w": 80.57153333333333
+   },
+   "platform": "rtx3090_server",
+   "sources": {
+    "artifacts/p1.3/e2-vllm-w4a16/2b/c32/run.json": "3ef4e3bf1ab927f6fc009cefc85395ee9499221790e9dd2b53150e689e90c5cf",
+    "artifacts/p1.4/power/e2/power.csv": "77213930f37d09237d4bb07e59eaeb84b9a7f129cc126f3c01baaf878bdecea3",
+    "artifacts/p1.4/power/e2/window.json": "89068ae8728a4c718abda9022da1c786fd2cc3bda8862b1bb70997f47ee192cb"
+   },
+   "cost": {
+    "hours": 32.56149953090275,
+    "kwh": 18.624092348358676,
+    "electricity_usd": 2.657657978110783,
+    "electricity_board_only_usd": 1.9272395819937223,
+    "write_off_usd": 3.7120456153945716,
+    "total_usd": 6.3697035935053545
+   },
+   "test_critical_f1": {
+    "all": 0.8878031125588128,
+    "synthetic": 0.9129862807742906,
+    "human": 0.23414634146341465
+   }
+  },
+  "e2-int8": {
+   "label": "E2 + INT8 vision attention, C = 32 (P2.2b, opt-in)",
+   "sheets_per_s": 1.0539321931436565,
+   "replay_sheets_per_s": 1.0533472839575122,
+   "power": {
+    "samples": 2087,
+    "mean_w": 361.6877048394825,
+    "median_w": 415.36,
+    "p95_w": 419.63,
+    "idle_mean_w": 79.06253333333333
+   },
+   "platform": "rtx3090_server",
+   "sources": {
+    "artifacts/p2.2/kernel/int8-c32/run.json": "cb21fd2be6b91a7c8c356b8953ace5a5dbaf0cdaaa6e1576b3765a35c4ef8a70",
+    "artifacts/p1.4/power/e2-int8/power.csv": "59699c3a5d535339d7d19d499b1f4d0e1d7a5535096a8f22b086291876e1de8b",
+    "artifacts/p1.4/power/e2-int8/window.json": "ff88b4bc22dcdb6cf81c5d0d7094ac7f24c7d449bc7ae3050f31c597ef4d27b1"
+   },
+   "cost": {
+    "hours": 26.356323450868835,
+    "kwh": 15.092216504044181,
+    "electricity_usd": 2.1536592951271047,
+    "electricity_board_only_usd": 1.562188629970496,
+    "write_off_usd": 3.0046489354971775,
+    "total_usd": 5.158308230624282
+   },
+   "test_critical_f1": {
+    "all": 0.8860254083484573,
+    "synthetic": 0.9112158341187558,
+    "human": 0.23414634146341465
+   }
+  }
+ },
+ "api": [
+  {
+   "provider": "Anthropic",
+   "model": "claude-haiku-5-5",
+   "tier": "cheapest vision",
+   "input_usd_per_mtok": 0.1,
+   "output_usd_per_mtok": 0.5,
+   "batch_discount": 0.5,
+   "image_tokens": 4756,
+   "image_rule": "ceil(w/28) x ceil(h/28), long side <= 2576 px and <= 4784 tokens on the high-resolution tier: resized to 2296 x 1623 -> 82 x 58",
+   "sources": [
+    "https://platform.claude.com/docs/en/about-claude/pricing",
+    "https://platform.claude.com/docs/en/build-with-claude/vision-coordinates"
+   ],
+   "checked": "2026-12-08",
+   "verified": false,
+   "note": "price verbatim; high-resolution tier for this model inferred from 'Claude 4.7 and later'",
+   "cost": {
+    "input_tokens_per_sheet": 5735,
+    "output_tokens_per_sheet": 496,
+    "standard_usd": 82.15,
+    "batch_usd": 41.075
+   }
+  },
+  {
+   "provider": "Anthropic",
+   "model": "claude-fable-5-2",
+   "tier": "flagship",
+   "input_usd_per_mtok": 8.0,
+   "output_usd_per_mtok": 40.0,
+   "batch_discount": 0.5,
+   "image_tokens": 4756,
+   "image_rule": "as above (high-resolution tier)",
+   "sources": [
+    "https://platform.claude.com/docs/en/about-claude/pricing",
+    "https://platform.claude.com/docs/en/build-with-claude/vision-coordinates"
+   ],
+   "checked": "2026-12-08",
+   "verified": false,
+   "note": "price verbatim; high-resolution tier inferred from 'Claude 4.7 and later' (page summary, not verbatim)",
+   "cost": {
+    "input_tokens_per_sheet": 5735,
+    "output_tokens_per_sheet": 496,
+    "standard_usd": 6572.0,
+    "batch_usd": 3286.0
+   }
+  },
+  {
+   "provider": "OpenAI",
+   "model": "gpt-5.6-luna",
+   "tier": "cheapest vision",
+   "input_usd_per_mtok": 0.2,
+   "output_usd_per_mtok": 1.2,
+   "batch_discount": 0.5,
+   "image_tokens": 5472,
+   "image_rule": "32-px patches, detail auto = original size: 80 x 57 = 4560 patches x 1.2 multiplier",
+   "sources": [
+    "https://developers.openai.com/api/docs/pricing",
+    "https://developers.openai.com/api/docs/guides/images-vision"
+   ],
+   "checked": "2026-12-08",
+   "verified": true,
+   "cost": {
+    "input_tokens_per_sheet": 6451,
+    "output_tokens_per_sheet": 496,
+    "standard_usd": 188.54,
+    "batch_usd": 94.27
+   }
+  },
+  {
+   "provider": "OpenAI",
+   "model": "gpt-6.2-astra",
+   "tier": "flagship",
+   "input_usd_per_mtok": 8.0,
+   "output_usd_per_mtok": 40.0,
+   "batch_discount": 0.5,
+   "image_tokens": 5472,
+   "image_rule": "assumed as the documented gpt-6-astra sizing (original size: 4560 patches x 1.2)",
+   "sources": [
+    "https://developers.openai.com/api/docs/pricing",
+    "https://developers.openai.com/api/docs/guides/images-vision"
+   ],
+   "checked": "2026-12-08",
+   "verified": false,
+   "note": "price verbatim (short context); image sizing for this model not documented",
+   "cost": {
+    "input_tokens_per_sheet": 6451,
+    "output_tokens_per_sheet": 496,
+    "standard_usd": 7144.8,
+    "batch_usd": 3572.4
+   }
+  },
+  {
+   "provider": "Google",
+   "model": "gemini-3.1-flash-lite",
+   "tier": "cheapest vision (verbatim)",
+   "input_usd_per_mtok": 0.25,
+   "output_usd_per_mtok": 1.5,
+   "batch_discount": 0.5,
+   "image_tokens": 3096,
+   "image_rule": "768 x 768 tiles at 258 tokens: 4 x 3 tiles (partial tiles assumed to count)",
+   "sources": [
+    "https://aistudio.google.com/docs/pricing",
+    "https://aistudio.google.com/docs/tokens"
+   ],
+   "checked": "2026-12-08",
+   "verified": false,
+   "note": "price verbatim; partial-tile counting not stated",
+   "cost": {
+    "input_tokens_per_sheet": 4075,
+    "output_tokens_per_sheet": 496,
+    "standard_usd": 176.275,
+    "batch_usd": 88.1375
+   }
+  },
+  {
+   "provider": "Google",
+   "model": "gemini-4-hydrogen",
+   "tier": "mid (vision documented)",
+   "input_usd_per_mtok": 1.5,
+   "output_usd_per_mtok": 7.5,
+   "batch_discount": 0.5,
+   "image_tokens": 3096,
+   "image_rule": "as above",
+   "sources": [
+    "https://aistudio.google.com/docs/pricing",
+    "https://aistudio.google.com/docs/image-understanding"
+   ],
+   "checked": "2026-12-08",
+   "verified": false,
+   "note": "the flagship gemini-4-carbon ($4 / $20) has no verified image input",
+   "cost": {
+    "input_tokens_per_sheet": 4075,
+    "output_tokens_per_sheet": 496,
+    "standard_usd": 983.25,
+    "batch_usd": 491.625
+   }
+  }
+ ],
+ "assumptions": {
+  "rest_of_system_w": {
+   "value": 100,
+   "source": "assumption: CPU, memory, disks and fans of the workstation under this load; not measured",
+   "verified": false
+  },
+  "psu_efficiency": {
+   "value": 0.9,
+   "source": "assumption: an 80 PLUS Gold power supply near half load (about 90 %); not measured",
+   "verified": false
+  },
+  "electricity_usd_per_kwh": {
+   "value": 0.1427,
+   "source": "U.S. EIA, Electric Power Monthly table 5.6.A, U.S. total, commercial sector, September 2026 (preliminary), 14.27 cents/kWh; released 2026-11-24; https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a",
+   "checked": "2026-12-08",
+   "verified": true
+  },
+  "gpu_price_usd": {
+   "value": 1499,
+   "source": "NVIDIA newsroom, 2020-09-01: \"the RTX 3090, priced at $1,499\"; https://nvidianews.nvidia.com/news/nvidia-delivers-greatest-ever-generational-leap-in-performance-with-geforce-rtx-30-series-gpus (launch price; a used card today costs less)",
+   "checked": "2026-12-08",
+   "verified": true
+  },
+  "gpu_life_years": {
+   "value": 3,
+   "source": "assumption: write-off period",
+   "verified": false
+  },
+  "gpu_busy_fraction": {
+   "value": 0.5,
+   "source": "assumption: share of the write-off period the GPU does paid work",
+   "verified": false
+  },
+  "power_csv_utc_offset_s": {
+   "value": 3600,
+   "source": "nvidia-smi writes the host's local time; the measurement host ran on CET (UTC+01:00) on 2026-12-08",
+   "verified": true
+  },
+  "text_prompt_tokens": {
+   "value": 979,
+   "source": "the extract-v3 prompt counted with the student's tokenizer (Qwen3.5-2B rev 15852e8c); other tokenizers differ by some percent",
+   "verified": false
+  },
+  "output_tokens_per_sheet": {
+   "value": 496,
+   "source": "mean output tokens of the student per dev sheet (artifacts/p1.3/e2-vllm-w4a16/2b/c32/requests.jsonl); assumes an API model writes a JSON answer of the same length and uses no reasoning tokens",
+   "verified": false
+  }
+ }
+}

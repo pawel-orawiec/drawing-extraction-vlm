@@ -1,0 +1,13 @@
+{
+ "mode": "e2",
+ "idle_start_unix": 1796733116.755775,
+ "bench_start_unix": 1796733146.7584007,
+ "bench_end_unix": 1796733651.5168357,
+ "concurrency": 32,
+ "sample_ms": 200,
+ "gpu": "NVIDIA GeForce RTX 3090, 580.196.07, 420.00 W, 420.00 W",
+ "platform": "rtx3090_server",
+ "host": "rtx3090 workstation",
+ "git_commit": "ea9957d5947bccdba26ab62f0f0f7877075403fc",
+ "git_dirty": true
+}

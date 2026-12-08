@@ -1,0 +1,177 @@
+{
+  "about": "Inputs of the P1.4 unit-economics calculator (scripts/p1_4_unit_economics.py). Every value has a source; 'verified' is false where the source page did not state it verbatim or the value is an assumption. Prices are list prices read on 'checked'; they change, so re-check before quoting.",
+  "pages": 100000,
+  "currency": "USD",
+  "local": {
+    "rest_of_system_w": {
+      "value": 100,
+      "source": "assumption: CPU, memory, disks and fans of the workstation under this load; not measured",
+      "verified": false
+    },
+    "psu_efficiency": {
+      "value": 0.9,
+      "source": "assumption: an 80 PLUS Gold power supply near half load (about 90 %); not measured",
+      "verified": false
+    },
+    "electricity_usd_per_kwh": {
+      "value": 0.1427,
+      "source": "U.S. EIA, Electric Power Monthly table 5.6.A, U.S. total, commercial sector, September 2026 (preliminary), 14.27 cents/kWh; released 2026-11-24; https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a",
+      "checked": "2026-12-08",
+      "verified": true
+    },
+    "gpu_price_usd": {
+      "value": 1499,
+      "source": "NVIDIA newsroom, 2020-09-01: \"the RTX 3090, priced at $1,499\"; https://nvidianews.nvidia.com/news/nvidia-delivers-greatest-ever-generational-leap-in-performance-with-geforce-rtx-30-series-gpus (launch price; a used card today costs less)",
+      "checked": "2026-12-08",
+      "verified": true
+    },
+    "gpu_life_years": {
+      "value": 3,
+      "source": "assumption: write-off period",
+      "verified": false
+    },
+    "gpu_busy_fraction": {
+      "value": 0.5,
+      "source": "assumption: share of the write-off period the GPU does paid work",
+      "verified": false
+    },
+    "configurations": {
+      "e2": {
+        "label": "E2: vLLM W4A16, merged 2B, C = 32 (P1.3)",
+        "run": "artifacts/p1.3/e2-vllm-w4a16/2b/c32/run.json",
+        "power": "artifacts/p1.4/power/e2"
+      },
+      "e2-int8": {
+        "label": "E2 + INT8 vision attention, C = 32 (P2.2b, opt-in)",
+        "run": "artifacts/p2.2/kernel/int8-c32/run.json",
+        "power": "artifacts/p1.4/power/e2-int8"
+      }
+    },
+    "configurations_note": "throughput = summary.documents_per_second of the committed dev run; board power = median of nvidia-smi samples in the benchmark window (steady load) of the P1.4 dev replay; both rtx3090_server",
+    "power_csv_utc_offset_s": {
+      "value": 3600,
+      "source": "nvidia-smi writes the host's local time; the measurement host ran on CET (UTC+01:00) on 2026-12-08",
+      "verified": true
+    }
+  },
+  "api": {
+    "text_prompt_tokens": {
+      "value": 979,
+      "source": "the extract-v3 prompt counted with the student's tokenizer (Qwen3.5-2B rev 15852e8c); other tokenizers differ by some percent",
+      "verified": false
+    },
+    "output_tokens_per_sheet": {
+      "value": 496,
+      "source": "mean output tokens of the student per dev sheet (artifacts/p1.3/e2-vllm-w4a16/2b/c32/requests.jsonl); assumes an API model writes a JSON answer of the same length and uses no reasoning tokens",
+      "verified": false
+    },
+    "image_px": [
+      2560,
+      1810
+    ],
+    "image_px_source": "the benchmark's 2560-px long side on an A3 landscape sheet (P1.1 decision)",
+    "models": [
+      {
+        "provider": "Anthropic",
+        "model": "claude-haiku-5-5",
+        "tier": "cheapest vision",
+        "input_usd_per_mtok": 0.1,
+        "output_usd_per_mtok": 0.5,
+        "batch_discount": 0.5,
+        "image_tokens": 4756,
+        "image_rule": "ceil(w/28) x ceil(h/28), long side <= 2576 px and <= 4784 tokens on the high-resolution tier: resized to 2296 x 1623 -> 82 x 58",
+        "sources": [
+          "https://platform.claude.com/docs/en/about-claude/pricing",
+          "https://platform.claude.com/docs/en/build-with-claude/vision-coordinates"
+        ],
+        "checked": "2026-12-08",
+        "verified": false,
+        "note": "price verbatim; high-resolution tier for this model inferred from 'Claude 4.7 and later'"
+      },
+      {
+        "provider": "Anthropic",
+        "model": "claude-fable-5-2",
+        "tier": "flagship",
+        "input_usd_per_mtok": 8.0,
+        "output_usd_per_mtok": 40.0,
+        "batch_discount": 0.5,
+        "image_tokens": 4756,
+        "image_rule": "as above (high-resolution tier)",
+        "sources": [
+          "https://platform.claude.com/docs/en/about-claude/pricing",
+          "https://platform.claude.com/docs/en/build-with-claude/vision-coordinates"
+        ],
+        "checked": "2026-12-08",
+        "verified": false,
+        "note": "price verbatim; high-resolution tier inferred from 'Claude 4.7 and later' (page summary, not verbatim)"
+      },
+      {
+        "provider": "OpenAI",
+        "model": "gpt-5.6-luna",
+        "tier": "cheapest vision",
+        "input_usd_per_mtok": 0.2,
+        "output_usd_per_mtok": 1.2,
+        "batch_discount": 0.5,
+        "image_tokens": 5472,
+        "image_rule": "32-px patches, detail auto = original size: 80 x 57 = 4560 patches x 1.2 multiplier",
+        "sources": [
+          "https://developers.openai.com/api/docs/pricing",
+          "https://developers.openai.com/api/docs/guides/images-vision"
+        ],
+        "checked": "2026-12-08",
+        "verified": true
+      },
+      {
+        "provider": "OpenAI",
+        "model": "gpt-6.2-astra",
+        "tier": "flagship",
+        "input_usd_per_mtok": 8.0,
+        "output_usd_per_mtok": 40.0,
+        "batch_discount": 0.5,
+        "image_tokens": 5472,
+        "image_rule": "assumed as the documented gpt-6-astra sizing (original size: 4560 patches x 1.2)",
+        "sources": [
+          "https://developers.openai.com/api/docs/pricing",
+          "https://developers.openai.com/api/docs/guides/images-vision"
+        ],
+        "checked": "2026-12-08",
+        "verified": false,
+        "note": "price verbatim (short context); image sizing for this model not documented"
+      },
+      {
+        "provider": "Google",
+        "model": "gemini-3.1-flash-lite",
+        "tier": "cheapest vision (verbatim)",
+        "input_usd_per_mtok": 0.25,
+        "output_usd_per_mtok": 1.5,
+        "batch_discount": 0.5,
+        "image_tokens": 3096,
+        "image_rule": "768 x 768 tiles at 258 tokens: 4 x 3 tiles (partial tiles assumed to count)",
+        "sources": [
+          "https://aistudio.google.com/docs/pricing",
+          "https://aistudio.google.com/docs/tokens"
+        ],
+        "checked": "2026-12-08",
+        "verified": false,
+        "note": "price verbatim; partial-tile counting not stated"
+      },
+      {
+        "provider": "Google",
+        "model": "gemini-4-hydrogen",
+        "tier": "mid (vision documented)",
+        "input_usd_per_mtok": 1.5,
+        "output_usd_per_mtok": 7.5,
+        "batch_discount": 0.5,
+        "image_tokens": 3096,
+        "image_rule": "as above",
+        "sources": [
+          "https://aistudio.google.com/docs/pricing",
+          "https://aistudio.google.com/docs/image-understanding"
+        ],
+        "checked": "2026-12-08",
+        "verified": false,
+        "note": "the flagship gemini-4-carbon ($4 / $20) has no verified image input"
+      }
+    ]
+  }
+}
