@@ -368,6 +368,23 @@ The idea came from the `test` scores above, so every choice was made on
   plan said so, and the result shows it. Fixing two habits found on them
   does not make a model that reads real drawings; the raw 9B (0.51) and
   the teacher (0.48) remain the best on real sheets.
+- **Closed (owner, 8 December).** The frozen student stays; fix (a) is
+  kept as a documented result, not adopted. No further round, and
+  training stays on generated drawings only.
+
+## What to use, and when
+
+- **A fixed, in-domain CAD template** (drawings like the ones the
+  generator makes): the fine-tuned 2B student, served by vLLM in 4-bit
+  (W4A16) with the opt-in 8-bit vision-attention plugin. It reads 0.91 on
+  the 480 generated `test` sheets at about 1 sheet per second on one RTX
+  3090 (P1.3 and P2.2b).
+- **Real drawings in layouts nobody trained on**: the raw 9B is the
+  strongest local model (0.511 on the 60 real `test` sheets, above the
+  27B teacher's 0.484). Fine-tuning on generated drawings alone does not
+  carry over to arbitrary human layouts; it needs in-domain training data,
+  which this project does not use.
+
 
 ## What went wrong, and how it was caught
 

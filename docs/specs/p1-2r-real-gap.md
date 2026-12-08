@@ -307,3 +307,15 @@ below. Phase 4: `scripts/p1_2r_test_cand_a.sh --go`, the frozen candidate's
      gain on a convention, not proof of generalising to unseen layouts.
   3. The frozen student is unchanged; whether to adopt (a) is the owner's
      call (report `dx-real-gap`).
+- 2026-12-08 decision (owner, after the report): (1) the frozen 2B student
+  stays; candidate (a) is not adopted, and P1.3 and P2.2b are not re-run.
+  Candidate (a) stays recorded here, in `artifacts/test/summary.md` and in
+  `docs/journey.md` as a closed follow-up. (2) No further P1.2r round: no
+  wait for MechAtlas, and the training-data rule stays synthetic only (no
+  real drawings in training). P1.2r is closed. Practical takeaway, as the
+  owner worded it: for a fixed, in-domain CAD template, use the fine-tuned
+  2B student with W4A16 and the opt-in INT8 vision-attention plugin (high
+  accuracy and throughput); for out-of-domain real drawings without
+  in-domain training data, the raw 9B is the strongest local baseline
+  (0.511 on the 60 real `test` sheets, above the 27B teacher's 0.484), and
+  synthetic-only fine-tuning does not transfer to arbitrary human layouts.

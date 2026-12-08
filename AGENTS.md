@@ -48,8 +48,10 @@ sheets the raw 4B scores higher than either fine-tuned model. Spec P1.2r (`docs/
 2026-12-08) diagnosed the real-sheet gap on `dev` (trailing zeros dropped,
 thread classes in fits) and trained a fix with the train-only template
 `iso_a3_t1`; scored once on `test` it gains on generated sheets (0.968 vs
-0.916) but not on real ones (0.230 vs 0.282); the frozen student is
-unchanged. `docs/journey.md` is the
+0.916) but not on real ones (0.230 vs 0.282). Closed by the owner
+(2026-12-08): the frozen student is
+unchanged, no further round, training stays synthetic. Next gate:
+`P1.4` (publication), under a draft brief. `docs/journey.md` is the
 plain-language story of the route; update it when a gate part ends.
 `P1.3` (spec `docs/specs/p1-3-engine-quant.md`, accepted; engine and
 quantization in `docs/adr/0003-engine-and-quantization.md`): PyTorch BF16
