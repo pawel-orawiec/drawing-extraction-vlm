@@ -28,8 +28,10 @@ licence. No client, confidential or proprietary drawings are used anywhere.
 | Qwen3.8-27B Q4_K_M via ollama | Apache-2.0 | teacher: the reference the student is compared with; its outputs are not training data (labels come from the generator, spec P1.2) |
 
 The fine-tuned student (merged 2B, BF16 and W4A16) is a derivative of
-Qwen3.5-2B under Apache-2.0; its cards are in
-[`docs/model-cards/`](docs/model-cards/).
+Qwen3.5-2B under Apache-2.0, published as
+[`Pawora/drawing-extraction-qwen3.5-2b`](https://huggingface.co/Pawora/drawing-extraction-qwen3.5-2b)
+and [`Pawora/drawing-extraction-qwen3.5-2b-w4a16`](https://huggingface.co/Pawora/drawing-extraction-qwen3.5-2b-w4a16);
+its cards are in [`docs/model-cards/`](docs/model-cards/).
 
 ## Software dependencies (installed by `uv`, not redistributed)
 

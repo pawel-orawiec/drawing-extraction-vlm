@@ -1,6 +1,6 @@
 ---
 license: apache-2.0
-base_model: drawing-extraction-qwen3.5-2b
+base_model: Pawora/drawing-extraction-qwen3.5-2b
 pipeline_tag: image-text-to-text
 library_name: vllm
 tags:
@@ -13,13 +13,10 @@ tags:
 
 # drawing-extraction-qwen3.5-2b-w4a16
 
-The [fine-tuned 2B drawing reader](drawing-extraction-qwen3.5-2b.md) with
+The [fine-tuned 2B drawing reader](https://huggingface.co/Pawora/drawing-extraction-qwen3.5-2b) with
 4-bit weights (W4A16, GPTQ) for serving with vLLM: configuration `E2` of gate
-`P1.3` in the [`drawing-extraction-vlm`](../../README.md) project. Read the BF16
+`P1.3` in the [`drawing-extraction-vlm`](https://github.com/pawel-orawiec/drawing-extraction-vlm) project. Read the BF16
 card first: the same strengths and the same weakness on real drawings apply.
-
-**Not uploaded yet.** This card is committed for review; the weights are
-published only after the owner approves the release (spec P1.4).
 
 ## Accuracy against BF16
 
@@ -30,7 +27,7 @@ published only after the owner approves the release (spec P1.4).
 | This model + INT8 vision attention plugin | 0.886 | 0.911 | 0.234 |
 
 4-bit loses 0.33 % of F1 against BF16 (gate `P1.3` asks for less than 1 %).
-From [`artifacts/test/summary.md`](../../artifacts/test/summary.md).
+From [`artifacts/test/summary.md`](https://github.com/pawel-orawiec/drawing-extraction-vlm/blob/main/artifacts/test/summary.md).
 
 ## Speed and memory, one RTX 3090, `dev`
 
@@ -44,7 +41,7 @@ From [`artifacts/test/summary.md`](../../artifacts/test/summary.md).
 Gate `P1.3` asked for 3.5× the throughput of PyTorch BF16 and 45 % less
 memory; this model reaches 1.97× and 25.8 %, recorded as missed. The time per
 sheet is dominated by the vision encoder, which the 4-bit weights do not
-change ([`docs/journey.md`](../journey.md), P2.1).
+change ([`docs/journey.md`](https://github.com/pawel-orawiec/drawing-extraction-vlm/blob/main/docs/journey.md), P2.1).
 
 ## Quantization
 
@@ -57,19 +54,19 @@ change ([`docs/journey.md`](../journey.md), P2.1).
 - Calibration: 256 generated sheets (image, prompt and the generator's
   answer), seeds disjoint from the frozen benchmark (checked against its lock).
 - Source: `model.safetensors` SHA-256 `5ceef146…` of the BF16 card.
-  Why GPTQ and vLLM: [`docs/adr/0003-engine-and-quantization.md`](../adr/0003-engine-and-quantization.md).
+  Why GPTQ and vLLM: [`docs/adr/0003-engine-and-quantization.md`](https://github.com/pawel-orawiec/drawing-extraction-vlm/blob/main/docs/adr/0003-engine-and-quantization.md).
 - The RTX 3090 (Ampere, SM 8.6) has no FP8 tensor cores; nothing here uses FP8.
 
 ## How to use
 
 ```bash
-vllm serve <path-to-this-model> --max-model-len 9728 --max-num-seqs 32
+vllm serve Pawora/drawing-extraction-qwen3.5-2b-w4a16 --max-model-len 9728 --max-num-seqs 32
 ```
 
 Send each sheet as one image (2560 px long side) with the `extract-v3` prompt;
 the project's client is `drawing-serve-bench` (`scripts/p1_3_serve.sh` starts
 the server exactly as measured). The optional INT8 vision attention is a vLLM
-plugin in [`plugins/vllm-int8-vitattn/`](../../plugins/vllm-int8-vitattn/),
+plugin in [`plugins/vllm-int8-vitattn/`](https://github.com/pawel-orawiec/drawing-extraction-vlm/tree/main/plugins/vllm-int8-vitattn),
 enabled with `DX_VIT_ATTN=int8`; it is not part of these weights.
 
 ## Licence

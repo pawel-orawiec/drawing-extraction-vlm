@@ -83,6 +83,16 @@ vision attention (`P2.2b`) aims at that part.
   real `test` sheets, above the 27B teacher's 0.484). Fine-tuning on
   generated sheets alone does not carry over to arbitrary human layouts.
 
+## Weights
+
+The frozen student is on Hugging Face (Apache-2.0), with the cards from
+[`docs/model-cards/`](docs/model-cards/):
+
+- [`Pawora/drawing-extraction-qwen3.5-2b`](https://huggingface.co/Pawora/drawing-extraction-qwen3.5-2b):
+  Qwen3.5-2B with the LoRA merged, BF16;
+- [`Pawora/drawing-extraction-qwen3.5-2b-w4a16`](https://huggingface.co/Pawora/drawing-extraction-qwen3.5-2b-w4a16):
+  the same model with 4-bit weights (W4A16, GPTQ) for vLLM, configuration E2.
+
 ## Cost per 100,000 sheets
 
 One RTX 3090 against frontier vision APIs at list prices (checked

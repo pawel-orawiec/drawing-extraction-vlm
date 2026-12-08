@@ -54,8 +54,8 @@ unchanged, no further round, training stays synthetic. Next gate:
 `P1.4` (publication, spec `docs/specs/p1-4-publication.md`): README,
 `LICENSE` (Apache-2.0), `NOTICE.md`, model cards in `docs/model-cards/` and the
 unit-economics calculator (`scripts/p1_4_unit_economics.py`, board power from
-`scripts/p1_4_power.sh` on `dev`) are done; the owner approved the public GitHub
-release (2026-12-08); the Hugging Face upload waits for the owner. `docs/journey.md` is the
+`scripts/p1_4_power.sh` on `dev`) are done; released publicly on GitHub and Hugging Face
+(`Pawora/drawing-extraction-qwen3.5-2b`, `…-w4a16`) on the owner's go-ahead (2026-12-08). `docs/journey.md` is the
 plain-language story of the route; update it when a gate part ends.
 `P1.3` (spec `docs/specs/p1-3-engine-quant.md`, accepted; engine and
 quantization in `docs/adr/0003-engine-and-quantization.md`): PyTorch BF16

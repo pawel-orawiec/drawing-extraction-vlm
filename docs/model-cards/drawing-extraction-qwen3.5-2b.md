@@ -14,12 +14,9 @@ tags:
 Qwen3.5-2B fine-tuned with LoRA (merged) to read 2D engineering drawings
 into one JSON record: dimensions with tolerances, fits, geometric
 tolerances, surface finish, title block and parts list. The frozen student
-of the [`drawing-extraction-vlm`](../../README.md) project, gate `P1.2`.
+of the [`drawing-extraction-vlm`](https://github.com/pawel-orawiec/drawing-extraction-vlm) project, gate `P1.2`.
 A 4-bit form for serving is described in
-[`drawing-extraction-qwen3.5-2b-w4a16.md`](drawing-extraction-qwen3.5-2b-w4a16.md).
-
-**Not uploaded yet.** This card is committed for review; the weights are
-published only after the owner approves the release (spec P1.4).
+[`Pawora/drawing-extraction-qwen3.5-2b-w4a16`](https://huggingface.co/Pawora/drawing-extraction-qwen3.5-2b-w4a16).
 
 ## Strong where it was trained, weak on real drawings
 
@@ -30,7 +27,7 @@ published only after the owner approves the release (spec P1.4).
 | Raw Qwen3.5-9B | 0.841 | 0.855 | 0.511 |
 | Teacher: Qwen3.8 27B Q4 | 0.904 | 0.919 | 0.484 |
 
-From [`artifacts/test/summary.md`](../../artifacts/test/summary.md),
+From [`artifacts/test/summary.md`](https://github.com/pawel-orawiec/drawing-extraction-vlm/blob/main/artifacts/test/summary.md),
 evaluator 1.2.0, one scoring per configuration. The generated sheets include
 two layouts the model never saw in training (one in inches). The 60 real
 sheets are students' part drawings from one public source (CC BY 4.0), so
@@ -40,7 +37,7 @@ Use it for drawings from a fixed, known CAD template close to the training
 data. For real drawings in unknown layouts it is the wrong choice: the raw
 9B reads them better. The diagnosis (it drops trailing zeros and moves
 thread classes into fits) and the fix that did not transfer are in
-[`docs/specs/p1-2r-real-gap.md`](../specs/p1-2r-real-gap.md).
+[`docs/specs/p1-2r-real-gap.md`](https://github.com/pawel-orawiec/drawing-extraction-vlm/blob/main/docs/specs/p1-2r-real-gap.md).
 
 ## Training
 
@@ -58,17 +55,17 @@ thread classes into fits) and the fix that did not transfer are in
   model in memory. Adapter SHA-256: `adapter_config.json` `6447ccdb…`,
   `adapter_model.safetensors` `65f9d0f7…`; `model.safetensors` `5ceef146…`.
 
-Every hyperparameter and decision: [`docs/specs/p1-2-finetune.md`](../specs/p1-2-finetune.md).
+Every hyperparameter and decision: [`docs/specs/p1-2-finetune.md`](https://github.com/pawel-orawiec/drawing-extraction-vlm/blob/main/docs/specs/p1-2-finetune.md).
 
 ## How to use
 
 The model expects the project's `extract-v3` prompt and a sheet rendered with
 a 2560 px long side; output is one JSON record of schema
-`drawing-extraction/v1` ([`src/drawing_extraction/schemas/`](../../src/drawing_extraction/schemas/)).
+`drawing-extraction/v1` ([`src/drawing_extraction/schemas/`](https://github.com/pawel-orawiec/drawing-extraction-vlm/tree/main/src/drawing_extraction/schemas)).
 
 ```bash
 uv run --extra gpu drawing-predict --backend transformers \
-  --model <path-to-this-model> --long-side 2560 \
+  --model Pawora/drawing-extraction-qwen3.5-2b --long-side 2560 \
   --benchmark <benchmark-root> --split dev --output out/
 ```
 
