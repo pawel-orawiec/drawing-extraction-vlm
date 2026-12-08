@@ -10,7 +10,7 @@ Checks before the repository is made public (spec
 | Privacy scan, history (all commits, messages, author and committer identities) | Same two false-positive groups, plus the local home path (`/home/<user>/.cache/vllm/…`) in vLLM server logs of 7 older commits (P1.3, P2.1, P2.2b results). At HEAD the path is replaced by `~/` (commit `c143991`); the history keeps it. Rewriting history is the owner's decision. |
 | E-mail addresses at HEAD | One: `j.doe@example.com`, a placeholder in a test. |
 | Tokens in history (Hugging Face, OpenAI, AWS, GitHub, Google key patterns) | None. |
-| Commit identities | All GitHub no-reply addresses of one account: 167 commits `…+PawelML@users.noreply.github.com`, 6 (2026-12-08) `…+pawel-orawiec@users.noreply.github.com`, same account number. |
+| Commit identities | All GitHub no-reply addresses of one account (same account number), before and after its rename: 167 commits `…+PawelML@users.noreply.github.com`, the commits of 2026-12-08 `…+pawel-orawiec@users.noreply.github.com`. The schema's `$id` keeps the old account name (an identifier; changing it would be a schema change). |
 | Client, confidential or employer drawings | None: training data is generated; the only real drawings are the CC BY 4.0 Zenodo slice. |
 | Licence | [`LICENSE`](../../LICENSE): Apache-2.0 (owner, 2026-12-08); `pyproject.toml` declares it. |
 | Third-party material and provenance | [`NOTICE.md`](../../NOTICE.md): real-drawing slice (CC BY 4.0, attribution and changes), fonts (DejaVu licence, SIL OFL 1.1, licence texts next to the fonts), base models and teacher (Apache-2.0), model-made evaluation labels (evaluation only; provider terms in spec P1.0f), MechAtlas path list (no drawings), dependency licences from package metadata. |
