@@ -1,0 +1,96 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "12",
+    "title": "Bearing Retaining Plate",
+    "revision": null,
+    "material": "Aluminium 6016",
+    "scale": "1:0.75",
+    "units": "mm",
+    "general_tolerance": "X. +/- 0.5 X. +/- 0.5 .X +/- 0.25 .XX +/- 0.125",
+    "sheet": null,
+    "date": null
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "56",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "4",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "radius",
+      "nominal": "45",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.10"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "80",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.20"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "56",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "radius",
+      "nominal": "8",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.25"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "5",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    }
+  ],
+  "gdt": [],
+  "datums": [],
+  "surface_finish": [
+    {
+      "parameter": "Ra",
+      "value": "0.8",
+      "count": 1
+    },
+    {
+      "parameter": "Rz",
+      "value": "3.2",
+      "count": 1
+    }
+  ],
+  "bom": []
+}

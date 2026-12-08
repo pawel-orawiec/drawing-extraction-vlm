@@ -1,0 +1,154 @@
+{
+  "schema_version": "drawing-extraction/v1",
+  "title_block": {
+    "drawing_number": "MFG-31993-10",
+    "title": "MOTOR MOUNT PLATE",
+    "revision": "D",
+    "material": "AL 7075-T6",
+    "scale": "2:1",
+    "units": "in",
+    "general_tolerance": "X.XX ±.01 X.XXX ±.003",
+    "sheet": "1 OF 1",
+    "date": "2026-03-01"
+  },
+  "dimensions": [
+    {
+      "kind": "linear",
+      "nominal": "3.000",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "2.750",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.002"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": ".625",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "radius",
+      "nominal": "2.50",
+      "count": 4,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "1.000",
+      "count": 1,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "0.001",
+        "lower": "-0.000"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "1.500",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "1.750",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "diameter",
+      "nominal": "0.206",
+      "count": 4,
+      "tolerance": {
+        "type": "deviation",
+        "upper": "0.206",
+        "lower": "0.201"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "2.000",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.002"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "linear",
+      "nominal": "1.375",
+      "count": 1,
+      "tolerance": {
+        "type": "symmetric",
+        "value": "0.002"
+      },
+      "thread_designation": null,
+      "angle": null
+    },
+    {
+      "kind": "chamfer",
+      "nominal": "0.030",
+      "count": 1,
+      "tolerance": null,
+      "thread_designation": null,
+      "angle": "45"
+    }
+  ],
+  "gdt": [],
+  "datums": [],
+  "surface_finish": [],
+  "bom": [
+    {
+      "item": "1",
+      "part_number": "MFG-31993-10",
+      "description": "MOTOR MOUNT PLATE",
+      "quantity": 1,
+      "material": "AL 7075-T6"
+    },
+    {
+      "item": "1",
+      "part_number": "FW-0.25",
+      "description": "FLAT WASHER",
+      "quantity": 2,
+      "material": "STEEL ZN"
+    },
+    {
+      "item": "1",
+      "part_number": "DP-0.250X1.00",
+      "description": "DOWEL PIN",
+      "quantity": 3,
+      "material": "SST 416"
+    },
+    {
+      "item": "6",
+      "part_number": "SHCS-1/4-20X0.75",
+      "description": "SOCKET HEAD CAP SCREW",
+      "quantity": 4,
+      "material": "ALLOY STEEL"
+    }
+  ]
+}

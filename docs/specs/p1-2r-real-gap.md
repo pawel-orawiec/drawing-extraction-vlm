@@ -1,7 +1,9 @@
 # Spec P1.2r — the real-drawing gap
 
 **Status:** accepted 2026-12-05 (owner; plan "dx-real-gap", all four
-questions answered with the recommended option).
+questions answered with the recommended option); done 2026-12-08 (phase 2
+dropped by the owner; candidate (a) scored once on `test`: no gain on real
+sheets).
 
 ## Problem
 
@@ -133,10 +135,13 @@ below. Phase 4: `scripts/p1_2r_test_cand_a.sh --go`, the frozen candidate's
       written; decision log names what it shows. (2026-12-06,
       `artifacts/p1.2r/dev-real/diagnosis.md`.)
 - [ ] Phase 2: second real `dev` source, licence approved by the owner,
-      screened, labelled, frozen.
-- [ ] Phase 3: candidates (a) and (b) trained and scored on `dev`; one frozen.
-- [ ] Phase 4: the frozen candidate scored once on `test`.
-- [ ] `ruff`, `mypy --strict`, `pytest` pass.
+      screened, labelled, frozen. **Dropped by the owner 2026-12-08**
+      (MechAtlas access not granted).
+- [x] Phase 3: candidates (a) and (b) trained and scored on `dev`; one
+      frozen (on the 20 real `dev` sheets only, phase 2 being dropped).
+- [x] Phase 4: the frozen candidate scored once on `test` (2026-12-08,
+      `artifacts/p1.2r/test/cand-a/`, `artifacts/test/summary.md`).
+- [x] `ruff`, `mypy --strict`, `pytest` pass.
 
 ## Decision log
 
@@ -282,3 +287,23 @@ below. Phase 4: `scripts/p1_2r_test_cand_a.sh --go`, the frozen candidate's
   MechAtlas sample and tooling stay committed; if access comes later the
   set may serve later work, never to re-choose this candidate after its
   `test` score.
+- 2026-12-08 result (phase 4, `artifacts/p1.2r/test/cand-a/`, scored once,
+  09:55–11:54 UTC, commit `8bd87f0`, clean, `rtx3090_server`; adapter
+  hashes checked): critical F1 on the 540 `test` sheets 0.945 [0.930,
+  0.959] against the frozen student's 0.892 [0.867, 0.916]; synthetic
+  0.968 against 0.916; **human 0.230 [0.137, 0.341] against 0.282 [0.191,
+  0.379]**; schema validity 0.943 (human 0.600, student 0.683); 5 human
+  answers cut off (student 2). Per template: `asme_b_h1` 0.915 (student
+  0.700), `iso_a3_h1` 0.960 (0.978), `iso_a3_v1` 0.997 (0.995).
+  Reading (aggregates only; no `test` sheet, answer or error was opened):
+  1. The gain seen on the 20 real `dev` sheets (0.095 → 0.305) does not
+     hold on the 60 real `test` sheets: −5.1 pp, inside both intervals.
+     Candidate (a) does not close the real-drawing gap.
+  2. The large gain on the held-out inch template `asme_b_h1` (+21.5 pp)
+     fits the diagnosed cause: that template prints inch values with
+     trailing zeros (`0.010`, `1.00`), which `iso_a3_t1` teaches the model
+     to keep. No `asme_b_h1` font or layout is in `iso_a3_t1` (DejaVu, the
+     `iso_a3_v1` sheet); its content conventions overlap, so this is a
+     gain on a convention, not proof of generalising to unseen layouts.
+  3. The frozen student is unchanged; whether to adopt (a) is the owner's
+     call (report `dx-real-gap`).

@@ -331,6 +331,44 @@ Critical-field F1. The 95 % intervals are in
   answer is on a real sheet, two to four of 60 per run, so they are a
   symptom of the real-drawing gap, not a problem of their own.
 
+## P1.2r: why the students fail on real drawings, and one try at a fix
+
+The idea came from the `test` scores above, so every choice was made on
+`dev`, and the chosen fix was scored on `test` once.
+
+- **The cause, found on the 20 real `dev` sheets.** The students learned
+  two habits from the generated drawings. They write `96` where the sheet
+  prints `96.00`; the evaluator counts the trailing zeros, and real CAD
+  sheets print two decimals almost everywhere. They also put a thread
+  class (`6H`) where the schema forbids it, so the whole answer is
+  invalid. The generated sheets showed neither.
+- **Two fixes, each trained once on the 2B.**
+  - (a) A training-only drawing style (`iso_a3_t1`) with trailing zeros,
+    thread classes, tolerance tables and blacked-out title cells, mixed
+    half-and-half with the old training drawings.
+  - (b) The old training with a quarter of the steps.
+
+  On `dev`, (a) went from 0.095 to 0.305 on the 20 real sheets with no
+  loss on generated ones; (b) gained nothing and lost 3 points on
+  generated sheets. (a) was frozen. A second real `dev` set (MechAtlas)
+  was planned to confirm the choice, but access was never granted and
+  the owner dropped it.
+- **On `test`, (a) does not help on real drawings.**
+
+  | Setup | All 540 | Generated (480) | Real (60) |
+  |---|---|---|---|
+  | Fix (a) | 0.945 | 0.968 | 0.230 |
+  | Frozen student | 0.892 | 0.916 | 0.282 |
+
+  The 20-sheet `dev` gain did not carry over to the 60 real `test`
+  sheets (the intervals overlap, 0.14–0.34 against 0.19–0.38). The gain on
+  generated sheets is mostly the held-out inch template (0.70 → 0.92),
+  which prints trailing zeros, the habit (a) was built to teach.
+- **The lesson.** Twenty real sheets were too few to choose a fix: the
+  plan said so, and the result shows it. Fixing two habits found on them
+  does not make a model that reads real drawings; the raw 9B (0.51) and
+  the teacher (0.48) remain the best on real sheets.
+
 ## What went wrong, and how it was caught
 
 - **A silently broken adapter load.** transformers' `load_adapter` renamed
@@ -357,9 +395,9 @@ Critical-field F1. The 95 % intervals are in
   (student 0.19–0.38). They say the student is weak on real drawings, not
   by exactly how much on drawings in general. The synthetic labels were
   checked on 30 random sheets (2026-11-30, no errors found).
-- **Why fine-tuning does not carry over to real drawings.** Plan
-  `dx-real-gap` (spec `docs/specs/p1-2r-real-gap.md`) diagnoses it on the
-  20 real `dev` sheets and tries two fixes, chosen on `dev` only.
+- **A fine-tuned model that reads real drawings.** Two habits are
+  diagnosed and fixed (P1.2r), but the real-sheet score did not rise on
+  `test`. The next idea, real drawings in training, needs a rule change.
 - **The P1.3 gate is missed on throughput and memory.** The targets stay
   as written (owner decision); only its accuracy part is met, on `dev`
   and on `test`.
