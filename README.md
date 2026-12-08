@@ -16,7 +16,9 @@ The whole route, including what went wrong, is in
 ## Status
 
 Gates `P1.0`–`P1.3`, `P2.1` and `P2.2` are measured on `dev` and scored once
-on `test`; `P1.4` (this publication) is in its release audit.
+on `test`; `P1.4` (this publication) is released: code, results and
+evidence are public, and the release audit is in
+[`docs/p1.4/release-audit.md`](docs/p1.4/release-audit.md).
 
 | Gate | What | Result |
 |---|---|---|

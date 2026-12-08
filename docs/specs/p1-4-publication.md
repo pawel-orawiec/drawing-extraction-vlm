@@ -101,9 +101,9 @@ the owner approves the P1.4 release report.
 - [x] board power measured for E2 and E2 + INT8 on `dev`; calculator artifact
       generated; arithmetic test passes
 - [x] two model cards committed
-- [ ] audit: privacy scan clean or every hit explained; upstream blocks;
-      clean-clone check passes
-- [ ] release report written; owner approval pending
+- [x] audit: privacy scan clean or every hit explained; upstream blocks;
+      clean-clone check passes ([`../p1.4/release-audit.md`](../p1.4/release-audit.md))
+- [x] release report written; owner approved the GitHub release (2026-12-08); Hugging Face upload on hold
 
 ## Decision log
 
@@ -112,3 +112,5 @@ the owner approves the P1.4 release report.
 - 2026-12-08 decision: electricity default is the EIA U.S. commercial average (14.27 ¢/kWh, September 2026) rather than residential, since a sheet-processing service is a business use (why: owner asked for a cited public average; residential 18.17 ¢ is listed as the alternative).
 - 2026-12-08 deviation: the calculator uses the median board power, not the mean. E2 replay: mean 369 W, median 415 W, p95 417 W, 81 % of samples above 400 W; the window includes the client's start-up, warm-up and the tail of the last requests, which a 100,000-sheet run hardly has. The replay reproduced the committed run (0.853 sheets/s, `dev` critical F1 0.9880). (why: the mean would understate steady-state energy by about 11 %)
 - 2026-12-08 decision: home paths in vLLM server logs (`/home/<user>/.cache/vllm/…`, torch-compile cache) are replaced by `~/` in the P1.4 logs before committing and, in a separate commit, in the 22 logs already committed by P1.3/P2.x; nothing else in those files changes. The paths stay in git history; whether to rewrite it is the owner's decision (why: the brief lets the agent fix path leaks in its own files in new commits, not rewrite history)
+- 2026-12-08 result: audit done at `0588e17` (`docs/p1.4/release-audit.md`): privacy hits only false positives at HEAD; home path in 7 older commits' logs (history kept, owner decision); clean clone passes and regenerates both summaries byte-identical.
+- 2026-12-08 decision (owner): git history stays as it is (home path in 7 older logs, two forms of the no-reply address); the release audit describes the privacy-scan false positives generically; push to GitHub and make the repository public approved; Hugging Face upload on hold until the owner names the target repositories.
